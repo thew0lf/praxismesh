@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-18 |
-| Revision | 0.30 |
+| Revision | 0.31 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -94,7 +94,7 @@ The [principal architecture review](reviews/2026-12-20-principal-architecture.md
 
 ## Remaining specialist review traceability
 
-PM-REV-013 (LIC-02–LIC-09), PM-REV-014 (PR-01–PR-08), and PM-REV-015 (TA-01–TA-08) refine PM-R08–PM-R11, PM-R14–PM-R16 and PM-R18–PM-R24. See PM-31 and the source reviews for verification obligations. Owner approved PM-REV-013 and PM-REV-014 on 2026-12-20; testing review acceptance pending. No additional mandatory dependencies.
+PM-REV-013 (LIC-02–LIC-09), PM-REV-014 (PR-01–PR-08), and PM-REV-015 (TA-01–TA-08) refine PM-R08–PM-R11, PM-R14–PM-R16 and PM-R18–PM-R24. See PM-31 and the source reviews for verification obligations. Owner approved PM-REV-013, PM-REV-014 and PM-REV-015 on 2026-12-20. Individual treatment and verification remain outstanding. No additional mandatory dependencies.
 
 ## Reconciliation traceability
 
@@ -166,3 +166,4 @@ Traceability records must not contain confidential client data, credentials or s
 | 0.28 | 2026-12-20 | Recorded project responsibility boundary traceability |
 | 0.29 | 2026-12-20 | Added stable requirement IDs and milestone traceability |
 | 0.30 | 2026-12-20 | Recorded performance, reliability and scalability approval |
+| 0.31 | 2026-12-20 | Recorded testing review approval |

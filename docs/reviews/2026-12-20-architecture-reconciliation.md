@@ -24,7 +24,7 @@ Review each decision independently. Approval authorizes the design direction or 
 | SOC 2 design confirmation — approved 2026-12-20 | [PM-REV-007](2026-12-20-soc2.md) | Owner approved common evidence, scoped commitments, control ownership and mandatory risk-based baseline. Individual mapping, implementation and independent verification pending. |
 | Licensing — approved 2026-12-20 | [PM-REV-013](2026-12-20-open-source-licensing.md) | Owner approved exact-version/edition screening, SPDX/SBOM enforcement, model terms and distribution review; qualification and verification pending. |
 | Performance, reliability, scalability — approved 2026-12-20 | [PM-REV-014](2026-12-20-performance-reliability-scalability.md) | Owner approved measurable local-first baseline, project-scoped capacity and failure qualification; scale when justified. Measurements and verification pending. |
-| Testing | [PM-REV-015](2026-12-20-testing-architecture.md) | Approve traceable risk-based tests, deterministic CI, real enforcement verification and independent closure. |
+| Testing — approved 2026-12-20 | [PM-REV-015](2026-12-20-testing-architecture.md) | Owner approved traceable risk-based tests, deterministic CI, real enforcement verification and independent closure. Implementation pending. |
 | Reconciliation | [PM-37](../REMEDIATION_PLAN.md) | Approve common treatments and phase sequencing; confirm accountable owners and remaining blocking decisions. |
 
 Earlier owner-approved decisions remain in force. Do not reopen them without a specific conflict, new evidence or proposed change.

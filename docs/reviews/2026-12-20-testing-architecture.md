@@ -7,7 +7,7 @@
 | Owner | GGCLTMGT |
 | Reviewed revision | `328536999ad62d82193860d55aa97e116d1a966e` |
 | Reviewer | AI-assisted documentation author |
-| Status | Design review completed; owner approval and independent verification pending |
+| Status | Owner-approved design; implementation and independent verification pending |
 
 ## Scope
 
@@ -30,6 +30,6 @@ Review PM-16, PM-30, PM-34, PM-36, assurance and mandatory security/compliance r
 
 Use existing native test frameworks and a small shared synthetic fixture corpus. Run deterministic checks in every PR, real integration and negative security tests on affected changes, and full qualified end-to-end, restore, release and AI evaluation checks before relevant acceptance. Do not use mocks or model self-assessment as sole evidence for real controls. Prioritize risk-based assertions over a blanket coverage percentage.
 
-## Decision requested
+## Owner decision — approved 2026-12-20
 
-Approve the recommended design direction and treatment plan. Actual technology selection, implementation, tests and independent acceptance remain outstanding. All findings are open. No new mandatory service, product feature or waiver of applicable security/compliance is introduced. Reconcile overlapping findings through [PM-35](../REMEDIATION_PROCESS.md).
+Owner approved all eight proposed treatments, including project-specific, cross-repository and future modernization verification. Actual technology selection, implementation, tests and independent acceptance remain outstanding. All findings are open. No new mandatory service, product feature or waiver of applicable security/compliance is introduced. Reconcile overlapping findings through [PM-35](../REMEDIATION_PROCESS.md).
