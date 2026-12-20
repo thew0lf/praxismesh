@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-10 |
-| Revision | 0.2 |
+| Revision | 0.3 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -29,6 +29,8 @@ Define trust boundaries, required controls and secure human/agent communication 
 ## Threat model
 
 Treat prompts, repositories, retrieved documents, plugin payloads and tool results as untrusted. Address prompt injection, cross-tenant leakage, compromised dependencies, agent privilege escalation, malicious webhooks, unauthorized model use and AI-assisted adversarial threats. Enforce controls outside model instructions. Protected actions and sensitive external disclosures require explicit approval as applicable.
+
+The [STRIDE threat model](THREAT_MODEL.md) and [security risk register](SECURITY_RISK_REGISTER.md) define proposed scenarios, treatments and verification. The [AI threat prevention and defense proposal](AI_THREAT_DEFENSE.md) defines layered controls for AI-specific threats and AI-assisted attacks on conventional interfaces. Owner approval is required for the proposed refinements.
 
 ## Encrypted collaboration
 
@@ -58,3 +60,4 @@ Core security controls are not restricted to enterprise deployments. Align with 
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Initial architecture baseline |
 | 0.2 | 2026-12-20 | Technical writing review; clarified requirements, boundaries and verification criteria |
+| 0.3 | 2026-12-20 | Added threat-model, risk-register and AI defense proposal references |

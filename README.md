@@ -174,6 +174,10 @@ Every significant phase requires independent architecture, AI, software, platfor
 | [Technical writing review](docs/reviews/2026-12-20-technical-writing.md) | Findings, corrections and remaining acceptance work |
 | [Architecture contracts](docs/ARCHITECTURE_CONTRACTS.md) | Proposed implementation boundaries and trust contracts |
 | [Principal architecture review](docs/reviews/2026-12-20-principal-architecture.md) | Findings and required verification |
+| [Threat model](docs/THREAT_MODEL.md) | STRIDE and AI threat analysis |
+| [Security risk register](docs/SECURITY_RISK_REGISTER.md) | Risk treatments and verification |
+| [AI threat defense](docs/AI_THREAT_DEFENSE.md) | Proposed prevention, detection and containment architecture |
+| [Security engineering review](docs/reviews/2026-12-20-security-engineering.md) | Security design findings |
 | [Roadmap](ROADMAP.md) | Phased delivery |
 
 ## Contributing

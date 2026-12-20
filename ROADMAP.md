@@ -4,6 +4,8 @@
 
 ## Phase 1 · Foundation and CI
 
+- [ ] Review and approve [security threat model](docs/THREAT_MODEL.md), [risk register](docs/SECURITY_RISK_REGISTER.md) and [AI threat defense proposal](docs/AI_THREAT_DEFENSE.md); track applicable security blockers
+
 The [principal architecture review](docs/reviews/2026-12-20-principal-architecture.md) records open design risks. The [proposed architecture contracts](docs/ARCHITECTURE_CONTRACTS.md) must receive independent review. Do not accept Phase 1 with unresolved blocking design decisions.
 
 - [ ] Approve the minimum governed Solo service graph and measure its resource envelope
@@ -142,6 +144,8 @@ Evidence: pending.
 Evidence: pending.
 
 ## Phase 6 · Security and compliance hardening
+
+- [ ] Verify AI threat prevention, detection, containment and recovery controls as approved; review residual risks
 
 - [ ] Complete framework-specific PCI DSS, SOC 2 and ISO/IEC 27001 control crosswalks
 - [ ] threat tests

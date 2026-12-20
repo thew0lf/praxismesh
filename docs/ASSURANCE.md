@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-15 |
-| Revision | 0.3 |
+| Revision | 0.4 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -51,6 +51,7 @@ Reviewers receive only authorized evidence and scoped access. Do not expose secr
 - [Roadmap](../ROADMAP.md)
 - [Technical writing review](reviews/2026-12-20-technical-writing.md)
 - [Principal architecture review](reviews/2026-12-20-principal-architecture.md)
+- [Security engineering review](reviews/2026-12-20-security-engineering.md)
 
 ## Revision history
 
@@ -59,3 +60,4 @@ Reviewers receive only authorized evidence and scoped access. Do not expose secr
 | 0.1 | 2026-12-20 | Initial architecture baseline |
 | 0.2 | 2026-12-20 | Technical writing review; clarified requirements, boundaries and verification criteria |
 | 0.3 | 2026-12-20 | Linked author-level principal architecture review; independent gate remains pending |
+| 0.4 | 2026-12-20 | Linked security design review; independent acceptance pending |

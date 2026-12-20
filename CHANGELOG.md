@@ -9,4 +9,6 @@
 
 - Recorded principal architecture review findings and proposed implementation contracts, including minimum Solo profile, tenant isolation, governed execution and consistent recovery. Independent acceptance and validation remain pending.
 
+- Documented security engineering findings, STRIDE threat model, security risk register and proposed AI-assisted adversarial threat prevention architecture.
+
 No runtime release has been published.
