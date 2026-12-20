@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-01 |
-| Revision | 0.2 |
+| Revision | 0.3 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -27,6 +27,7 @@ Deliver correct, verified engineering outcomes using local engineering agents, o
 | Cloud, Model and Language Agnosticism | Permit provider, model and component-language changes without redesigning unrelated services. |
 | Configurable Intelligence by Design | Support validated role defaults, authorized overrides and enforceable model restrictions. |
 | Security and Privacy by Design | Use zero trust, least privilege, data minimization and explicit sharing. |
+| AI-Assisted Adversarial Threat Prevention by Design | Require layered prevention, detection, containment and recovery against AI-specific and AI-assisted attacks; deterministic authorization remains authoritative in every operating mode. |
 | Secure Communication by Design | Protect human-to-human, human-to-agent and agent-to-agent exchanges. |
 | Collaboration and Unified Engineering Experience | Provide native dashboard, CLI and API access with optional external integrations. |
 | Human-in-the-Loop | Automate within approved scope; require human decisions for major designs and protected actions. |
@@ -62,3 +63,4 @@ Core security controls are mandatory across all operating modes. Compliance alig
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Initial architecture baseline |
 | 0.2 | 2026-12-20 | Technical writing review; clarified requirements, boundaries and verification criteria |
+| 0.3 | 2026-12-20 | Recorded owner approval of AI-assisted adversarial threat prevention |

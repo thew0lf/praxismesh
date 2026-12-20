@@ -29,7 +29,8 @@ Retain approved architecture. Propose a dedicated AI-assisted adversarial threat
 
 ## Required follow-up
 
-- [ ] Approve threat model, risk scoring, owners and AI defense design proposal.
+- [x] Owner approval of AI-Assisted Adversarial Threat Prevention by Design (2026-12-20).
+- [ ] Approve detailed threat model, risk scoring, owners and treatment plans.
 - [ ] Resolve applicable blocking design findings with the principal architecture review.
 - [ ] Define concrete threat boundaries when the minimal deployment is selected.
 - [ ] Verify treatments and record residual risk in the appropriate phases.
@@ -48,3 +49,4 @@ Retain approved architecture. Propose a dedicated AI-assisted adversarial threat
 | Revision | Date | Change |
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Recorded security engineering findings and proposed treatment requirements |
+| 0.2 | 2026-12-20 | Recorded owner approval of AI threat prevention principle; retained remaining security gates |

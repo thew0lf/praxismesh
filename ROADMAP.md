@@ -4,7 +4,8 @@
 
 ## Phase 1 · Foundation and CI
 
-- [ ] Review and approve [security threat model](docs/THREAT_MODEL.md), [risk register](docs/SECURITY_RISK_REGISTER.md) and [AI threat defense proposal](docs/AI_THREAT_DEFENSE.md); track applicable security blockers
+- [x] Approve AI-Assisted Adversarial Threat Prevention by Design as an architectural principle
+- [ ] Review [security threat model](docs/THREAT_MODEL.md), approve [risk register](docs/SECURITY_RISK_REGISTER.md) treatments and verify the [AI threat defense architecture](docs/AI_THREAT_DEFENSE.md) design; track applicable security blockers
 
 The [principal architecture review](docs/reviews/2026-12-20-principal-architecture.md) records open design risks. The [proposed architecture contracts](docs/ARCHITECTURE_CONTRACTS.md) must receive independent review. Do not accept Phase 1 with unresolved blocking design decisions.
 

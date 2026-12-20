@@ -3,14 +3,14 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-22 |
-| Revision | 0.1 |
+| Revision | 0.2 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
-| Status | Proposed architectural principle and control design; approval pending |
+| Status | Architectural principle approved; control verification and independent acceptance pending |
 
 ## Purpose and scope
 
-Provide first-class protection against attacks on PraxisMesh's AI-enabled workflows and AI-assisted attacks against its conventional application and infrastructure boundaries. Provide optional defensive analysis of authorized engineering projects. The core security controls apply equally to Solo, Team and Enterprise. No paid AI service is required. This proposal supplements the existing security architecture and does not select new mandatory products.
+Provide first-class protection against attacks on PraxisMesh's AI-enabled workflows and AI-assisted attacks against its conventional application and infrastructure boundaries. Provide optional defensive analysis of authorized engineering projects. The core security controls apply equally to Solo, Team and Enterprise. No paid AI service is required. This design supplements the existing security architecture and does not select new mandatory products.
 
 ## Defense in depth
 
@@ -33,7 +33,7 @@ A model or classifier may flag suspicious content, but must never be the sole au
 
 ## Prevention, detection, response and recovery
 
-| Capability | Proposed control |
+| Capability | Required control objective |
 | --- | --- |
 | Inbound protection | API authentication, schema limits, request throttling, WAF where applicable, untrusted-context marking and provenance |
 | Prompt and retrieval defense | Separate trusted instructions from data; detect suspicious content; restrict retrieval and publication by scope |
@@ -65,7 +65,8 @@ Security events must be scoped, attributable and privacy-conscious. Avoid storin
 
 ## Acceptance criteria
 
-- [ ] Approve the AI threat prevention principle and ownership.
+- [x] Obtain owner approval of the AI threat prevention principle (2026-12-20).
+- [ ] Assign operational control owners and approve implementation treatments.
 - [ ] Demonstrate mandatory authorization works independently of model and detector output.
 - [ ] Verify safe handling of synthetic injection, poisoned knowledge, secret exposure and disallowed provider cases.
 - [ ] Verify sandbox isolation, policy outage behavior and protected-action approval.
@@ -94,3 +95,4 @@ Security events must be scoped, attributable and privacy-conscious. Avoid storin
 | Revision | Date | Change |
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Proposed first-class AI-assisted adversarial threat defense |
+| 0.2 | 2026-12-20 | Recorded owner approval of the principle; retained verification and control ownership gates |

@@ -12,3 +12,4 @@ These records document previously approved architectural direction. Implementati
 | [0006](0006-security-compliance.md) | Security, privacy and compliance by design |
 | [0007](0007-extensible-collaboration.md) | Extensible collaboration and unified interfaces |
 | [0008](0008-polyglot-verification.md) | Disciplined polyglot engineering and verification |
+| [0009](0009-ai-threat-prevention.md) | AI-assisted adversarial threat prevention by design |

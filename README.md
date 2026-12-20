@@ -133,7 +133,7 @@ Zero trust, least privilege, client and project isolation, secure communication,
 
 ## Design principles
 
-Best Tool for the Job · Open Source by Design · Compliance by Design · Extensibility by Design · Cloud, Model and Language Agnosticism · Security and Privacy by Design · Human-in-the-Loop · Interoperability and Resilience by Design · Unified Engineering Experience · Collaboration and Secure Communication by Design · Simplicity by Design · Configurable Intelligence by Design · Independent Knowledge Ownership · Multi-Tenancy and Organizational Scalability · Evolutionary Scalability by Design. See the [architecture charter](docs/CHARTER.md) for binding definitions.
+Best Tool for the Job · Open Source by Design · Compliance by Design · Extensibility by Design · Cloud, Model and Language Agnosticism · Security and Privacy by Design · AI-Assisted Adversarial Threat Prevention by Design · Human-in-the-Loop · Interoperability and Resilience by Design · Unified Engineering Experience · Collaboration and Secure Communication by Design · Simplicity by Design · Configurable Intelligence by Design · Independent Knowledge Ownership · Multi-Tenancy and Organizational Scalability · Evolutionary Scalability by Design. See the [architecture charter](docs/CHARTER.md) for binding definitions.
 
 ## Roadmap
 
@@ -176,7 +176,7 @@ Every significant phase requires independent architecture, AI, software, platfor
 | [Principal architecture review](docs/reviews/2026-12-20-principal-architecture.md) | Findings and required verification |
 | [Threat model](docs/THREAT_MODEL.md) | STRIDE and AI threat analysis |
 | [Security risk register](docs/SECURITY_RISK_REGISTER.md) | Risk treatments and verification |
-| [AI threat defense](docs/AI_THREAT_DEFENSE.md) | Proposed prevention, detection and containment architecture |
+| [AI threat defense](docs/AI_THREAT_DEFENSE.md) | Prevention, detection, containment and recovery architecture |
 | [Security engineering review](docs/reviews/2026-12-20-security-engineering.md) | Security design findings |
 | [Roadmap](ROADMAP.md) | Phased delivery |
 
