@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-18 |
-| Revision | 0.6 |
+| Revision | 0.7 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -33,8 +33,8 @@ Map the approved architectural requirements to design specifications, planned ph
 | PM-R15 | Automated tests and independent review gates | [Testing](TESTING.md), [Assurance](ASSURANCE.md) | All |
 | PM-R16 | Observability, model evaluation and cost attribution | [Observability](OBSERVABILITY.md) | 7 |
 | PM-R17 | Professional GGCLTMGT docs and open-source distribution | [Standards](../DOCUMENTATION_STANDARDS.md) | 1, 9 |
-
 | PM-R18 | AI-assisted adversarial threat prevention, detection, containment and recovery in all modes | [AI threat defense](AI_THREAT_DEFENSE.md), [Threat model](THREAT_MODEL.md) | All; formal validation 6 |
+| PM-R19 | Privacy-by-default, purpose-limited processing, ownership, regional restrictions, retention, deletion and controlled reuse | [Privacy architecture](PRIVACY_DATA_PROTECTION.md) | All; formal validation 6 |
 
 All requirements have design references; implementation evidence remains pending. Link each ID to acceptance tests, commit and review evidence as work progresses.
 
@@ -48,7 +48,7 @@ The [principal architecture review](reviews/2026-12-20-principal-architecture.md
 
 ## Privacy review traceability
 
-[Privacy review PM-REV-004](reviews/2026-12-20-privacy-data-protection.md) records DP-01 through DP-13. [PM-23](PRIVACY_DATA_PROTECTION.md) proposes refinements to PM-R02, PM-R03, PM-R04, PM-R06, PM-R07, PM-R08, PM-R09, PM-R10, PM-R11, PM-R16 and PM-R18. Owner approval and verification remain pending.
+[Privacy review PM-REV-004](reviews/2026-12-20-privacy-data-protection.md) records DP-01 through DP-13. [PM-23](PRIVACY_DATA_PROTECTION.md) records approved refinements to PM-R02, PM-R03, PM-R04, PM-R06, PM-R07, PM-R08, PM-R09, PM-R10, PM-R11, PM-R16 and PM-R18. Owner approved the architectural refinements as PM-R19 on 2026-12-20. Deployment-specific policy and verification remain pending.
 
 ## Security and compliance considerations
 
@@ -76,3 +76,4 @@ Traceability records must not contain confidential client data, credentials or s
 | 0.4 | 2026-12-20 | Mapped security review findings and proposed AI threat defense |
 | 0.5 | 2026-12-20 | Added approved AI threat prevention requirement PM-R18 |
 | 0.6 | 2026-12-20 | Linked privacy findings and proposed architecture refinements |
+| 0.7 | 2026-12-20 | Recorded approved privacy requirement PM-R19 and corrected requirement table continuity |

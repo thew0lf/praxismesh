@@ -3,10 +3,10 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-23 |
-| Revision | 0.1 |
+| Revision | 0.2 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
-| Status | Proposed design refinements; owner review pending |
+| Status | Owner-approved architecture; deployment policies and control verification pending |
 
 ## Purpose and scope
 
@@ -29,7 +29,7 @@ Record data owner, custodian/controller context, tenant, scope, permitted purpos
 
 ## Data inventory and classification
 
-| Data class | Proposed handling default |
+| Data class | Handling default |
 | --- | --- |
 | Public | Approved publication; still check purpose, licensing and personal-data obligations. |
 | Internal | Authorized organization or project use; external disclosure requires policy permission. |
@@ -62,7 +62,7 @@ Define permitted storage and processing locations per tenant, client and project
 
 ## Lifecycle, retention and erasure
 
-| Data category | Proposed default or policy |
+| Data category | Default or policy |
 | --- | --- |
 | Raw task context and intermediate reasoning artifacts | Keep only as needed for execution; persist selected authorized artifacts, not blanket prompt histories. |
 | Personal, project and shared knowledge | Purpose-specific scope retention, review and explicit publication. |
@@ -85,7 +85,8 @@ Apply least privilege, encryption, scoped model access, secrets isolation and AI
 
 ## Acceptance criteria
 
-- [ ] Approve data ownership, purpose and classification policies.
+- [x] Owner approval of privacy architecture and design principles (2026-12-20).
+- [ ] Approve deployment-specific data ownership, purpose and classification policies.
 - [ ] Verify personal/work/client boundaries and controlled export during membership changes and mode expansion.
 - [ ] Verify external processing checks, approved provider terms and denial of unauthorized fallback.
 - [ ] Trace storage, computation, backup, telemetry and integration destinations under regional restrictions.
@@ -114,3 +115,4 @@ Apply least privilege, encryption, scoped model access, secrets isolation and AI
 | Revision | Date | Change |
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Initial privacy and data protection design from review |
+| 0.2 | 2026-12-20 | Recorded owner approval; retained deployment-specific policy and verification gates |

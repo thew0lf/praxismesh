@@ -7,7 +7,7 @@
 | Owner | GGCLTMGT |
 | Reviewed revision | `6548ec6f4199fd9b704e7a7be1b3bcc9a73b7b41` |
 | Reviewer | AI-assisted documentation author applying the privacy engineering lens |
-| Status | Design review recorded; owner and independent acceptance pending |
+| Status | Design refinements approved by owner; independent acceptance pending |
 
 ## Scope and disposition
 
@@ -55,9 +55,9 @@ All findings are open. Priorities are preliminary design judgments, not measured
 
 High-priority findings require approved design treatment before dependent implementation and verified controls before affected release acceptance. Assign actual owners, applicable obligations, deadlines, evidence references and residual risk during phase planning.
 
-## Decision requested
+## Owner decision — approved 2026-12-20
 
-Approve the following refinements to the existing Security and Privacy by Design principle:
+The owner approved the following refinements to the existing Security and Privacy by Design principle:
 
 - Private personal and private organization-managed work knowledge remain distinct; access, ownership and portability are explicitly governed.
 - Data classification, purpose and approved processing geography constrain all retrieval, inference and external transfers.
@@ -66,7 +66,7 @@ Approve the following refinements to the existing Security and Privacy by Design
 
 ## Follow-up
 
-- [ ] Owner approval of PM-23 design refinements.
+- [x] Owner approval of PM-23 design refinements (2026-12-20).
 - [ ] Confirm processing roles, data flows, applicable jurisdictions and contractual obligations per deployment.
 - [ ] Establish named owners, retention policies, processor assessments and DPIA triggers.
 - [ ] Verify proposed controls and record residual privacy risk.
@@ -85,3 +85,4 @@ Approve the following refinements to the existing Security and Privacy by Design
 | Revision | Date | Change |
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Privacy design findings, proposed treatments and acceptance criteria |
+| 0.2 | 2026-12-20 | Recorded owner approval of design; findings remain open for treatment and verification |

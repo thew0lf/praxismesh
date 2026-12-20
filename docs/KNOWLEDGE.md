@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-05 |
-| Revision | 0.3 |
+| Revision | 0.4 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -35,7 +35,7 @@ Record source, revision, owner, author/agent, scope, classification, evidence, t
 
 ## Privacy lifecycle contracts
 
-The [privacy architecture](PRIVACY_DATA_PROTECTION.md) proposes purpose-limited capture, inherited restrictions for derivatives, explicit retention and deletion propagation across indexes, caches, artifacts, version history and backups. These refinements require owner approval and verification.
+The [privacy architecture](PRIVACY_DATA_PROTECTION.md) requires purpose-limited capture, inherited restrictions for derivatives, explicit retention and deletion propagation across indexes, caches, artifacts, version history and backups. These owner-approved refinements require implementation and verification.
 
 ## Security and compliance considerations
 
@@ -61,3 +61,4 @@ Use PostgreSQL row-level security (RLS), non-bypass runtime roles and explicit s
 | 0.1 | 2026-12-20 | Initial architecture baseline |
 | 0.2 | 2026-12-20 | Technical writing review; clarified requirements, boundaries and verification criteria |
 | 0.3 | 2026-12-20 | Linked proposed privacy lifecycle requirements |
+| 0.4 | 2026-12-20 | Adopted approved knowledge privacy lifecycle requirements |
