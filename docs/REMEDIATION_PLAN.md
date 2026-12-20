@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.12 |
+| Revision | 0.13 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -22,7 +22,7 @@ Owner approved all twelve treatment packages on 2026-12-20. Work in dependency-a
 | Package | Findings | Status |
 | --- | ---: | --- |
 | RM-01 | 14 | Author-level static remediation complete; independent, rendering and publication verification pending |
-| RM-08 | 19 | Active; PCI Requirement 1 mapped (19 IDs); other requirements and scope outstanding; AICPA red-lined source located |
+| RM-08 | 19 | Active; PCI Requirements 1–2 mapped (30 IDs); Requirements 3–12, appendices and scope outstanding; AICPA red-lined source located |
 | RM-02 | 12 | Planned |
 | RM-03 | 6 | Planned |
 | RM-04 | 13 | Planned |
@@ -180,6 +180,8 @@ RM-02 and RM-09 must evaluate [OCI Always Free](OCI_SOLO_PROFILE.md) within veri
 
 PCI Requirement 1 reconciliation is recorded in [PM-40](PCI_DSS_IMPLEMENTATION_MATRIX.md#requirement-1-source-reconciliation). Continue the remaining requirements and appendices; see PM-46 for SOC 2/ISO access and acceptance gates. No individual finding is closed.
 
+PCI Requirement 2 adds 11 mapped IDs in [PM-40](PCI_DSS_IMPLEMENTATION_MATRIX.md#requirement-2-source-reconciliation), cumulative 30. Resume at Requirement 3 while preserving all gates.
+
 ## Project responsibility qualification
 
 Apply the owner-approved charter boundary across RM-01–RM-12. Identify project-owned resources, external service responsibilities, integration controls and dependency evidence. Reuse enterprise services instead of recreating them. Verify project-side controls and dependency failure behavior; do not extend operational objectives to provider-wide infrastructure.
@@ -230,3 +232,4 @@ All applicable security, privacy, licensing and compliance controls remain manda
 | 0.10 | 2026-12-20 | Recorded active blocker register and PCI source access progress |
 | 0.11 | 2026-12-20 | Linked technology-aware scanning backlog without changing active remediation priority |
 | 0.12 | 2026-12-20 | Recorded RM-08 PCI Requirement 1 mapping progress |
+| 0.13 | 2026-12-20 | Recorded PCI Requirement 2 mapping |

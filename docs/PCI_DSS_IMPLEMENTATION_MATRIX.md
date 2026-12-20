@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-40 |
-| Revision | 0.5 |
+| Revision | 0.6 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Initial planning baseline; scope, authoritative verification and implementation pending |
@@ -37,17 +37,17 @@ Initial row-level planning index for requirements 1–12, with proposed shared c
 | 1.4.4 | PM-C03, PM-C06 | [Detailed design and test](#requirement-1-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
 | 1.4.5 | PM-C03, PM-C06, PM-C10 | [Detailed design and test](#requirement-1-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
 | 1.5.1 | PM-C03, PM-C04, PM-C08, PM-C14 | [Detailed design and test](#requirement-1-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
-| 2.1.1 | PM-C04 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 2.1.2 | PM-C04 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 2.2.1 | PM-C04 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 2.2.2 | PM-C04 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 2.2.3 | PM-C04 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 2.2.4 | PM-C04 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 2.2.5 | PM-C04 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 2.2.6 | PM-C04 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 2.2.7 | PM-C04 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 2.3.1 | PM-C04 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 2.3.2 | PM-C04 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
+| 2.1.1 | PM-C01, PM-C04 | [Detailed design and test](#requirement-2-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 2.1.2 | PM-C01, PM-C04 | [Detailed design and test](#requirement-2-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 2.2.1 | PM-C04, PM-C08, PM-C09 | [Detailed design and test](#requirement-2-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 2.2.2 | PM-C04, PM-C05, PM-C07 | [Detailed design and test](#requirement-2-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 2.2.3 | PM-C03, PM-C04 | [Detailed design and test](#requirement-2-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 2.2.4 | PM-C03, PM-C04 | [Detailed design and test](#requirement-2-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 2.2.5 | PM-C04, PM-C07 | [Detailed design and test](#requirement-2-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 2.2.6 | PM-C04, PM-C05, PM-C08 | [Detailed design and test](#requirement-2-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 2.2.7 | PM-C05, PM-C07 | [Detailed design and test](#requirement-2-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 2.3.1 | PM-C04, PM-C07, PM-C14 | [Detailed design and test](#requirement-2-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 2.3.2 | PM-C05, PM-C07, PM-C12, PM-C14 | [Detailed design and test](#requirement-2-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
 | 3.1.1 | PM-C06 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
 | 3.1.2 | PM-C06 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
 | 3.2.1 | PM-C06 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
@@ -297,6 +297,26 @@ Author-level review of the 19 individual IDs in Requirement 1 of PCI SSC v4.0.1 
 
 For each verification record retain configuration/policy revision, scope, actor, actual result, redacted evidence, date, exceptions and independent reviewer under PM-45. Project-side verification of external network, endpoint and identity services is required; no provider-wide administration or assumed provider assurance. No affected ADR approval or release on unverified mandatory gaps.
 
+## Requirement 2 source reconciliation
+
+Author-level review of 11 individual IDs in PCI SSC v4.0.1 Requirement 2, printed pages 62–73 (PDF pages 66–77, one-based), using the linked source copy. Existing IDs matched the reviewed subsections 2.1–2.3. Source text and test procedures inspected, with page 64 visually checked. Proposed project controls and verification intents below are original design, not normative text or a substitute for the official procedures. Formal applicability pending actual scope for every row; baseline relevance separately identified. Roles proposed; named owners, actual technology, ADR references, evidence and independent verification pending. No tests run. The stricter project hardening gate before production connectivity is a proposed internal standard, not a claim that PCI wording requires exactly that timing.
+
+| ID / printed page | Proposed control design | Formal applicability | Engineering baseline / rationale | Proposed responsible role (project-side; provider/shared evidence as needed) | Implementation and trigger | Stable verification intent and acceptance evidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2.1.1 / 62 | PM-C01-01, PM-C04-01 | Pending | Required: maintained project hardening policy | Operator / platform | Version hardening standards and configuration procedures; review at changes and on a scheduled basis, communicate to affected contributors. | PM-VPCI-2-1-1: Inspect current standards, revision history, acknowledgement and actual application to a representative system. |
+| 2.1.2 / 63 | PM-C01-01, PM-C04-01 | Pending | Required: accountable configuration management | Operator / platform | Assign named project hardening, drift response and review owners before enabling deployment; update when responsibilities change. | PM-VPCI-2-1-2: Verify named assignment and acknowledgement; unowned mandatory baseline escalates and blocks activation. |
+| 2.2.1 / 64 | PM-C04-01, PM-C08-01, PM-C09-01 | Pending | Required: consistent secure configuration and vulnerability response | Platform / release | Maintain component-specific industry/vendor-derived hardening profiles for all selected project components and artifacts; track newly discovered weaknesses; validate new deployments before production connectivity as project baseline. Use PM-47 qualified checks. | PM-VPCI-2-2-1: Compare inventory to profiles; introduce synthetic drift and a relevant vulnerability advisory; verify updated baseline, pre-production gate and actual deployed settings. |
+| 2.2.2 / 65 | PM-C04-01, PM-C05-01, PM-C07-01 | Pending | Required: eliminate insecure vendor defaults | Identity / platform | Inventory bootstrap/default users and credentials, including project SaaS configuration; disable unused accounts and replace credentials of required accounts under approved authentication policy. Do not expose actual secrets. | PM-VPCI-2-2-2: On isolated fixture, default login fails; disabled accounts cannot authenticate; used accounts demonstrate approved authentication without revealing credential values. Trace 8.3.6 during later reconciliation. |
+| 2.2.3 / 66–67 | PM-C03-01, PM-C04-01 | Pending | Required: isolation of differing trust levels | Principal architecture / platform | Classify component functions by trust and impact; co-locate only with independently verified isolation or equivalent higher security baseline. Apply to Solo minimal topology, especially runner versus control plane and durable stores. | PM-VPCI-2-2-3: Inspect topology, privileges and virtualization configuration; demonstrate lower-trust runner cannot modify or read protected control-plane data. Record justified co-location or separation. |
+| 2.2.4 / 68 | PM-C03-01, PM-C04-01 | Pending | Required: minimal attack surface | Platform / release | Build minimal runtime images and host profiles from justified component/service inventory; disable unnecessary listeners, packages, features and administrative interfaces; reassess each build/change. | PM-VPCI-2-2-4: Compare image and deployed process/listener inventory to approved profile; unapproved daemon or capability causes gate failure. |
+| 2.2.5 / 69 | PM-C04-01, PM-C07-01 | Pending | Required insecure-service assessment; specific mitigations conditional | Platform / security | Reject insecure functions by default. Where an authorized project integration genuinely requires legacy functionality, record necessity, bounded scope, risk and enforced compensating protection before use; never waive applicable mandatory obligations. | PM-VPCI-2-2-5: Verify inventory absence or inspect authorized exception and actual protection; introduce unapproved insecure service in isolated fixture and confirm denial. |
+| 2.2.6 / 70 | PM-C04-01, PM-C05-01, PM-C08-01 | Pending | Required: misuse-resistant configuration | Platform / security | Apply component-specific security parameters for OS, database, runtime, cloud configuration and application; maintain qualified knowledge and review at changes and drift intervals. | PM-VPCI-2-2-6: Review representative settings against documented profile and verify responsible personnel understand them; misconfiguration fixture triggers blocking response. |
+| 2.2.7 / 71 | PM-C05-01, PM-C07-01 | Pending | Required: secure administrative transport | Platform / identity | Require encrypted authenticated remote administration, including browser, API and CLI; prohibit insecure login paths and downgrade, validate trust and certificate lifecycle; verify selected service guidance. | PM-VPCI-2-2-7: Observe authorized administration in isolated qualification, validate negotiated encryption/certificate and deny insecure endpoint or invalid certificate; record provider configuration evidence. |
+| 2.3.1 / 72 | PM-C04-01, PM-C07-01, PM-C14-01 | Pending | Required where project-controlled wireless used; CDE/account-data condition assessed independently | Operator / platform | Assess wireless boundary and device responsibility. For authorized project-managed wireless, validate secure bootstrap settings, change insecure defaults and protect management/key access; for external networks use approved secure access boundary. | PM-VPCI-2-3-1: Verify project-controlled configuration or qualified dependency evidence without logging key material; record absence of project-managed wireless where justified. No blanket CDE exclusion. |
+| 2.3.2 / 73 | PM-C05-01, PM-C07-01, PM-C12-01, PM-C14-01 | Pending | Required where relevant shared wireless key exists; formal CDE condition pending | Operator / security | Prefer individually revocable access; rotate any relevant shared wireless keys on departure/role loss of key holder or suspected compromise, using incident and offboarding records. | PM-VPCI-2-3-2: Simulate key-holder departure and compromise on authorized fixture; old key rejected, authorized access restored, rotation and evidence recorded. |
+
+Project qualification shall reuse existing host, IaC and scanner capabilities where suitable, with PM-47 technology-aware coverage and evidence. Do not install a separate scanning service merely for this mapping. Verify provider configuration and responsibilities only within project scope. Require actual evidence and independent validation of all applicable source conditions before affected ADR acceptance.
+
 ## Additional requirements
 
 Review appendices A1 (multi-tenant service providers), A2 (applicable legacy SSL/early TLS POS POI scenarios), A3 (designated entities), and every applicable nested requirement from the official standard. Record individual applicability and tests before affected ADRs. Do not infer applicability from absence of a payment workflow alone.
@@ -323,3 +343,4 @@ Use [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md) to refine each proposed family lin
 | 0.3 | 2026-12-20 | Linked proposed control implementation contracts; individual mapping remains blocked |
 | 0.4 | 2026-12-20 | Recorded accessible source for active reconciliation |
 | 0.5 | 2026-12-20 | Reconciled 19 Requirement 1 IDs and added project-specific control and verification designs |
+| 0.6 | 2026-12-20 | Reconciled 11 Requirement 2 IDs; 30 total source-reviewed IDs and proposed verification intents |
