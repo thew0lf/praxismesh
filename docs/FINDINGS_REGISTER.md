@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-31 |
-| Revision | 0.5 |
+| Revision | 0.6 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Active tracking register |
@@ -136,6 +136,30 @@ Open → design addressed/approved → implemented → independently verified �
 | DO-10 | Medium | Observability and cost overhead | Open — treatment/verification | [Source](reviews/2026-12-20-senior-devops-platform-engineering.md) |
 | DO-11 | Medium | Capacity and availability assumptions | Open — treatment/verification | [Source](reviews/2026-12-20-senior-devops-platform-engineering.md) |
 | DO-12 | Medium | Operational documentation and ownership | Open — treatment/verification | [Source](reviews/2026-12-20-senior-devops-platform-engineering.md) |
+| LIC-02 | High | Exact release and distribution inventory | Open — treatment/verification | [Source](reviews/2026-12-20-open-source-licensing.md) |
+| LIC-03 | High | Reciprocal-license integration boundaries | Open — treatment/verification | [Source](reviews/2026-12-20-open-source-licensing.md) |
+| LIC-04 | High | Mixed-license edition boundaries | Open — treatment/verification | [Source](reviews/2026-12-20-open-source-licensing.md) |
+| LIC-05 | High | Model and runtime license independence | Open — treatment/verification | [Source](reviews/2026-12-20-open-source-licensing.md) |
+| LIC-06 | High | Automated license enforcement | Open — treatment/verification | [Source](reviews/2026-12-20-open-source-licensing.md) |
+| LIC-07 | Medium | Copied source and bundled asset provenance | Open — treatment/verification | [Source](reviews/2026-12-20-open-source-licensing.md) |
+| LIC-08 | Medium | License changes and exception lifecycle | Open — treatment/verification | [Source](reviews/2026-12-20-open-source-licensing.md) |
+| LIC-09 | Medium | Integration and packaging obligations | Open — treatment/verification | [Source](reviews/2026-12-20-open-source-licensing.md) |
+| PR-01 | High | Unmeasured minimum resource envelope | Open — treatment/verification | [Source](reviews/2026-12-20-performance-reliability-scalability.md) |
+| PR-02 | High | Concurrent task resource exhaustion | Open — treatment/verification | [Source](reviews/2026-12-20-performance-reliability-scalability.md) |
+| PR-03 | High | Retrieval and database scaling | Open — treatment/verification | [Source](reviews/2026-12-20-performance-reliability-scalability.md) |
+| PR-04 | High | Failure recovery and state continuity | Open — treatment/verification | [Source](reviews/2026-12-20-performance-reliability-scalability.md) |
+| PR-05 | High | Unspecified service-level acceptance | Open — treatment/verification | [Source](reviews/2026-12-20-performance-reliability-scalability.md) |
+| PR-06 | Medium | Observability overhead and cardinality | Open — treatment/verification | [Source](reviews/2026-12-20-performance-reliability-scalability.md) |
+| PR-07 | Medium | Scale-out and provider claims | Open — treatment/verification | [Source](reviews/2026-12-20-performance-reliability-scalability.md) |
+| PR-08 | Medium | Cost and model throughput variability | Open — treatment/verification | [Source](reviews/2026-12-20-performance-reliability-scalability.md) |
+| TA-01 | High | Requirement-to-test and finding traceability | Open — treatment/verification | [Source](reviews/2026-12-20-testing-architecture.md) |
+| TA-02 | High | Real boundary verification | Open — treatment/verification | [Source](reviews/2026-12-20-testing-architecture.md) |
+| TA-03 | High | Release and supply-chain gate verification | Open — treatment/verification | [Source](reviews/2026-12-20-testing-architecture.md) |
+| TA-04 | High | State, migration and recovery verification | Open — treatment/verification | [Source](reviews/2026-12-20-testing-architecture.md) |
+| TA-05 | High | AI and privacy evaluation validity | Open — treatment/verification | [Source](reviews/2026-12-20-testing-architecture.md) |
+| TA-06 | Medium | Fixture ownership and repeatability | Open — treatment/verification | [Source](reviews/2026-12-20-testing-architecture.md) |
+| TA-07 | Medium | Test tiers and flaky-test governance | Open — treatment/verification | [Source](reviews/2026-12-20-testing-architecture.md) |
+| TA-08 | Medium | Independent review and regression evidence | Open — treatment/verification | [Source](reviews/2026-12-20-testing-architecture.md) |
 
 ## Remediation and reconciliation
 
@@ -157,3 +181,4 @@ Apply [PM-35](REMEDIATION_PROCESS.md) after the specialist design reviews. Recon
 | 0.3 | 2026-12-20 | Added SW-01–SW-11; 104 total |
 | 0.4 | 2026-12-20 | Linked approved remediation and reconciliation process |
 | 0.5 | 2026-12-20 | Added DO-01–DO-12; 116 total |
+| 0.6 | 2026-12-20 | Added 24 licensing, performance and testing findings; 140 total |

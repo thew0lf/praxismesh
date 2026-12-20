@@ -3,10 +3,10 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-36 |
-| Revision | 0.1 |
+| Revision | 0.2 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
-| Status | Proposed design refinements; owner confirmation pending |
+| Status | Owner-approved design; qualification and independent verification pending |
 
 ## Purpose
 
@@ -34,6 +34,8 @@ Use the PM-19 consistency contract and PM-09 recovery objectives as design targe
 
 ## Acceptance criteria
 
+- [x] Owner approval of platform engineering design (2026-12-20).
+
 - [ ] Approve minimum service graph, trust boundaries and measured operating envelope.
 - [ ] Demonstrate repeatable local installation and approved reference hosting.
 - [ ] Verify secure repository configuration, release gates, identity, DLP and supply-chain controls.
@@ -56,3 +58,4 @@ Use the PM-19 consistency contract and PM-09 recovery objectives as design targe
 | Revision | Date | Change |
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Proposed minimum deployment, secure delivery and operational readiness refinements |
+| 0.2 | 2026-12-20 | Recorded owner approval |

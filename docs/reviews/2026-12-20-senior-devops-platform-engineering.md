@@ -7,7 +7,7 @@
 | Owner | GGCLTMGT |
 | Reviewed revision | `8f7446d618c7df37b0fcc4fa3960f1afc7f4f7f3` |
 | Reviewer | AI-assisted documentation author applying the senior DevOps and platform engineering lens |
-| Status | Design review recorded; owner confirmation and independent acceptance pending |
+| Status | Owner-approved design; findings and independent acceptance pending |
 
 ## Scope and disposition
 
@@ -32,9 +32,9 @@ Reviewed PM-09 infrastructure and recovery, PM-17 observability, PM-25 secure CI
 
 All findings are open for verification. Reconcile overlap with PA-01, PA-05, PA-06, PA-08, PA-11, SE-02–SE-09, DP, PCI, SOC, ISO, AI and SW findings through PM-35 after the specialist reviews. No new mandatory technology or product feature is selected.
 
-## Decision requested
+## Owner decision — approved 2026-12-20
 
-Approve PM-36: local-first minimal governed deployment, verified supply chain and repository controls, isolated execution, operational security, consistent recovery and measured expansion. Keep security and applicable compliance non-negotiable. Select actual technologies only through bounded qualification and approved ADRs.
+The owner approved PM-36: local-first minimal governed deployment, verified supply chain and repository controls, isolated execution, operational security, consistent recovery and measured expansion. Keep security and applicable compliance non-negotiable. Select actual technologies only through bounded qualification and approved ADRs.
 
 ## Related documentation
 
@@ -47,3 +47,4 @@ Approve PM-36: local-first minimal governed deployment, verified supply chain an
 | Revision | Date | Change |
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Recorded DevOps and platform design findings |
+| 0.2 | 2026-12-20 | Recorded owner approval |

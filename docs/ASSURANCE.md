@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-15 |
-| Revision | 0.14 |
+| Revision | 0.15 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -68,6 +68,9 @@ Reviewers receive only authorized evidence and scoped access. Do not expose secr
 - [UI and licensing directive review](reviews/2026-12-20-ui-licensing-directive.md)
 - [Senior software engineering design review](reviews/2026-12-20-senior-software-engineering.md)
 - [Senior DevOps and platform engineering review](reviews/2026-12-20-senior-devops-platform-engineering.md)
+- [Open-Source Licensing review](reviews/2026-12-20-open-source-licensing.md)
+- [Performance, Reliability and Scalability review](reviews/2026-12-20-performance-reliability-scalability.md)
+- [Testing Architecture review](reviews/2026-12-20-testing-architecture.md)
 - [Consolidated findings register](FINDINGS_REGISTER.md)
 
 ## Revision history
@@ -88,3 +91,4 @@ Reviewers receive only authorized evidence and scoped access. Do not expose secr
 | 0.12 | 2026-12-20 | Linked senior software engineering review |
 | 0.13 | 2026-12-20 | Adopted mandatory pre-implementation remediation review |
 | 0.14 | 2026-12-20 | Linked platform review |
+| 0.15 | 2026-12-20 | Linked remaining specialist design reviews |

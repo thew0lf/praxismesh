@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-16 |
-| Revision | 0.5 |
+| Revision | 0.6 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -47,6 +47,10 @@ The [AI qualification plan](AI_ENGINEERING.md) requires repeatable software and 
 
 Use synthetic or authorized fixtures, never production secrets or unapproved client data. Security tests and policy denials are required wherever relevant.
 
+## Proposed verification architecture
+
+The [testing architecture review](reviews/2026-12-20-testing-architecture.md) recommends stable test IDs linked to requirements and findings, deterministic PR gates, real negative boundary tests and release qualification. No mandatory control can be satisfied only by a mock or waived through test quarantine.
+
 ## Acceptance criteria
 
 - [ ] Deliver reproducible unit, integration and applicable end-to-end tests with code.
@@ -69,3 +73,4 @@ Use synthetic or authorized fixtures, never production secrets or unapproved cli
 | 0.3 | 2026-12-20 | Linked proposed model qualification tests |
 | 0.4 | 2026-12-20 | Recorded approved AI evaluation approach |
 | 0.5 | 2026-12-20 | Linked proposed software correctness and upgrade testing |
+| 0.6 | 2026-12-20 | Linked proposed verification architecture |

@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-33 |
-| Revision | 0.1 |
+| Revision | 0.2 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Approved directive; dependency review and enforcement pending |
@@ -17,6 +17,10 @@ Review direct and transitive dependencies, copied component source, fonts, icons
 ## CI/CD and evidence
 
 Reuse established inventory and SPDX-based policy tooling; evaluate candidates and exact versions before choosing them. Generate an SBOM for distributed releases, scan changes and lockfiles, record SPDX expressions and source evidence, block unknown/disallowed/unreviewed reciprocal or restricted dependencies, validate notices and obligations, and enforce review at release. Exceptions require explicit owner approval, scope, rationale, obligations, expiry/review and evidence; an exception does not override third-party rights. Apply to human and AI-generated changes. Keep evidence in existing assurance records; no new licensing platform.
+
+## Proposed qualification refinements
+
+The [licensing review](reviews/2026-12-20-open-source-licensing.md) recommends exact-version and edition qualification, intended integration/distribution review, model checkpoint terms, upgrade reassessment and reusable SPDX/SBOM gates. Approval pending; existing mandatory licensing requirements remain binding.
 
 ## Acceptance criteria
 
@@ -38,3 +42,4 @@ Reuse established inventory and SPDX-based policy tooling; evaluate candidates a
 | Revision | Date | Change |
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Incorporated approved licensing directive |
+| 0.2 | 2026-12-20 | Linked proposed licensing review recommendations |

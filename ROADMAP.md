@@ -9,14 +9,16 @@ The approved [basic package and scope governance](docs/DELIVERY_SCOPE.md) establ
 ## Pre-implementation architecture remediation
 
 - [x] Approve [architecture remediation and reconciliation](docs/REMEDIATION_PROCESS.md)
-- [ ] Complete remaining specialist design reviews
+- [x] Prepare remaining specialist design reviews (licensing, performance and testing)
+- [ ] Obtain owner acceptance of each remaining review
 - [ ] Reconcile all findings and linked risks into traceable treatment work packages; assign owners and verification criteria
 - [ ] Resolve blocking design issues and reconcile contracts, ADRs and roadmap
 - [ ] Independently re-review treatments and obtain final architecture acceptance before affected product implementation
 
 ## Phase 1 · Foundation and CI
 
-- [ ] Review [platform engineering standards](docs/PLATFORM_ENGINEERING.md); qualify minimum deployment, CI/CD bootstrap controls and operational readiness before affected implementation
+- [x] Approve platform engineering design PM-36
+- [ ] Qualify minimum deployment, CI/CD bootstrap and operational readiness
 
 - [x] Approve software engineering design PM-34
 - [ ] Resolve and verify [software engineering standards](docs/SOFTWARE_ENGINEERING.md), including module boundaries, schema and contract design, dependency rules and reproducible builds
