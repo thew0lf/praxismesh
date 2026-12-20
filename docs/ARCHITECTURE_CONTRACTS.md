@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-19 |
-| Revision | 0.1 |
+| Revision | 0.2 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Proposed refinements from principal architecture review; independent acceptance pending |
@@ -76,6 +76,10 @@ For each external side effect, use supported idempotency keys, a durable operati
 
 Define a publication and reconciliation protocol for writes spanning stores. Never treat an index as the authority. Track revision IDs, immutable content references, indexing checkpoints and tombstones. For backups, capture a manifest of compatible database recovery points, Git revisions, artifact versions and workflow/audit checkpoints. Test cross-store consistency on restoration, including missing objects, derived index rebuild, deleted data handling, access revocation and secret rotation. Measure RPO and RTO for the complete usable platform, not only PostgreSQL.
 
+## Project repository and modernization contracts
+
+Design [PM-43](REPOSITORY_ONBOARDING.md) as a foundational one-to-many project/repository and repository/component model, with independent authorization and provenance. Preserve stable component identities, source and target revisions, requirements, cross-repository dependency links and task/evidence associations to enable [PM-44](MODERNIZATION_MIGRATION.md). Resolve schema, grants, isolation, safe checkout and partial publication failure semantics before affected ADR approval. No dedicated migration engine or provider-specific data model is required.
+
 ## Expansion and interoperability
 
 Mode expansion is a controlled capability and membership operation, not implicit data publication. Version schema changes, preserve stable IDs, and test rollback or forward recovery. Maintain portable exports with explicit scope, ownership, provenance, schema version and integrity verification.
@@ -113,3 +117,4 @@ Map data classification, trust boundaries, protected actions and evidence access
 | Revision | Date | Change |
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Proposed contract refinements and verification criteria from architecture review |
+| 0.2 | 2026-12-20 | Added project repository and migration-enabling design contracts |

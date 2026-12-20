@@ -14,6 +14,23 @@ Apply relevant PCI DSS, SOC 2 and ISO/IEC 27001 controls as mandatory engineerin
 
 Apply operational and control requirements to PraxisMesh-managed components, project resources, data and integration boundaries. Reuse existing enterprise services and verify shared responsibilities and project-side controls. Do not duplicate enterprise-wide administration.
 
+## Capability milestones
+
+Track requirements, tasks, owners, dependencies, acceptance tests and evidence in versioned specifications and linked issue records when implementation planning begins. Owner approval is not implementation completion. No fixed delivery dates are assumed.
+
+| ID | Deliverable | Target | Status |
+| --- | --- | --- | --- |
+| ONB-01 / MOD-01 | Multi-repository and monorepo contracts; source/target revision and evidence links | Architecture remediation, before affected ADRs | Planned |
+| ONB-02 | Local/remote onboarding, component discovery and scoped knowledge | Phases 1–2, basic package | Planned |
+| ONB-03 | Governed cross-repository task and verification | Phases 3–5, basic package | Planned |
+| ONB-04 | Additional Git adapters and deeper dependency discovery | Incremental after initial qualification | Future |
+| MOD-02 | Modernization assessment and migration plan | After basic-package acceptance | Future |
+| MOD-03 | Bounded migration pilot and parity verification | After MOD-02 and target ADR approval | Future |
+| MOD-04 | Controlled cross-service/data migration and cutover | Demand-driven after pilot | Future |
+| MOD-05 | Reusable migration workflows | After demonstrated benefit | Future |
+
+See [repository onboarding](docs/REPOSITORY_ONBOARDING.md) and [modernization and migration](docs/MODERNIZATION_MIGRATION.md). Preserve the nine delivery phases and mandatory gates; no migration product is required for the initial release.
+
 ## Pre-implementation architecture remediation
 
 - [x] Approve [architecture remediation and reconciliation](docs/REMEDIATION_PROCESS.md)

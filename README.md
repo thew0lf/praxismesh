@@ -210,6 +210,8 @@ Every significant phase requires independent architecture, AI, software, platfor
 | [SOC 2 implementation matrix](docs/SOC2_IMPLEMENTATION_MATRIX.md) | Criterion planning |
 | [ISO 27001 implementation matrix](docs/ISO27001_IMPLEMENTATION_MATRIX.md) | Clause and Annex A planning; draft SoA |
 | [OCI Solo reference profile](docs/OCI_SOLO_PROFILE.md) | Optional free-tier development and integration environment |
+| [Repository onboarding](docs/REPOSITORY_ONBOARDING.md) | Multi-repository and monorepo project foundation |
+| [Modernization and migration](docs/MODERNIZATION_MIGRATION.md) | Future migration capabilities and staged delivery |
 | [Roadmap](ROADMAP.md) | Phased delivery |
 
 ## Contributing

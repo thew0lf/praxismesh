@@ -64,3 +64,5 @@ External models are optional; share only authorized context. Review and consulta
 | 0.2 | 2026-12-20 | Technical writing review; clarified requirements, boundaries and verification criteria |
 | 0.3 | 2026-12-20 | Linked proposed AI qualification and basic package role boundaries |
 | 0.4 | 2026-12-20 | Recorded approved AI qualification boundary |
+
+Preserve multi-repository and monorepo support in all modes (PM-R25 / PM-43). Track modernization-enabling contracts (PM-R26 / PM-44) without introducing dedicated migration automation into the basic package. Reuse existing Git, task, evidence and knowledge capabilities. Never assume cross-repository authorization or infer migration parity from code translation. Maintain milestone IDs and evidence; no unapproved scope expansion.

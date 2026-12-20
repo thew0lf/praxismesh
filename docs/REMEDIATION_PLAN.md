@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.4 |
+| Revision | 0.5 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Draft treatment baseline; owner and independent acceptance pending |
@@ -154,6 +154,10 @@ RM-02 and RM-09 must evaluate [OCI Always Free](OCI_SOLO_PROFILE.md) within veri
 
 Apply the owner-approved charter boundary across RM-01–RM-12. Identify project-owned resources, external service responsibilities, integration controls and dependency evidence. Reuse enterprise services instead of recreating them. Verify project-side controls and dependency failure behavior; do not extend operational objectives to provider-wide infrastructure.
 
+## Multi-repository and modernization planning
+
+Review PM-R25/PM-R26 and ONB-01/MOD-01 during architecture reconciliation. RM-03 resolves project/repository/component ownership and authorization; RM-04 checkout/execution boundaries; RM-05 cross-repository state and partial effects; RM-06 scoped knowledge and provenance; RM-07 protected publication/provider qualification; RM-08 applicable controls; RM-11 cross-repository tests. RM-02 validates measured resource footprint. Preserve existing review findings and mappings; these scope requirements are tracked separately. Dedicated MOD-02–05 remain future milestones, not new initial-release blockers.
+
 ## Scope and decision boundaries
 
 All applicable security, privacy, licensing and compliance controls remain mandatory. Reuse established components and existing evidence tools. No additional product capability, mandatory service or license exception is approved by this draft. A minimal topology is a candidate for bounded qualification; exact dependencies, resource measurements, control mappings and authorized assessment scope require approval and evidence. Keep original release gates and nine phases.
@@ -183,3 +187,4 @@ All applicable security, privacy, licensing and compliance controls remain manda
 | 0.2 | 2026-12-20 | Expanded RM-08 with pre-ADR implementation planning |
 | 0.3 | 2026-12-20 | Incorporated OCI qualification into shared treatments |
 | 0.4 | 2026-12-20 | Scoped treatment packages to project responsibility |
+| 0.5 | 2026-12-20 | Mapped new capability requirements to existing treatments |

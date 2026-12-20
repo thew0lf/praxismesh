@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-18 |
-| Revision | 0.28 |
+| Revision | 0.29 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -42,6 +42,11 @@ Map the approved architectural requirements to design specifications, planned ph
 | PM-R24 | Apache-2.0 license governance, verified dependency/asset obligations and release enforcement | [License governance](LICENSE_GOVERNANCE.md) | All phases |
 
 All requirements have design references; implementation evidence remains pending. Link each ID to acceptance tests, commit and review evidence as work progresses.
+
+| PM-R25 | Multi-repository and monorepo project onboarding, scoped knowledge and governed cross-repository tasks | [PM-43](REPOSITORY_ONBOARDING.md) | Architecture; 1–5 basic package; incremental adapters |
+| PM-R26 | Application modernization and migration planning, source/target traceability and controlled verification | [PM-44](MODERNIZATION_MIGRATION.md) | Enabling contracts in basic package; dedicated workflows after acceptance |
+
+Track ONB-01–04 and MOD-01–05 against the specifications and roadmap; acceptance evidence and named owners remain pending. These are owner-agreed capability directions, not additional closed review findings.
 
 ## Architecture review traceability
 
@@ -159,3 +164,4 @@ Traceability records must not contain confidential client data, credentials or s
 | 0.26 | 2026-12-20 | Recorded SOC 2 design approval |
 | 0.27 | 2026-12-20 | Recorded open-source licensing approval |
 | 0.28 | 2026-12-20 | Recorded project responsibility boundary traceability |
+| 0.29 | 2026-12-20 | Added stable requirement IDs and milestone traceability |
