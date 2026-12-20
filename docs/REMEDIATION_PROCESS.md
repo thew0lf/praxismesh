@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-35 |
-| Revision | 0.4 |
+| Revision | 0.5 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved governance and treatment plan; execution pending |
@@ -21,6 +21,10 @@ Resolve the design risks identified by all specialist reviews before final archi
 5. Obtain authorized architecture acceptance before affected product implementation. Unresolved blocking design decisions prevent acceptance. Where a measured prototype is necessary to resolve a design decision, authorize a bounded, isolated evaluation; do not treat it as accepted product implementation.
 6. Implement controls alongside capabilities and collect evidence. No applicable security, privacy, licensing or compliance requirement may be deferred for schedule convenience.
 7. Verify each original finding against its acceptance criteria, record independent evidence and obtain authorized closure. Do not close a finding solely because an architecture, shared treatment or risk decision was approved.
+
+## Active blocker management
+
+Use [PM-46](REMEDIATION_BLOCKERS.md) for each outstanding dependency, responsible role or confirmed owner, resolution criteria, revisit trigger and blocking gate. Exhaust feasible work within the active package before switching to another. Routine corrective work needs no repeated approval; material decisions and external access remain subject to authorization.
 
 ## Disposition
 
@@ -54,3 +58,4 @@ Use PM-31 as the authoritative register; retain the original review records and 
 | 0.2 | 2026-12-20 | Linked draft reconciliation baseline |
 | 0.3 | 2026-12-20 | Required pre-ADR compliance planning |
 | 0.4 | 2026-12-20 | Recorded authorization to execute remediation plan |
+| 0.5 | 2026-12-20 | Recorded owner-directed no-abandonment and blocker tracking policy |

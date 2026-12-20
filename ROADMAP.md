@@ -45,6 +45,8 @@ See [repository onboarding](docs/REPOSITORY_ONBOARDING.md) and [modernization an
 - [ ] Independently review RM-01; complete rendering/accessibility and planned publication verification; retain TW-14 open
 - [x] Record initial RM-08 control designs and verification intents ([PM-45](docs/CONTROL_IMPLEMENTATION_DESIGN.md), [PM-REV-018](docs/reviews/2026-12-20-rm08-control-design.md))
 - [ ] Obtain authorized standards, reconcile individual controls and scope, assign named owners and complete pre-ADR mapping; RM-08 remains open
+- [x] Establish [active blocker register PM-46](docs/REMEDIATION_BLOCKERS.md) and revisit gates
+- [ ] Complete feasible RM-08 reconciliation; resolve or explicitly track external access dependencies before moving to the next package
 - [ ] Execute remaining remediation packages in dependency-aware order without approving affected ADRs while mandatory gaps remain
 - [x] Draft reconciliation of all 140 findings and 18 risks in [PM-37](docs/REMEDIATION_PLAN.md)
 - [ ] Approve proposed treatments, assign actual accountable owners and individual verification criteria

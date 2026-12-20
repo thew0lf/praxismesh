@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-45 |
-| Revision | 0.1 |
+| Revision | 0.2 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Proposed project control designs under approved RM-08; normative mapping, owners, qualification and verification pending |
@@ -51,7 +51,7 @@ Persist a versioned control assessment record and immutable evidence references:
 
 ## Authoritative reference access
 
-- PCI SSC [document library](https://www.pcisecuritystandards.org/document_library/) confirms v4.0.1, June 2024. Official standard PDF link did not open in the review tool. Obtain readable authoritative copy including appendices and testing procedures.
+- PCI SSC [document library](https://www.pcisecuritystandards.org/document_library/) confirms v4.0.1, June 2024. Direct official PDF link did not open in the review tool; a [readable PCI SSC edition copy](https://www.middlebury.edu/sites/default/files/2025-01/PCI-DSS-v4_0_1.pdf) hosted by Middlebury College was retrieved and cover/version checked. Full individual reconciliation remains pending; see [PM-46](REMEDIATION_BLOCKERS.md).
 - AICPA [2017 Trust Services Criteria, 2022 revised points of focus](https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022) is confirmed; full download requires account access. Obtain authorized TSC and applicable Description Criteria.
 - ISO [27001:2022](https://www.iso.org/standard/27001) and [Amd 1:2024](https://www.iso.org/standard/88435.html) confirmed published. Licensed normative clauses and Annex A remain unavailable for full verification. Obtain authorized text and applicable ISO/IEC 27002 guidance.
 
@@ -73,3 +73,4 @@ The existing matrix IDs and mappings are provisional, not authoritative inventor
 | Revision | Date | Change |
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Added initial project control designs, stable verification intents and evidence contracts |
+| 0.2 | 2026-12-20 | Updated PCI access status and blocker reference |

@@ -3,10 +3,14 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-40 |
-| Revision | 0.3 |
+| Revision | 0.4 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Initial planning baseline; scope, authoritative verification and implementation pending |
+
+## Source acquisition
+
+A readable [PCI SSC v4.0.1 June 2024 copy](https://www.middlebury.edu/sites/default/files/2025-01/PCI-DSS-v4_0_1.pdf) hosted by Middlebury College was retrieved on 2026-12-20 (397 pages; cover verified). The direct publisher endpoint still fails. Cross-check the edition and changes with PCI SSC; individual requirement ID, condition and test procedure reconciliation remains active (BL-004/BL-008 in [PM-46](REMEDIATION_BLOCKERS.md)).
 
 ## Scope and validation
 
@@ -289,3 +293,4 @@ Use [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md) to refine each proposed family lin
 | 0.1 | 2026-12-20 | Initial planning specification |
 | 0.2 | 2026-12-20 | Clarified acceptance obligations and completed document history |
 | 0.3 | 2026-12-20 | Linked proposed control implementation contracts; individual mapping remains blocked |
+| 0.4 | 2026-12-20 | Recorded accessible source for active reconciliation |

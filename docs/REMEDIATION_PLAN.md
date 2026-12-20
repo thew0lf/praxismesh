@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.9 |
+| Revision | 0.10 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -22,7 +22,7 @@ Owner approved all twelve treatment packages on 2026-12-20. Work in dependency-a
 | Package | Findings | Status |
 | --- | ---: | --- |
 | RM-01 | 14 | Author-level static remediation complete; independent, rendering and publication verification pending |
-| RM-08 | 19 | Initial control design recorded; authoritative mapping and scope blocked |
+| RM-08 | 19 | Active; PCI source located, individual mapping and other source access outstanding |
 | RM-02 | 12 | Planned |
 | RM-03 | 6 | Planned |
 | RM-04 | 13 | Planned |
@@ -176,7 +176,7 @@ RM-02 and RM-09 must evaluate [OCI Always Free](OCI_SOLO_PROFILE.md) within veri
 
 ## RM-08 execution evidence
 
-[PM-REV-018](reviews/2026-12-20-rm08-control-design.md) records the initial control-design treatment for all 19 findings and SR-13. [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md) establishes 17 control bundles and 17 stable verification intents. Full authoritative text access, individual mapping, scope, named owners and qualification remain blockers; do not approve affected ADRs. Non-conflicting design work may proceed while required references are obtained.
+[PM-REV-018](reviews/2026-12-20-rm08-control-design.md) records the initial control-design treatment for all 19 findings and SR-13. [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md) establishes 17 control bundles and 17 stable verification intents. Full authoritative text access, individual mapping, scope, named owners and qualification remain blockers; do not approve affected ADRs. Keep RM-08 active. Complete feasible source acquisition and individual mapping first; track external dependencies in [PM-46](REMEDIATION_BLOCKERS.md).
 
 ## Project responsibility qualification
 
@@ -221,3 +221,4 @@ All applicable security, privacy, licensing and compliance controls remain manda
 | 0.7 | 2026-12-20 | Recorded verified package counts and RM-01 progress |
 | 0.8 | 2026-12-20 | Recorded RM-01 static completion and retained verification obligations |
 | 0.9 | 2026-12-20 | Recorded RM-08 control design and source-access blockers |
+| 0.10 | 2026-12-20 | Recorded active blocker register and PCI source access progress |
