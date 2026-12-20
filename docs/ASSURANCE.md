@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-15 |
-| Revision | 0.7 |
+| Revision | 0.8 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -55,6 +55,7 @@ Reviewers receive only authorized evidence and scoped access. Do not expose secr
 - [Privacy and data protection review](reviews/2026-12-20-privacy-data-protection.md)
 - [PCI DSS design review](reviews/2026-12-20-pci-dss.md)
 - [SOC 2 readiness design review](reviews/2026-12-20-soc2.md)
+- [ISO/IEC 27001 readiness design review](reviews/2026-12-20-iso27001.md)
 
 ## Revision history
 
@@ -67,3 +68,4 @@ Reviewers receive only authorized evidence and scoped access. Do not expose secr
 | 0.5 | 2026-12-20 | Linked privacy design review and independent acceptance requirements |
 | 0.6 | 2026-12-20 | Recorded PCI design review; independent gate pending |
 | 0.7 | 2026-12-20 | Linked SOC 2 readiness review; independent acceptance pending |
+| 0.8 | 2026-12-20 | Linked ISO design review |

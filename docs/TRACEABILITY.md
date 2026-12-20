@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-18 |
-| Revision | 0.13 |
+| Revision | 0.14 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -65,6 +65,10 @@ The [principal architecture review](reviews/2026-12-20-principal-architecture.md
 
 [PM-REV-007](reviews/2026-12-20-soc2.md) records SOC-01 through SOC-10. [PM-28](SOC2.md) maps common criteria and additional categories to existing controls and proposes shared evidence refinements for PM-R09, PM-R10, PM-R11, PM-R15 and PM-R18–PM-R22. Applicable criterion-level mapping and evidence remain deployment-specific. No new architectural requirement is introduced.
 
+## ISO/IEC 27001 review traceability
+
+[PM-REV-008](reviews/2026-12-20-iso27001.md) records ISO-01 through ISO-10. [PM-29](ISO27001.md) refines PM-R09, PM-R10, PM-R11, PM-R15 and PM-R18–PM-R22 through ISMS requirements, risk treatment and shared evidence. Individual Annex A assessment and SoA require actual scope and authorized standard text.
+
 ## Security and compliance considerations
 
 Traceability records must not contain confidential client data, credentials or sensitive evidence in the public repository.
@@ -98,3 +102,4 @@ Traceability records must not contain confidential client data, credentials or s
 | 0.11 | 2026-12-20 | Added approved requirement PM-R21 |
 | 0.12 | 2026-12-20 | Added approved progressive delivery requirement PM-R22 |
 | 0.13 | 2026-12-20 | Linked SOC 2 design findings and shared control evidence |
+| 0.14 | 2026-12-20 | Linked ISO readiness findings |

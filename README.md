@@ -188,6 +188,8 @@ Every significant phase requires independent architecture, AI, software, platfor
 | [Delivery scope governance](docs/DELIVERY_SCOPE.md) | Basic package, reuse and scope challenge |
 | [SOC 2 readiness](docs/SOC2.md) | Control alignment and reusable evidence |
 | [SOC 2 design review](docs/reviews/2026-12-20-soc2.md) | Readiness findings and scope |
+| [ISO/IEC 27001 readiness](docs/ISO27001.md) | ISMS, risk treatment and Statement of Applicability |
+| [ISO design review](docs/reviews/2026-12-20-iso27001.md) | Readiness findings |
 | [Roadmap](ROADMAP.md) | Phased delivery |
 
 ## Contributing

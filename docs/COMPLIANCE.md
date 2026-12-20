@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-11 |
-| Revision | 0.9 |
+| Revision | 0.10 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -52,6 +52,10 @@ Record framework/version, control ID, applicability rationale, owner, implementa
 
 [PM-28](SOC2.md) and [PM-REV-007](reviews/2026-12-20-soc2.md) map current AICPA criteria families to existing controls and propose shared evidence requirements. Implement all applicable controls for the basic package and actual service commitments from the outset. Reuse existing evidence sources rather than building a separate general-purpose GRC platform. Required evidence, monitoring, remediation and audit access cannot be deferred.
 
+## ISO/IEC 27001 readiness
+
+[PM-29](ISO27001.md) and [PM-REV-008](reviews/2026-12-20-iso27001.md) establish ISMS clause and Annex A group coverage, with individual control assessment and a Statement of Applicability required before affected implementation. Implement all necessary controls and collect evidence continuously. Reuse common evidence and document operator responsibilities.
+
 ## Environment and branch governance
 
 [PM-26](ENVIRONMENT_BRANCH_GOVERNANCE.md) requires configurable development and production-grade policies, permitted test data, environment isolation and protected release promotion. Apply across relevant PCI DSS, SOC 2 and ISO/IEC 27001 reviews; mandatory security requirements remain in force across all refs.
@@ -90,3 +94,4 @@ Apply data minimization to audit evidence. Restrict access, retention and extern
 | 0.7 | 2026-12-20 | Recorded approved environment and branch governance |
 | 0.8 | 2026-12-20 | Linked SOC 2 readiness design and reusable evidence contract |
 | 0.9 | 2026-12-20 | Clarified early control mapping, continuous evidence and release gates for all frameworks |
+| 0.10 | 2026-12-20 | Linked ISO ISMS and SoA readiness design |

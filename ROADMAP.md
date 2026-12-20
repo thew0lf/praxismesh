@@ -8,6 +8,8 @@ The approved [basic package and scope governance](docs/DELIVERY_SCOPE.md) establ
 
 ## Phase 1 · Foundation and CI
 
+- [ ] Establish [ISO/IEC 27001 ISMS scope and control plan](docs/ISO27001.md), assess all Annex A controls using authorized standard text, and approve applicable treatments and SoA before affected implementation
+
 - [ ] Establish applicable PCI DSS, SOC 2 and ISO/IEC 27001 requirement-level control mappings, owners, verification criteria and evidence plans before affected implementation; maintain them throughout delivery. Record justified applicability exclusions.
 
 - [x] Approve progressive delivery, basic-package-first scope, reuse-before-build and proactive scope challenge
@@ -165,6 +167,8 @@ Evidence: pending.
 Evidence: pending.
 
 ## Phase 6 · Security and compliance hardening
+
+- [ ] Reconcile ISO/IEC 27001 SoA, risk treatment, operating evidence, internal audit, management review and assessment readiness
 
 - [ ] Validate applicable [SOC 2 readiness controls](docs/SOC2.md), control ownership and recurring evidence using shared control records; confirm scope and criteria before independent assessment
 
