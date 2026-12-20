@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-02 |
-| Revision | 0.2 |
+| Revision | 0.3 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -59,6 +59,10 @@ Solo uses minimal services and one owner. Team enables shared workspaces and mem
 
 Durable knowledge and execution compute must be independently deployable. Local and four cloud providers are targets. Commercial services remain optional. The preferred technology baseline must be validated through prototypes before being treated as a production dependency.
 
+## Cross-cutting implementation contracts
+
+The [proposed architecture contracts](ARCHITECTURE_CONTRACTS.md) refine tenant isolation, governed hosts, execution side effects, component ownership and cross-store recovery. They remain subject to independent acceptance and evidence. See [principal architecture review](reviews/2026-12-20-principal-architecture.md).
+
 ## Security and compliance considerations
 
 Authorize each operation at its service boundary. Treat retrieved content and model output as untrusted. Audit and scope external disclosures; never rely on UI-only authorization.
@@ -83,3 +87,4 @@ Authorize each operation at its service boundary. Treat retrieved content and mo
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Initial architecture baseline |
 | 0.2 | 2026-12-20 | Technical writing review; clarified requirements, boundaries and verification criteria |
+| 0.3 | 2026-12-20 | Linked principal architecture review and proposed cross-cutting contracts |

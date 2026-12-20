@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-18 |
-| Revision | 0.2 |
+| Revision | 0.3 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -36,6 +36,10 @@ Map the approved architectural requirements to design specifications, planned ph
 
 All requirements have design references; implementation evidence remains pending. Link each ID to acceptance tests, commit and review evidence as work progresses.
 
+## Architecture review traceability
+
+The [principal architecture review](reviews/2026-12-20-principal-architecture.md) adds PA-01 through PA-12 as open findings. The [proposed architecture contracts](ARCHITECTURE_CONTRACTS.md) map these concerns to the existing requirements; they do not replace PM-R01 through PM-R17 or imply implementation evidence.
+
 ## Security and compliance considerations
 
 Traceability records must not contain confidential client data, credentials or sensitive evidence in the public repository.
@@ -58,3 +62,4 @@ Traceability records must not contain confidential client data, credentials or s
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Initial architecture baseline |
 | 0.2 | 2026-12-20 | Technical writing review; clarified requirements, boundaries and verification criteria |
+| 0.3 | 2026-12-20 | Linked architecture findings and proposed contract refinements |

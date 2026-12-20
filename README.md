@@ -174,6 +174,8 @@ Every significant phase requires independent architecture, AI, software, platfor
 | [Testing](docs/TESTING.md) | Mandatory automated test suites |
 | [Requirements traceability](docs/TRACEABILITY.md) | Approved requirements, design references and verification |
 | [Technical writing review](docs/reviews/2026-12-20-technical-writing.md) | Findings, corrections and remaining acceptance work |
+| [Architecture contracts](docs/ARCHITECTURE_CONTRACTS.md) | Proposed implementation boundaries and trust contracts |
+| [Principal architecture review](docs/reviews/2026-12-20-principal-architecture.md) | Findings and required verification |
 | [Roadmap](ROADMAP.md) | Phased delivery |
 
 ## Contributing

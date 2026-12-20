@@ -4,6 +4,13 @@
 
 ## Phase 1 · Foundation and CI
 
+The [principal architecture review](docs/reviews/2026-12-20-principal-architecture.md) records open design risks. The [proposed architecture contracts](docs/ARCHITECTURE_CONTRACTS.md) must receive independent review. Do not accept Phase 1 with unresolved blocking design decisions.
+
+- [ ] Approve the minimum governed Solo service graph and measure its resource envelope
+- [ ] Specify trust boundaries, tenant and membership contracts, managed host enforcement, runner isolation and protected action contracts
+- [ ] Establish authoritative task/data ownership, cross-store recovery and compatibility contracts
+- [ ] Complete initial data-flow and threat models; record phase-specific security acceptance criteria
+
 - [ ] Validate architecture and individual ADRs through independent review
 - [ ] Verify GitHub rendering, diagram syntax and documentation-site publishing
 - [ ] Establish requirements traceability and evidence records
