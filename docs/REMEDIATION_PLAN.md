@@ -3,15 +3,19 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.5 |
+| Revision | 0.6 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
-| Status | Draft treatment baseline; owner and independent acceptance pending |
+| Status | Owner-approved treatment plan; execution and independent acceptance pending |
 | Reviewed baseline | `4be0c7771656eab8b2e1ada28457f3b68ba783f8` |
 
 ## Assessment
 
 Reconciled all 140 numbered review findings and 18 security risks into 12 shared treatment packages. Every finding has exactly one primary package; related controls may require evidence from other packages. The register retains original IDs and dispositions. Proposed roles below are accountable-role assignments for review, not confirmation that individuals have accepted responsibility. GGCLTMGT retains project decision authority. Technical controls, qualification and independent review remain unverified.
+
+## Owner-approved execution order
+
+Owner approved all twelve treatment packages on 2026-12-20. Work in dependency-aware order: RM-01, RM-08, RM-02, RM-03, RM-04, RM-05, RM-06, RM-07, RM-09, RM-10, RM-11, RM-12. Begin RM-01; overlapping prerequisites, notably repository bootstrap safeguards and control mapping, must be resolved before affected activities. Approval authorizes planning and design remediation, not unqualified product implementation or paid infrastructure. Individual named owners, tests and independent closure remain pending.
 
 ## Recommended sequencing
 
@@ -160,11 +164,12 @@ Review PM-R25/PM-R26 and ONB-01/MOD-01 during architecture reconciliation. RM-03
 
 ## Scope and decision boundaries
 
-All applicable security, privacy, licensing and compliance controls remain mandatory. Reuse established components and existing evidence tools. No additional product capability, mandatory service or license exception is approved by this draft. A minimal topology is a candidate for bounded qualification; exact dependencies, resource measurements, control mappings and authorized assessment scope require approval and evidence. Keep original release gates and nine phases.
+All applicable security, privacy, licensing and compliance controls remain mandatory. Reuse established components and existing evidence tools. No additional product capability, mandatory service or license exception is approved by this plan. A minimal topology is a candidate for bounded qualification; exact dependencies, resource measurements, control mappings and authorized assessment scope require approval and evidence. Keep original release gates and nine phases.
 
 ## Exit conditions
 
 - [x] Every current finding and security risk mapped to a shared treatment.
+- [x] Owner approved consolidated treatment plan and execution order (2026-12-20).
 - [ ] Confirm proposed roles, named accountable owners, individual verification and milestones.
 - [ ] Resolve blocking design decisions and record accepted ADRs and applicable control mappings.
 - [ ] Independently re-review treatments and validate bounded qualification results.
@@ -188,3 +193,4 @@ All applicable security, privacy, licensing and compliance controls remain manda
 | 0.3 | 2026-12-20 | Incorporated OCI qualification into shared treatments |
 | 0.4 | 2026-12-20 | Scoped treatment packages to project responsibility |
 | 0.5 | 2026-12-20 | Mapped new capability requirements to existing treatments |
+| 0.6 | 2026-12-20 | Recorded owner approval and dependency-aware execution order |

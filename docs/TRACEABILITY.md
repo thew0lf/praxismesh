@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-18 |
-| Revision | 0.31 |
+| Revision | 0.32 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -98,7 +98,7 @@ PM-REV-013 (LIC-02–LIC-09), PM-REV-014 (PR-01–PR-08), and PM-REV-015 (TA-01�
 
 ## Reconciliation traceability
 
-[PM-37](REMEDIATION_PLAN.md) maps all 140 review findings and 18 risks to 12 shared treatments. PM-31 preserves original dispositions. Owner approval, actual control mappings, accountable owners and independent verification remain outstanding.
+[PM-37](REMEDIATION_PLAN.md) maps all 140 review findings and 18 risks to 12 shared treatments. PM-31 preserves original dispositions. Owner approved PM-37 on 2026-12-20. Actual control mappings, accountable owners, design resolutions and independent verification remain outstanding.
 
 ## Solo cloud reference traceability
 
@@ -167,3 +167,4 @@ Traceability records must not contain confidential client data, credentials or s
 | 0.29 | 2026-12-20 | Added stable requirement IDs and milestone traceability |
 | 0.30 | 2026-12-20 | Recorded performance, reliability and scalability approval |
 | 0.31 | 2026-12-20 | Recorded testing review approval |
+| 0.32 | 2026-12-20 | Recorded consolidated remediation approval |

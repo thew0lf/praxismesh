@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-15 |
-| Revision | 0.18 |
+| Revision | 0.19 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -39,7 +39,7 @@ Submit evidence; independently review; record findings; resolve blocking issues;
 
 After the remaining specialist design reviews, execute the owner-approved [architecture remediation and reconciliation process](REMEDIATION_PROCESS.md). Resolve blocking design findings, independently re-review treatments and obtain architecture acceptance before affected implementation. The existing fourteen phase gates remain unchanged; no finding is closed without appropriate evidence.
 
-The draft [reconciliation plan PM-37](REMEDIATION_PLAN.md) proposes shared treatments for the complete register. Approval and independent review remain pending.
+The owner-approved [reconciliation plan PM-37](REMEDIATION_PLAN.md) defines shared treatments for the complete register. Design remediation is authorized; independent review and individual verification remain pending.
 
 ## Pre-ADR control verification
 
@@ -104,3 +104,4 @@ Reviewers receive only authorized evidence and scoped access. Do not expose secr
 | 0.16 | 2026-12-20 | Linked reconciliation plan and remaining approvals |
 | 0.17 | 2026-12-20 | Linked owner decision packet and author-level reconciliation check |
 | 0.18 | 2026-12-20 | Added pre-ADR compliance gate |
+| 0.19 | 2026-12-20 | Recorded remediation plan approval |

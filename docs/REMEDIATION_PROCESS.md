@@ -3,10 +3,10 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-35 |
-| Revision | 0.3 |
+| Revision | 0.4 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
-| Status | Owner-approved governance; reconciliation review pending |
+| Status | Owner-approved governance and treatment plan; execution pending |
 
 ## Purpose
 
@@ -28,7 +28,7 @@ Use PM-31 as the authoritative register; retain the original review records and 
 
 ## Reconciliation baseline
 
-[PM-37](REMEDIATION_PLAN.md) maps every current finding and security risk to proposed shared treatments, with role assignments and verification criteria. Owner confirmation, actual accountable owners, independent re-review and implementation evidence remain required.
+[PM-37](REMEDIATION_PLAN.md) maps every current finding and security risk to proposed shared treatments, with role assignments and verification criteria. Owner approved the treatment plan on 2026-12-20. Actual accountable owners, individual design resolution, independent re-review and implementation evidence remain required.
 
 ## Remediation review exit
 
@@ -53,3 +53,4 @@ Use PM-31 as the authoritative register; retain the original review records and 
 | 0.1 | 2026-12-20 | Recorded approved pre-implementation remediation and reconciliation process |
 | 0.2 | 2026-12-20 | Linked draft reconciliation baseline |
 | 0.3 | 2026-12-20 | Required pre-ADR compliance planning |
+| 0.4 | 2026-12-20 | Recorded authorization to execute remediation plan |

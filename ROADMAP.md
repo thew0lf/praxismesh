@@ -40,7 +40,8 @@ See [repository onboarding](docs/REPOSITORY_ONBOARDING.md) and [modernization an
 - [x] Approve open-source licensing review and treatments (PM-REV-013)
 - [x] Approve performance, reliability and scalability review and treatments (PM-REV-014)
 - [x] Approve testing architecture review and treatments (PM-REV-015)
-- [ ] Obtain owner acceptance of consolidated remediation plan and execute its treatments
+- [x] Obtain owner approval of consolidated remediation plan and execution order (PM-37)
+- [ ] Execute twelve remediation packages in dependency-aware order; begin RM-01
 - [x] Draft reconciliation of all 140 findings and 18 risks in [PM-37](docs/REMEDIATION_PLAN.md)
 - [ ] Approve proposed treatments, assign actual accountable owners and individual verification criteria
 - [ ] Complete [unified control register](docs/CONTROL_REGISTER.md), [PCI DSS](docs/PCI_DSS_IMPLEMENTATION_MATRIX.md), [SOC 2](docs/SOC2_IMPLEMENTATION_MATRIX.md) and [ISO 27001/SoA](docs/ISO27001_IMPLEMENTATION_MATRIX.md) authoritative mappings, scope, designs, owners and tests before affected ADR approval
