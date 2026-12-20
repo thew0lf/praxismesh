@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-11 |
-| Revision | 0.4 |
+| Revision | 0.5 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -38,6 +38,10 @@ All deployment modes and providers must support applicable controls. Cloud provi
 
 Record framework/version, control ID, applicability rationale, owner, implementation reference, evidence URI/hash, date, status, exception and remediation. OPA/Conftest and security scanners supplement rather than replace organizational evidence. A detailed crosswalk and independent assessment remain pending.
 
+## PCI DSS alignment
+
+[PM-24](PCI_DSS.md) and [PM-REV-005](reviews/2026-12-20-pci-dss.md) define the proposed PCI DSS v4.0.1 scope and twelve-family control mapping. Apply the approved [secure CI/CD architecture](SECURE_CICD.md). Requirement-level applicability and evidence are deployment-specific.
+
 ## Privacy and data protection
 
 The [privacy architecture](PRIVACY_DATA_PROTECTION.md) and [privacy review](reviews/2026-12-20-privacy-data-protection.md) define approved privacy-by-default and data processing contracts. Applicable privacy law, roles, transfer safeguards and obligations are assessed for each deployment. Framework-specific control reviews remain separate.
@@ -67,3 +71,4 @@ Apply data minimization to audit evidence. Restrict access, retention and extern
 | 0.2 | 2026-12-20 | Technical writing review; clarified requirements, boundaries and verification criteria |
 | 0.3 | 2026-12-20 | Linked privacy design and deployment-specific applicability requirements |
 | 0.4 | 2026-12-20 | Recorded approved privacy architecture |
+| 0.5 | 2026-12-20 | Linked PCI design and approved secure CI/CD controls |

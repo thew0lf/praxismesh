@@ -4,6 +4,8 @@
 
 ## Phase 1 · Foundation and CI
 
+- [ ] Confirm [PCI DSS scope and control design](docs/PCI_DSS.md), including payment-data exclusion and CDE-connected engineering boundaries
+
 - [x] Approve mandatory secret and sensitive-information protection across source control and CI/CD
 - [ ] Implement and verify [secure CI/CD publication controls](docs/SECURE_CICD.md), including pre-push and managed-agent API writes
 
@@ -150,6 +152,8 @@ Evidence: pending.
 Evidence: pending.
 
 ## Phase 6 · Security and compliance hardening
+
+- [ ] Complete applicable PCI DSS v4.0.1 subrequirement mapping, provider responsibilities, evidence and scoped assessment readiness
 
 - [ ] Verify privacy controls, authorized processing, deletion/recovery reconciliation, rights workflows and applicable privacy obligations
 

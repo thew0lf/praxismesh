@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-18 |
-| Revision | 0.8 |
+| Revision | 0.9 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -51,6 +51,10 @@ The [principal architecture review](reviews/2026-12-20-principal-architecture.md
 
 [Privacy review PM-REV-004](reviews/2026-12-20-privacy-data-protection.md) records DP-01 through DP-13. [PM-23](PRIVACY_DATA_PROTECTION.md) records approved refinements to PM-R02, PM-R03, PM-R04, PM-R06, PM-R07, PM-R08, PM-R09, PM-R10, PM-R11, PM-R16 and PM-R18. Owner approved the architectural refinements as PM-R19 on 2026-12-20. Deployment-specific policy and verification remain pending.
 
+## PCI DSS review traceability
+
+[PM-REV-005](reviews/2026-12-20-pci-dss.md) records PCI-01 through PCI-11. [PM-24](PCI_DSS.md) maps twelve PCI DSS requirement families to proposed controls and evidence, refining PM-R05, PM-R06, PM-R10, PM-R11, PM-R15, PM-R18, PM-R19 and PM-R20. Full scoped applicability and verification remain pending.
+
 ## Security and compliance considerations
 
 Traceability records must not contain confidential client data, credentials or sensitive evidence in the public repository.
@@ -79,3 +83,4 @@ Traceability records must not contain confidential client data, credentials or s
 | 0.6 | 2026-12-20 | Linked privacy findings and proposed architecture refinements |
 | 0.7 | 2026-12-20 | Recorded approved privacy requirement PM-R19 and corrected requirement table continuity |
 | 0.8 | 2026-12-20 | Added approved CI/CD protection requirement PM-R20 |
+| 0.9 | 2026-12-20 | Linked PCI review findings and repository DLP |

@@ -1,0 +1,86 @@
+# PCI DSS Architecture and Control Alignment
+
+| Document control | Value |
+| --- | --- |
+| Identifier | PM-24 |
+| Revision | 0.1 |
+| Updated | 2026-12-20 |
+| Owner | GGCLTMGT |
+| Status | Design review; scope and control treatment acceptance pending |
+
+## Purpose and scope
+
+Design for applicable PCI DSS v4.0.1 requirements across Solo, Team and Enterprise and local or cloud deployment. PraxisMesh is an engineering platform, not a payment processor. Systems and service providers that can affect the security of a cardholder data environment (CDE) may be in scope even without storing, processing or transmitting payment account data. Assess actual connectivity, privileges, dependencies, people and processes.
+
+## Engagement boundaries
+
+| Profile | Design approach |
+| --- | --- |
+| General engineering | Synthetic payment fixtures, real account-data exclusion; assess actual connectivity. |
+| PCI-related development | Identify repositories, build systems, credentials and release processes that can affect the CDE. Separate production and non-production. |
+| CDE-connected engineering | Explicit engagement approval, isolated runner, scoped identities, applicable MFA, protected changes and auditable actions. |
+| Direct payment-data processing | Outside intended platform function; requires separately approved scope and architecture. |
+
+Do not intentionally ingest real payment account data, including cardholder data (CHD) and sensitive authentication data (SAD), into ordinary engineering prompts, knowledge, repositories, messages, logs, embeddings, test fixtures or artifacts. Primary account numbers (PANs) are cardholder data. SAD generally must not be retained after authorization even if encrypted; limited issuer-related exceptions are outside this design. If accidental exposure is detected, block further propagation, restrict access, record redacted evidence and follow incident/disposal procedures. Use synthetic fixtures, not real card data. Do not assume masking or tokenization establishes out-of-scope status.
+
+## Scoped engineering and model access
+
+Assess indirect influence through source control, CI/CD, cloud IAM, secrets, shared identity, backups, security services and artifact repositories. Use scoped runners, approved connections, least privilege, attributable identities, action-bound approvals and separation of production changes. Verify segmentation before relying on it to reduce scope.
+
+Default to approved local or isolated processing for PCI-scoped engineering. External model or integration access requires engagement-specific authorization, permitted non-account-data context, documented processing terms and applicable provider responsibilities. Unknown policy or terms fail closed. General provider approval alone does not authorize PCI-scoped use.
+
+Maintain third-party service provider inventory, service scope, documented responsibilities and relevant compliance evidence. Provider attestations do not automatically cover the customer's environment.
+
+## Requirement-family crosswalk
+
+| PCI DSS family | Design focus | Representative evidence |
+| --- | --- | --- |
+| 1 — Network security | Isolate CDE-connected engineering paths; restrict network and egress access. | Network diagrams, rule review, segmentation tests |
+| 2 — Secure configuration | Harden services, runners and images; control default credentials. | Baselines, drift checks, exception evidence |
+| 3 — Stored account data | Exclude actual account data from ordinary engineering workflows; contain accidental exposure. | Synthetic detection tests, inventory, disposal evidence |
+| 4 — Data in transit | Strong cryptography as applicable; approved destinations and model routes. | Transport configuration and denied-transfer tests |
+| 5 — Malicious software | Applicable malware protection and detection, assessed by system type. | Risk assessment, configuration and response records |
+| 6 — Secure systems and software | Secure SDLC, repository DLP, protected CI/CD, vulnerability remediation, production separation and applicable public web controls. | PR review, scan results, approvals, patch and release evidence |
+| 7 — Business-need access | Scoped grants, least privilege and access reviews. | Role matrix, grants and denied-access tests |
+| 8 — Identification and authentication | Unique human identities, applicable MFA and governed service credentials. | Authentication, revocation and rotation tests |
+| 9 — Physical access | Assign physical access, media and disposal responsibilities. | Operator or scoped provider evidence |
+| 10 — Logging and monitoring | Protected attributable logs, applicable review, time synchronization and retention. | Audit completeness, integrity and review records |
+| 11 — Security testing | Applicable scans, penetration and segmentation testing, change detection and retests. | Qualified testing and remediation evidence |
+| 12 — Security program and third parties | Scope inventory, risk, training, incident response and provider responsibilities. | Policies, scope confirmation, agreements and evidence |
+
+Map each applicable subrequirement to the actual scoped environment, control owner, test, evidence and assessment disposition. This family-level crosswalk is a starting point. Confirm scope at applicable intervals and significant changes. Apply the standard's required testing, logging, remediation and retention intervals rather than generic product defaults.
+
+## Secure development and repository protection
+
+Apply the owner-approved [secure CI/CD and repository DLP architecture](SECURE_CICD.md) to all PCI-related engineering and PraxisMesh itself. Protect pre-commit, pre-push, server-side repository controls, managed agent/API writes, CI identity and release integrity. Keep payment data and secrets out of source, logs and artifacts. Independently enforce review and approvals for protected changes.
+
+## Acceptance criteria
+
+- [ ] Confirm owner acceptance of PCI scope and control design.
+- [ ] Determine actual CDE influence and applicable subrequirements.
+- [ ] Verify payment-data exclusion, scoped access, segmentation and model routing.
+- [ ] Verify repository DLP and protected release controls.
+- [ ] Establish provider responsibility matrix, evidence and operational testing.
+- [ ] Obtain independent PCI DSS review and appropriate scoped assessment.
+
+## References
+
+- [PCI SSC standard and applicability](https://www.pcisecuritystandards.org/standards/PCI-DSS/)
+- [PCI SSC document library](https://www.pcisecuritystandards.org/document_library/)
+- [PCI SSC FAQ 1579 — service providers that can affect CDE security](https://www.pcisecuritystandards.org/faqs/1579/)
+- [PCI SSC FAQ 1580 — service provider scope](https://www.pcisecuritystandards.org/faqs/1580/)
+- [PCI SSC FAQ 1154 — sensitive authentication data](https://www.pcisecuritystandards.org/faqs/1154/)
+- [PCI SSC FAQ 1317 — significant changes](https://www.pcisecuritystandards.org/faqs/1317/)
+
+## Related documentation
+
+- [Compliance](COMPLIANCE.md)
+- [Security architecture](SECURITY_ARCHITECTURE.md)
+- [Privacy architecture](PRIVACY_DATA_PROTECTION.md)
+- [PCI DSS design review](reviews/2026-12-20-pci-dss.md)
+
+## Revision history
+
+| Revision | Date | Change |
+| --- | --- | --- |
+| 0.1 | 2026-12-20 | Initial PCI scope and control-family design |
