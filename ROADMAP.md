@@ -21,6 +21,8 @@ The approved [basic package and scope governance](docs/DELIVERY_SCOPE.md) establ
 
 ## Phase 1 · Foundation and CI
 
+- [ ] Qualify optional [OCI Always Free Solo profile](docs/OCI_SOLO_PROFILE.md), verify actual tenancy quotas, resource and cost safeguards, local fallback, and applicable pre-ADR controls
+
 - [x] Approve platform engineering design PM-36
 - [ ] Qualify minimum deployment, CI/CD bootstrap and operational readiness
 

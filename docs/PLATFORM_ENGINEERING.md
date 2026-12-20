@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-36 |
-| Revision | 0.2 |
+| Revision | 0.3 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved design; qualification and independent verification pending |
@@ -11,6 +11,10 @@
 ## Purpose
 
 Deliver a reproducible, secure and operable basic package. Preserve approved portability, resilience, security, privacy, licensing and compliance requirements. Use existing platform technologies where adequate; do not create a replacement CI/CD engine, IaC platform or observability product.
+
+## Solo cloud qualification
+
+The owner-directed [OCI Always Free profile](OCI_SOLO_PROFILE.md) is the initial optional cloud development/integration reference. Measure minimum resources, validate cost protection and local fallback, and apply all applicable controls before affected ADR approval.
 
 ## Minimum governed deployment
 
@@ -59,3 +63,4 @@ Use the PM-19 consistency contract and PM-09 recovery objectives as design targe
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Proposed minimum deployment, secure delivery and operational readiness refinements |
 | 0.2 | 2026-12-20 | Recorded owner approval |
+| 0.3 | 2026-12-20 | Linked optional OCI reference profile |

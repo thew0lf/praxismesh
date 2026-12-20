@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-09 |
-| Revision | 0.3 |
+| Revision | 0.4 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -25,6 +25,10 @@ Define portable deployment targets, operational profiles, private connectivity a
 Use OpenTofu provider modules with a shared input/output contract, Ansible for configuration and Compose for the minimal deployment. Validate ARM64 and AMD64. Provider changes must not require application code changes. OCI free-tier entitlement, capacity, service scope and pricing must be verified for the selected account and region; zero cost is not guaranteed.
 
 Private connectivity candidates are NetBird and Headscale; Tailscale is an optional integration. Separate durable state from inference and runner compute.
+
+## Solo OCI reference environment
+
+Use the optional [OCI Always Free profile](OCI_SOLO_PROFILE.md) as the preferred cloud development and integration target for Solo. Local remains fully supported; verify tenancy quotas, costs, capacity, recovery and applicable control design before affected ADRs. No automatic paid upgrade or unapproved production use.
 
 ## Initial delivery qualification
 
@@ -70,3 +74,4 @@ Use private services, scoped identities, encrypted storage and backups, separate
 | 0.1 | 2026-12-20 | Initial architecture baseline |
 | 0.2 | 2026-12-20 | Technical writing review; clarified requirements, boundaries and verification criteria |
 | 0.3 | 2026-12-20 | Linked proposed platform engineering standards |
+| 0.4 | 2026-12-20 | Added OCI Solo reference profile and free-tier qualification |

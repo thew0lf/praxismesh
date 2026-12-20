@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.2 |
+| Revision | 0.3 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Draft treatment baseline; owner and independent acceptance pending |
@@ -20,6 +20,10 @@ Reconciled all 140 numbered review findings and 18 security risks into 12 shared
 3. Prove a secure local-only engineering slice, including persistence, software and DevOps task, independent review and explicit publication (RM-03–RM-07, RM-09–RM-11).
 4. Validate recovery, operational security, applicable controls and evidence continuously. Expand UI, collaboration and provider profiles only after their own acceptance.
 5. Record actual owners, independently re-review proposed solutions and obtain authorized architecture acceptance. Prototype findings remain open until measured; no affected product implementation with unresolved design blockers.
+
+## Solo reference profile qualification
+
+RM-02 and RM-09 must evaluate [OCI Always Free](OCI_SOLO_PROFILE.md) within verified account limits, with local fallback and independent backups. RM-07 verifies chargeable-resource safeguards and deployment provenance; RM-08 verifies applicable cloud controls before affected ADR approval. No paid resources or additional services are approved by this preference.
 
 ## Shared treatment packages
 
@@ -173,3 +177,4 @@ All applicable security, privacy, licensing and compliance controls remain manda
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Reconciled findings and risks; proposed common design treatments and verification |
 | 0.2 | 2026-12-20 | Expanded RM-08 with pre-ADR implementation planning |
+| 0.3 | 2026-12-20 | Incorporated OCI qualification into shared treatments |

@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-27 |
-| Revision | 0.2 |
+| Revision | 0.3 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved delivery policy |
@@ -26,6 +26,10 @@ Deliver a useful basic package before expanding into the full architectural visi
 | Operations | Reproducible minimal installation, essential logs, backup and verified restoration |
 
 Demonstrate a complete software task and infrastructure task, including knowledge reuse across sessions. Compare against direct use of the existing engineering host using repeatable evaluation criteria. Establish measured resource and setup targets before choosing mandatory dependencies. Keep the stable ownership and membership schema needed for later growth. A basic dashboard may be added after the core workflow works; the first package must not depend on it.
+
+## Solo deployment target
+
+Prefer optional [OCI Always Free](OCI_SOLO_PROFILE.md) for cloud development and integration while preserving local operation. Use one eligible host initially if measured capacity and mandatory safeguards permit. Do not make free resources or proprietary managed services mandatory.
 
 ## Incremental extensions
 
@@ -77,3 +81,4 @@ Default to backlog or rejection for optional work without demonstrated current n
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Adopted basic-package-first delivery, reuse-before-build and proactive scope challenge |
 | 0.2 | 2026-12-20 | Clarified mandatory compliance boundary for basic-package delivery |
+| 0.3 | 2026-12-20 | Recorded Solo hosting preference without expanding basic package |
