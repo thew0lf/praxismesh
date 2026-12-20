@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.8 |
+| Revision | 0.9 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -22,7 +22,7 @@ Owner approved all twelve treatment packages on 2026-12-20. Work in dependency-a
 | Package | Findings | Status |
 | --- | ---: | --- |
 | RM-01 | 14 | Author-level static remediation complete; independent, rendering and publication verification pending |
-| RM-08 | 19 | Next active treatment; normative mapping and design required |
+| RM-08 | 19 | Initial control design recorded; authoritative mapping and scope blocked |
 | RM-02 | 12 | Planned |
 | RM-03 | 6 | Planned |
 | RM-04 | 13 | Planned |
@@ -174,6 +174,10 @@ RM-02 and RM-09 must evaluate [OCI Always Free](OCI_SOLO_PROFILE.md) within veri
 **Verification and closure:** Evaluate prototype against WCAG 2.2 AA, keyboard/focus, themes and responsive behavior; verify authorization, licensing and bundled assets before UI release.
 
 
+## RM-08 execution evidence
+
+[PM-REV-018](reviews/2026-12-20-rm08-control-design.md) records the initial control-design treatment for all 19 findings and SR-13. [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md) establishes 17 control bundles and 17 stable verification intents. Full authoritative text access, individual mapping, scope, named owners and qualification remain blockers; do not approve affected ADRs. Non-conflicting design work may proceed while required references are obtained.
+
 ## Project responsibility qualification
 
 Apply the owner-approved charter boundary across RM-01–RM-12. Identify project-owned resources, external service responsibilities, integration controls and dependency evidence. Reuse enterprise services instead of recreating them. Verify project-side controls and dependency failure behavior; do not extend operational objectives to provider-wide infrastructure.
@@ -216,3 +220,4 @@ All applicable security, privacy, licensing and compliance controls remain manda
 | 0.6 | 2026-12-20 | Recorded owner approval and dependency-aware execution order |
 | 0.7 | 2026-12-20 | Recorded verified package counts and RM-01 progress |
 | 0.8 | 2026-12-20 | Recorded RM-01 static completion and retained verification obligations |
+| 0.9 | 2026-12-20 | Recorded RM-08 control design and source-access blockers |

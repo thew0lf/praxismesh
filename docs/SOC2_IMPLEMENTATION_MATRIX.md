@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-41 |
-| Revision | 0.2 |
+| Revision | 0.3 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Initial planning baseline; scope, authoritative verification and implementation pending |
@@ -76,6 +76,10 @@ Use the [AICPA 2017 TSC with revised 2022 points of focus](https://www.aicpa-cim
 
 Validate all IDs against the AICPA source; no secondary numbering source is relied upon. No criteria text reproduced.
 
+## Initial control design and assessment status
+
+Use [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md) to refine each proposed family link into specific controls, verification IDs, scope and evidence. The family links are provisional and not exact equivalences. For each individual row record formal applicability and baseline relevance separately, risk/scope rationale, shared responsibility, accountable named owner, specific control design, cadence, test, implementation reference and evidence. Both applicability decisions remain pending until individual assessment. No row is approved, implemented or verified by the catalog. Authoritative text access and completeness reconciliation remain blocking.
+
 ## Acceptance criteria
 
 - [ ] Reconcile every individual reference and applicable testing procedure with authoritative source material.
@@ -89,3 +93,4 @@ Validate all IDs against the AICPA source; no secondary numbering source is reli
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Initial planning specification |
 | 0.2 | 2026-12-20 | Clarified acceptance obligations and completed document history |
+| 0.3 | 2026-12-20 | Linked proposed control implementation contracts; individual mapping remains blocked |

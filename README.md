@@ -215,6 +215,8 @@ Every significant phase requires independent architecture, AI, software, platfor
 | [OCI Solo reference profile](docs/OCI_SOLO_PROFILE.md) | Optional free-tier development and integration environment |
 | [Repository onboarding](docs/REPOSITORY_ONBOARDING.md) | Multi-repository and monorepo project foundation |
 | [Modernization and migration](docs/MODERNIZATION_MIGRATION.md) | Future migration capabilities and staged delivery |
+| [Shared control implementation design](docs/CONTROL_IMPLEMENTATION_DESIGN.md) | Proposed project control contracts and verification intents |
+| [RM-08 remediation record](docs/reviews/2026-12-20-rm08-control-design.md) | Control designs and outstanding normative mapping |
 | [Roadmap](ROADMAP.md) | Phased delivery |
 
 ## Contributing

@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-39 |
-| Revision | 0.3 |
+| Revision | 0.4 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Initial planning baseline; scope, authoritative verification and implementation pending |
@@ -40,6 +40,10 @@ Record two separate fields for every framework mapping: formal applicability (ap
 
 For every required control, record the project-owned implementation, external dependency or shared responsibility, evidence source, project-side verification and accountable owner. Assess dependency failure and assurance gaps; never treat external ownership as automatic exclusion. Scope evidence collection to the project and its integrations.
 
+## Control design and verification catalog
+
+[PM-45](CONTROL_IMPLEMENTATION_DESIGN.md) defines initial project-level implementation bundles PM-C01-01–PM-C17-01 with stable verification intents PM-V01-01–PM-V17-01. All seventeen families are relevant to the engineering baseline; do not infer individual normative applicability from family mapping. Proposed triggers, roles and pass conditions are not executed evidence or named owner assignments. Split bundles as required; reconcile individual rows to authoritative texts and validate exact control coverage before affected ADR approval.
+
 ## Required decision order
 
 Requirements and scope → control design and individual framework mappings → evaluate technologies against the controls → affected ADRs with impact analysis → detailed tasks and tests → implementation → independent verification. Preliminary mapping may be refined by bounded evaluation, but no affected ADR receives final approval until applicable requirements, control design, feasibility evidence and tests are resolved. Formal certification or attestation remains separately scoped.
@@ -59,3 +63,4 @@ Use the existing findings register and RM-08; no separate GRC application. Keep 
 | 0.1 | 2026-12-20 | Initial control register |
 | 0.2 | 2026-12-20 | Separated formal applicability from mandatory baseline relevance |
 | 0.3 | 2026-12-20 | Required shared responsibility and project-scoped evidence |
+| 0.4 | 2026-12-20 | Linked detailed control designs and stable verification intents |

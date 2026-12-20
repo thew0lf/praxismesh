@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-31 |
-| Revision | 0.9 |
+| Revision | 0.10 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Active tracking register |
@@ -167,6 +167,10 @@ All 140 findings have a primary treatment package in [PM-37](REMEDIATION_PLAN.md
 
 Apply [PM-35](REMEDIATION_PROCESS.md) after the specialist design reviews. Reconcile every finding and linked risk to common treatment packages, owners, milestones and individual verification criteria. Resolve design blockers before implementation; preserve all original IDs and evidence obligations.
 
+## RM-08 treatment evidence
+
+[PM-REV-018](reviews/2026-12-20-rm08-control-design.md) traces all 19 RM-08 findings and SR-13 to initial control designs and verification intents in [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md). No individual disposition changes; normative mapping, scope, named owners and independent evidence remain outstanding.
+
 ## Follow-up
 
 - Assign accountable owners and affected milestones before implementation.
@@ -187,3 +191,4 @@ Apply [PM-35](REMEDIATION_PROCESS.md) after the specialist design reviews. Recon
 | 0.7 | 2026-12-20 | Mapped all 140 findings to 12 proposed shared treatments |
 | 0.8 | 2026-12-20 | Linked RM-01 author-level evidence without changing dispositions |
 | 0.9 | 2026-12-20 | Recorded full static documentation verification; dispositions unchanged |
+| 0.10 | 2026-12-20 | Linked RM-08 control design evidence without closing findings |

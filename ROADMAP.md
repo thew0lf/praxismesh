@@ -43,7 +43,9 @@ See [repository onboarding](docs/REPOSITORY_ONBOARDING.md) and [modernization an
 - [x] Obtain owner approval of consolidated remediation plan and execution order (PM-37)
 - [x] Complete RM-01 author-level static documentation remediation; [verification record](docs/reviews/2026-12-20-rm01-documentation-remediation.md)
 - [ ] Independently review RM-01; complete rendering/accessibility and planned publication verification; retain TW-14 open
-- [ ] Execute RM-08 and remaining remediation packages in dependency-aware order
+- [x] Record initial RM-08 control designs and verification intents ([PM-45](docs/CONTROL_IMPLEMENTATION_DESIGN.md), [PM-REV-018](docs/reviews/2026-12-20-rm08-control-design.md))
+- [ ] Obtain authorized standards, reconcile individual controls and scope, assign named owners and complete pre-ADR mapping; RM-08 remains open
+- [ ] Execute remaining remediation packages in dependency-aware order without approving affected ADRs while mandatory gaps remain
 - [x] Draft reconciliation of all 140 findings and 18 risks in [PM-37](docs/REMEDIATION_PLAN.md)
 - [ ] Approve proposed treatments, assign actual accountable owners and individual verification criteria
 - [ ] Complete [unified control register](docs/CONTROL_REGISTER.md), [PCI DSS](docs/PCI_DSS_IMPLEMENTATION_MATRIX.md), [SOC 2](docs/SOC2_IMPLEMENTATION_MATRIX.md) and [ISO 27001/SoA](docs/ISO27001_IMPLEMENTATION_MATRIX.md) authoritative mappings, scope, designs, owners and tests before affected ADR approval

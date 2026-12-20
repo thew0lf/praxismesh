@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-11 |
-| Revision | 0.15 |
+| Revision | 0.16 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -55,6 +55,10 @@ Map each required control to the responsible project operator, maintainer or ext
 ## Mandatory implementation planning
 
 Use [PM-39](CONTROL_REGISTER.md) and the [PCI DSS](PCI_DSS_IMPLEMENTATION_MATRIX.md), [SOC 2](SOC2_IMPLEMENTATION_MATRIX.md) and [ISO 27001/SoA](ISO27001_IMPLEMENTATION_MATRIX.md) matrices. Complete authoritative requirement reconciliation, scope-specific applicability, control design, proposed implementation, accountable owner, verification and evidence plan before affected ADR approval. Technology evaluation must demonstrate control suitability; finalize the implementation plan after ADR selection. Phase 6 validates accumulated evidence, not initial mapping.
+
+## Project control designs
+
+[PM-45](CONTROL_IMPLEMENTATION_DESIGN.md) defines the first implementation control bundles and verification intents, responsibility profiles, protected evidence record and source-access requirements. All 17 families are relevant project safeguards; individual requirement decisions remain pending. Existing external services may satisfy controls only with verified project-side configuration and appropriate evidence.
 
 ## Evidence contract
 
@@ -116,3 +120,4 @@ Apply data minimization to audit evidence. Restrict access, retention and extern
 | 0.13 | 2026-12-20 | Recorded PCI design approval |
 | 0.14 | 2026-12-20 | Recorded SOC 2 architectural approval |
 | 0.15 | 2026-12-20 | Clarified project and external provider responsibilities |
+| 0.16 | 2026-12-20 | Linked concrete control designs and evidence lifecycle |

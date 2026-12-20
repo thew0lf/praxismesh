@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-42 |
-| Revision | 0.2 |
+| Revision | 0.3 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Initial planning baseline; scope, authoritative verification and implementation pending |
@@ -124,6 +124,10 @@ Assess all 93 references and any necessary additional controls. For each row, ve
 
 References: [ISO 27001](https://www.iso.org/standard/27001), [Amendment 1](https://www.iso.org/standard/88435.html), [ISO 27002](https://www.iso.org/standard/75652.html), [PM-39](CONTROL_REGISTER.md).
 
+## Initial control design and assessment status
+
+Use [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md) to refine each proposed family link into specific controls, verification IDs, scope and evidence. The family links are provisional and not exact equivalences. For each individual row record formal applicability and baseline relevance separately, risk/scope rationale, shared responsibility, accountable named owner, specific control design, cadence, test, implementation reference and evidence. Both applicability decisions remain pending until individual assessment. No row is approved, implemented or verified by the catalog. Authoritative text access and completeness reconciliation remain blocking.
+
 ## Acceptance criteria
 
 - [ ] Reconcile every individual reference and applicable testing procedure with authoritative source material.
@@ -137,3 +141,4 @@ References: [ISO 27001](https://www.iso.org/standard/27001), [Amendment 1](https
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Initial planning specification |
 | 0.2 | 2026-12-20 | Clarified acceptance obligations and completed document history |
+| 0.3 | 2026-12-20 | Linked proposed control implementation contracts; individual mapping remains blocked |

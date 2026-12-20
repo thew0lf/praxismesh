@@ -1,0 +1,42 @@
+# RM-08 — Unified Compliance Control Design
+
+| Field | Value |
+| --- | --- |
+| Review ID | PM-REV-018 |
+| Date | 2026-12-20 |
+| Baseline | `dd07e906b7ae732aa2bfa8482293f5e9aa7a425e` |
+| Reviewer | AI-assisted documentation author; not independent |
+| Status | Initial control implementation design recorded; authoritative mapping, scope, owners, independent verification outstanding |
+
+## Executed treatment
+
+Created [PM-45](../CONTROL_IMPLEMENTATION_DESIGN.md), including 17 project control bundles and 17 stable verification intents, project/provider responsibilities, scope profiles, proposed internal cadences, acceptance outcomes and evidence lifecycle. All 19 RM-08 findings and SR-13 now trace to specific initial designs. The PCI SSC, AICPA and ISO public source pages were checked; direct PCI standard PDF retrieval failed, AICPA full text requires account access, and full licensed ISO text is not available. No individual normative row was verified. Prior provisional matrix IDs and control mappings remain subject to authoritative reconciliation; do not treat counts as completeness. No tests executed, named roles accepted, or controls independently verified.
+
+| Finding | Initial control designs | Remaining disposition |
+| --- | --- | --- |
+| PA-12 | PM-C01-01, PM-C02-01, PM-C06-01, PM-C10-01 | Open — treatment/verification; resolve authoritative mapping, scope and test evidence as applicable |
+| PCI-01 | PM-C01-01, PM-C03-01, PM-C06-01 | Open — treatment/verification; resolve authoritative mapping, scope and test evidence as applicable |
+| PCI-07 | PM-C01-01, PM-C02-01 | Open — treatment/verification; resolve authoritative mapping, scope and test evidence as applicable |
+| PCI-08 | PM-C10-01 | Open — treatment/verification; resolve authoritative mapping, scope and test evidence as applicable |
+| PCI-10 | PM-C14-01 | Open — treatment/verification; resolve authoritative mapping, scope and test evidence as applicable |
+| PCI-11 | PM-C01-01, PM-C02-01 | Open — treatment/verification; resolve authoritative mapping, scope and test evidence as applicable |
+| SOC-01 | PM-C01-01 | Open — treatment/verification; resolve authoritative mapping, scope and test evidence as applicable |
+| SOC-02 | PM-C01-01, PM-C02-01, PM-C10-01 | Open — treatment/verification; resolve authoritative mapping, scope and test evidence as applicable |
+| SOC-03 | PM-C10-01 | Open — treatment/verification; resolve authoritative mapping, scope and test evidence as applicable |
+| SOC-06 | PM-C02-01 | Open — treatment/verification; resolve authoritative mapping, scope and test evidence as applicable |
+| SOC-10 | PM-C01-01, PM-C02-01 | Open — treatment/verification; resolve authoritative mapping, scope and test evidence as applicable |
+| ISO-01 | PM-C01-01 | Open — treatment/verification; resolve authoritative mapping, scope and test evidence as applicable |
+| ISO-02 | PM-C01-01, PM-C02-01 | Open — treatment/verification; resolve authoritative mapping, scope and test evidence as applicable |
+| ISO-03 | PM-C01-01, PM-C02-01 | Open — treatment/verification; resolve authoritative mapping, scope and test evidence as applicable |
+| ISO-06 | PM-C01-01, PM-C02-01, PM-C10-01 | Open — treatment/verification; resolve authoritative mapping, scope and test evidence as applicable |
+| ISO-07 | PM-C14-01 | Open — treatment/verification; resolve authoritative mapping, scope and test evidence as applicable |
+| ISO-08 | PM-C02-01, PM-C10-01, PM-C11-01 | Open — treatment/verification; resolve authoritative mapping, scope and test evidence as applicable |
+| ISO-09 | PM-C06-01, PM-C10-01 | Open — treatment/verification; resolve authoritative mapping, scope and test evidence as applicable |
+| ISO-10 | PM-C02-01, PM-C12-01 | Open — treatment/verification; resolve authoritative mapping, scope and test evidence as applicable |
+| SR-13 | PM-C10-01, PM-V10-01 | Open; verify audit integrity, access and expected-event completeness |
+
+## Blocking dependencies
+
+Obtain authorized source texts (PCI v4.0.1 incl. appendices, AICPA TSC and description criteria, ISO/IEC 27001:2022+Amd1 and licensed control guidance). Reconcile every exact ID and condition, refine control decomposition, record separate formal applicability and baseline relevance, scope and owner; complete tests and evidence planning before affected ADR acceptance. Actual supplier assurance and runtime evidence require selected deployments. Do not declare RM-08 resolved or approve affected ADRs yet. Continue non-conflicting design treatment and bounded authorized qualification in parallel with source acquisition. No new dependencies, paid services or formal attestation approved.
+
+[Remediation plan](../REMEDIATION_PLAN.md) · [Findings](../FINDINGS_REGISTER.md) · [Shared controls](../CONTROL_REGISTER.md).

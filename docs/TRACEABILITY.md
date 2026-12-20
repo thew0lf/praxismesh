@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-18 |
-| Revision | 0.34 |
+| Revision | 0.35 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -120,6 +120,10 @@ The owner-approved [charter](CHARTER.md) scopes operational responsibility to Pr
 
 PM-R11 uses [PM-39](CONTROL_REGISTER.md), [PM-40](PCI_DSS_IMPLEMENTATION_MATRIX.md), [PM-41](SOC2_IMPLEMENTATION_MATRIX.md) and [PM-42](ISO27001_IMPLEMENTATION_MATRIX.md). Link framework IDs, controls, scope, design, ADRs, tasks, test IDs, owners, cadence and evidence. Phase 6 consolidates operating evidence, not initial mapping.
 
+## Shared control design traceability
+
+PM-R10/PM-R11/PM-R15/PM-R18 use [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md) for project control design and verification intents; [PM-REV-018](reviews/2026-12-20-rm08-control-design.md) links RM-08 findings and SR-13. Authoritative row-level mapping and actual evidence remain outstanding.
+
 ## Security and compliance considerations
 
 Traceability records must not contain confidential client data, credentials or sensitive evidence in the public repository.
@@ -174,3 +178,4 @@ Traceability records must not contain confidential client data, credentials or s
 | 0.32 | 2026-12-20 | Recorded consolidated remediation approval |
 | 0.33 | 2026-12-20 | Linked RM-01 verification record |
 | 0.34 | 2026-12-20 | Recorded whole-tree static verification and remaining independent review |
+| 0.35 | 2026-12-20 | Linked control designs and verification traceability |
