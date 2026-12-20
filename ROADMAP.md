@@ -52,7 +52,8 @@ Apply relevant PCI DSS, SOC 2 and ISO/IEC 27001 controls as mandatory engineerin
 - [x] Approve Environment and Branch Governance by Design
 - [ ] Implement [environment and branch governance](docs/ENVIRONMENT_BRANCH_GOVERNANCE.md); define configurable ref/data/target policies and verify protected promotion and environment isolation
 
-- [ ] Confirm [PCI DSS scope and control design](docs/PCI_DSS.md), including payment-data exclusion and CDE-connected engineering boundaries
+- [x] Approve [PCI DSS architectural scope policy and control design](docs/PCI_DSS.md), including payment-data exclusion and CDE-connected engineering boundaries
+- [ ] Determine actual CDE scope, reconcile authoritative PCI requirements and verify risk-based baseline controls before affected acceptance
 
 - [x] Approve mandatory secret and sensitive-information protection across source control and CI/CD
 - [ ] Implement and verify [secure CI/CD publication controls](docs/SECURE_CICD.md), including pre-push and managed-agent API writes

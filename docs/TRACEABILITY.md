@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-18 |
-| Revision | 0.24 |
+| Revision | 0.25 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -57,7 +57,7 @@ The [principal architecture review](reviews/2026-12-20-principal-architecture.md
 
 ## PCI DSS review traceability
 
-[PM-REV-005](reviews/2026-12-20-pci-dss.md) records PCI-01 through PCI-12. [PM-24](PCI_DSS.md) maps twelve PCI DSS requirement families to proposed controls and evidence, refining PM-R05, PM-R06, PM-R10, PM-R11, PM-R15, PM-R18, PM-R19 and PM-R20. Full scoped applicability and verification remain pending.
+[PM-REV-005](reviews/2026-12-20-pci-dss.md) records PCI-01 through PCI-12. [PM-24](PCI_DSS.md) maps twelve PCI DSS requirement families to proposed controls and evidence, refining PM-R05, PM-R06, PM-R10, PM-R11, PM-R15, PM-R18, PM-R19 and PM-R20. Owner approved PM-24 design on 2026-12-20. Full scoped applicability, authoritative requirement mapping and verification remain pending.
 
 ## Environment and branch governance traceability
 
@@ -151,3 +151,4 @@ Traceability records must not contain confidential client data, credentials or s
 | 0.22 | 2026-12-20 | Corrected PM-R11 timing and linked implementation matrices |
 | 0.23 | 2026-12-20 | Linked Solo OCI qualification requirements |
 | 0.24 | 2026-12-20 | Traced approved mandatory risk-based baseline |
+| 0.25 | 2026-12-20 | Recorded PCI design approval |

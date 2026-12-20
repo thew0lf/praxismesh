@@ -3,10 +3,10 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-24 |
-| Revision | 0.6 |
+| Revision | 0.7 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
-| Status | Design review; scope and control treatment acceptance pending |
+| Status | Owner-approved architectural design; scoped applicability, individual control planning and independent verification pending |
 
 ## Purpose and scope
 
@@ -68,7 +68,7 @@ Use the [individual implementation matrix](PCI_DSS_IMPLEMENTATION_MATRIX.md) and
 
 ## Acceptance criteria
 
-- [ ] Confirm owner acceptance of PCI scope and control design.
+- [x] Owner approval of PCI architectural scope policy and control design (2026-12-20). Actual engagement scope remains to be determined.
 - [ ] Determine actual CDE influence and applicable subrequirements.
 - [ ] Verify payment-data exclusion, scoped access, segmentation and model routing.
 - [ ] Verify repository DLP and protected release controls.
@@ -102,3 +102,4 @@ Use the [individual implementation matrix](PCI_DSS_IMPLEMENTATION_MATRIX.md) and
 | 0.4 | 2026-12-20 | Clarified requirement-level mapping and mandatory delivery controls |
 | 0.5 | 2026-12-20 | Linked individual control planning and pre-ADR requirements |
 | 0.6 | 2026-12-20 | Linked owner-approved baseline across operating modes |
+| 0.7 | 2026-12-20 | Recorded owner approval of PCI architecture and mandatory risk-based baseline |

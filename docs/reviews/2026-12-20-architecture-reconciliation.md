@@ -20,7 +20,7 @@ Review each decision independently. Approval authorizes the design direction or 
 
 | Decision | Source | Recommendation |
 | --- | --- | --- |
-| PCI design confirmation | [PM-REV-005](2026-12-20-pci-dss.md) | Confirm actual CDE influence assessment, real account-data exclusion and scoped control obligations; retain PM-26. The source review still records design acceptance pending. |
+| PCI design confirmation — approved 2026-12-20 | [PM-REV-005](2026-12-20-pci-dss.md) | Owner approved design direction, real account-data exclusion and risk-based baseline. Actual CDE influence assessment, detailed control mapping and independent verification remain pending. |
 | SOC 2 design confirmation | [PM-REV-007](2026-12-20-soc2.md) | Confirm common evidence, scoped commitments and control ownership; no separate GRC product. The source review still records design acceptance pending. |
 | Licensing | [PM-REV-013](2026-12-20-open-source-licensing.md) | Approve exact-version/edition screening, SPDX/SBOM enforcement, model terms and distribution review. |
 | Performance, reliability, scalability | [PM-REV-014](2026-12-20-performance-reliability-scalability.md) | Approve measurable local-first baseline, capacity and failure qualification; scale when justified. |

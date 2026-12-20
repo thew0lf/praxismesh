@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-11 |
-| Revision | 0.12 |
+| Revision | 0.13 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -56,7 +56,7 @@ Record framework/version, control ID, applicability rationale, owner, implementa
 
 ## PCI DSS alignment
 
-[PM-24](PCI_DSS.md) and [PM-REV-005](reviews/2026-12-20-pci-dss.md) define the proposed PCI DSS v4.0.1 scope and twelve-family control mapping. Apply the approved [secure CI/CD architecture](SECURE_CICD.md). Requirement-level applicability and evidence are deployment-specific.
+[PM-24](PCI_DSS.md) and [PM-REV-005](reviews/2026-12-20-pci-dss.md) define the owner-approved PCI DSS v4.0.1 architectural scope policy and twelve-family control mapping. Actual deployment applicability and control effectiveness remain unverified. Apply the approved [secure CI/CD architecture](SECURE_CICD.md). Requirement-level applicability and evidence are deployment-specific.
 
 ## SOC 2 readiness
 
@@ -107,3 +107,4 @@ Apply data minimization to audit evidence. Restrict access, retention and extern
 | 0.10 | 2026-12-20 | Linked ISO ISMS and SoA readiness design |
 | 0.11 | 2026-12-20 | Established unified control register and framework matrices before ADR approval |
 | 0.12 | 2026-12-20 | Adopted relevant framework controls as binding engineering baseline |
+| 0.13 | 2026-12-20 | Recorded PCI design approval |
