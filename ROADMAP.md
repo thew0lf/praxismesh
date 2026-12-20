@@ -15,7 +15,8 @@ Apply relevant PCI DSS, SOC 2 and ISO/IEC 27001 controls as mandatory engineerin
 - [x] Approve [architecture remediation and reconciliation](docs/REMEDIATION_PROCESS.md)
 - [x] Prepare remaining specialist design reviews (licensing, performance and testing)
 - [x] Prepare [owner decision packet and reconciliation review](docs/reviews/2026-12-20-architecture-reconciliation.md)
-- [ ] Obtain owner acceptance of each remaining review and confirm pending PCI/SOC 2 design decisions
+- [x] Confirm PCI DSS and SOC 2 architectural design decisions
+- [ ] Obtain owner acceptance of licensing, performance, testing and remediation recommendations
 - [x] Draft reconciliation of all 140 findings and 18 risks in [PM-37](docs/REMEDIATION_PLAN.md)
 - [ ] Approve proposed treatments, assign actual accountable owners and individual verification criteria
 - [ ] Complete [unified control register](docs/CONTROL_REGISTER.md), [PCI DSS](docs/PCI_DSS_IMPLEMENTATION_MATRIX.md), [SOC 2](docs/SOC2_IMPLEMENTATION_MATRIX.md) and [ISO 27001/SoA](docs/ISO27001_IMPLEMENTATION_MATRIX.md) authoritative mappings, scope, designs, owners and tests before affected ADR approval

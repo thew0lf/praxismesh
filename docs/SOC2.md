@@ -3,10 +3,10 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-28 |
-| Revision | 0.4 |
+| Revision | 0.5 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
-| Status | Design review; proposed control alignment |
+| Status | Owner-approved architectural design; scoped criterion mapping, implementation and independent verification pending |
 
 ## Scope and reference baseline
 
@@ -56,6 +56,8 @@ Use the [individual implementation matrix](SOC2_IMPLEMENTATION_MATRIX.md) and [u
 
 ## Acceptance criteria
 
+- [x] Owner approval of SOC 2 architectural direction and shared evidence approach (2026-12-20).
+
 - [ ] Confirm applicable service/system boundaries and responsibility matrix.
 - [ ] Approve the control register with named owners, frequency, evidence and exceptions.
 - [ ] Demonstrate evidence collection for approved and denied actions, failed tests, change approval, data protection and recovery.
@@ -89,3 +91,4 @@ Use the [individual implementation matrix](SOC2_IMPLEMENTATION_MATRIX.md) and [u
 | 0.2 | 2026-12-20 | Distinguished mandatory controls and evidence from optional tooling and formal examination |
 | 0.3 | 2026-12-20 | Linked individual control planning and pre-ADR requirements |
 | 0.4 | 2026-12-20 | Linked owner-approved baseline across operating modes |
+| 0.5 | 2026-12-20 | Recorded SOC 2 design approval; retained control and assessment obligations |

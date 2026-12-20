@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-18 |
-| Revision | 0.25 |
+| Revision | 0.26 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -65,7 +65,7 @@ The [principal architecture review](reviews/2026-12-20-principal-architecture.md
 
 ## SOC 2 review traceability
 
-[PM-REV-007](reviews/2026-12-20-soc2.md) records SOC-01 through SOC-10. [PM-28](SOC2.md) maps common criteria and additional categories to existing controls and proposes shared evidence refinements for PM-R09, PM-R10, PM-R11, PM-R15 and PM-R18–PM-R22. Applicable criterion-level mapping and evidence remain deployment-specific. No new architectural requirement is introduced.
+[PM-REV-007](reviews/2026-12-20-soc2.md) records SOC-01 through SOC-10. [PM-28](SOC2.md) maps common criteria and additional categories to existing controls and proposes shared evidence refinements for PM-R09, PM-R10, PM-R11, PM-R15 and PM-R18–PM-R22. Owner approved PM-28 on 2026-12-20. Applicable criterion-level mapping and evidence remain deployment-specific. No new architectural requirement is introduced.
 
 ## ISO/IEC 27001 review traceability
 
@@ -152,3 +152,4 @@ Traceability records must not contain confidential client data, credentials or s
 | 0.23 | 2026-12-20 | Linked Solo OCI qualification requirements |
 | 0.24 | 2026-12-20 | Traced approved mandatory risk-based baseline |
 | 0.25 | 2026-12-20 | Recorded PCI design approval |
+| 0.26 | 2026-12-20 | Recorded SOC 2 design approval |

@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-11 |
-| Revision | 0.13 |
+| Revision | 0.14 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -60,7 +60,7 @@ Record framework/version, control ID, applicability rationale, owner, implementa
 
 ## SOC 2 readiness
 
-[PM-28](SOC2.md) and [PM-REV-007](reviews/2026-12-20-soc2.md) map current AICPA criteria families to existing controls and propose shared evidence requirements. Implement all applicable controls for the basic package and actual service commitments from the outset. Reuse existing evidence sources rather than building a separate general-purpose GRC platform. Required evidence, monitoring, remediation and audit access cannot be deferred.
+[PM-28](SOC2.md) and [PM-REV-007](reviews/2026-12-20-soc2.md) record the owner-approved design for mapping AICPA criteria families to existing controls and shared evidence requirements; criterion-level validation remains pending. Implement all applicable controls for the basic package and actual service commitments from the outset. Reuse existing evidence sources rather than building a separate general-purpose GRC platform. Required evidence, monitoring, remediation and audit access cannot be deferred.
 
 ## ISO/IEC 27001 readiness
 
@@ -108,3 +108,4 @@ Apply data minimization to audit evidence. Restrict access, retention and extern
 | 0.11 | 2026-12-20 | Established unified control register and framework matrices before ADR approval |
 | 0.12 | 2026-12-20 | Adopted relevant framework controls as binding engineering baseline |
 | 0.13 | 2026-12-20 | Recorded PCI design approval |
+| 0.14 | 2026-12-20 | Recorded SOC 2 architectural approval |
