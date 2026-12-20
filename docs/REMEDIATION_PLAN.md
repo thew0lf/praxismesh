@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.11 |
+| Revision | 0.12 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -22,7 +22,7 @@ Owner approved all twelve treatment packages on 2026-12-20. Work in dependency-a
 | Package | Findings | Status |
 | --- | ---: | --- |
 | RM-01 | 14 | Author-level static remediation complete; independent, rendering and publication verification pending |
-| RM-08 | 19 | Active; PCI source located, individual mapping and other source access outstanding |
+| RM-08 | 19 | Active; PCI Requirement 1 mapped (19 IDs); other requirements and scope outstanding; AICPA red-lined source located |
 | RM-02 | 12 | Planned |
 | RM-03 | 6 | Planned |
 | RM-04 | 13 | Planned |
@@ -178,6 +178,8 @@ RM-02 and RM-09 must evaluate [OCI Always Free](OCI_SOLO_PROFILE.md) within veri
 
 [PM-REV-018](reviews/2026-12-20-rm08-control-design.md) records the initial control-design treatment for all 19 findings and SR-13. [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md) establishes 17 control bundles and 17 stable verification intents. Full authoritative text access, individual mapping, scope, named owners and qualification remain blockers; do not approve affected ADRs. Keep RM-08 active. Complete feasible source acquisition and individual mapping first; track external dependencies in [PM-46](REMEDIATION_BLOCKERS.md).
 
+PCI Requirement 1 reconciliation is recorded in [PM-40](PCI_DSS_IMPLEMENTATION_MATRIX.md#requirement-1-source-reconciliation). Continue the remaining requirements and appendices; see PM-46 for SOC 2/ISO access and acceptance gates. No individual finding is closed.
+
 ## Project responsibility qualification
 
 Apply the owner-approved charter boundary across RM-01–RM-12. Identify project-owned resources, external service responsibilities, integration controls and dependency evidence. Reuse enterprise services instead of recreating them. Verify project-side controls and dependency failure behavior; do not extend operational objectives to provider-wide infrastructure.
@@ -227,3 +229,4 @@ All applicable security, privacy, licensing and compliance controls remain manda
 | 0.9 | 2026-12-20 | Recorded RM-08 control design and source-access blockers |
 | 0.10 | 2026-12-20 | Recorded active blocker register and PCI source access progress |
 | 0.11 | 2026-12-20 | Linked technology-aware scanning backlog without changing active remediation priority |
+| 0.12 | 2026-12-20 | Recorded RM-08 PCI Requirement 1 mapping progress |

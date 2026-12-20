@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-46 |
-| Revision | 0.1 |
+| Revision | 0.2 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Active |
@@ -17,15 +17,17 @@ Keep the current package active until all feasible corrective work is performed 
 | BL-001 | RM-01 / TW-14 | Open: rendered Mermaid, light/dark and accessibility evidence absent | Documentation / assurance | Render diagrams and site with supported tooling, verify actual output and accessibility, record versions and results | Before final architecture acceptance; retest after relevant documentation changes |
 | BL-002 | RM-01 / TW-01–14 | Open: no independent reviewer | Project owner / independent reviewer | Assign qualified reviewer distinct from author; record scope, evidence, corrections and explicit acceptance | Before final architecture acceptance |
 | BL-003 | RM-01 / TW-14 | Open: planned PDF portfolio | Documentation / publication | Generate versioned documents, visually review every page, link artifacts to source revision | Phase 9 publication gate, earlier if needed for independent review |
-| BL-004 | RM-08 / PCI source access | Access obstacle reduced: council's direct PDF endpoint fails, but [readable college-hosted PCI SSC v4.0.1 June 2024 copy](https://www.middlebury.edu/sites/default/files/2025-01/PCI-DSS-v4_0_1.pdf) has 397 pages, with cover and edition confirmed; not byte-compared with publisher copy | Security / assurance | Reconcile copy with publisher edition and official change notices; record requirement IDs, conditions, page references and verification procedures; independently check completeness | Now, RM-08 before affected ADR approval |
-| BL-005 | RM-08 / SOC 2 source access | Open: official AICPA page identified; authorized detailed criteria and description criteria not yet inspected | Compliance / assurance | Locate authorized accessible copies; if access requires account, identify specific access requirement; reconcile all criteria, scope and evidence | Now, RM-08 before affected ADR approval |
+| BL-004 | RM-08 / PCI source access | Access obstacle reduced: council's direct PDF endpoint fails, but [readable college-hosted PCI SSC v4.0.1 June 2024 copy](https://www.middlebury.edu/sites/default/files/2025-01/PCI-DSS-v4_0_1.pdf) has 397 pages, with cover and edition confirmed; Requirement 1 inspected and 19 IDs mapped in PM-40; not byte-compared with publisher copy | Security / assurance | Reconcile copy with publisher edition and official change notices; record requirement IDs, conditions, page references and verification procedures; independently check completeness | Now, RM-08 before affected ADR approval |
+| BL-005 | RM-08 / SOC 2 source access | Partial access: official AICPA clean download requires free account; [78-page 2022 red-lined AICPA TSC](https://assets.ctfassets.net/rb9cdnjh59cm/2sK6Ih6dzy6t7aU6RQvoeD/d97a2a14609e74a1af1ce9ab0b142b69/92317096_trust_services_criteria_red-lined_version.pdf) readable; clean edition and description criteria still needed | Compliance / assurance | Locate authorized accessible copies; if access requires account, identify specific access requirement; reconcile all criteria, scope and evidence | Now, RM-08 before affected ADR approval |
 | BL-006 | RM-08 / ISO source access | Open: ISO and IEC official edition pages confirmed; full normative text not reviewed | Compliance / assurance | Check authorized institutional access and licensed source options; request only necessary access from owner if unavoidable; reconcile clauses and Annex A/SoA | Now, RM-08 before affected ADR approval |
 | BL-007 | RM-08 / named control ownership | Open: roles proposed, individuals unconfirmed | Project owner | Establish actual scope, named accountable owners, responsibility and independent reviewer assignments | RM-08, before affected ADR approval |
-| BL-008 | RM-08 / individual mapping | Open: PM-45 has initial control bundles; exact requirement mappings and tests unresolved | Compliance / engineering | Reconcile every requirement, separate formal applicability and baseline relevance, design controls, stable specific verification IDs, evidence and scope; record discrepancies and independent review | Now, after relevant source access; before affected ADR approval |
+| BL-008 | RM-08 / individual mapping | In progress: 19 PCI Requirement 1 IDs source reviewed and project verification intents recorded; remaining PCI requirements/appendices, SOC 2 and ISO unresolved | Compliance / engineering | Reconcile every requirement, separate formal applicability and baseline relevance, design controls, stable specific verification IDs, evidence and scope; record discrepancies and independent review | Now, after relevant source access; before affected ADR approval |
 
 ## Update history
 
 2026-12-20: established individual blockers and gates. Researched alternative PCI source; no normative mapping claimed complete. RM-08 remains active.
+
+2026-12-20 follow-up: PCI Requirement 1 mapped in PM-40; continue Requirements 2–12 and Appendix A. AICPA red-lined source acquired for research; clean text and description criteria still unresolved. No blocker closed.
 
 ## Related documentation
 
@@ -36,3 +38,4 @@ Keep the current package active until all feasible corrective work is performed 
 | Revision | Date | Change |
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Created active blocker register and revisit gates |
+| 0.2 | 2026-12-20 | Recorded first PCI reconciliation batch and alternate AICPA source |

@@ -3,12 +3,16 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-41 |
-| Revision | 0.3 |
+| Revision | 0.4 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Initial planning baseline; scope, authoritative verification and implementation pending |
 
 Use the [AICPA 2017 TSC with revised 2022 points of focus](https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022) and applicable Description Criteria; proposed 2027 criteria are not an adopted baseline. This is a preliminary 61-criterion index. Validate against AICPA source and actual service commitments, system description, subservice method, complementary controls and examination scope. Common criteria are the security baseline; other categories are selected by scope. Complete [PM-39](CONTROL_REGISTER.md) individual fields, including test, cadence and evidence population. No examination or operating effectiveness is asserted.
+
+## Source acquisition follow-up
+
+A readable 78-page [AICPA 2017 TSC with 2022 revised points of focus, red-lined edition](https://assets.ctfassets.net/rb9cdnjh59cm/2sK6Ih6dzy6t7aU6RQvoeD/d97a2a14609e74a1af1ce9ab0b142b69/92317096_trust_services_criteria_red-lined_version.pdf) was inspected at the cover and introduction. It can aid reconciliation; changed/deleted text must not be treated as current criteria. The [clean official edition](https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022) requires free-account access; the applicable Description Criteria and independent completeness review are still required. No individual criterion validated in this batch.
 
 | Criterion | Proposed control | Applicability | Status |
 | --- | --- | --- | --- |
@@ -94,3 +98,4 @@ Use [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md) to refine each proposed family lin
 | 0.1 | 2026-12-20 | Initial planning specification |
 | 0.2 | 2026-12-20 | Clarified acceptance obligations and completed document history |
 | 0.3 | 2026-12-20 | Linked proposed control implementation contracts; individual mapping remains blocked |
+| 0.4 | 2026-12-20 | Recorded accessible 2022 red-lined reference; clean edition verification pending |

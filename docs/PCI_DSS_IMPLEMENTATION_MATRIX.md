@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-40 |
-| Revision | 0.4 |
+| Revision | 0.5 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Initial planning baseline; scope, authoritative verification and implementation pending |
@@ -18,25 +18,25 @@ Initial row-level planning index for requirements 1–12, with proposed shared c
 
 | Subrequirement | Proposed control | Proposed implementation / next step | Applicability and status |
 | --- | --- | --- | --- |
-| 1.1.1 | PM-C03 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 1.1.2 | PM-C03 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 1.2.1 | PM-C03 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 1.2.2 | PM-C03 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 1.2.3 | PM-C03 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 1.2.4 | PM-C03 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 1.2.5 | PM-C03 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 1.2.6 | PM-C03 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 1.2.7 | PM-C03 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 1.2.8 | PM-C03 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 1.3.1 | PM-C03 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 1.3.2 | PM-C03 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 1.3.3 | PM-C03 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 1.4.1 | PM-C03 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 1.4.2 | PM-C03 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 1.4.3 | PM-C03 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 1.4.4 | PM-C03 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 1.4.5 | PM-C03 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 1.5.1 | PM-C03 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
+| 1.1.1 | PM-C01, PM-C03 | [Detailed design and test](#requirement-1-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 1.1.2 | PM-C01, PM-C03 | [Detailed design and test](#requirement-1-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 1.2.1 | PM-C03, PM-C04 | [Detailed design and test](#requirement-1-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 1.2.2 | PM-C03, PM-C09 | [Detailed design and test](#requirement-1-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 1.2.3 | PM-C01, PM-C03 | [Detailed design and test](#requirement-1-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 1.2.4 | PM-C01, PM-C06 | [Detailed design and test](#requirement-1-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 1.2.5 | PM-C03, PM-C04 | [Detailed design and test](#requirement-1-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 1.2.6 | PM-C03, PM-C07 | [Detailed design and test](#requirement-1-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 1.2.7 | PM-C03, PM-C04, PM-C10 | [Detailed design and test](#requirement-1-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 1.2.8 | PM-C04, PM-C09 | [Detailed design and test](#requirement-1-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 1.3.1 | PM-C03 | [Detailed design and test](#requirement-1-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 1.3.2 | PM-C03, PM-C07 | [Detailed design and test](#requirement-1-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 1.3.3 | PM-C03, PM-C14 | [Detailed design and test](#requirement-1-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 1.4.1 | PM-C03 | [Detailed design and test](#requirement-1-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 1.4.2 | PM-C03 | [Detailed design and test](#requirement-1-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 1.4.3 | PM-C03 | [Detailed design and test](#requirement-1-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 1.4.4 | PM-C03, PM-C06 | [Detailed design and test](#requirement-1-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 1.4.5 | PM-C03, PM-C06, PM-C10 | [Detailed design and test](#requirement-1-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 1.5.1 | PM-C03, PM-C04, PM-C08, PM-C14 | [Detailed design and test](#requirement-1-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
 | 2.1.1 | PM-C04 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
 | 2.1.2 | PM-C04 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
 | 2.2.1 | PM-C04 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
@@ -269,6 +269,34 @@ Initial row-level planning index for requirements 1–12, with proposed shared c
 | 12.10.6 | PM-C12 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
 | 12.10.7 | PM-C12 | Quarantine accidental PAN exposure, restrict access, investigate and prevent recurrence. | Pending scope and source validation |
 
+## Requirement 1 source reconciliation
+
+Author-level review of the 19 individual IDs in Requirement 1 of PCI SSC v4.0.1 (June 2024), [source copy](https://www.middlebury.edu/sites/default/files/2025-01/PCI-DSS-v4_0_1.pdf), printed pages 40–60 (PDF pages 44–64, one-based). The source table and test-procedure columns were inspected via extracted text; cover and one representative table were visually checked. All 19 existing IDs matched; no additional ID found in the reviewed subsections 1.1–1.5. Publisher byte identity and independent completeness check remain pending. The table below is original PraxisMesh engineering design, not reproduced normative text or official assessment procedures. All formal applicability decisions are **pending** actual deployment/CDE influence. Baseline entries are proposed project requirements or explicit condition assessments; no scope exemption is approved. Roles are proposed and actual accountable individuals, ADRs, technologies and evidence remain pending. Verify the complete source testing procedures and applicable notes at independent assessment; these acceptance intents do not replace them. All tests not run.
+
+| ID / printed page | Proposed control design | Formal applicability | Engineering baseline / rationale | Proposed responsible role (project-side; provider/shared evidence as needed) | Implementation and trigger | Stable verification intent and acceptance evidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1.1.1 / 40 | PM-C01-01, PM-C03-01 | Pending | Required: documented project network governance | Operator / platform | Maintain versioned network rules and operational runbook; review after changes and periodically; show current deployed settings and acknowledgement. | PM-VPCI-1-1-1: Review runbook history, execution record, operator acknowledgement and configuration match. |
+| 1.1.2 / 41 | PM-C01-01, PM-C03-01 | Pending | Required: accountable network operations | Operator / platform | Assign network change, review and incident responsibilities; record named acceptance before deployment; update on role change. | PM-VPCI-1-1-2: Inspect assignment and interview/confirm responsible personnel understand duties. |
+| 1.2.1 / 42 | PM-C03-01, PM-C04-01 | Pending | Required: controlled project network configurations | Platform / security | Version network policy and allowed flows; compare deployed settings to approved baseline at provision/change. | PM-VPCI-1-2-1: Compare policy and live configuration; synthetic unauthorized rule must trigger drift. |
+| 1.2.2 / 43 | PM-C03-01, PM-C09-01 | Pending | Required: prevent unauthorized network change | Platform / release | Route network/IaC changes through reviewed plans and action-bound approvals; reconcile actual changes with approvals every change. | PM-VPCI-1-2-2: Submit unapproved network change and confirm denial; correlate actual rule change with authorized ticket/digest. |
+| 1.2.3 / 44–45 | PM-C01-01, PM-C03-01 | Pending | Required: trust boundary inventory | Platform / security | Document project network boundary, wireless and external dependencies where present; update on topology change; CDE connections scoped explicitly. | PM-VPCI-1-2-3: Compare architecture topology with actual routes, security groups and connections; flag unknown path. |
+| 1.2.4 / 45–46 | PM-C01-01, PM-C06-01 | Pending | Required: project data-flow visibility; account-data flow specifics conditional | Privacy / platform | Map project source, model, database, logs, artifacts, backup and external flows; account-data scope documented without ingesting real PAN; update on change. | PM-VPCI-1-2-4: Trace synthetic classified canary through allowed paths, compare to diagram and identify unauthorized destination. |
+| 1.2.5 / 47 | PM-C03-01, PM-C04-01 | Pending | Required: minimal authorized service exposure | Platform / security | Keep approved project endpoint/port/protocol inventory with purpose and approval; verify deployed listeners/rules at change. | PM-VPCI-1-2-5: Compare exposed listeners and allow rules to inventory; unknown entries fail protected validation. |
+| 1.2.6 / 48 | PM-C03-01, PM-C07-01 | Pending | Required risk evaluation; compensating protections conditional on insecure protocols | Platform / security | Prefer secure transport; reject insecure protocol by default; document unavoidable scoped exception and mitigation before use; review at change/expiry. | PM-VPCI-1-2-6: Attempt unapproved insecure connection; verify allowed exception's actual compensating protection and expiration. |
+| 1.2.7 / 49 | PM-C03-01, PM-C04-01, PM-C10-01 | Pending | Required: periodic project rule review | Platform / security | Schedule network rule review at most six months apart, and after material changes as internal baseline; record purpose, owner, approval and removal of obsolete rules. | PM-VPCI-1-2-7: Inspect review history and changed rules; simulate overdue review and unjustified access escalation. |
+| 1.2.8 / 50 | PM-C04-01, PM-C09-01 | Pending | Required: protect network configuration and prevent drift | Platform / release | Protect Git/IaC state/configuration with scoped access and approved writes; compare stored desired configuration to active version; review at change and scheduled drift checks. | PM-VPCI-1-2-8: Unauthorized config edit denied; unexpected active rule or stale configuration detected. |
+| 1.3.1 / 51 | PM-C03-01 | Pending | Required project ingress restriction; CDE-specific application conditional | Platform / security | Deny project ingress unless explicit approved source/destination and service; CDE access requires separately authorized isolated engagement. | PM-VPCI-1-3-1: Test approved and disallowed inbound flows, including direct access to protected stores; compare active rules. |
+| 1.3.2 / 52 | PM-C03-01, PM-C07-01 | Pending | Required project egress restriction; CDE-specific application conditional | Platform / security | Restrict runner and service egress to explicitly approved destinations; prevent unauthorized model/tool transfer; apply on task launch and rule change. | PM-VPCI-1-3-2: Approved route succeeds; unauthorized outbound destination and policy bypass fail with audit record. |
+| 1.3.3 / 53 | PM-C03-01, PM-C14-01 | Pending | Required where project wireless-to-protected boundary exists; otherwise document absence | Platform / operator | Do not assume local Wi-Fi is trusted; inventory paths and enforce isolated access to protected resources; assess client CDE separately. | PM-VPCI-1-3-3: Verify wireless-to-protected reachability denied except explicit authorized path, or evidence absence of such a boundary. |
+| 1.4.1 / 54 | PM-C03-01 | Pending | Required wherever project crosses a trust boundary | Platform / security | Install appropriate project-side network enforcement at trust boundaries; qualify host/cloud native controls before use. | PM-VPCI-1-4-1: Compare boundary map with actual enforcement; unauthorized cross-boundary connection fails. |
+| 1.4.2 / 55 | PM-C03-01 | Pending | Required: restrict public ingress | Platform / security | Expose only approved public services; use state-aware return path handling or validated equivalent; deny other unsolicited inbound connections. | PM-VPCI-1-4-2: Authorized endpoint and established reply work; unsolicited connection to private component fails. |
+| 1.4.3 / 56 | PM-C03-01 | Pending | Required where source-address trust boundary exists | Platform / security | Qualify provider/host anti-spoofing controls and do not treat client-supplied forwarding headers as trusted identity; document actual enforcement. | PM-VPCI-1-4-3: In isolated test or approved provider conformance check, forged network source is rejected; untrusted forwarded header cannot alter authorization. |
+| 1.4.4 / 57 | PM-C03-01, PM-C06-01 | Pending | Required baseline for sensitive stores; CHD-storage condition assessed separately | Platform / privacy | Keep project database, artifact, knowledge and audit stores non-public; real account data excluded from ordinary workflow; assess any CDE-influencing path. | PM-VPCI-1-4-4: External direct connection denied; approved private service path succeeds; inventory confirms no authorized real CHD storage in basic scope. |
+| 1.4.5 / 58 | PM-C03-01, PM-C06-01, PM-C10-01 | Pending | Required: protect sensitive topology disclosure | Platform / security | Restrict network diagrams, internal addressing and routing evidence to authorized project actors; redact public errors/artifacts. | PM-VPCI-1-4-5: Unauthorized export/view denied; synthetic internal address in public diagnostic output blocked/redacted. |
+| 1.5.1 / 59–60 | PM-C03-01, PM-C04-01, PM-C08-01, PM-C14-01 | Pending | Required device risk controls; dual-connected CDE condition assessed separately | Operator / security | Require appropriate hardened and actively enforced device controls for authorized sensitive access; prevent unapproved modification; documented time-bound approved exceptions only. | PM-VPCI-1-5-1: Check device posture and active controls; reject unapproved device/disabled safeguard; verify expiry and approval records. |
+
+For each verification record retain configuration/policy revision, scope, actor, actual result, redacted evidence, date, exceptions and independent reviewer under PM-45. Project-side verification of external network, endpoint and identity services is required; no provider-wide administration or assumed provider assurance. No affected ADR approval or release on unverified mandatory gaps.
+
 ## Additional requirements
 
 Review appendices A1 (multi-tenant service providers), A2 (applicable legacy SSL/early TLS POS POI scenarios), A3 (designated entities), and every applicable nested requirement from the official standard. Record individual applicability and tests before affected ADRs. Do not infer applicability from absence of a payment workflow alone.
@@ -294,3 +322,4 @@ Use [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md) to refine each proposed family lin
 | 0.2 | 2026-12-20 | Clarified acceptance obligations and completed document history |
 | 0.3 | 2026-12-20 | Linked proposed control implementation contracts; individual mapping remains blocked |
 | 0.4 | 2026-12-20 | Recorded accessible source for active reconciliation |
+| 0.5 | 2026-12-20 | Reconciled 19 Requirement 1 IDs and added project-specific control and verification designs |

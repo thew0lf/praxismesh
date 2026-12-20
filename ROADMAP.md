@@ -52,6 +52,8 @@ Track [PM-47](docs/TECHNOLOGY_AWARE_SECURITY.md) / [issue #1](https://github.com
 - [x] Record initial RM-08 control designs and verification intents ([PM-45](docs/CONTROL_IMPLEMENTATION_DESIGN.md), [PM-REV-018](docs/reviews/2026-12-20-rm08-control-design.md))
 - [ ] Obtain authorized standards, reconcile individual controls and scope, assign named owners and complete pre-ADR mapping; RM-08 remains open
 - [x] Establish [active blocker register PM-46](docs/REMEDIATION_BLOCKERS.md) and revisit gates
+- [x] Reconcile PCI Requirement 1 source IDs and draft individual verification intents ([PM-40](docs/PCI_DSS_IMPLEMENTATION_MATRIX.md#requirement-1-source-reconciliation)); independent review and scope pending
+- [ ] Reconcile PCI Requirements 2–12 and Appendix A; obtain clean AICPA and authorized ISO references; complete individual mapping
 - [ ] Complete feasible RM-08 reconciliation; resolve or explicitly track external access dependencies before moving to the next package
 - [ ] Execute remaining remediation packages in dependency-aware order without approving affected ADRs while mandatory gaps remain
 - [x] Draft reconciliation of all 140 findings and 18 risks in [PM-37](docs/REMEDIATION_PLAN.md)

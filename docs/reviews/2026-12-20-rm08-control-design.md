@@ -39,6 +39,10 @@ Created [PM-45](../CONTROL_IMPLEMENTATION_DESIGN.md), including 17 project contr
 
 2026-12-20: the publisher's direct PDF endpoint still failed, but a [397-page copy of PCI SSC v4.0.1, June 2024](https://www.middlebury.edu/sites/default/files/2025-01/PCI-DSS-v4_0_1.pdf) hosted by Middlebury College was retrieved and its cover checked. Begin individual reconciliation from this copy, with publisher edition cross-check; no requirement mapping is yet complete. SOC 2 and ISO sources remain outstanding. See [PM-46](../REMEDIATION_BLOCKERS.md).
 
+## Requirement 1 reconciliation follow-up
+
+Reviewed the 19 Requirement 1 IDs against the PCI SSC source copy (printed pages 40–60), recorded individual project designs, separate baseline and formal applicability, proposed roles and verification intents in [PM-40](../PCI_DSS_IMPLEMENTATION_MATRIX.md#requirement-1-source-reconciliation). No tests run; scope and independent review remain pending. The AICPA 2022 red-lined TSC is readable; the clean official download requires free-account access. Continue PCI Requirement 2 and remaining source work under PM-46.
+
 ## Blocking dependencies
 
 Obtain authorized source texts (PCI v4.0.1 incl. appendices, AICPA TSC and description criteria, ISO/IEC 27001:2022+Amd1 and licensed control guidance). Reconcile every exact ID and condition, refine control decomposition, record separate formal applicability and baseline relevance, scope and owner; complete tests and evidence planning before affected ADR acceptance. Actual supplier assurance and runtime evidence require selected deployments. Do not declare RM-08 resolved or approve affected ADRs yet. Keep RM-08 active and exhaust feasible reconciliation before switching packages. No new dependencies, paid services or formal attestation approved.
