@@ -6,7 +6,7 @@
 | Date | 2026-12-20 |
 | Reviewed revision | `d2d7bf114bffb219ead1b9e91492423662149380` |
 | Reviewer | AI-assisted documentation author; reconciliation and consistency check |
-| Status | Prepared for owner review; independent architecture acceptance pending |
+| Status | Owner decisions recorded; remediation underway; independent architecture acceptance pending |
 
 ## Review outcome
 
@@ -25,7 +25,7 @@ Review each decision independently. Approval authorizes the design direction or 
 | Licensing — approved 2026-12-20 | [PM-REV-013](2026-12-20-open-source-licensing.md) | Owner approved exact-version/edition screening, SPDX/SBOM enforcement, model terms and distribution review; qualification and verification pending. |
 | Performance, reliability, scalability — approved 2026-12-20 | [PM-REV-014](2026-12-20-performance-reliability-scalability.md) | Owner approved measurable local-first baseline, project-scoped capacity and failure qualification; scale when justified. Measurements and verification pending. |
 | Testing — approved 2026-12-20 | [PM-REV-015](2026-12-20-testing-architecture.md) | Owner approved traceable risk-based tests, deterministic CI, real enforcement verification and independent closure. Implementation pending. |
-| Reconciliation | [PM-37](../REMEDIATION_PLAN.md) | Approve common treatments and phase sequencing; confirm accountable owners and remaining blocking decisions. |
+| Reconciliation — approved 2026-12-20 | [PM-37](../REMEDIATION_PLAN.md) | Owner approved common treatments and phase sequencing; accountable owners and remaining blocking decisions still required. |
 
 Earlier owner-approved decisions remain in force. Do not reopen them without a specific conflict, new evidence or proposed change.
 

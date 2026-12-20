@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-42 |
-| Revision | 0.1 |
+| Revision | 0.2 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Initial planning baseline; scope, authoritative verification and implementation pending |
@@ -123,3 +123,17 @@ Assess all 93 references and any necessary additional controls. For each row, ve
 | A.8.34 | PM-C11 | Pending | Pending risk justification | Not verified |
 
 References: [ISO 27001](https://www.iso.org/standard/27001), [Amendment 1](https://www.iso.org/standard/88435.html), [ISO 27002](https://www.iso.org/standard/75652.html), [PM-39](CONTROL_REGISTER.md).
+
+## Acceptance criteria
+
+- [ ] Reconcile every individual reference and applicable testing procedure with authoritative source material.
+- [ ] Record formal applicability and engineering-baseline relevance separately, with risk and scope rationale.
+- [ ] Assign project-side/shared responsibility, named owner, specific control design, test ID, cadence, ADR and evidence plan before affected ADR approval.
+- [ ] Obtain independent verification before claiming implementation or formal assurance.
+
+## Revision history
+
+| Revision | Date | Change |
+| --- | --- | --- |
+| 0.1 | 2026-12-20 | Initial planning specification |
+| 0.2 | 2026-12-20 | Clarified acceptance obligations and completed document history |

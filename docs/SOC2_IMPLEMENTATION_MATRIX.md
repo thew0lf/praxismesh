@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-41 |
-| Revision | 0.1 |
+| Revision | 0.2 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Initial planning baseline; scope, authoritative verification and implementation pending |
@@ -74,4 +74,18 @@ Use the [AICPA 2017 TSC with revised 2022 points of focus](https://www.aicpa-cim
 | P7.1 | PM-C16 | Category selection pending | Refine individual control and test |
 | P8.1 | PM-C16 | Category selection pending | Refine individual control and test |
 
-Numbering aid: https://cisotimes.com/library/soc-2/; verify authoritative AICPA criteria. No criteria text reproduced.
+Validate all IDs against the AICPA source; no secondary numbering source is relied upon. No criteria text reproduced.
+
+## Acceptance criteria
+
+- [ ] Reconcile every individual reference and applicable testing procedure with authoritative source material.
+- [ ] Record formal applicability and engineering-baseline relevance separately, with risk and scope rationale.
+- [ ] Assign project-side/shared responsibility, named owner, specific control design, test ID, cadence, ADR and evidence plan before affected ADR approval.
+- [ ] Obtain independent verification before claiming implementation or formal assurance.
+
+## Revision history
+
+| Revision | Date | Change |
+| --- | --- | --- |
+| 0.1 | 2026-12-20 | Initial planning specification |
+| 0.2 | 2026-12-20 | Clarified acceptance obligations and completed document history |

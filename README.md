@@ -11,7 +11,7 @@
 
 **Multiple models. Shared knowledge. Unified engineering.**
 
-Solo-first · Enterprise-ready · Model-agnostic · Multi-cloud · Open source by design
+Solo-first · Designed for enterprise growth · Model-agnostic · Multi-cloud · Open source by design
 
 ![Status](https://img.shields.io/badge/Status-Architecture%20%26%20Design-64748b)
 ![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)
@@ -55,9 +55,12 @@ flowchart TB
     U --> UI[Dashboard / CLI / Claude Code / OpenCode]
     UI <--> G[Authenticated API and integration gateway]
     G <--> O[Model-independent orchestration]
-    O <--> S[Local software agents]
-    O <--> D[Local DevOps and platform agents]
-    O -. Consultation .-> C[Frontier advisory council]
+    O <--> M[Policy-controlled model gateway]
+    M <--> S[Local software agents]
+    M <--> D[Local DevOps and platform agents]
+    M -. Consultation .-> C[Frontier advisory council]
+    O --> B[Authorized action broker]
+    B --> X[Isolated execution workspace]
     C -. Recommendations .-> U
     O <--> A[Independent assurance agents]
     O <--> K[Shared engineering knowledge]
@@ -96,23 +99,23 @@ Versioned engineering documentation, persistent memory, evidence, task state and
 
 ## Dashboard and collaboration
 
-A first-class web dashboard is planned for agent configuration, execution, consultations, knowledge, approvals, integration management, security and costs. The CLI and API must remain independently usable. Solo, Team and Enterprise share the same communication architecture.
+After the CLI-first basic package, a web dashboard is planned for agent configuration, execution, consultations, knowledge, approvals, integration management, security and costs. The CLI and API must remain independently usable. Solo, Team and Enterprise share the same communication architecture.
 
 ## Integrations
 
-A modular plugin SDK will accommodate Plane, Jira, Linear, GitHub, GitLab, Bitbucket, Forgejo, Matrix, Mattermost, Teams, Slack, documentation systems, CI/CD, identity and security tools.
+The basic package is designed for multiple existing Git repositories per project and multiple components within a monorepo, with local Git and one qualified remote provider adapter. Additional integrations are staged. Reuse authorized existing Git hosts, CI/CD, identity (including Entra ID where appropriate), project management and collaboration services; do not assume their enterprise-wide administration. See [repository onboarding](docs/REPOSITORY_ONBOARDING.md) and [planned modernization workflows](docs/MODERNIZATION_MIGRATION.md).
 
 ## Technologies
 
-The proposed technology baseline is organized by engineering responsibility. See [Technology evaluation](docs/TECHNOLOGIES.md) for alternatives, licensing gates and validation.
+The following evaluation candidates are organized by engineering responsibility. Listing a component does not select it or require a separate service; the minimum topology and exact versions remain subject to qualification. See [Technology evaluation](docs/TECHNOLOGIES.md) for alternatives, licensing gates and validation.
 
-| Layer | Baseline |
+| Layer | Evaluation candidates |
 | --- | --- |
 | Application and interfaces | Python, FastAPI, Pydantic; Go; frontend candidates subject to evaluation |
-| Agent and workflow execution | Pydantic AI, Temporal, MCP, A2A |
+| Agent and workflow execution | Pydantic AI, MCP; evaluate simple bounded dispatch first; Temporal and A2A only where justified |
 | Model access | LiteLLM Core, llama.cpp, vLLM |
 | Knowledge | PostgreSQL, pgvector, Git, BGE-M3 candidate |
-| Events and collaboration | NATS JetStream, Matrix candidate |
+| Events and collaboration | Native task context first; NATS JetStream and Matrix optional candidates |
 | Identity and policy | Keycloak, OpenBao, OPA, Conftest |
 | Infrastructure | OpenTofu, Ansible, Docker Engine / Podman, Compose |
 | Observability | OpenTelemetry, Prometheus, Grafana, optional Loki, Tempo, Langfuse |
@@ -121,7 +124,7 @@ The proposed technology baseline is organized by engineering responsibility. See
 
 ## Deployment
 
-The target providers are Oracle OCI, AWS, Google Cloud, Microsoft Azure and local/on-premises infrastructure. Provider-specific modules will expose a common deployment contract. OCI is the initial preferred knowledge-hosting candidate; free-tier eligibility, capacity and pricing must be checked before deployment. No cloud provider is mandatory.
+The target providers are Oracle OCI, AWS, Google Cloud, Microsoft Azure and local/on-premises infrastructure. Provider-specific modules will expose a common deployment contract. The optional [OCI Always Free Solo profile](docs/OCI_SOLO_PROFILE.md) is the preferred cloud development and integration reference; verify actual eligibility, capacity, costs and recovery. Local operation remains supported. No cloud provider is mandatory.
 
 ## Quick start
 
@@ -129,7 +132,7 @@ Start with the [architecture charter](docs/CHARTER.md), [system architecture](do
 
 ## Security and compliance
 
-Zero trust, least privilege, client and project isolation, secure communication, scoped agent identities, encrypted backups, policy-controlled external context and auditable actions are design requirements. Applicable SOC 2, ISO/IEC 27001 and PCI DSS controls must be mapped to implementation and evidence; the detailed crosswalk is pending. Alignment does not constitute certification, attestation or a PCI assessment. See [Security](docs/SECURITY_ARCHITECTURE.md), [Compliance](docs/COMPLIANCE.md) and [SECURITY.md](SECURITY.md).
+Zero trust, least privilege, client and project isolation, secure communication, scoped agent identities, encrypted backups, policy-controlled external context and auditable actions are design requirements. Relevant SOC 2, ISO/IEC 27001 and PCI DSS safeguards are mandatory engineering standards even without formal compliance obligations. Map formal applicability and risk-based baseline relevance separately before affected ADR approval. Individual control designs, tests and evidence remain pending in the [control register](docs/CONTROL_REGISTER.md). Alignment does not constitute certification, attestation or a PCI assessment. See [Security](docs/SECURITY_ARCHITECTURE.md), [Compliance](docs/COMPLIANCE.md) and [SECURITY.md](SECURITY.md).
 
 ## Design principles
 
@@ -141,7 +144,7 @@ See [ROADMAP.md](ROADMAP.md) for individually tracked phase deliverables and man
 
 ## Project status
 
-**Architecture and design.** The current focus is the architecture baseline, engineering standards and implementation planning. Progress is tracked in the [roadmap](ROADMAP.md).
+**Architecture and design.** Specialist design reviews and the remediation plan are owner-approved; architecture remediation and qualification are in progress. Progress is tracked in the [roadmap](ROADMAP.md).
 
 ## Review gates
 
@@ -204,7 +207,7 @@ Every significant phase requires independent architecture, AI, software, platfor
 | [Performance and reliability review](docs/reviews/2026-12-20-performance-reliability-scalability.md) | Measured capacity, resilience and scalability |
 | [Testing architecture review](docs/reviews/2026-12-20-testing-architecture.md) | Verification and regression architecture |
 | [Remediation plan](docs/REMEDIATION_PLAN.md) | Shared treatments and evidence |
-| [Architecture reconciliation and owner decision packet](docs/reviews/2026-12-20-architecture-reconciliation.md) | Recommendations and decisions pending acceptance |
+| [Architecture reconciliation and owner decision packet](docs/reviews/2026-12-20-architecture-reconciliation.md) | Owner-approved design direction; independent acceptance pending |
 | [Unified control register](docs/CONTROL_REGISTER.md) | Pre-ADR security and compliance planning |
 | [PCI implementation matrix](docs/PCI_DSS_IMPLEMENTATION_MATRIX.md) | Individual requirement planning |
 | [SOC 2 implementation matrix](docs/SOC2_IMPLEMENTATION_MATRIX.md) | Criterion planning |

@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-44 |
-| Revision | 0.1 |
+| Revision | 0.2 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved future capability direction; initial enabling contracts required; dedicated automation not scheduled |
@@ -32,6 +32,19 @@ Maintain a versioned migration ledger of work units with stable IDs, source and 
 
 Characterize existing behavior first, including known defects and intentionally changed requirements. Track differences explicitly; do not preserve vulnerabilities as a parity requirement. Use synthetic or specifically authorized data; applicable privacy, security and compliance controls remain mandatory across old and new environments. Maintain migration and rollback evidence without exposing client secrets or sensitive records. Treat irreversible data or production changes as separately approved, with rehearsed recovery and reconciliation. No autonomous production cutover. No production target language is selected by this document.
 
+## Acceptance criteria
+
+- [ ] Verify MOD-01 enabling contracts with the basic package.
+- [ ] Approve the specific target and migration plan before pilot; prove behavioral parity and authorized changes with tests.
+- [ ] Independently verify migration evidence and rehearsed recovery before any approved cutover.
+
 ## Related documents
 
 [Repository onboarding](REPOSITORY_ONBOARDING.md), [Testing](TESTING.md), [Architecture contracts](ARCHITECTURE_CONTRACTS.md), [Delivery scope](DELIVERY_SCOPE.md), [Roadmap](../ROADMAP.md), [Control register](CONTROL_REGISTER.md).
+
+## Revision history
+
+| Revision | Date | Change |
+| --- | --- | --- |
+| 0.1 | 2026-12-20 | Initial planning specification |
+| 0.2 | 2026-12-20 | Clarified acceptance obligations and completed document history |

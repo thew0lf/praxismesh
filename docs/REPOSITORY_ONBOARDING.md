@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-43 |
-| Revision | 0.1 |
+| Revision | 0.2 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Owner-agreed foundational direction; contracts, implementation and verification pending |
@@ -31,6 +31,19 @@ A project is a logical engineering boundary, not a repository. All modes, includ
 | ONB-03 | Phase 3–5; basic package | Demonstrate one coordinated software/infrastructure task across two repositories, explicit dependency and contract tests, independent review, separate approvals and protected publication; simulate partial failure |
 | ONB-04 | Later incremental extension | Additional provider adapters, richer dependency discovery and cross-repository coordination only when justified; qualify each provider and security boundary |
 
+## Acceptance criteria
+
+- [ ] Approve ONB-01 contracts and control mappings before affected ADR approval.
+- [ ] Verify ONB-02–03 with actual multi-repository, monorepo, denied-access, dirty-checkout and partial-publication fixtures.
+- [ ] Qualify additional providers individually before enabling ONB-04.
+
 ## Related documents
 
 [Architecture contracts](ARCHITECTURE_CONTRACTS.md), [Delivery scope](DELIVERY_SCOPE.md), [Environment governance](ENVIRONMENT_BRANCH_GOVERNANCE.md), [Secure CI/CD](SECURE_CICD.md), [Control register](CONTROL_REGISTER.md), [Modernization](MODERNIZATION_MIGRATION.md), [Remediation plan](REMEDIATION_PLAN.md).
+
+## Revision history
+
+| Revision | Date | Change |
+| --- | --- | --- |
+| 0.1 | 2026-12-20 | Initial planning specification |
+| 0.2 | 2026-12-20 | Clarified acceptance obligations and completed document history |

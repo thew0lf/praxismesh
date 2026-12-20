@@ -3,14 +3,14 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-40 |
-| Revision | 0.1 |
+| Revision | 0.2 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Initial planning baseline; scope, authoritative verification and implementation pending |
 
 ## Scope and validation
 
-Initial row-level planning index for requirements 1–12, with proposed shared controls. The index uses public secondary numbering as a navigation aid; reconcile each ID, testing procedure, condition and cadence against [PCI SSC v4.0.1](https://www.pcisecuritystandards.org/document_library/) before approval. Include applicable appendices A1–A3 and any nested or omitted IDs in the authoritative reconciliation; this is not an exhaustive verified assessment. Assess actual CDE influence, segmentation, provider responsibility and applicability; no blanket exclusions for Solo or account-data avoidance. Complete per-row fields from [PM-39](CONTROL_REGISTER.md), including named owner, test ID, evidence, cadence and ADR. All rows are unverified.
+Initial row-level planning index for requirements 1–12, with proposed shared controls. The draft numbering is provisional and has not been reconciled to the authoritative standard; reconcile each ID, testing procedure, condition and cadence against [PCI SSC v4.0.1](https://www.pcisecuritystandards.org/document_library/) before approval. Include applicable appendices A1–A3 and any nested or omitted IDs in the authoritative reconciliation; this is not an exhaustive verified assessment. Assess actual CDE influence, segmentation, provider responsibility and applicability; no blanket exclusions for Solo or account-data avoidance. Complete per-row fields from [PM-39](CONTROL_REGISTER.md), including named owner, test ID, evidence, cadence and ADR. All rows are unverified.
 
 | Subrequirement | Proposed control | Proposed implementation / next step | Applicability and status |
 | --- | --- | --- | --- |
@@ -269,4 +269,18 @@ Initial row-level planning index for requirements 1–12, with proposed shared c
 
 Review appendices A1 (multi-tenant service providers), A2 (applicable legacy SSL/early TLS POS POI scenarios), A3 (designated entities), and every applicable nested requirement from the official standard. Record individual applicability and tests before affected ADRs. Do not infer applicability from absence of a payment workflow alone.
 
-Index aid: https://securexcel.com/controls/pci-dss (secondary, not authoritative). No normative text reproduced.
+No normative text reproduced. Validate all IDs against PCI SSC source; no secondary numbering source is relied upon.
+
+## Acceptance criteria
+
+- [ ] Reconcile every individual reference and applicable testing procedure with authoritative source material.
+- [ ] Record formal applicability and engineering-baseline relevance separately, with risk and scope rationale.
+- [ ] Assign project-side/shared responsibility, named owner, specific control design, test ID, cadence, ADR and evidence plan before affected ADR approval.
+- [ ] Obtain independent verification before claiming implementation or formal assurance.
+
+## Revision history
+
+| Revision | Date | Change |
+| --- | --- | --- |
+| 0.1 | 2026-12-20 | Initial planning specification |
+| 0.2 | 2026-12-20 | Clarified acceptance obligations and completed document history |
