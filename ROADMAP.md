@@ -14,6 +14,8 @@ The approved [basic package and scope governance](docs/DELIVERY_SCOPE.md) establ
 - [ ] Obtain owner acceptance of each remaining review and confirm pending PCI/SOC 2 design decisions
 - [x] Draft reconciliation of all 140 findings and 18 risks in [PM-37](docs/REMEDIATION_PLAN.md)
 - [ ] Approve proposed treatments, assign actual accountable owners and individual verification criteria
+- [ ] Complete [unified control register](docs/CONTROL_REGISTER.md), [PCI DSS](docs/PCI_DSS_IMPLEMENTATION_MATRIX.md), [SOC 2](docs/SOC2_IMPLEMENTATION_MATRIX.md) and [ISO 27001/SoA](docs/ISO27001_IMPLEMENTATION_MATRIX.md) authoritative mappings, scope, designs, owners and tests before affected ADR approval
+- [ ] Evaluate technology against applicable controls; approve affected ADRs; finalize implementation tasks
 - [ ] Resolve blocking design issues and reconcile contracts, ADRs and roadmap
 - [ ] Independently re-review treatments and obtain final architecture acceptance before affected product implementation
 

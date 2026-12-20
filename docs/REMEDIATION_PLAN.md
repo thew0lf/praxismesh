@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.1 |
+| Revision | 0.2 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Draft treatment baseline; owner and independent acceptance pending |
@@ -15,7 +15,7 @@ Reconciled all 140 numbered review findings and 18 security risks into 12 shared
 
 ## Recommended sequencing
 
-1. Confirm architecture, minimum topology, exact component selection criteria, identity and ownership, execution boundaries, action/state contracts, and applicability/evidence design (RM-02–RM-08).
+1. Confirm requirements and scope; complete authoritative framework-specific mappings, control designs, named owners, tests and evidence plans before affected ADR approval. Evaluate topology and technology against those controls (RM-02–RM-08).
 2. Reconcile documentation, review packages and authorize bounded prototypes (RM-01, RM-11). Verify repository bootstrap protections before introducing executable code.
 3. Prove a secure local-only engineering slice, including persistence, software and DevOps task, independent review and explicit publication (RM-03–RM-07, RM-09–RM-11).
 4. Validate recovery, operational security, applicable controls and evidence continuously. Expand UI, collaboration and provider profiles only after their own acceptance.
@@ -101,6 +101,8 @@ Reconciled all 140 numbered review findings and 18 security risks into 12 shared
 
 **Recommendation and design treatment:** One control/evidence register with framework version, applicability, scope, risk, owner, control, expected cadence, test, evidence hash, exception and remediation. Assess CDE influence and responsibility; define scoped SOC system/commitments and ISMS with SoA including all Annex A reference controls, necessary additional controls and justified exclusions. Obtain authorized standard text and map individual requirements before affected implementation. Reuse evidence across frameworks, protect audit completeness and separation of duties; assign organizational and supplier responsibilities and independent review.
 
+**Implementation planning:** Complete [PM-39](CONTROL_REGISTER.md), [PM-40](PCI_DSS_IMPLEMENTATION_MATRIX.md), [PM-41](SOC2_IMPLEMENTATION_MATRIX.md) and [PM-42](ISO27001_IMPLEMENTATION_MATRIX.md) before affected ADR approval and final architecture acceptance. Record individual requirement, control design, technology, owner, test, cadence, evidence, applicability and responsibility. Revisit previous findings when mapping reveals a conflict.
+
 **Verification and closure:** Review applicability and all required control mappings with authorized sources, SoA, supplier responsibility matrix, audit population completeness, evidence integrity, review cadence, exceptions and corrective actions. Record actual owners and qualified independent assessment; do not claim formal compliance from architecture alone.
 
 ### RM-09 — Operational security, recovery and resilience
@@ -170,3 +172,4 @@ All applicable security, privacy, licensing and compliance controls remain manda
 | Revision | Date | Change |
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Reconciled findings and risks; proposed common design treatments and verification |
+| 0.2 | 2026-12-20 | Expanded RM-08 with pre-ADR implementation planning |

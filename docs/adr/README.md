@@ -15,3 +15,9 @@ These records document previously approved architectural direction. Implementati
 | [0009](0009-ai-threat-prevention.md) | AI-assisted adversarial threat prevention by design |
 | [0010](0010-progressive-delivery.md) | Progressive delivery, reuse and scope discipline |
 | [0011](0011-design-system-licensing.md) | Design-system-driven UI and licensing governance |
+
+## Mandatory decision criteria
+
+Before final approval of affected ADRs, reconcile individual applicable security, privacy and compliance requirements against authoritative sources; map them to specific control designs, accountable owners, test IDs and planned evidence. Evaluate alternatives against those controls. Draft ADRs and bounded evaluations may precede final selection; unresolved mandatory requirements block approval. Finalize implementation tasks after selection. No applicable control may be deferred for cost, schedule or operating mode.
+
+Use [ADR template](TEMPLATE.md). Record affected framework IDs, controls, scope, risks, licensing, evidence and owner. Re-review prior ADRs when a detailed requirement reveals a conflict.

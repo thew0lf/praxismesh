@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-15 |
-| Revision | 0.17 |
+| Revision | 0.18 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -40,6 +40,12 @@ Submit evidence; independently review; record findings; resolve blocking issues;
 After the remaining specialist design reviews, execute the owner-approved [architecture remediation and reconciliation process](REMEDIATION_PROCESS.md). Resolve blocking design findings, independently re-review treatments and obtain architecture acceptance before affected implementation. The existing fourteen phase gates remain unchanged; no finding is closed without appropriate evidence.
 
 The draft [reconciliation plan PM-37](REMEDIATION_PLAN.md) proposes shared treatments for the complete register. Approval and independent review remain pending.
+
+## Pre-ADR control verification
+
+Before final approval of affected ADRs, reconcile individual applicable security, privacy and compliance requirements against authoritative sources; map them to specific control designs, accountable owners, test IDs and planned evidence. Evaluate alternatives against those controls. Draft ADRs and bounded evaluations may precede final selection; unresolved mandatory requirements block approval. Finalize implementation tasks after selection. No applicable control may be deferred for cost, schedule or operating mode.
+
+Verify applicability, control-to-test traceability and proposed evidence as part of architecture acceptance. Independent implementation verification remains mandatory.
 
 ## Consolidated findings tracking
 
@@ -97,3 +103,4 @@ Reviewers receive only authorized evidence and scoped access. Do not expose secr
 | 0.15 | 2026-12-20 | Linked remaining specialist design reviews |
 | 0.16 | 2026-12-20 | Linked reconciliation plan and remaining approvals |
 | 0.17 | 2026-12-20 | Linked owner decision packet and author-level reconciliation check |
+| 0.18 | 2026-12-20 | Added pre-ADR compliance gate |

@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-16 |
-| Revision | 0.6 |
+| Revision | 0.7 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -51,6 +51,10 @@ Use synthetic or authorized fixtures, never production secrets or unapproved cli
 
 The [testing architecture review](reviews/2026-12-20-testing-architecture.md) recommends stable test IDs linked to requirements and findings, deterministic PR gates, real negative boundary tests and release qualification. No mandatory control can be satisfied only by a mock or waived through test quarantine.
 
+## Control-to-test traceability
+
+Each applicable individual requirement must map to internal controls and stable test or procedural verification IDs. Define positive and negative outcomes, environment, cadence and planned evidence before affected ADR approval. Verify actual enforcement, not only mocks. Link results to revisions, findings and controls. Required failures or missing mandatory evidence block acceptance. See [PM-39](CONTROL_REGISTER.md).
+
 ## Acceptance criteria
 
 - [ ] Deliver reproducible unit, integration and applicable end-to-end tests with code.
@@ -74,3 +78,4 @@ The [testing architecture review](reviews/2026-12-20-testing-architecture.md) re
 | 0.4 | 2026-12-20 | Recorded approved AI evaluation approach |
 | 0.5 | 2026-12-20 | Linked proposed software correctness and upgrade testing |
 | 0.6 | 2026-12-20 | Linked proposed verification architecture |
+| 0.7 | 2026-12-20 | Required individual control-to-test traceability |

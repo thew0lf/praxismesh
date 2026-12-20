@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-18 |
-| Revision | 0.21 |
+| Revision | 0.22 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -26,7 +26,7 @@ Map the approved architectural requirements to design specifications, planned ph
 | PM-R08 | Portable OCI, AWS, GCP, Azure and local deployments | [Infrastructure](INFRASTRUCTURE.md) | 1, 9 |
 | PM-R09 | Backup, recovery and reproducibility | [Infrastructure](INFRASTRUCTURE.md) | 2, 6, 9 |
 | PM-R10 | Security, privacy and secure communication in all modes | [Security](SECURITY_ARCHITECTURE.md) | All; formal validation 6 |
-| PM-R11 | PCI DSS, SOC 2, ISO/IEC 27001 control alignment | [Compliance](COMPLIANCE.md) | All; crosswalk 6 |
+| PM-R11 | PCI DSS, SOC 2, ISO/IEC 27001 control alignment | [Compliance](COMPLIANCE.md) | Pre-implementation mapping; all phases; validation 6 |
 | PM-R12 | Native collaboration and extensible integrations | [Collaboration](COLLABORATION.md) | 8 |
 | PM-R13 | Dashboard, CLI, APIs and model hosts | [Dashboard](DASHBOARD.md) | 3, 8 |
 | PM-R14 | Disciplined polyglot technology and licensing | [Technology](TECHNOLOGIES.md) | All |
@@ -57,7 +57,7 @@ The [principal architecture review](reviews/2026-12-20-principal-architecture.md
 
 ## PCI DSS review traceability
 
-[PM-REV-005](reviews/2026-12-20-pci-dss.md) records PCI-01 through PCI-11. [PM-24](PCI_DSS.md) maps twelve PCI DSS requirement families to proposed controls and evidence, refining PM-R05, PM-R06, PM-R10, PM-R11, PM-R15, PM-R18, PM-R19 and PM-R20. Full scoped applicability and verification remain pending.
+[PM-REV-005](reviews/2026-12-20-pci-dss.md) records PCI-01 through PCI-12. [PM-24](PCI_DSS.md) maps twelve PCI DSS requirement families to proposed controls and evidence, refining PM-R05, PM-R06, PM-R10, PM-R11, PM-R15, PM-R18, PM-R19 and PM-R20. Full scoped applicability and verification remain pending.
 
 ## Environment and branch governance traceability
 
@@ -94,6 +94,10 @@ PM-REV-013 (LIC-02–LIC-09), PM-REV-014 (PR-01–PR-08), and PM-REV-015 (TA-01�
 ## Reconciliation traceability
 
 [PM-37](REMEDIATION_PLAN.md) maps all 140 review findings and 18 risks to 12 shared treatments. PM-31 preserves original dispositions. Owner approval, actual control mappings, accountable owners and independent verification remain outstanding.
+
+## Control implementation traceability
+
+PM-R11 uses [PM-39](CONTROL_REGISTER.md), [PM-40](PCI_DSS_IMPLEMENTATION_MATRIX.md), [PM-41](SOC2_IMPLEMENTATION_MATRIX.md) and [PM-42](ISO27001_IMPLEMENTATION_MATRIX.md). Link framework IDs, controls, scope, design, ADRs, tasks, test IDs, owners, cadence and evidence. Phase 6 consolidates operating evidence, not initial mapping.
 
 ## Security and compliance considerations
 
@@ -136,3 +140,4 @@ Traceability records must not contain confidential client data, credentials or s
 | 0.19 | 2026-12-20 | Linked platform findings and operational readiness |
 | 0.20 | 2026-12-20 | Linked remaining specialist reviews and recorded platform approval |
 | 0.21 | 2026-12-20 | Linked comprehensive treatment mapping |
+| 0.22 | 2026-12-20 | Corrected PM-R11 timing and linked implementation matrices |

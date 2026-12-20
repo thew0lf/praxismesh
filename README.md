@@ -205,6 +205,10 @@ Every significant phase requires independent architecture, AI, software, platfor
 | [Testing architecture review](docs/reviews/2026-12-20-testing-architecture.md) | Verification and regression architecture |
 | [Remediation plan](docs/REMEDIATION_PLAN.md) | Shared treatments and evidence |
 | [Architecture reconciliation and owner decision packet](docs/reviews/2026-12-20-architecture-reconciliation.md) | Recommendations and decisions pending acceptance |
+| [Unified control register](docs/CONTROL_REGISTER.md) | Pre-ADR security and compliance planning |
+| [PCI implementation matrix](docs/PCI_DSS_IMPLEMENTATION_MATRIX.md) | Individual requirement planning |
+| [SOC 2 implementation matrix](docs/SOC2_IMPLEMENTATION_MATRIX.md) | Criterion planning |
+| [ISO 27001 implementation matrix](docs/ISO27001_IMPLEMENTATION_MATRIX.md) | Clause and Annex A planning; draft SoA |
 | [Roadmap](ROADMAP.md) | Phased delivery |
 
 ## Contributing

@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-35 |
-| Revision | 0.2 |
+| Revision | 0.3 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved governance; reconciliation review pending |
@@ -16,7 +16,7 @@ Resolve the design risks identified by all specialist reviews before final archi
 
 1. Complete the remaining specialist design reviews and reconcile their numbered findings into PM-31.
 2. Inventory every finding and linked security risk. Check source coverage, duplicates, dependencies, severity and existing approved decisions.
-3. Resolve design issues through concrete contracts, specifications, ADRs and acceptance criteria. Group common treatments without merging or deleting original findings. Record actual accountable owners, target deliverables, verification and dependencies.
+3. Resolve design issues through concrete contracts, specifications, ADRs and acceptance criteria. Complete applicable individual framework mappings and control designs in [PM-39](CONTROL_REGISTER.md) before affected ADR approval. Group common treatments without merging or deleting original findings. Record actual accountable owners, target deliverables, verification and dependencies.
 4. Independently re-review the affected architecture and treatments; record reviewer identity, scope, evidence and residual design risks. An author review is not independent acceptance.
 5. Obtain authorized architecture acceptance before affected product implementation. Unresolved blocking design decisions prevent acceptance. Where a measured prototype is necessary to resolve a design decision, authorize a bounded, isolated evaluation; do not treat it as accepted product implementation.
 6. Implement controls alongside capabilities and collect evidence. No applicable security, privacy, licensing or compliance requirement may be deferred for schedule convenience.
@@ -33,7 +33,7 @@ Use PM-31 as the authoritative register; retain the original review records and 
 ## Remediation review exit
 
 - [ ] Every source finding is reconciled to a treatment, named accountable owner, milestone and measurable verification.
-- [ ] Blocking design decisions are resolved, including minimum governed Solo topology, authority, trust boundaries and applicable requirement mappings.
+- [ ] Blocking design decisions are resolved, including minimum governed Solo topology, authority, trust boundaries and verified individual requirement mappings; no affected ADR approved without compliance impact assessment.
 - [ ] Common treatments trace to all relevant original IDs without duplicate implementation work.
 - [ ] Approved architecture and roadmap are reconciled and independently reviewed.
 - [ ] Authorized human accepts the architecture; implementation and evidence obligations remain tracked.
@@ -52,3 +52,4 @@ Use PM-31 as the authoritative register; retain the original review records and 
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Recorded approved pre-implementation remediation and reconciliation process |
 | 0.2 | 2026-12-20 | Linked draft reconciliation baseline |
+| 0.3 | 2026-12-20 | Required pre-ADR compliance planning |
