@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-15 |
-| Revision | 0.15 |
+| Revision | 0.16 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -38,6 +38,8 @@ Submit evidence; independently review; record findings; resolve blocking issues;
 ## Pre-implementation remediation and reconciliation
 
 After the remaining specialist design reviews, execute the owner-approved [architecture remediation and reconciliation process](REMEDIATION_PROCESS.md). Resolve blocking design findings, independently re-review treatments and obtain architecture acceptance before affected implementation. The existing fourteen phase gates remain unchanged; no finding is closed without appropriate evidence.
+
+The draft [reconciliation plan PM-37](REMEDIATION_PLAN.md) proposes shared treatments for the complete register. Approval and independent review remain pending.
 
 ## Consolidated findings tracking
 
@@ -92,3 +94,4 @@ Reviewers receive only authorized evidence and scoped access. Do not expose secr
 | 0.13 | 2026-12-20 | Adopted mandatory pre-implementation remediation review |
 | 0.14 | 2026-12-20 | Linked platform review |
 | 0.15 | 2026-12-20 | Linked remaining specialist design reviews |
+| 0.16 | 2026-12-20 | Linked reconciliation plan and remaining approvals |

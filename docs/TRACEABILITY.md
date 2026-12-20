@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-18 |
-| Revision | 0.20 |
+| Revision | 0.21 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -91,6 +91,10 @@ The [principal architecture review](reviews/2026-12-20-principal-architecture.md
 
 PM-REV-013 (LIC-02–LIC-09), PM-REV-014 (PR-01–PR-08), and PM-REV-015 (TA-01–TA-08) refine PM-R08–PM-R11, PM-R14–PM-R16 and PM-R18–PM-R24. See PM-31 and the source reviews for verification obligations. Owner acceptance pending. No additional mandatory dependencies.
 
+## Reconciliation traceability
+
+[PM-37](REMEDIATION_PLAN.md) maps all 140 review findings and 18 risks to 12 shared treatments. PM-31 preserves original dispositions. Owner approval, actual control mappings, accountable owners and independent verification remain outstanding.
+
 ## Security and compliance considerations
 
 Traceability records must not contain confidential client data, credentials or sensitive evidence in the public repository.
@@ -131,3 +135,4 @@ Traceability records must not contain confidential client data, credentials or s
 | 0.18 | 2026-12-20 | Recorded software engineering approval |
 | 0.19 | 2026-12-20 | Linked platform findings and operational readiness |
 | 0.20 | 2026-12-20 | Linked remaining specialist reviews and recorded platform approval |
+| 0.21 | 2026-12-20 | Linked comprehensive treatment mapping |

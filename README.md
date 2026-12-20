@@ -200,6 +200,7 @@ Every significant phase requires independent architecture, AI, software, platfor
 | [Platform engineering standards](docs/PLATFORM_ENGINEERING.md) | Secure delivery and operational readiness |
 | [DevOps and platform review](docs/reviews/2026-12-20-senior-devops-platform-engineering.md) | Findings and verification |
 | [Architecture remediation](docs/REMEDIATION_PROCESS.md) | Reconciliation and acceptance |
+| [Remediation plan](docs/REMEDIATION_PLAN.md) | Shared treatments and evidence |
 | [Roadmap](ROADMAP.md) | Phased delivery |
 
 ## Contributing

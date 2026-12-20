@@ -1,0 +1,172 @@
+# Architecture Remediation and Reconciliation Plan
+
+| Document control | Value |
+| --- | --- |
+| Identifier | PM-37 |
+| Revision | 0.1 |
+| Updated | 2026-12-20 |
+| Owner | GGCLTMGT |
+| Status | Draft treatment baseline; owner and independent acceptance pending |
+| Reviewed baseline | `4be0c7771656eab8b2e1ada28457f3b68ba783f8` |
+
+## Assessment
+
+Reconciled all 140 numbered review findings and 18 security risks into 12 shared treatment packages. Every finding has exactly one primary package; related controls may require evidence from other packages. The register retains original IDs and dispositions. Proposed roles below are accountable-role assignments for review, not confirmation that individuals have accepted responsibility. GGCLTMGT retains project decision authority. Technical controls, qualification and independent review remain unverified.
+
+## Recommended sequencing
+
+1. Confirm architecture, minimum topology, exact component selection criteria, identity and ownership, execution boundaries, action/state contracts, and applicability/evidence design (RM-02–RM-08).
+2. Reconcile documentation, review packages and authorize bounded prototypes (RM-01, RM-11). Verify repository bootstrap protections before introducing executable code.
+3. Prove a secure local-only engineering slice, including persistence, software and DevOps task, independent review and explicit publication (RM-03–RM-07, RM-09–RM-11).
+4. Validate recovery, operational security, applicable controls and evidence continuously. Expand UI, collaboration and provider profiles only after their own acceptance.
+5. Record actual owners, independently re-review proposed solutions and obtain authorized architecture acceptance. Prototype findings remain open until measured; no affected product implementation with unresolved design blockers.
+
+## Shared treatment packages
+
+### RM-01 — Documentation and evidence integrity
+
+**Proposed owner role:** Documentation / assurance. **Target:** Before architecture acceptance; portfolio at Phase 9.
+
+**Findings:** TW-01, TW-02, TW-03, TW-04, TW-05, TW-06, TW-07, TW-08, TW-09, TW-10, TW-11, TW-12, TW-13, TW-14.
+
+**Recommendation and design treatment:** Retain corrected design-only claims, identifiers, revision records and individual ADRs. Reconcile documentation status, requirement links, source references and diagrams. Separate publication/rendering checks from technical control evidence; retain PDF portfolio as a distribution deliverable.
+
+**Verification and closure:** Review each TW disposition against actual document diffs; check relative links, render Mermaid and documentation site, confirm authoritative references, visually review PDFs when generated. Independently accept documentation corrections.
+
+### RM-02 — Minimal governed topology and portability
+
+**Proposed owner role:** Principal architecture / platform. **Target:** Phase 1 design blocker; additional targets Phase 9.
+
+**Findings:** PA-01, PA-08, PA-11, AI-10, SW-01, SW-08, DO-01, DO-09, DO-11, PR-01, PR-05, PR-07.
+
+**Recommendation and design treatment:** Evaluate a modular control plane, PostgreSQL with pgvector, versioned Git knowledge, bounded worker and isolated execution boundary, one local inference backend and one host adapter. Co-locate only within compatible trust boundaries. Use transactional database state and simple bounded job admission before adopting a distributed workflow engine or event bus; compare existing libraries rather than building a general-purpose engine. Keep one local deployment and one reference hosting profile, then verify additional providers. Set numerical resource/latency objectives from measurements, not assumptions.
+
+**Verification and closure:** Approve topology ADR and exact dependency list; clean install, measure footprint and end-to-end workload; demonstrate boundary enforcement, local-only operation and portable backup/export. Record provider differences and measured scale-out triggers.
+
+### RM-03 — Identity, tenant ownership and data isolation
+
+**Proposed owner role:** Security / knowledge / software. **Target:** Phase 1 design blocker; Phase 2 verification.
+
+**Findings:** PA-02, PA-09, SE-01, DP-01, SW-03, SW-04. **Primary risk records:** SR-01, SR-02.
+
+**Recommendation and design treatment:** Use stable principal and scope IDs, verified organization context, explicit grants and ownership distinct from visibility. Tenant-qualified constraints, transaction-local RLS context and non-owner/non-BYPASSRLS runtime roles; separate migrations and backup identities. Mode expansion changes memberships/capabilities, not data ownership. Authorization revalidated at service and data boundaries and on revocation.
+
+**Verification and closure:** Two-tenant fixture and explicit authorized/denied cases covering direct IDs, joins, search, exports, caches, workers and pooled sessions; revoked access, migration failure and Solo-to-Team expansion tests. Demonstrate unauthorized grants and cross-tenant references fail.
+
+### RM-04 — Governed AI execution, tool and model access
+
+**Proposed owner role:** AI / platform / security. **Target:** Phase 1 design blocker; Phase 3 verification.
+
+**Findings:** PA-03, PA-06, SE-02, SE-03, PCI-03, PCI-04, PCI-05, SOC-04, AI-02, AI-03, AI-04, DO-05, TA-02. **Primary risk records:** SR-03, SR-04, SR-05, SR-07, SR-15.
+
+**Recommendation and design treatment:** Separate authenticated host, control plane, sandbox and action broker. Managed host must use governed routes; classify standalone host as external and deny when policy requires. Per-task isolation, scoped mounts, no privileged host socket, limited egress, resource limits and short-lived broker identities. Separate instruction and data, check typed tool calls, model/version/region/classification and approved provider terms; deterministic authorization is authoritative, detectors advisory. Do not allow an agent to approve its own protected action.
+
+**Verification and closure:** Synthetic injection, malformed tool output, unauthorized model/region/fallback, direct bypass, cross-workspace canaries, secret exposure, expired credentials and cleanup tests. Verify actual enforcement, not only model behavior or mocks.
+
+### RM-05 — Task consistency, approvals and resource controls
+
+**Proposed owner role:** Orchestration / software / AI. **Target:** Phase 1 contract blocker; Phase 3 verification.
+
+**Findings:** PA-04, PA-07, PA-10, SE-04, AI-06, SW-02, SW-05, SW-06, PR-02, TA-04. **Primary risk records:** SR-06, SR-10, SR-12.
+
+**Recommendation and design treatment:** Choose one task-state authority; version legal transitions and optimistic concurrency checks. Persist operation intent before external effects; approvals bind actor, target, action, argument digest, scope, artifact, policy revision and expiry. Stable operation ID, supported idempotency or reconciliation, no blind retries of uncertain outcomes. Version schemas, events and configuration, audience-scoped integration tokens, bounded payloads, backpressure, atomic budget reservations and redacted errors.
+
+**Verification and closure:** Concurrent state/budget updates, invalid transition, stale approval, replay, changed-input, cancellation, uncertain completion, worker crash, wrong-audience token and malformed/oversized request tests. Demonstrate correct reconciliation and no duplicate protected effects.
+
+### RM-06 — Knowledge integrity, privacy and data lifecycle
+
+**Proposed owner role:** Knowledge / privacy / security. **Target:** Phase 1 policy; Phases 2–3 enabled functions; collaboration before Phase 8 activation.
+
+**Findings:** SE-06, DP-02, DP-03, DP-04, DP-05, DP-06, DP-07, DP-08, DP-09, DP-10, DP-11, DP-12, PCI-02, SOC-09, AI-09, PR-03. **Primary risk records:** SR-09, SR-11.
+
+**Recommendation and design treatment:** Authorize retrieval before ranking; retain source revisions, lineage and scope. Purpose-bound capture, classification and minimization; derivatives inherit restrictions. Explicit publication and processing authorization, provider terms/regions, separate personal and managed knowledge, no secondary training by default. Retention/hold rules, deletion tombstones, cache/index invalidation, restore reconciliation and vendor deletion; no silent indexing of private communications. Exclude actual card data and use synthetic fixtures. Design rights and breach workflows without building an unnecessary GRC product.
+
+**Verification and closure:** Cross-scope keyword/vector and direct-ID denial; poisoning and stale-source fixtures; classification and transfer denial; delete/restore/revocation tests, retention/hold exercise, rights workflow, telemetry canaries, provider term change and private-message publication denial. Benchmark scoped search and corpus growth.
+
+### RM-07 — Secure delivery, licensing and supply-chain integrity
+
+**Proposed owner role:** Release / security / licensing. **Target:** Phase 1 bootstrap and before every adoption or release.
+
+**Findings:** SE-05, PCI-06, PCI-12, SOC-05, ISO-04, LIC-01, LIC-02, LIC-03, LIC-04, LIC-05, LIC-06, LIC-07, LIC-08, LIC-09, SW-07, DO-02, DO-03, DO-04, TA-03. **Primary risk records:** SR-08.
+
+**Recommendation and design treatment:** Apply layered pre-commit, outgoing-history and server-side/managed publication controls. Classify refs and real environments independently; isolated PR jobs, scoped workload identity, protected production promotion, synthetic approved data. Review exact dependencies, editions, checkpoints and assets, SPDX expressions, obligations and distribution; SBOM, notices and signed/attested immutable artifacts. Protect IaC state and plans, pin actions, scan artifacts and verify actual host capability. Reuse existing scanners and CI; do not introduce a license or CI platform.
+
+**Verification and closure:** Synthetic DLP and secret tests (including intermediate commits), protected merge/tag and API publication denial, pipeline isolation, unauthorized apply, license denial, SBOM completeness, provenance/tampering and artifact promotion tests. Review actual repo rules, dependencies and distribution evidence before release.
+
+### RM-08 — Unified compliance, accountability and control evidence
+
+**Proposed owner role:** Compliance / assurance / security. **Target:** Phase 1 applicability and mapping; continuous evidence; Phase 6 consolidation.
+
+**Findings:** PA-12, PCI-01, PCI-07, PCI-08, PCI-10, PCI-11, SOC-01, SOC-02, SOC-03, SOC-06, SOC-10, ISO-01, ISO-02, ISO-03, ISO-06, ISO-07, ISO-08, ISO-09, ISO-10. **Primary risk records:** SR-13.
+
+**Recommendation and design treatment:** One control/evidence register with framework version, applicability, scope, risk, owner, control, expected cadence, test, evidence hash, exception and remediation. Assess CDE influence and responsibility; define scoped SOC system/commitments and ISMS with SoA including all Annex A reference controls, necessary additional controls and justified exclusions. Obtain authorized standard text and map individual requirements before affected implementation. Reuse evidence across frameworks, protect audit completeness and separation of duties; assign organizational and supplier responsibilities and independent review.
+
+**Verification and closure:** Review applicability and all required control mappings with authorized sources, SoA, supplier responsibility matrix, audit population completeness, evidence integrity, review cadence, exceptions and corrective actions. Record actual owners and qualified independent assessment; do not claim formal compliance from architecture alone.
+
+### RM-09 — Operational security, recovery and resilience
+
+**Proposed owner role:** Platform / security / operations. **Target:** Phase 1 operational design; recovery Phase 2; continuous validation.
+
+**Findings:** PA-05, SE-07, SE-08, SE-09, DP-13, PCI-09, SOC-07, SOC-08, ISO-05, DO-06, DO-07, DO-08, DO-10, DO-12, PR-04, PR-06. **Primary risk records:** SR-14, SR-16, SR-17, SR-18.
+
+**Recommendation and design treatment:** Define compatible restore manifest across database, Git, artifacts, task/evidence records; protected separate backup keys, derived-index rebuild and deletion/revocation reconciliation. Maintain health, security alerts, protected audit and redacted telemetry; fail closed on missing policy, emergency stop, credential revocation, incident and patch procedures. Version releases, preflight and forward recovery. Keep existing RPO/RTO as design targets, use bounded telemetry cardinality and retention.
+
+**Verification and closure:** Restore complete usable system, verify integrity and revoked grants/deleted data, measure RPO/RTO. Simulate dependency loss, policy failure, security alert, incident containment, patch and interrupted upgrade. Verify detector false positives/negatives, resource limits, alert delivery and audit integrity.
+
+### RM-10 — AI qualification and independent engineering review
+
+**Proposed owner role:** AI / assurance. **Target:** Phase 1 selection criteria; Phase 3 qualification.
+
+**Findings:** AI-01, AI-05, AI-07, AI-08, AI-11, PR-08, TA-05.
+
+**Recommendation and design treatment:** Qualify exact backend, checkpoint and host using versioned synthetic software and IaC tasks, deterministic assertions, repeated live trials and measured correctness, latency, resource usage and cost. Use independent review context, seeded defects and human acceptance; avoid relying on model consensus. Requalify changes to model, prompts, tools, retrieval or policy. Use one evaluated backend and optional authorized external route.
+
+**Verification and closure:** Compare direct-host baseline and governed workflow; measure task correctness, seeded-defect detection, false positives, policy denials, cost and variability; test approved rollback/fallback and local-only operation. Keep no private raw prompts by default.
+
+### RM-11 — Testing, maintenance and engineering acceptance
+
+**Proposed owner role:** Software / QA / assurance. **Target:** Phase 1 test design; all affected releases.
+
+**Findings:** SW-09, SW-10, SW-11, TA-01, TA-06, TA-07, TA-08.
+
+**Recommendation and design treatment:** Use stable test IDs with requirement/finding references and shared synthetic fixtures. Native unit and contract tests, real database/runner integration, deterministic PR gates and scoped live AI evaluation. Maintain compatibility and upgrade tests, meaningful assertions and reproducible regression before/after; quarantine only with owner/expiry and never suppress mandatory controls. Independent verification and human closure.
+
+**Verification and closure:** Complete requirement/finding-to-test traceability, clean reproducible CI, synthetic negative checks, compatibility and regression evidence, documented reviewed exceptions, independent reviewer and authorized acceptance.
+
+### RM-12 — Accessible UI and design-system boundary
+
+**Proposed owner role:** Frontend / accessibility / licensing. **Target:** Before affected UI implementation; Phase 8 verification.
+
+**Findings:** UI-01.
+
+**Recommendation and design treatment:** Preserve CLI-first basic package. Define accessible tokens, navigation, feedback, responsive patterns and light/dark/system themes independently of component library. Evaluate one cohesive foundation and specialist dependencies only when needed; no mandatory shadcn/ui or React selection.
+
+**Verification and closure:** Evaluate prototype against WCAG 2.2 AA, keyboard/focus, themes and responsive behavior; verify authorization, licensing and bundled assets before UI release.
+
+
+## Scope and decision boundaries
+
+All applicable security, privacy, licensing and compliance controls remain mandatory. Reuse established components and existing evidence tools. No additional product capability, mandatory service or license exception is approved by this draft. A minimal topology is a candidate for bounded qualification; exact dependencies, resource measurements, control mappings and authorized assessment scope require approval and evidence. Keep original release gates and nine phases.
+
+## Exit conditions
+
+- [x] Every current finding and security risk mapped to a shared treatment.
+- [ ] Confirm proposed roles, named accountable owners, individual verification and milestones.
+- [ ] Resolve blocking design decisions and record accepted ADRs and applicable control mappings.
+- [ ] Independently re-review treatments and validate bounded qualification results.
+- [ ] Obtain owner architecture acceptance before affected product implementation.
+- [ ] Implement and independently verify each finding before closure.
+
+## Related documents
+
+- [Findings register](FINDINGS_REGISTER.md)
+- [Remediation process](REMEDIATION_PROCESS.md)
+- [Architecture contracts](ARCHITECTURE_CONTRACTS.md)
+- [Risk register](SECURITY_RISK_REGISTER.md)
+- [Delivery scope](DELIVERY_SCOPE.md)
+
+## Revision history
+
+| Revision | Date | Change |
+| --- | --- | --- |
+| 0.1 | 2026-12-20 | Reconciled findings and risks; proposed common design treatments and verification |

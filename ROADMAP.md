@@ -11,7 +11,8 @@ The approved [basic package and scope governance](docs/DELIVERY_SCOPE.md) establ
 - [x] Approve [architecture remediation and reconciliation](docs/REMEDIATION_PROCESS.md)
 - [x] Prepare remaining specialist design reviews (licensing, performance and testing)
 - [ ] Obtain owner acceptance of each remaining review
-- [ ] Reconcile all findings and linked risks into traceable treatment work packages; assign owners and verification criteria
+- [x] Draft reconciliation of all 140 findings and 18 risks in [PM-37](docs/REMEDIATION_PLAN.md)
+- [ ] Approve proposed treatments, assign actual accountable owners and individual verification criteria
 - [ ] Resolve blocking design issues and reconcile contracts, ADRs and roadmap
 - [ ] Independently re-review treatments and obtain final architecture acceptance before affected product implementation
 

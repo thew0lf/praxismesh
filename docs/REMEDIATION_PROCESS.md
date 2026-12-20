@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-35 |
-| Revision | 0.1 |
+| Revision | 0.2 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved governance; reconciliation review pending |
@@ -26,6 +26,10 @@ Resolve the design risks identified by all specialist reviews before final archi
 
 Use PM-31 as the authoritative register; retain the original review records and PM-21 risk references. Distinguish design resolution, implementation and independent verification. Documentation-only corrections can be verified before implementation; technical findings cannot be represented as fixed until verified. Document a justified applicability decision when a finding concerns a capability outside the enabled scope; retain the obligation for later activation. Mandatory unresolved gaps block affected release. Residual risk acceptance cannot waive a mandatory control.
 
+## Reconciliation baseline
+
+[PM-37](REMEDIATION_PLAN.md) maps every current finding and security risk to proposed shared treatments, with role assignments and verification criteria. Owner confirmation, actual accountable owners, independent re-review and implementation evidence remain required.
+
 ## Remediation review exit
 
 - [ ] Every source finding is reconciled to a treatment, named accountable owner, milestone and measurable verification.
@@ -47,3 +51,4 @@ Use PM-31 as the authoritative register; retain the original review records and 
 | Revision | Date | Change |
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Recorded approved pre-implementation remediation and reconciliation process |
+| 0.2 | 2026-12-20 | Linked draft reconciliation baseline |
