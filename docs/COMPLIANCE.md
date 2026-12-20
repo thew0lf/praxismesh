@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-11 |
-| Revision | 0.6 |
+| Revision | 0.7 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -44,7 +44,7 @@ Record framework/version, control ID, applicability rationale, owner, implementa
 
 ## Environment and branch governance
 
-[PM-26](ENVIRONMENT_BRANCH_GOVERNANCE.md) proposes configurable development and production-grade policies, permitted test data, environment isolation and protected release promotion. Apply across relevant PCI DSS, SOC 2 and ISO/IEC 27001 reviews; mandatory security requirements remain in force across all refs.
+[PM-26](ENVIRONMENT_BRANCH_GOVERNANCE.md) requires configurable development and production-grade policies, permitted test data, environment isolation and protected release promotion. Apply across relevant PCI DSS, SOC 2 and ISO/IEC 27001 reviews; mandatory security requirements remain in force across all refs.
 
 ## Privacy and data protection
 
@@ -77,3 +77,4 @@ Apply data minimization to audit evidence. Restrict access, retention and extern
 | 0.4 | 2026-12-20 | Recorded approved privacy architecture |
 | 0.5 | 2026-12-20 | Linked PCI design and approved secure CI/CD controls |
 | 0.6 | 2026-12-20 | Linked proposed environment and branch governance across frameworks |
+| 0.7 | 2026-12-20 | Recorded approved environment and branch governance |

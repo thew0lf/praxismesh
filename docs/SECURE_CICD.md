@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-25 |
-| Revision | 0.2 |
+| Revision | 0.3 |
 | Date | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved design; implementation and independent verification pending |
@@ -35,7 +35,7 @@ Use short-lived scoped workload identities (OIDC federation where supported), le
 
 ## Branch and environment governance
 
-[PM-26](ENVIRONMENT_BRANCH_GOVERNANCE.md) proposes configurable ref classifications, authorized test data, production-grade approval and release controls, and actual runtime separation. All branch classifications retain mandatory repository DLP and security controls.
+[PM-26](ENVIRONMENT_BRANCH_GOVERNANCE.md) requires configurable ref classifications, authorized test data, production-grade approval and release controls, and actual runtime separation. All branch classifications retain mandatory repository DLP and security controls.
 
 ## Exposure response
 
@@ -63,3 +63,4 @@ Immediately revoke/rotate exposed credentials, contain disclosure, notify respon
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Recorded owner-approved layered publication and CI/CD protection |
 | 0.2 | 2026-12-20 | Linked proposed branch and environment governance |
+| 0.3 | 2026-12-20 | Adopted approved environment and ref governance |

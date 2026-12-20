@@ -4,14 +4,16 @@
 
 ## Phase 1 · Foundation and CI
 
-- [ ] Approve [environment and branch governance](docs/ENVIRONMENT_BRANCH_GOVERNANCE.md); define configurable ref/data/target policies and verify protected promotion and environment isolation
+- [x] Approve Environment and Branch Governance by Design
+- [ ] Implement [environment and branch governance](docs/ENVIRONMENT_BRANCH_GOVERNANCE.md); define configurable ref/data/target policies and verify protected promotion and environment isolation
 
 - [ ] Confirm [PCI DSS scope and control design](docs/PCI_DSS.md), including payment-data exclusion and CDE-connected engineering boundaries
 
 - [x] Approve mandatory secret and sensitive-information protection across source control and CI/CD
 - [ ] Implement and verify [secure CI/CD publication controls](docs/SECURE_CICD.md), including pre-push and managed-agent API writes
 
-- [ ] Review and approve [privacy architecture](docs/PRIVACY_DATA_PROTECTION.md) and [privacy review findings](docs/reviews/2026-12-20-privacy-data-protection.md); establish ownership, processing and lifecycle contracts
+- [x] Approve privacy architecture PM-23
+- [ ] Treat [privacy review findings](docs/reviews/2026-12-20-privacy-data-protection.md); establish ownership, processing and lifecycle contracts
 
 - [x] Approve AI-Assisted Adversarial Threat Prevention by Design as an architectural principle
 - [ ] Review [security threat model](docs/THREAT_MODEL.md), approve [risk register](docs/SECURITY_RISK_REGISTER.md) treatments and verify the [AI threat defense architecture](docs/AI_THREAT_DEFENSE.md) design; track applicable security blockers

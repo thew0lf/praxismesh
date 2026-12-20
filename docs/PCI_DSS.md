@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-24 |
-| Revision | 0.2 |
+| Revision | 0.3 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design review; scope and control treatment acceptance pending |
@@ -56,7 +56,7 @@ Apply the owner-approved [secure CI/CD and repository DLP architecture](SECURE_C
 
 ## Development and production separation
 
-The [branch and environment governance design](ENVIRONMENT_BRANCH_GOVERNANCE.md) proposes configurable ref and runtime classifications, segregated credentials and approved test data, with protected production promotion. Map applicable PCI DSS v4.0.1 Requirements 6.5.1–6.5.6 to implementation evidence. In particular, 6.5.3–6.5.6 address separation, role accountability, live PAN restrictions and removal of test data/accounts from production components. Repository branch protection is not a substitute for actual environment separation.
+The [branch and environment governance design](ENVIRONMENT_BRANCH_GOVERNANCE.md) requires configurable ref and runtime classifications, segregated credentials and approved test data, with protected production promotion. Map applicable PCI DSS v4.0.1 Requirements 6.5.1–6.5.6 to implementation evidence. In particular, 6.5.3–6.5.6 address separation, role accountability, live PAN restrictions and removal of test data/accounts from production components. Repository branch protection is not a substitute for actual environment separation.
 
 ## Acceptance criteria
 
@@ -90,3 +90,4 @@ The [branch and environment governance design](ENVIRONMENT_BRANCH_GOVERNANCE.md)
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Initial PCI scope and control-family design |
 | 0.2 | 2026-12-20 | Added proposed configurable branch and environment safeguards |
+| 0.3 | 2026-12-20 | Recorded approved environment governance; PCI-specific scope remains subject to confirmation |

@@ -3,10 +3,10 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-26 |
-| Revision | 0.1 |
+| Revision | 0.2 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
-| Status | Proposed design refinement; owner approval pending |
+| Status | Owner-approved architecture; policy implementation and verification pending |
 
 ## Purpose and scope
 
@@ -47,7 +47,8 @@ Map these design controls to PCI DSS v4.0.1 Requirement 6.5, including 6.5.3 (en
 
 ## Acceptance criteria
 
-- [ ] Approve and validate configurable branch/ref and deployment policy schemas.
+- [x] Owner approval of the architectural principle and design (2026-12-20).
+- [ ] Implement and validate configurable branch/ref and deployment policy schemas.
 - [ ] Test custom branch names, protected tags, trunk-based workflows, hotfixes and ambiguous refs.
 - [ ] Demonstrate development/production identity, credential, network and data separation.
 - [ ] Verify approved fixture handling, sensitive-data denial and production package/runtime exclusion of test data/accounts.
@@ -68,3 +69,4 @@ Map these design controls to PCI DSS v4.0.1 Requirement 6.5, including 6.5.3 (en
 | Revision | Date | Change |
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Proposed configurable development and production-grade branch and environment governance |
+| 0.2 | 2026-12-20 | Recorded owner approval; retained implementation and verification criteria |

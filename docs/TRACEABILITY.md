@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-18 |
-| Revision | 0.10 |
+| Revision | 0.11 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -36,6 +36,7 @@ Map the approved architectural requirements to design specifications, planned ph
 | PM-R18 | AI-assisted adversarial threat prevention, detection, containment and recovery in all modes | [AI threat defense](AI_THREAT_DEFENSE.md), [Threat model](THREAT_MODEL.md) | All; formal validation 6 |
 | PM-R19 | Privacy-by-default, purpose-limited processing, ownership, regional restrictions, retention, deletion and controlled reuse | [Privacy architecture](PRIVACY_DATA_PROTECTION.md) | All; formal validation 6 |
 | PM-R20 | Layered repository data-loss prevention and secure CI/CD for human and agent changes | [Secure CI/CD](SECURE_CICD.md) | 1 and all subsequent phases |
+| PM-R21 | Configurable environment/ref governance, approved test data, isolated runtime access and protected production promotion | [Environment governance](ENVIRONMENT_BRANCH_GOVERNANCE.md) | 1 and all subsequent phases |
 
 All requirements have design references; implementation evidence remains pending. Link each ID to acceptance tests, commit and review evidence as work progresses.
 
@@ -57,7 +58,7 @@ The [principal architecture review](reviews/2026-12-20-principal-architecture.md
 
 ## Environment and branch governance traceability
 
-[PM-26](ENVIRONMENT_BRANCH_GOVERNANCE.md) proposes refinements to PM-R05, PM-R10, PM-R11, PM-R15, PM-R19 and PM-R20. Owner approval and implementation evidence are pending.
+[PM-26](ENVIRONMENT_BRANCH_GOVERNANCE.md) refines PM-R05, PM-R10, PM-R11, PM-R15, PM-R19 and PM-R20. Owner approved PM-R21 on 2026-12-20; implementation evidence remains pending.
 
 ## Security and compliance considerations
 
@@ -89,3 +90,4 @@ Traceability records must not contain confidential client data, credentials or s
 | 0.8 | 2026-12-20 | Added approved CI/CD protection requirement PM-R20 |
 | 0.9 | 2026-12-20 | Linked PCI review findings and repository DLP |
 | 0.10 | 2026-12-20 | Linked proposed configurable environment and ref policy |
+| 0.11 | 2026-12-20 | Added approved requirement PM-R21 |

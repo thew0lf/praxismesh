@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-01 |
-| Revision | 0.5 |
+| Revision | 0.6 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -29,6 +29,7 @@ Deliver correct, verified engineering outcomes using local engineering agents, o
 | Security and Privacy by Design | Use zero trust, least privilege, data minimization and explicit sharing. Enforce purpose-limited processing, separate personal and organization-managed ownership, regional restrictions, approved provider terms and verified data lifecycle controls by default. |
 | AI-Assisted Adversarial Threat Prevention by Design | Require layered prevention, detection, containment and recovery against AI-specific and AI-assisted attacks; deterministic authorization remains authoritative in every operating mode. |
 | Secure CI/CD and Repository Data Loss Prevention by Design | Prevent unauthorized publication of secrets and sensitive information through layered workspace, commit, push, repository and pipeline controls, including AI-generated changes. |
+| Environment and Branch Governance by Design | Configure source-ref and runtime classifications independently, enforce approved test-data handling and environment isolation, and require protected, attributable production promotion. |
 | Secure Communication by Design | Protect human-to-human, human-to-agent and agent-to-agent exchanges. |
 | Collaboration and Unified Engineering Experience | Provide native dashboard, CLI and API access with optional external integrations. |
 | Human-in-the-Loop | Automate within approved scope; require human decisions for major designs and protected actions. |
@@ -68,3 +69,4 @@ Core security controls are mandatory across all operating modes. Compliance alig
 | 0.3 | 2026-12-20 | Recorded owner approval of AI-assisted adversarial threat prevention |
 | 0.4 | 2026-12-20 | Incorporated owner-approved privacy and data protection refinements |
 | 0.5 | 2026-12-20 | Adopted owner-approved repository and CI/CD protection |
+| 0.6 | 2026-12-20 | Adopted owner-approved environment and branch governance |
