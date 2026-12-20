@@ -38,6 +38,10 @@ Use versioned plugin interfaces, MCP, A2A, REST and webhooks as applicable. Matr
 
 Targets are not implemented connectors. Prefer open-source adapters while permitting commercial systems as optional integrations.
 
+## Product boundary
+
+Native collaboration supports engineering task context, decisions, evidence, approvals and related conversations. Integrate established communication platforms, including Slack and Microsoft Teams, rather than attempting to replace them. Stage collaboration extensions under [delivery scope governance](DELIVERY_SCOPE.md).
+
 ## Security and compliance considerations
 
 Scope read and write grants separately. Verify signatures, membership, classification and outbound policies. Respect E2EE participation and personal knowledge boundaries; no implicit cross-team sharing.

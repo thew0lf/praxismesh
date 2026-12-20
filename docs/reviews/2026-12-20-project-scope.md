@@ -7,7 +7,7 @@
 | Owner | GGCLTMGT |
 | Reviewed baseline | `749e6efe97eef09f5c058d860ebc2cf275d6bc9e` |
 | Reviewer | AI-assisted author; product and architecture scope assessment |
-| Status | Recommendations for owner consideration |
+| Status | Recommendations approved by owner on 2026-12-20 |
 
 ## Assessment
 
@@ -50,9 +50,11 @@ Measure task correctness, test results, review findings, policy-denial behavior,
 
 Do not turn PraxisMesh into a Git hosting service, general-purpose CI/CD replacement, cloud provider, model-training platform, general messaging replacement, payment processor or comprehensive GRC/SIEM product. Integrate those capabilities where useful. Provide engineering-specific policy, evidence, knowledge and orchestration across them.
 
-## Decision requested
+## Owner decision — approved 2026-12-20
 
 Preserve the full approved architecture and distinguish core first-delivery capabilities from optional and scale-out features. Approve a minimal governed engineering workflow as the first usable milestone, without changing the existing nine-phase roadmap or weakening mandatory safeguards. Schedule the remaining agreed reviews and determine implementation sequencing separately.
+
+The owner approved all review recommendations, basic-package-first delivery, reuse of existing technologies and active scope challenge by AI collaborators. See [delivery scope](../DELIVERY_SCOPE.md) and [ADR 0010](../adr/0010-progressive-delivery.md).
 
 ## Related documentation
 
@@ -66,3 +68,4 @@ Preserve the full approved architecture and distinguish core first-delivery capa
 | Revision | Date | Change |
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Project-wide scope assessment and proposed first usable milestone |
+| 0.2 | 2026-12-20 | Recorded owner approval and scope discipline policy |

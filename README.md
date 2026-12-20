@@ -133,7 +133,7 @@ Zero trust, least privilege, client and project isolation, secure communication,
 
 ## Design principles
 
-Best Tool for the Job · Open Source by Design · Compliance by Design · Extensibility by Design · Cloud, Model and Language Agnosticism · Security and Privacy by Design · AI-Assisted Adversarial Threat Prevention by Design · Secure CI/CD and Repository Data Loss Prevention by Design · Environment and Branch Governance by Design · Human-in-the-Loop · Interoperability and Resilience by Design · Unified Engineering Experience · Collaboration and Secure Communication by Design · Simplicity by Design · Configurable Intelligence by Design · Independent Knowledge Ownership · Multi-Tenancy and Organizational Scalability · Evolutionary Scalability by Design. See the [architecture charter](docs/CHARTER.md) for binding definitions.
+Best Tool for the Job · Open Source by Design · Compliance by Design · Extensibility by Design · Cloud, Model and Language Agnosticism · Security and Privacy by Design · AI-Assisted Adversarial Threat Prevention by Design · Secure CI/CD and Repository Data Loss Prevention by Design · Environment and Branch Governance by Design · Human-in-the-Loop · Interoperability and Resilience by Design · Unified Engineering Experience · Collaboration and Secure Communication by Design · Progressive Delivery by Design · Simplicity by Design · Configurable Intelligence by Design · Independent Knowledge Ownership · Multi-Tenancy and Organizational Scalability · Evolutionary Scalability by Design. See the [architecture charter](docs/CHARTER.md) for binding definitions.
 
 ## Roadmap
 
@@ -185,6 +185,7 @@ Every significant phase requires independent architecture, AI, software, platfor
 | [PCI DSS design review](docs/reviews/2026-12-20-pci-dss.md) | Scope findings and verification |
 | [Environment and branch governance](docs/ENVIRONMENT_BRANCH_GOVERNANCE.md) | Configurable development and production-grade policies |
 | [Project scope and delivery review](docs/reviews/2026-12-20-project-scope.md) | Assessment and proposed delivery priorities |
+| [Delivery scope governance](docs/DELIVERY_SCOPE.md) | Basic package, reuse and scope challenge |
 | [Roadmap](ROADMAP.md) | Phased delivery |
 
 ## Contributing

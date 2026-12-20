@@ -2,7 +2,14 @@
 
 **Status:** Planned. No phase has received final engineering acceptance. Security, testing, documentation and compliance apply continuously, beginning with Phase 1. The author-level technical writing review is recorded in [review PM-REV-001](docs/reviews/2026-12-20-technical-writing.md); it does not satisfy independent phase acceptance.
 
+## Delivery strategy
+
+The approved [basic package and scope governance](docs/DELIVERY_SCOPE.md) establishes the first usable milestone across relevant phase deliverables. Optional extensions remain staged; applicable safeguards and the fourteen phase gates remain mandatory. Material additions require owner approval.
+
 ## Phase 1 · Foundation and CI
+
+- [x] Approve progressive delivery, basic-package-first scope, reuse-before-build and proactive scope challenge
+- [ ] Define and validate the minimal governed service graph and basic package acceptance criteria
 
 - [x] Approve Environment and Branch Governance by Design
 - [ ] Implement [environment and branch governance](docs/ENVIRONMENT_BRANCH_GOVERNANCE.md); define configurable ref/data/target policies and verify protected promotion and environment isolation

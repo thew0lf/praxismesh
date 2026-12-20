@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-18 |
-| Revision | 0.11 |
+| Revision | 0.12 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -37,6 +37,7 @@ Map the approved architectural requirements to design specifications, planned ph
 | PM-R19 | Privacy-by-default, purpose-limited processing, ownership, regional restrictions, retention, deletion and controlled reuse | [Privacy architecture](PRIVACY_DATA_PROTECTION.md) | All; formal validation 6 |
 | PM-R20 | Layered repository data-loss prevention and secure CI/CD for human and agent changes | [Secure CI/CD](SECURE_CICD.md) | 1 and all subsequent phases |
 | PM-R21 | Configurable environment/ref governance, approved test data, isolated runtime access and protected production promotion | [Environment governance](ENVIRONMENT_BRANCH_GOVERNANCE.md) | 1 and all subsequent phases |
+| PM-R22 | Basic-package-first progressive delivery, reuse-before-build and proactive scope governance | [Delivery scope](DELIVERY_SCOPE.md), [ADR 0010](adr/0010-progressive-delivery.md) | All phases |
 
 All requirements have design references; implementation evidence remains pending. Link each ID to acceptance tests, commit and review evidence as work progresses.
 
@@ -91,3 +92,4 @@ Traceability records must not contain confidential client data, credentials or s
 | 0.9 | 2026-12-20 | Linked PCI review findings and repository DLP |
 | 0.10 | 2026-12-20 | Linked proposed configurable environment and ref policy |
 | 0.11 | 2026-12-20 | Added approved requirement PM-R21 |
+| 0.12 | 2026-12-20 | Added approved progressive delivery requirement PM-R22 |

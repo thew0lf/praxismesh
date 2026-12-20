@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-01 |
-| Revision | 0.6 |
+| Revision | 0.7 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -36,6 +36,7 @@ Deliver correct, verified engineering outcomes using local engineering agents, o
 | Resilience by Design | Recover durable state and reproduce infrastructure using tested procedures. |
 | Independent Knowledge Ownership | Keep personal, client, project, team and organization knowledge separately authorized. |
 | Multi-Tenancy and Organizational Scalability | Support multiple organizations, teams, projects and many-to-many memberships. |
+| Progressive Delivery by Design | Deliver a minimal governed package first; reuse proven components, challenge scope creep and require explicit approval of material expansion. Integrate rather than replace established communication and engineering tools. |
 | Simplicity and Evolutionary Scalability by Design | Use one codebase; permit in-place growth from Solo to Team to Enterprise with complexity introduced only as needed. |
 
 ## Requirement language
@@ -59,6 +60,7 @@ Core security controls are mandatory across all operating modes. Compliance alig
 - [Privacy and data protection](PRIVACY_DATA_PROTECTION.md)
 - [Assurance](ASSURANCE.md)
 - [Requirements traceability](TRACEABILITY.md)
+- [Delivery and scope governance](DELIVERY_SCOPE.md)
 
 ## Revision history
 
@@ -70,3 +72,4 @@ Core security controls are mandatory across all operating modes. Compliance alig
 | 0.4 | 2026-12-20 | Incorporated owner-approved privacy and data protection refinements |
 | 0.5 | 2026-12-20 | Adopted owner-approved repository and CI/CD protection |
 | 0.6 | 2026-12-20 | Adopted owner-approved environment and branch governance |
+| 0.7 | 2026-12-20 | Adopted approved progressive delivery, reuse-before-build and scope challenge |

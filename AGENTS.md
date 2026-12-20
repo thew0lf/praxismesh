@@ -7,3 +7,7 @@ Before changing code, establish authorized project scope, applicable policy, acc
 ## Publication controls
 
 Follow [secure CI/CD and repository data loss prevention](docs/SECURE_CICD.md). Never publish credentials, restricted data, private client information or unauthorized knowledge. Use the approved publication path and scan outgoing changes before push or API write. Required checks and approvals cannot be bypassed.
+
+## Scope challenge and progressive delivery
+
+Follow [delivery scope governance](docs/DELIVERY_SCOPE.md) and [ADR 0010](docs/adr/0010-progressive-delivery.md). Proactively push back on unnecessary features, duplicated established tools, excessive dependencies and requests that expand the basic package. Explain impact and propose reuse, simplification or deferral. Material scope changes require explicit owner approval. Do not silently enlarge the first milestone. Preserve mandatory security and applicable compliance requirements.

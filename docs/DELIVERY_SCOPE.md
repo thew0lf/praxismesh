@@ -1,0 +1,74 @@
+# Progressive Delivery and Scope Governance
+
+| Document control | Value |
+| --- | --- |
+| Identifier | PM-27 |
+| Revision | 0.1 |
+| Updated | 2026-12-20 |
+| Owner | GGCLTMGT |
+| Status | Owner-approved delivery policy |
+
+## Purpose
+
+Deliver a useful basic package before expanding into the full architectural vision. Retain the approved security, privacy, compliance and evolutionary scalability requirements. The basic package is the first delivery milestone of the same product, not a separate edition or a lower-security tier.
+
+## Basic package boundary
+
+| Capability | First delivery |
+| --- | --- |
+| Engineering interface | CLI and one approved coding-host integration |
+| Knowledge | Persistent scoped project/personal knowledge, retrieval, provenance and approved publication |
+| Execution | Bounded software and DevOps tasks, one evaluated local inference backend and optional approved external access |
+| Assurance | Independent review, tests, evidence, human approval and protected publication |
+| Source control | Git and one initial host adapter |
+| Security | Applicable identity, isolation, model/data policy, AI threat defense, secrets and repository DLP |
+| Environment governance | Configurable development and protected publication policies; no autonomous production deployment |
+| Operations | Reproducible minimal installation, essential logs, backup and verified restoration |
+
+Demonstrate a complete software task and infrastructure task, including knowledge reuse across sessions. Compare against direct use of the existing engineering host using repeatable evaluation criteria. Establish measured resource and setup targets before choosing mandatory dependencies. Keep the stable ownership and membership schema needed for later growth. A basic dashboard may be added after the core workflow works; the first package must not depend on it.
+
+## Incremental extensions
+
+Deliver expanded advisory councils, dashboard modules, team and enterprise collaboration, provider modules, integrations, distributed execution and advanced observability through measured demand and phase acceptance. Preserve the nine-phase roadmap and fourteen review gates. Apply all relevant safeguards as each capability is enabled; phase gates are scoped to actual deliverables. Do not defer required security or applicable compliance merely to shorten delivery.
+
+## Reuse before build
+
+Use suitable existing open-source components and optional vendor integrations rather than recreating established capabilities. Compare adoption, adaptation and custom implementation with evidence of suitability, licensing, security, operational overhead and lifecycle cost. Build custom code only for genuine engineering differentiation or a documented unmet requirement.
+
+PraxisMesh is not a replacement for Slack, Microsoft Teams, Git hosting, CI/CD engines, cloud providers, model training, GRC or SIEM products. Native collaboration is limited to engineering task context, decisions, evidence, approvals and related conversations; integrate external communication systems where useful. Keep external services optional for the self-hosted core.
+
+## Scope challenge and change control
+
+Human and AI contributors, including planning and review agents, must proactively challenge requests that expand the first package, duplicate existing tools, introduce unnecessary services or delay delivery. Present the concern respectfully, explain dependencies and trade-offs, and recommend a smaller solution, reuse or deferral. Do not silently expand scope or accept a proposal simply because it was suggested.
+
+Before adding a capability, record:
+
+- The specific engineer workflow and problem it solves.
+- Whether it is necessary for the current milestone, mandatory for security/compliance, or an optional future extension.
+- Existing products/components and why reuse or an adapter is insufficient.
+- Incremental implementation, operational, maintenance and security cost, including likely delivery impact.
+- Measurable acceptance criteria and a recommended disposition: accept, simplify, reuse, defer or reject.
+
+Default to backlog or rejection for optional work without demonstrated current need. Obtain explicit owner approval before changing the milestone or adding mandatory infrastructure. Maintain a decision record for material changes. The engineer retains final decision authority. Do not treat scope challenge as permission to bypass required safety, policy or compliance controls.
+
+## Acceptance criteria
+
+- [ ] Approve a minimal governed Solo service graph and dependency set.
+- [ ] Prove both software and DevOps workflows with durable knowledge, independent review and protected publication.
+- [ ] Verify applicable controls, recovery and repeatable installation.
+- [ ] Record evidence of reuse-before-build decisions and scope dispositions.
+- [ ] Obtain authorized milestone acceptance before expanding the package.
+
+## Related documentation
+
+- [Charter](CHARTER.md)
+- [Architecture contracts](ARCHITECTURE_CONTRACTS.md)
+- [Scope review](reviews/2026-12-20-project-scope.md)
+- [Roadmap](../ROADMAP.md)
+- [ADR 0010](adr/0010-progressive-delivery.md)
+
+## Revision history
+
+| Revision | Date | Change |
+| --- | --- | --- |
+| 0.1 | 2026-12-20 | Adopted basic-package-first delivery, reuse-before-build and proactive scope challenge |
