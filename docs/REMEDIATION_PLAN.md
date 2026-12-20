@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.3 |
+| Revision | 0.4 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Draft treatment baseline; owner and independent acceptance pending |
@@ -150,6 +150,10 @@ RM-02 and RM-09 must evaluate [OCI Always Free](OCI_SOLO_PROFILE.md) within veri
 **Verification and closure:** Evaluate prototype against WCAG 2.2 AA, keyboard/focus, themes and responsive behavior; verify authorization, licensing and bundled assets before UI release.
 
 
+## Project responsibility qualification
+
+Apply the owner-approved charter boundary across RM-01–RM-12. Identify project-owned resources, external service responsibilities, integration controls and dependency evidence. Reuse enterprise services instead of recreating them. Verify project-side controls and dependency failure behavior; do not extend operational objectives to provider-wide infrastructure.
+
 ## Scope and decision boundaries
 
 All applicable security, privacy, licensing and compliance controls remain mandatory. Reuse established components and existing evidence tools. No additional product capability, mandatory service or license exception is approved by this draft. A minimal topology is a candidate for bounded qualification; exact dependencies, resource measurements, control mappings and authorized assessment scope require approval and evidence. Keep original release gates and nine phases.
@@ -178,3 +182,4 @@ All applicable security, privacy, licensing and compliance controls remain manda
 | 0.1 | 2026-12-20 | Reconciled findings and risks; proposed common design treatments and verification |
 | 0.2 | 2026-12-20 | Expanded RM-08 with pre-ADR implementation planning |
 | 0.3 | 2026-12-20 | Incorporated OCI qualification into shared treatments |
+| 0.4 | 2026-12-20 | Scoped treatment packages to project responsibility |

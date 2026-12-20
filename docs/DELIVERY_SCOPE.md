@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-27 |
-| Revision | 0.4 |
+| Revision | 0.5 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved delivery policy |
@@ -42,6 +42,10 @@ Scope reduction applies to optional product features, not applicable security or
 ## Security standards across operating modes
 
 The [charter](CHARTER.md) establishes relevant PCI DSS, SOC 2 and ISO/IEC 27001 safeguards as mandatory baseline engineering standards independent of formal assessment obligations. Solo may use simpler equivalent implementations and proportionate evidence; it is not a lower-security edition. Apply risk and scope justification, not certification status, when determining control relevance.
+
+## Project responsibility boundary
+
+Reuse authorized existing identity, source control, monitoring, backup and collaboration services. Manage only PraxisMesh-specific resources, data and integration configurations. No general enterprise infrastructure administration, duplicated enterprise services or organization-wide audit platform. Govern explicitly authorized engineering tasks separately from the platform's own operational responsibilities.
 
 ## Reuse before build
 
@@ -87,3 +91,4 @@ Default to backlog or rejection for optional work without demonstrated current n
 | 0.2 | 2026-12-20 | Clarified mandatory compliance boundary for basic-package delivery |
 | 0.3 | 2026-12-20 | Recorded Solo hosting preference without expanding basic package |
 | 0.4 | 2026-12-20 | Preserved mandatory baseline without unnecessary administrative overhead |
+| 0.5 | 2026-12-20 | Reinforced project-only operational scope |

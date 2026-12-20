@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-11 |
-| Revision | 0.14 |
+| Revision | 0.15 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -45,6 +45,12 @@ Apply this policy to PCI DSS, SOC 2, ISO/IEC 27001, privacy and security across 
 | Availability | Monitoring, restore results, change control |
 | Suppliers and models | Provider scope, allowlists, terms, decisions and approvals |
 | Audit | Attributable records, integrity protections and retention |
+
+## Shared responsibility and project scope
+
+PraxisMesh shall manage, secure, monitor and verify its own components, project-specific resources, data, engineering workflows and integration boundaries. Leverage existing enterprise services wherever appropriate without duplicating their capabilities or assuming responsibility for their broader administration, availability or compliance. Assess external dependencies for their impact on PraxisMesh security, reliability, privacy and applicable control requirements. Document shared responsibilities, integration configuration, evidence and dependency failure handling. This boundary applies to all operating modes and reviews; it does not waive project-side controls or obligations.
+
+Map each required control to the responsible project operator, maintainer or external service provider. Obtain appropriate dependency assurance and verify project configuration and complementary controls. Do not infer compliance from an external provider's attestation or accept a required control without adequate evidence.
 
 ## Mandatory implementation planning
 
@@ -109,3 +115,4 @@ Apply data minimization to audit evidence. Restrict access, retention and extern
 | 0.12 | 2026-12-20 | Adopted relevant framework controls as binding engineering baseline |
 | 0.13 | 2026-12-20 | Recorded PCI design approval |
 | 0.14 | 2026-12-20 | Recorded SOC 2 architectural approval |
+| 0.15 | 2026-12-20 | Clarified project and external provider responsibilities |

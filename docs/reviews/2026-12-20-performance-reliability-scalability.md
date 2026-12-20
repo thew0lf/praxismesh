@@ -13,6 +13,8 @@
 
 Review the existing Solo-first delivery scope, modular core, task and model contracts, PostgreSQL and knowledge retrieval design, platform recovery and observability. No actual load test, benchmark or recovery measurement is available. Targets are proposed until measured.
 
+The owner-approved project responsibility boundary limits these treatments and recovery objectives to PraxisMesh-managed components, project-specific resources, data and integration behavior. Reuse qualified enterprise services; evaluate dependency availability and failures without assuming responsibility for provider-wide operations. This clarification is approved; the complete performance review remains pending owner confirmation.
+
 ## Findings and proposed corrective actions
 
 | ID | Priority | Finding | Treatment | Verification |

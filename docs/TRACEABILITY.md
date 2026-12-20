@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-18 |
-| Revision | 0.27 |
+| Revision | 0.28 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -103,6 +103,10 @@ PM-R02, PM-R08, PM-R09 and PM-R11 apply to [PM-38](OCI_SOLO_PROFILE.md). Verify 
 
 PM-R11 and PM-R18 require relevant framework controls as mandatory engineering standards in all modes, independent of formal compliance obligations. [PM-39](CONTROL_REGISTER.md) distinguishes formal applicability and baseline relevance, with risk justification, design and evidence for each.
 
+## Project responsibility boundary
+
+The owner-approved [charter](CHARTER.md) scopes operational responsibility to PraxisMesh components, project resources, data and integrations. Trace project-side controls, dependency assurance, shared responsibilities and evidence to PM-R11 and related requirements.
+
 ## Control implementation traceability
 
 PM-R11 uses [PM-39](CONTROL_REGISTER.md), [PM-40](PCI_DSS_IMPLEMENTATION_MATRIX.md), [PM-41](SOC2_IMPLEMENTATION_MATRIX.md) and [PM-42](ISO27001_IMPLEMENTATION_MATRIX.md). Link framework IDs, controls, scope, design, ADRs, tasks, test IDs, owners, cadence and evidence. Phase 6 consolidates operating evidence, not initial mapping.
@@ -154,3 +158,4 @@ Traceability records must not contain confidential client data, credentials or s
 | 0.25 | 2026-12-20 | Recorded PCI design approval |
 | 0.26 | 2026-12-20 | Recorded SOC 2 design approval |
 | 0.27 | 2026-12-20 | Recorded open-source licensing approval |
+| 0.28 | 2026-12-20 | Recorded project responsibility boundary traceability |

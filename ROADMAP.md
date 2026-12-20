@@ -10,6 +10,10 @@ The approved [basic package and scope governance](docs/DELIVERY_SCOPE.md) establ
 
 Apply relevant PCI DSS, SOC 2 and ISO/IEC 27001 controls as mandatory engineering standards across all modes, independent of formal assessment obligations. Record formal applicability and baseline relevance separately in [PM-39](docs/CONTROL_REGISTER.md); resolve required controls before affected ADR approval and verify before acceptance. Use proportionate implementations without weakening safeguards.
 
+## Project responsibility boundary
+
+Apply operational and control requirements to PraxisMesh-managed components, project resources, data and integration boundaries. Reuse existing enterprise services and verify shared responsibilities and project-side controls. Do not duplicate enterprise-wide administration.
+
 ## Pre-implementation architecture remediation
 
 - [x] Approve [architecture remediation and reconciliation](docs/REMEDIATION_PROCESS.md)

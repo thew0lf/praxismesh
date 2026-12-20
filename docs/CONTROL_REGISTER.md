@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-39 |
-| Revision | 0.2 |
+| Revision | 0.3 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Initial planning baseline; scope, authoritative verification and implementation pending |
@@ -36,6 +36,10 @@ One shared set of proposed implementation controls maps to PCI DSS, SOC 2 and IS
 
 Record two separate fields for every framework mapping: formal applicability (applicable/not applicable/pending, with scope rationale) and engineering-baseline relevance (required/not relevant/pending, with documented risk rationale). When either determination requires a control, design, implement, test and verify it before affected acceptance. A formal non-applicability decision never automatically removes a relevant baseline control. Include proportionate implementation, control owner, evidence and reviewer. Do not mark formal conformity, certification or attestation as achieved.
 
+## Project responsibility assignment
+
+For every required control, record the project-owned implementation, external dependency or shared responsibility, evidence source, project-side verification and accountable owner. Assess dependency failure and assurance gaps; never treat external ownership as automatic exclusion. Scope evidence collection to the project and its integrations.
+
 ## Required decision order
 
 Requirements and scope → control design and individual framework mappings → evaluate technologies against the controls → affected ADRs with impact analysis → detailed tasks and tests → implementation → independent verification. Preliminary mapping may be refined by bounded evaluation, but no affected ADR receives final approval until applicable requirements, control design, feasibility evidence and tests are resolved. Formal certification or attestation remains separately scoped.
@@ -54,3 +58,4 @@ Use the existing findings register and RM-08; no separate GRC application. Keep 
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Initial control register |
 | 0.2 | 2026-12-20 | Separated formal applicability from mandatory baseline relevance |
+| 0.3 | 2026-12-20 | Required shared responsibility and project-scoped evidence |

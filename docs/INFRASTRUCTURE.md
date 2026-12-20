@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-09 |
-| Revision | 0.4 |
+| Revision | 0.5 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -33,6 +33,10 @@ Use the optional [OCI Always Free profile](OCI_SOLO_PROFILE.md) as the preferred
 ## Initial delivery qualification
 
 [PM-36](PLATFORM_ENGINEERING.md) proposes a minimal governed local-first profile and one reference hosting profile, with all provider targets preserved. Treat deployment technologies as evaluation candidates. Verify installation, operational security and the complete recovery contract before acceptance.
+
+## Project-scoped operational objectives
+
+Recovery, monitoring, backup, cost and performance objectives apply to PraxisMesh-managed state and project-specific resources. Reuse qualified enterprise backup, identity and monitoring services where available. Verify project recoverability and integration behavior during dependency outages; distinguish external availability commitments from project objectives. No guarantee or administration of provider-wide services.
 
 ## Recovery objectives
 
@@ -75,3 +79,4 @@ Use private services, scoped identities, encrypted storage and backups, separate
 | 0.2 | 2026-12-20 | Technical writing review; clarified requirements, boundaries and verification criteria |
 | 0.3 | 2026-12-20 | Linked proposed platform engineering standards |
 | 0.4 | 2026-12-20 | Added OCI Solo reference profile and free-tier qualification |
+| 0.5 | 2026-12-20 | Scoped operational objectives to PraxisMesh resources |

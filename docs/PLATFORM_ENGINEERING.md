@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-36 |
-| Revision | 0.3 |
+| Revision | 0.4 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved design; qualification and independent verification pending |
@@ -27,6 +27,10 @@ Compose, OpenTofu, Ansible and existing secret/identity services are candidates;
 Version infrastructure, configuration, policy and deployment artifacts. Protect sensitive IaC state, plans and credentials; use scoped workload identities, least privilege and separate production authorization. Verify provider-native repository protection, branch/ref policy, DLP, independent review, dependency pinning, SBOM, license policy and artifact signing/provenance before enabling executable release workflows. Prefer immutable artifact promotion and verify digest and provenance at the deployment boundary. Never expose production secrets to untrusted changes or fork jobs. Document verified equivalent controls where a provider lacks a feature; do not weaken mandatory safeguards.
 
 Use versioned deployment manifests, health and preflight checks, compatible migration contracts, verified backups, and explicit rollback or forward recovery procedures. Prevent unexpected automatic production deployment; the basic package ends with approved protected publication, not autonomous production changes.
+
+## Enterprise service integration
+
+Use existing enterprise services, including Entra ID, where suitable. Qualify project-side integration, scoped identity, authorization, resilience, audit evidence and revocation. Project infrastructure standards apply to PraxisMesh-managed resources, not administration of the enterprise provider. Document shared dependencies and responsibilities.
 
 ## Operational readiness
 
@@ -64,3 +68,4 @@ Use the PM-19 consistency contract and PM-09 recovery objectives as design targe
 | 0.1 | 2026-12-20 | Proposed minimum deployment, secure delivery and operational readiness refinements |
 | 0.2 | 2026-12-20 | Recorded owner approval |
 | 0.3 | 2026-12-20 | Linked optional OCI reference profile |
+| 0.4 | 2026-12-20 | Clarified platform operational responsibility and service reuse |
