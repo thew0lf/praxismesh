@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-27 |
-| Revision | 0.3 |
+| Revision | 0.4 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved delivery policy |
@@ -38,6 +38,10 @@ Deliver expanded advisory councils, dashboard modules, team and enterprise colla
 ## Non-negotiable security and compliance
 
 Scope reduction applies to optional product features, not applicable security or compliance requirements. Determine applicability and map requirements to controls, owners and tests before affected implementation. Implement, verify and collect evidence for applicable controls as each capability is delivered; unresolved blocking gaps prevent release acceptance. A required control may be satisfied through a verified existing tool or documented operating procedure rather than custom software. A control is not inapplicable merely because the package is small. Record justified scope exclusions separately from deferred optional tooling. Formal examinations or certifications have their own scope, prerequisites and timing.
+
+## Security standards across operating modes
+
+The [charter](CHARTER.md) establishes relevant PCI DSS, SOC 2 and ISO/IEC 27001 safeguards as mandatory baseline engineering standards independent of formal assessment obligations. Solo may use simpler equivalent implementations and proportionate evidence; it is not a lower-security edition. Apply risk and scope justification, not certification status, when determining control relevance.
 
 ## Reuse before build
 
@@ -82,3 +86,4 @@ Default to backlog or rejection for optional work without demonstrated current n
 | 0.1 | 2026-12-20 | Adopted basic-package-first delivery, reuse-before-build and proactive scope challenge |
 | 0.2 | 2026-12-20 | Clarified mandatory compliance boundary for basic-package delivery |
 | 0.3 | 2026-12-20 | Recorded Solo hosting preference without expanding basic package |
+| 0.4 | 2026-12-20 | Preserved mandatory baseline without unnecessary administrative overhead |

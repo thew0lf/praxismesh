@@ -6,6 +6,10 @@
 
 The approved [basic package and scope governance](docs/DELIVERY_SCOPE.md) establishes the first usable milestone across relevant phase deliverables. Optional extensions remain staged; applicable safeguards and the fourteen phase gates remain mandatory. Material additions require owner approval. Mandatory security and applicable compliance requirements are not optional scope additions. Determine requirement-level applicability and planned evidence before affected implementation; implement and verify controls as each capability is delivered. Phase 6 consolidates validation and readiness, not initial security implementation.
 
+## Security standards by default
+
+Apply relevant PCI DSS, SOC 2 and ISO/IEC 27001 controls as mandatory engineering standards across all modes, independent of formal assessment obligations. Record formal applicability and baseline relevance separately in [PM-39](docs/CONTROL_REGISTER.md); resolve required controls before affected ADR approval and verify before acceptance. Use proportionate implementations without weakening safeguards.
+
 ## Pre-implementation architecture remediation
 
 - [x] Approve [architecture remediation and reconciliation](docs/REMEDIATION_PROCESS.md)

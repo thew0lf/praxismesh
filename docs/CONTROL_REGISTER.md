@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-39 |
-| Revision | 0.1 |
+| Revision | 0.2 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Initial planning baseline; scope, authoritative verification and implementation pending |
@@ -32,6 +32,10 @@ One shared set of proposed implementation controls maps to PCI DSS, SOC 2 and IS
 | PM-C16 | Privacy rights and authorized disclosure | RM-06 | Privacy / operator | Notices, purpose and lawful authority, approved transfers, rights workflows, vendor commitments and breach notification. | Synthetic rights/transfer tests, processing inventory, notices and response records |
 | PM-C17 | Capacity and resource protection | RM-02 | Platform / AI | Bounded concurrency, quotas, budgets, health and capacity objectives, admission control and measurement. | Load, resource exhaustion and budget tests; capacity records |
 
+## Independent applicability and baseline determinations
+
+Record two separate fields for every framework mapping: formal applicability (applicable/not applicable/pending, with scope rationale) and engineering-baseline relevance (required/not relevant/pending, with documented risk rationale). When either determination requires a control, design, implement, test and verify it before affected acceptance. A formal non-applicability decision never automatically removes a relevant baseline control. Include proportionate implementation, control owner, evidence and reviewer. Do not mark formal conformity, certification or attestation as achieved.
+
 ## Required decision order
 
 Requirements and scope → control design and individual framework mappings → evaluate technologies against the controls → affected ADRs with impact analysis → detailed tasks and tests → implementation → independent verification. Preliminary mapping may be refined by bounded evaluation, but no affected ADR receives final approval until applicable requirements, control design, feasibility evidence and tests are resolved. Formal certification or attestation remains separately scoped.
@@ -43,3 +47,10 @@ Requirements and scope → control design and individual framework mappings → 
 - [ISO/IEC 27001 and draft SoA](ISO27001_IMPLEMENTATION_MATRIX.md)
 
 Use the existing findings register and RM-08; no separate GRC application. Keep actual client scope and confidential operational evidence private. All initial mappings are proposed and require authoritative requirement-level verification.
+
+## Revision history
+
+| Revision | Date | Change |
+| --- | --- | --- |
+| 0.1 | 2026-12-20 | Initial control register |
+| 0.2 | 2026-12-20 | Separated formal applicability from mandatory baseline relevance |

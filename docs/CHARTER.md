@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-01 |
-| Revision | 0.9 |
+| Revision | 0.10 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -45,6 +45,10 @@ Deliver correct, verified engineering outcomes using local engineering agents, o
 
 **Must** identifies a binding requirement. **Should** identifies a preferred approach subject to a documented exception. **May** identifies an optional capability. Candidate technologies are not claims of implementation, superiority or verified compatibility. Changes to accepted direction require an architecture decision record (ADR).
 
+## Security and compliance standards by default
+
+Regardless of whether an individual engineer, small business or enterprise is formally subject to PCI DSS, SOC 2 or ISO/IEC 27001, PraxisMesh shall adopt relevant controls from these frameworks as mandatory baseline engineering and operational standards. Given the increasing sophistication of AI-assisted cyberattacks, security, privacy, resilience, accountability and secure development are foundational requirements rather than optional considerations. Absence of a formal compliance obligation shall not justify weakening these controls or engineering standards. Assess every framework requirement for formal applicability and separately for relevance to the security baseline. Document the rationale, risk and verification for each determination. Apply controls proportionately to risk and operating scope; use simpler equivalent implementations and reuse existing evidence, not weaker safeguards. Formal certification, attestation and assessments remain dependent on organizational scope and applicable obligations. Do not claim compliance from control adoption alone.
+
 ## Architecture decision prerequisite
 
 Before final approval of affected ADRs, reconcile individual applicable security, privacy and compliance requirements against authoritative sources; map them to specific control designs, accountable owners, test IDs and planned evidence. Evaluate alternatives against those controls. Draft ADRs and bounded evaluations may precede final selection; unresolved mandatory requirements block approval. Finalize implementation tasks after selection. No applicable control may be deferred for cost, schedule or operating mode.
@@ -83,3 +87,4 @@ Core security controls are mandatory across all operating modes. Compliance alig
 | 0.7 | 2026-12-20 | Adopted approved progressive delivery, reuse-before-build and scope challenge |
 | 0.8 | 2026-12-20 | Incorporated approved UI and licensing directive |
 | 0.9 | 2026-12-20 | Required control planning before affected ADR approval |
+| 0.10 | 2026-12-20 | Recorded owner-approved mandatory risk-based security baseline |

@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-28 |
-| Revision | 0.3 |
+| Revision | 0.4 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design review; proposed control alignment |
@@ -46,6 +46,10 @@ For a change, link source commit, protected ref, review, tests, scans, artifact 
 
 Implement applicable identity, isolation, model and data policy, repository DLP, secure development, risk treatment, minimal attributable audit, backup/restore and incident controls with the first usable package. Document named responsibilities and recurring operational procedures; collect actual evidence as controls run. Keep the basic package within PM-27. Reuse one evidence model for PCI DSS, SOC 2 and ISO/IEC 27001; no new standalone GRC engine, SIEM, audit portal, vendor management product or mandatory enterprise service. Later integrations may export evidence to existing audit tooling. Applicable organizational procedures and evidence collection begin with the relevant capability. Required monitoring, evidence access and remediation cannot be deferred. Formal CPA examination timing and the operating-effectiveness period depend on actual deployment and service commitments. Optional audit tooling may be deferred only when an adequate existing control and evidence path is available.
 
+## Mandatory engineering baseline
+
+Apply relevant SOC 2 safeguards across Solo, Team and Enterprise even when formal assessment is not required. Assess formal applicability separately from relevance to the risk-based baseline in [PM-39](CONTROL_REGISTER.md). Neither small organization size nor absence of formal compliance obligations permits weakening relevant controls. Use proportionate implementation and shared evidence. Formal compliance claims require the applicable scoped assessment.
+
 ## Implementation planning
 
 Use the [individual implementation matrix](SOC2_IMPLEMENTATION_MATRIX.md) and [unified control register](CONTROL_REGISTER.md). Complete authoritative reconciliation, applicability, individual design, owner, test and evidence before affected ADR approval; verify actual implementation before closure. Initial rows are planning entries, not compliance evidence.
@@ -84,3 +88,4 @@ Use the [individual implementation matrix](SOC2_IMPLEMENTATION_MATRIX.md) and [u
 | 0.1 | 2026-12-20 | Initial control-family crosswalk and reusable evidence design |
 | 0.2 | 2026-12-20 | Distinguished mandatory controls and evidence from optional tooling and formal examination |
 | 0.3 | 2026-12-20 | Linked individual control planning and pre-ADR requirements |
+| 0.4 | 2026-12-20 | Linked owner-approved baseline across operating modes |

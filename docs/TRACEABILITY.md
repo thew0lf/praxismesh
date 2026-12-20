@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-18 |
-| Revision | 0.23 |
+| Revision | 0.24 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -99,6 +99,10 @@ PM-REV-013 (LIC-02–LIC-09), PM-REV-014 (PR-01–PR-08), and PM-REV-015 (TA-01�
 
 PM-R02, PM-R08, PM-R09 and PM-R11 apply to [PM-38](OCI_SOLO_PROFILE.md). Verify free eligibility, measured minimum topology, cost safeguards, portability, backup/restore and applicable controls before affected technology ADRs.
 
+## Security standards by default
+
+PM-R11 and PM-R18 require relevant framework controls as mandatory engineering standards in all modes, independent of formal compliance obligations. [PM-39](CONTROL_REGISTER.md) distinguishes formal applicability and baseline relevance, with risk justification, design and evidence for each.
+
 ## Control implementation traceability
 
 PM-R11 uses [PM-39](CONTROL_REGISTER.md), [PM-40](PCI_DSS_IMPLEMENTATION_MATRIX.md), [PM-41](SOC2_IMPLEMENTATION_MATRIX.md) and [PM-42](ISO27001_IMPLEMENTATION_MATRIX.md). Link framework IDs, controls, scope, design, ADRs, tasks, test IDs, owners, cadence and evidence. Phase 6 consolidates operating evidence, not initial mapping.
@@ -146,3 +150,4 @@ Traceability records must not contain confidential client data, credentials or s
 | 0.21 | 2026-12-20 | Linked comprehensive treatment mapping |
 | 0.22 | 2026-12-20 | Corrected PM-R11 timing and linked implementation matrices |
 | 0.23 | 2026-12-20 | Linked Solo OCI qualification requirements |
+| 0.24 | 2026-12-20 | Traced approved mandatory risk-based baseline |

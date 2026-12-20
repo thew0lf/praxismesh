@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-11 |
-| Revision | 0.11 |
+| Revision | 0.12 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -21,6 +21,12 @@ Define control alignment and evidence requirements. This document is a design ba
 | ISO/IEC 27001 | Support information security management and risk-based controls; certification concerns the scoped information security management system (ISMS). |
 
 All deployment modes and providers must support applicable controls. Cloud provider attestations do not establish customer workload compliance. Establish exact framework versions, scope, service eligibility, responsibility and applicability before formal assessment.
+
+## Security and compliance standards by default
+
+Regardless of whether an individual engineer, small business or enterprise is formally subject to PCI DSS, SOC 2 or ISO/IEC 27001, PraxisMesh shall adopt relevant controls from these frameworks as mandatory baseline engineering and operational standards. Given the increasing sophistication of AI-assisted cyberattacks, security, privacy, resilience, accountability and secure development are foundational requirements rather than optional considerations. Absence of a formal compliance obligation shall not justify weakening these controls or engineering standards. Assess every framework requirement for formal applicability and separately for relevance to the security baseline. Document the rationale, risk and verification for each determination. Apply controls proportionately to risk and operating scope; use simpler equivalent implementations and reuse existing evidence, not weaker safeguards. Formal certification, attestation and assessments remain dependent on organizational scope and applicable obligations. Do not claim compliance from control adoption alone.
+
+For each requirement, record formal applicability separately from engineering-baseline relevance. A requirement not formally applicable can still yield a mandatory control. Exclusions must be justified by actual scope, relevance and risk, not organization size or absence of certification.
 
 ## Mandatory delivery baseline
 
@@ -100,3 +106,4 @@ Apply data minimization to audit evidence. Restrict access, retention and extern
 | 0.9 | 2026-12-20 | Clarified early control mapping, continuous evidence and release gates for all frameworks |
 | 0.10 | 2026-12-20 | Linked ISO ISMS and SoA readiness design |
 | 0.11 | 2026-12-20 | Established unified control register and framework matrices before ADR approval |
+| 0.12 | 2026-12-20 | Adopted relevant framework controls as binding engineering baseline |
