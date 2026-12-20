@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-27 |
-| Revision | 0.6 |
+| Revision | 0.7 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved delivery policy |
@@ -34,6 +34,10 @@ Prefer optional [OCI Always Free](OCI_SOLO_PROFILE.md) for cloud development and
 ## Multi-repository foundation and modernization
 
 The basic package, including Solo, must support multiple existing Git repositories per project and multiple components in a monorepo, with repository-specific policy and authorized shared context. See [PM-43](REPOSITORY_ONBOARDING.md) and ONB-01–03. Local Git and one qualified provider adapter are the initial target; additional adapters and advanced discovery remain incremental. Preserve source/target identity, revision, requirements, tasks and evidence to enable future modernization [PM-44](MODERNIZATION_MIGRATION.md). Dedicated migration automation follows basic-package acceptance and is not required for initial release.
+
+## Technology-aware security
+
+Track [PM-47](TECHNOLOGY_AWARE_SECURITY.md) / PM-R27. Qualify required scanners for supported basic-package workflows, independently of AI availability. Reuse existing scanners and CI; no mandatory vendor, broad initial catalog or new scanning service. Additional adapters are incremental, but applicable controls cannot be deferred.
 
 ## Incremental extensions
 
@@ -97,3 +101,4 @@ Default to backlog or rejection for optional work without demonstrated current n
 | 0.4 | 2026-12-20 | Preserved mandatory baseline without unnecessary administrative overhead |
 | 0.5 | 2026-12-20 | Reinforced project-only operational scope |
 | 0.6 | 2026-12-20 | Recorded foundational multi-repository scope and staged modernization |
+| 0.7 | 2026-12-20 | Tracked technology-aware security and staged scanner coverage |

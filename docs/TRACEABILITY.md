@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-18 |
-| Revision | 0.35 |
+| Revision | 0.36 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -45,6 +45,7 @@ All requirements have design references; implementation evidence remains pending
 
 | PM-R25 | Multi-repository and monorepo project onboarding, scoped knowledge and governed cross-repository tasks | [PM-43](REPOSITORY_ONBOARDING.md) | Architecture; 1–5 basic package; incremental adapters |
 | PM-R26 | Application modernization and migration planning, source/target traceability and controlled verification | [PM-44](MODERNIZATION_MIGRATION.md) | Enabling contracts in basic package; dedicated workflows after acceptance |
+| PM-R27 | Technology-aware deterministic security scanning; vendor-neutral profiles and evidence | [PM-47](TECHNOLOGY_AWARE_SECURITY.md) | TAS-01–04; mandatory applicable safeguards from basic package; additional adapters incremental |
 
 Track ONB-01–04 and MOD-01–05 against the specifications and roadmap; acceptance evidence and named owners remain pending. These are owner-agreed capability directions, not additional closed review findings.
 
@@ -179,3 +180,4 @@ Traceability records must not contain confidential client data, credentials or s
 | 0.33 | 2026-12-20 | Linked RM-01 verification record |
 | 0.34 | 2026-12-20 | Recorded whole-tree static verification and remaining independent review |
 | 0.35 | 2026-12-20 | Linked control designs and verification traceability |
+| 0.36 | 2026-12-20 | Added PM-R27 and SEC-001–SEC-018 specification reference |

@@ -28,8 +28,14 @@ Track requirements, tasks, owners, dependencies, acceptance tests and evidence i
 | MOD-03 | Bounded migration pilot and parity verification | After MOD-02 and target ADR approval | Future |
 | MOD-04 | Controlled cross-service/data migration and cutover | Demand-driven after pilot | Future |
 | MOD-05 | Reusable migration workflows | After demonstrated benefit | Future |
+| TAS-01 | Technology-aware security discovery, scanner contract, control and license design | Before affected ADR approval | Backlog |
+| TAS-02 | Minimum qualified existing scanner integrations for supported basic-package workflows | Phases 1–5 | Backlog |
+| TAS-03 | Findings, provenance, deterministic gates, offline freshness, exceptions and evidence tests | Before affected release acceptance | Backlog |
+| TAS-04 | Additional language/provider adapters and authorized cloud/dynamic scanning | Incremental, subject to applicable control requirements | Future |
 
 See [repository onboarding](docs/REPOSITORY_ONBOARDING.md) and [modernization and migration](docs/MODERNIZATION_MIGRATION.md). Preserve the nine delivery phases and mandatory gates; no migration product is required for the initial release.
+
+Track [PM-47](docs/TECHNOLOGY_AWARE_SECURITY.md) / [issue #1](https://github.com/thew0lf/praxismesh/issues/1), including SEC-001–SEC-018 and TAS-01–04. Existing mandatory security controls remain required; no scanner vendor or duplicate scanning platform is mandated. RM-08 remains active.
 
 ## Pre-implementation architecture remediation
 

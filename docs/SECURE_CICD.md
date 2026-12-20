@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-25 |
-| Revision | 0.4 |
+| Revision | 0.5 |
 | Date | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved design; implementation and independent verification pending |
@@ -45,6 +45,10 @@ Use short-lived scoped workload identities (OIDC federation where supported), le
 
 Immediately revoke/rotate exposed credentials, contain disclosure, notify responsible parties and investigate history, mirrors, forks and artifacts. Coordinate authorized removal; history rewriting cannot guarantee removal from other copies. Record redacted evidence and add regression tests.
 
+## Technology-aware scanner planning
+
+[PM-47](TECHNOLOGY_AWARE_SECURITY.md) records SEC-001–SEC-018 and the proposed scanner matrix. Discover each project's actual components and artifacts; apply qualified relevant checks, preserve provenance and distinguish incomplete or unsupported coverage from passing results. Required failed or unavailable checks block the relevant protected gate. No AI override, no waiver of mandatory controls, no approval of candidate scanner versions or licenses by listing them.
+
 ## Acceptance criteria
 
 - [ ] Test staged and outgoing-history detection using synthetic secrets and sensitive data.
@@ -69,3 +73,4 @@ Immediately revoke/rotate exposed credentials, contain disclosure, notify respon
 | 0.2 | 2026-12-20 | Linked proposed branch and environment governance |
 | 0.3 | 2026-12-20 | Adopted approved environment and ref governance |
 | 0.4 | 2026-12-20 | Linked proposed platform release qualification |
+| 0.5 | 2026-12-20 | Linked technology-aware scanner requirements and fail-closed gates |

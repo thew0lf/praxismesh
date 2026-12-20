@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.10 |
+| Revision | 0.11 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -186,6 +186,10 @@ Apply the owner-approved charter boundary across RM-01–RM-12. Identify project
 
 Review PM-R25/PM-R26 and ONB-01/MOD-01 during architecture reconciliation. RM-03 resolves project/repository/component ownership and authorization; RM-04 checkout/execution boundaries; RM-05 cross-repository state and partial effects; RM-06 scoped knowledge and provenance; RM-07 protected publication/provider qualification; RM-08 applicable controls; RM-11 cross-repository tests. RM-02 validates measured resource footprint. Preserve existing review findings and mappings; these scope requirements are tracked separately. Dedicated MOD-02–05 remain future milestones, not new initial-release blockers.
 
+## Technology-aware security backlog
+
+PM-R27 / [PM-47](TECHNOLOGY_AWARE_SECURITY.md) preserves SEC-001–SEC-018. Integrate the proposed requirements into RM-08 control design, RM-04 execution isolation, RM-07 secure delivery/licensing, RM-09 continuous vulnerability management, RM-11 test/evidence and PM-43 onboarding. TAS-01 is a pre-ADR design obligation; TAS-02/03 qualify required safeguards as delivered; TAS-04 expands supported adapters incrementally. Reuse existing tools and CI, not a standalone scanner platform. No change to the active RM-08 source reconciliation or blocker register. Existing findings retain their IDs and dispositions.
+
 ## Scope and decision boundaries
 
 All applicable security, privacy, licensing and compliance controls remain mandatory. Reuse established components and existing evidence tools. No additional product capability, mandatory service or license exception is approved by this plan. A minimal topology is a candidate for bounded qualification; exact dependencies, resource measurements, control mappings and authorized assessment scope require approval and evidence. Keep original release gates and nine phases.
@@ -222,3 +226,4 @@ All applicable security, privacy, licensing and compliance controls remain manda
 | 0.8 | 2026-12-20 | Recorded RM-01 static completion and retained verification obligations |
 | 0.9 | 2026-12-20 | Recorded RM-08 control design and source-access blockers |
 | 0.10 | 2026-12-20 | Recorded active blocker register and PCI source access progress |
+| 0.11 | 2026-12-20 | Linked technology-aware scanning backlog without changing active remediation priority |
