@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-18 |
-| Revision | 0.18 |
+| Revision | 0.19 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -83,6 +83,10 @@ The [principal architecture review](reviews/2026-12-20-principal-architecture.md
 
 [PM-REV-011](reviews/2026-12-20-senior-software-engineering.md) records SW-01 through SW-11. [PM-34](SOFTWARE_ENGINEERING.md) proposes refinements to PM-R02, PM-R04–PM-R07, PM-R09–PM-R15 and PM-R18–PM-R24. Findings are tracked in PM-31. Owner approved PM-34 on 2026-12-20; implementation verification remains pending. No new product scope or dependency is introduced.
 
+## Senior DevOps and platform engineering review traceability
+
+[PM-REV-012](reviews/2026-12-20-senior-devops-platform-engineering.md) records DO-01–DO-12. [PM-36](PLATFORM_ENGINEERING.md) proposes refinements to PM-R02, PM-R08–PM-R11, PM-R14–PM-R16 and PM-R18–PM-R24. Reconcile shared treatments through PM-35. Owner confirmation and verification remain pending.
+
 ## Security and compliance considerations
 
 Traceability records must not contain confidential client data, credentials or sensitive evidence in the public repository.
@@ -121,3 +125,4 @@ Traceability records must not contain confidential client data, credentials or s
 | 0.16 | 2026-12-20 | Added directive requirements and recorded AI approval |
 | 0.17 | 2026-12-20 | Linked software engineering findings and proposed implementation standards |
 | 0.18 | 2026-12-20 | Recorded software engineering approval |
+| 0.19 | 2026-12-20 | Linked platform findings and operational readiness |

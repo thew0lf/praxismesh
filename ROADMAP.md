@@ -16,6 +16,8 @@ The approved [basic package and scope governance](docs/DELIVERY_SCOPE.md) establ
 
 ## Phase 1 · Foundation and CI
 
+- [ ] Review [platform engineering standards](docs/PLATFORM_ENGINEERING.md); qualify minimum deployment, CI/CD bootstrap controls and operational readiness before affected implementation
+
 - [x] Approve software engineering design PM-34
 - [ ] Resolve and verify [software engineering standards](docs/SOFTWARE_ENGINEERING.md), including module boundaries, schema and contract design, dependency rules and reproducible builds
 

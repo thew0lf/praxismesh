@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-25 |
-| Revision | 0.3 |
+| Revision | 0.4 |
 | Date | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved design; implementation and independent verification pending |
@@ -37,6 +37,10 @@ Use short-lived scoped workload identities (OIDC federation where supported), le
 
 [PM-26](ENVIRONMENT_BRANCH_GOVERNANCE.md) requires configurable ref classifications, authorized test data, production-grade approval and release controls, and actual runtime separation. All branch classifications retain mandatory repository DLP and security controls.
 
+## Delivery qualification
+
+[PM-36](PLATFORM_ENGINEERING.md) proposes explicit bootstrap verification, protected CI workflows, supply-chain provenance and immutable promotion. Verify actual repository settings, checks and provider capabilities before enabling executable release workflows; no design approval establishes enforcement.
+
 ## Exposure response
 
 Immediately revoke/rotate exposed credentials, contain disclosure, notify responsible parties and investigate history, mirrors, forks and artifacts. Coordinate authorized removal; history rewriting cannot guarantee removal from other copies. Record redacted evidence and add regression tests.
@@ -64,3 +68,4 @@ Immediately revoke/rotate exposed credentials, contain disclosure, notify respon
 | 0.1 | 2026-12-20 | Recorded owner-approved layered publication and CI/CD protection |
 | 0.2 | 2026-12-20 | Linked proposed branch and environment governance |
 | 0.3 | 2026-12-20 | Adopted approved environment and ref governance |
+| 0.4 | 2026-12-20 | Linked proposed platform release qualification |

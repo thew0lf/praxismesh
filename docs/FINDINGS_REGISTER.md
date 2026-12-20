@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-31 |
-| Revision | 0.4 |
+| Revision | 0.5 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Active tracking register |
@@ -124,6 +124,18 @@ Open → design addressed/approved → implemented → independently verified �
 | SW-09 | Medium | Test fixture and regression discipline | Open — treatment/verification | [Source](reviews/2026-12-20-senior-software-engineering.md) |
 | SW-10 | Medium | Operational compatibility and supportability | Open — treatment/verification | [Source](reviews/2026-12-20-senior-software-engineering.md) |
 | SW-11 | Medium | Code review and traceability consistency | Open — treatment/verification | [Source](reviews/2026-12-20-senior-software-engineering.md) |
+| DO-01 | High | Unqualified minimal deployment and operational footprint | Open — treatment/verification | [Source](reviews/2026-12-20-senior-devops-platform-engineering.md) |
+| DO-02 | High | Infrastructure state and identity protection | Open — treatment/verification | [Source](reviews/2026-12-20-senior-devops-platform-engineering.md) |
+| DO-03 | High | Bootstrap and repository pipeline enforcement | Open — treatment/verification | [Source](reviews/2026-12-20-senior-devops-platform-engineering.md) |
+| DO-04 | High | Build provenance and immutable promotion | Open — treatment/verification | [Source](reviews/2026-12-20-senior-devops-platform-engineering.md) |
+| DO-05 | High | Runner lifecycle and isolation | Open — treatment/verification | [Source](reviews/2026-12-20-senior-devops-platform-engineering.md) |
+| DO-06 | High | Consistent disaster recovery | Open — treatment/verification | [Source](reviews/2026-12-20-senior-devops-platform-engineering.md) |
+| DO-07 | High | Operational security and incident readiness | Open — treatment/verification | [Source](reviews/2026-12-20-senior-devops-platform-engineering.md) |
+| DO-08 | Medium | Upgrade and rollback safety | Open — treatment/verification | [Source](reviews/2026-12-20-senior-devops-platform-engineering.md) |
+| DO-09 | Medium | Provider portability without premature parity | Open — treatment/verification | [Source](reviews/2026-12-20-senior-devops-platform-engineering.md) |
+| DO-10 | Medium | Observability and cost overhead | Open — treatment/verification | [Source](reviews/2026-12-20-senior-devops-platform-engineering.md) |
+| DO-11 | Medium | Capacity and availability assumptions | Open — treatment/verification | [Source](reviews/2026-12-20-senior-devops-platform-engineering.md) |
+| DO-12 | Medium | Operational documentation and ownership | Open — treatment/verification | [Source](reviews/2026-12-20-senior-devops-platform-engineering.md) |
 
 ## Remediation and reconciliation
 
@@ -144,3 +156,4 @@ Apply [PM-35](REMEDIATION_PROCESS.md) after the specialist design reviews. Recon
 | 0.2 | 2026-12-20 | Added UI and licensing findings; 93 total |
 | 0.3 | 2026-12-20 | Added SW-01–SW-11; 104 total |
 | 0.4 | 2026-12-20 | Linked approved remediation and reconciliation process |
+| 0.5 | 2026-12-20 | Added DO-01–DO-12; 116 total |

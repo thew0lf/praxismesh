@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-17 |
-| Revision | 0.2 |
+| Revision | 0.3 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -14,7 +14,7 @@ Define privacy-aware metrics, traces, logs, AI evaluation and expenditure attrib
 
 ## Telemetry
 
-OpenTelemetry, Prometheus and Grafana form the candidate baseline; Loki, Tempo and Langfuse are optional. Correlate task, agent, model, organization/project, policy revision and outcome. Distinguish operational logs from protected audit records. Optional observability must not block minimal deployment.
+OpenTelemetry, Prometheus and Grafana form the candidate baseline; Loki, Tempo and Langfuse are optional. Correlate task, agent, model, organization/project, policy revision and outcome. Distinguish operational logs from protected audit records. Advanced telemetry infrastructure is optional for the minimal deployment; essential health, security alerts, audit records and applicable evidence are mandatory. See [platform standards](PLATFORM_ENGINEERING.md).
 
 ## Cost and evaluation
 
@@ -45,3 +45,4 @@ Exclude secrets and private prompt bodies by default. Apply scoped dashboard acc
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Initial architecture baseline |
 | 0.2 | 2026-12-20 | Technical writing review; clarified requirements, boundaries and verification criteria |
+| 0.3 | 2026-12-20 | Distinguished optional telemetry infrastructure from mandatory operational evidence |

@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-15 |
-| Revision | 0.13 |
+| Revision | 0.14 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -67,6 +67,7 @@ Reviewers receive only authorized evidence and scoped access. Do not expose secr
 - [Senior AI engineering design review](reviews/2026-12-20-senior-ai-engineering.md)
 - [UI and licensing directive review](reviews/2026-12-20-ui-licensing-directive.md)
 - [Senior software engineering design review](reviews/2026-12-20-senior-software-engineering.md)
+- [Senior DevOps and platform engineering review](reviews/2026-12-20-senior-devops-platform-engineering.md)
 - [Consolidated findings register](FINDINGS_REGISTER.md)
 
 ## Revision history
@@ -86,3 +87,4 @@ Reviewers receive only authorized evidence and scoped access. Do not expose secr
 | 0.11 | 2026-12-20 | Linked UI/licensing review and register |
 | 0.12 | 2026-12-20 | Linked senior software engineering review |
 | 0.13 | 2026-12-20 | Adopted mandatory pre-implementation remediation review |
+| 0.14 | 2026-12-20 | Linked platform review |

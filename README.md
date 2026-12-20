@@ -197,6 +197,9 @@ Every significant phase requires independent architecture, AI, software, platfor
 | [License governance](docs/LICENSE_GOVERNANCE.md) | Dependency and asset licensing |
 | [Software engineering standards](docs/SOFTWARE_ENGINEERING.md) | Module boundaries, correctness and quality |
 | [Senior software engineering review](docs/reviews/2026-12-20-senior-software-engineering.md) | Findings and verification |
+| [Platform engineering standards](docs/PLATFORM_ENGINEERING.md) | Secure delivery and operational readiness |
+| [DevOps and platform review](docs/reviews/2026-12-20-senior-devops-platform-engineering.md) | Findings and verification |
+| [Architecture remediation](docs/REMEDIATION_PROCESS.md) | Reconciliation and acceptance |
 | [Roadmap](ROADMAP.md) | Phased delivery |
 
 ## Contributing
