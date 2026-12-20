@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-18 |
-| Revision | 0.7 |
+| Revision | 0.8 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -35,6 +35,7 @@ Map the approved architectural requirements to design specifications, planned ph
 | PM-R17 | Professional GGCLTMGT docs and open-source distribution | [Standards](../DOCUMENTATION_STANDARDS.md) | 1, 9 |
 | PM-R18 | AI-assisted adversarial threat prevention, detection, containment and recovery in all modes | [AI threat defense](AI_THREAT_DEFENSE.md), [Threat model](THREAT_MODEL.md) | All; formal validation 6 |
 | PM-R19 | Privacy-by-default, purpose-limited processing, ownership, regional restrictions, retention, deletion and controlled reuse | [Privacy architecture](PRIVACY_DATA_PROTECTION.md) | All; formal validation 6 |
+| PM-R20 | Layered repository data-loss prevention and secure CI/CD for human and agent changes | [Secure CI/CD](SECURE_CICD.md) | 1 and all subsequent phases |
 
 All requirements have design references; implementation evidence remains pending. Link each ID to acceptance tests, commit and review evidence as work progresses.
 
@@ -77,3 +78,4 @@ Traceability records must not contain confidential client data, credentials or s
 | 0.5 | 2026-12-20 | Added approved AI threat prevention requirement PM-R18 |
 | 0.6 | 2026-12-20 | Linked privacy findings and proposed architecture refinements |
 | 0.7 | 2026-12-20 | Recorded approved privacy requirement PM-R19 and corrected requirement table continuity |
+| 0.8 | 2026-12-20 | Added approved CI/CD protection requirement PM-R20 |

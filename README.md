@@ -180,6 +180,7 @@ Every significant phase requires independent architecture, AI, software, platfor
 | [Security engineering review](docs/reviews/2026-12-20-security-engineering.md) | Security design findings |
 | [Privacy and data protection](docs/PRIVACY_DATA_PROTECTION.md) | Ownership, data processing, residency and lifecycle |
 | [Privacy engineering review](docs/reviews/2026-12-20-privacy-data-protection.md) | Privacy findings and verification requirements |
+| [Secure CI/CD](docs/SECURE_CICD.md) | Secret and sensitive-information leakage prevention |
 | [Roadmap](ROADMAP.md) | Phased delivery |
 
 ## Contributing

@@ -4,6 +4,9 @@
 
 ## Phase 1 · Foundation and CI
 
+- [x] Approve mandatory secret and sensitive-information protection across source control and CI/CD
+- [ ] Implement and verify [secure CI/CD publication controls](docs/SECURE_CICD.md), including pre-push and managed-agent API writes
+
 - [ ] Review and approve [privacy architecture](docs/PRIVACY_DATA_PROTECTION.md) and [privacy review findings](docs/reviews/2026-12-20-privacy-data-protection.md); establish ownership, processing and lifecycle contracts
 
 - [x] Approve AI-Assisted Adversarial Threat Prevention by Design as an architectural principle

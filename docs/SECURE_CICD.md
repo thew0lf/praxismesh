@@ -1,0 +1,60 @@
+# Secure CI/CD and Repository Data Loss Prevention
+
+| Document control | Value |
+| --- | --- |
+| Identifier | PM-25 |
+| Revision | 0.1 |
+| Date | 2026-12-20 |
+| Owner | GGCLTMGT |
+| Status | Owner-approved design; implementation and independent verification pending |
+
+## Purpose
+
+Prevent unauthorized disclosure of secrets, personal information, client data, payment data and confidential intellectual property through source control, AI agents, builds and releases. Apply to every mode and repository, including PraxisMesh itself.
+
+## Mandatory layered controls
+
+| Boundary | Control |
+| --- | --- |
+| Workspace | Scoped access, synthetic fixtures, external secret references; no raw credentials in model context |
+| Pre-commit | Scan staged content and classify sensitive paths and artifacts; local hooks provide early feedback |
+| Pre-push | Scan complete outgoing commit ranges, including intermediate commits, new branches and tags |
+| Managed agent | Independent publishing broker checks classification, destination, authorization and scanning results before any write, including API writes |
+| Repository | Native push protection or equivalent server-side controls where supported; restrict bypasses, direct writes and exceptions |
+| Pull request | Required independent review and security checks before protected branch updates |
+| CI/CD | Repeat scans; isolate runners; scope credentials; protect workflow definitions and release artifacts |
+| Continuous monitoring | Authorized history scanning, redacted alerts, triage and incident response |
+
+Public publication requires explicit authorization. Secret scanning alone does not detect all confidential content. Inspect source, documents, attachments, binary metadata, generated code, screenshots, model transcripts, knowledge exports, production extracts, infrastructure configuration and Terraform state. Unknown classification must not authorize public disclosure. Where equivalent server-side protection is unavailable, require managed publication and document residual exposure from unmanaged writers.
+
+## Tool selection and pipeline security
+
+Evaluate Gitleaks, pre-commit hooks, GitHub native push protection, equivalent host controls and local DLP/custom policy scanners. Pin reviewed versions and verify licenses and detection limitations. Use independent policy enforcement, not AI judgment alone.
+
+Use short-lived scoped workload identities (OIDC federation where supported), least-privilege workflow permissions, protected deployment environments, isolated runners, immutable action references and signed artifacts. Never expose secrets to untrusted fork/PR jobs, command lines, build layers, logs, caches or artifacts. Protect signing keys and pipeline definitions. Scan packaged artifacts and container layers. Redact security findings and restrict evidence access.
+
+## Exposure response
+
+Immediately revoke/rotate exposed credentials, contain disclosure, notify responsible parties and investigate history, mirrors, forks and artifacts. Coordinate authorized removal; history rewriting cannot guarantee removal from other copies. Record redacted evidence and add regression tests.
+
+## Acceptance criteria
+
+- [ ] Test staged and outgoing-history detection using synthetic secrets and sensitive data.
+- [ ] Verify host-side controls, managed API publication, bypass restrictions and required checks.
+- [ ] Verify unauthorized public disclosure is denied.
+- [ ] Verify PR isolation, workload identity, artifact protection and log redaction.
+- [ ] Exercise incident response, revocation and authorized exceptions.
+- [ ] Independently review actual repository configuration and pipeline enforcement.
+
+## References
+
+- [GitHub push protection](https://docs.github.com/en/code-security/concepts/secret-security/push-protection)
+- [Detection scope and limitations](https://docs.github.com/en/code-security/reference/secret-security/secret-scanning-scope)
+- [Security architecture](SECURITY_ARCHITECTURE.md)
+- [Privacy architecture](PRIVACY_DATA_PROTECTION.md)
+
+## Revision history
+
+| Revision | Date | Change |
+| --- | --- | --- |
+| 0.1 | 2026-12-20 | Recorded owner-approved layered publication and CI/CD protection |
