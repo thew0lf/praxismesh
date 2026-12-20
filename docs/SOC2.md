@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-28 |
-| Revision | 0.1 |
+| Revision | 0.2 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design review; proposed control alignment |
@@ -34,7 +34,7 @@ Define the service organization, system boundary, commitments, data, people, pro
 | C1 | Confidentiality | Classification, scoped processing, publication protection and authorized disposal | Negative access tests, transfer decisions, deletion evidence | Security/privacy |
 | P1–P8 | Privacy | Notices, choice where applicable, collection/use, retention/disposal, access, disclosure, quality and monitoring | Processing inventory, approved purposes, rights requests, provider records and privacy reviews | Privacy/operator |
 
-This is a family-level design crosswalk; map specific applicable criteria to actual controls, owners and evidence before an examination. No category is automatically satisfied by the existence of a design document.
+This is a family-level design crosswalk; map specific applicable criteria to control designs, owners and planned tests before affected implementation; verify operating controls and evidence before release and examination as applicable. No category is automatically satisfied by the existence of a design document.
 
 ## Common evidence contract
 
@@ -44,7 +44,7 @@ For a change, link source commit, protected ref, review, tests, scans, artifact 
 
 ## Basic package boundary
 
-Implement applicable identity, isolation, model and data policy, repository DLP, secure development, risk treatment, minimal attributable audit, backup/restore and incident controls with the first usable package. Document named responsibilities and recurring operational procedures; collect actual evidence as controls run. Keep the basic package within PM-27. Reuse one evidence model for PCI DSS, SOC 2 and ISO/IEC 27001; no new standalone GRC engine, SIEM, audit portal, vendor management product or mandatory enterprise service. Later integrations may export evidence to existing audit tooling. Full examination planning, organizational procedures and period-of-operation evidence depend on actual deployment and service commitments.
+Implement applicable identity, isolation, model and data policy, repository DLP, secure development, risk treatment, minimal attributable audit, backup/restore and incident controls with the first usable package. Document named responsibilities and recurring operational procedures; collect actual evidence as controls run. Keep the basic package within PM-27. Reuse one evidence model for PCI DSS, SOC 2 and ISO/IEC 27001; no new standalone GRC engine, SIEM, audit portal, vendor management product or mandatory enterprise service. Later integrations may export evidence to existing audit tooling. Applicable organizational procedures and evidence collection begin with the relevant capability. Required monitoring, evidence access and remediation cannot be deferred. Formal CPA examination timing and the operating-effectiveness period depend on actual deployment and service commitments. Optional audit tooling may be deferred only when an adequate existing control and evidence path is available.
 
 ## Acceptance criteria
 
@@ -78,3 +78,4 @@ Implement applicable identity, isolation, model and data policy, repository DLP,
 | Revision | Date | Change |
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Initial control-family crosswalk and reusable evidence design |
+| 0.2 | 2026-12-20 | Distinguished mandatory controls and evidence from optional tooling and formal examination |

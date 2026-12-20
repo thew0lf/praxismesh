@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-11 |
-| Revision | 0.8 |
+| Revision | 0.9 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -21,6 +21,12 @@ Define control alignment and evidence requirements. This document is a design ba
 | ISO/IEC 27001 | Support information security management and risk-based controls; certification concerns the scoped information security management system (ISMS). |
 
 All deployment modes and providers must support applicable controls. Cloud provider attestations do not establish customer workload compliance. Establish exact framework versions, scope, service eligibility, responsibility and applicability before formal assessment.
+
+## Mandatory delivery baseline
+
+Scope reduction applies to optional product features, not applicable security or compliance requirements. Determine applicability and map requirements to controls, owners and tests before affected implementation. Implement, verify and collect evidence for applicable controls as each capability is delivered; unresolved blocking gaps prevent release acceptance. A required control may be satisfied through a verified existing tool or documented operating procedure rather than custom software. A control is not inapplicable merely because the package is small. Record justified scope exclusions separately from deferred optional tooling. Formal examinations or certifications have their own scope, prerequisites and timing.
+
+Apply this policy to PCI DSS, SOC 2, ISO/IEC 27001, privacy and security across all operating modes. Maintain one shared control/evidence model with framework-specific mappings and applicability decisions. Phase 6 consolidates validation and assessment readiness; it is not the first implementation phase for security or compliance controls.
 
 ## Preliminary control themes
 
@@ -44,7 +50,7 @@ Record framework/version, control ID, applicability rationale, owner, implementa
 
 ## SOC 2 readiness
 
-[PM-28](SOC2.md) and [PM-REV-007](reviews/2026-12-20-soc2.md) map current AICPA criteria families to existing controls and propose shared evidence requirements. Keep control implementation scoped to the basic package and actual service commitments; use existing evidence sources rather than building a separate GRC platform.
+[PM-28](SOC2.md) and [PM-REV-007](reviews/2026-12-20-soc2.md) map current AICPA criteria families to existing controls and propose shared evidence requirements. Implement all applicable controls for the basic package and actual service commitments from the outset. Reuse existing evidence sources rather than building a separate general-purpose GRC platform. Required evidence, monitoring, remediation and audit access cannot be deferred.
 
 ## Environment and branch governance
 
@@ -83,3 +89,4 @@ Apply data minimization to audit evidence. Restrict access, retention and extern
 | 0.6 | 2026-12-20 | Linked proposed environment and branch governance across frameworks |
 | 0.7 | 2026-12-20 | Recorded approved environment and branch governance |
 | 0.8 | 2026-12-20 | Linked SOC 2 readiness design and reusable evidence contract |
+| 0.9 | 2026-12-20 | Clarified early control mapping, continuous evidence and release gates for all frameworks |

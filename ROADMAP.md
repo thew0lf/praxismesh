@@ -4,9 +4,11 @@
 
 ## Delivery strategy
 
-The approved [basic package and scope governance](docs/DELIVERY_SCOPE.md) establishes the first usable milestone across relevant phase deliverables. Optional extensions remain staged; applicable safeguards and the fourteen phase gates remain mandatory. Material additions require owner approval.
+The approved [basic package and scope governance](docs/DELIVERY_SCOPE.md) establishes the first usable milestone across relevant phase deliverables. Optional extensions remain staged; applicable safeguards and the fourteen phase gates remain mandatory. Material additions require owner approval. Mandatory security and applicable compliance requirements are not optional scope additions. Determine requirement-level applicability and planned evidence before affected implementation; implement and verify controls as each capability is delivered. Phase 6 consolidates validation and readiness, not initial security implementation.
 
 ## Phase 1 · Foundation and CI
+
+- [ ] Establish applicable PCI DSS, SOC 2 and ISO/IEC 27001 requirement-level control mappings, owners, verification criteria and evidence plans before affected implementation; maintain them throughout delivery. Record justified applicability exclusions.
 
 - [x] Approve progressive delivery, basic-package-first scope, reuse-before-build and proactive scope challenge
 - [ ] Define and validate the minimal governed service graph and basic package acceptance criteria
@@ -166,13 +168,13 @@ Evidence: pending.
 
 - [ ] Validate applicable [SOC 2 readiness controls](docs/SOC2.md), control ownership and recurring evidence using shared control records; confirm scope and criteria before independent assessment
 
-- [ ] Complete applicable PCI DSS v4.0.1 subrequirement mapping, provider responsibilities, evidence and scoped assessment readiness
+- [ ] Reconcile and validate applicable PCI DSS v4.0.1 subrequirement mappings, provider responsibilities, collected evidence and scoped assessment readiness
 
 - [ ] Verify privacy controls, authorized processing, deletion/recovery reconciliation, rights workflows and applicable privacy obligations
 
 - [ ] Verify AI threat prevention, detection, containment and recovery controls as approved; review residual risks
 
-- [ ] Complete framework-specific PCI DSS, SOC 2 and ISO/IEC 27001 control crosswalks
+- [ ] Reconcile and validate framework-specific PCI DSS, SOC 2 and ISO/IEC 27001 control crosswalks and operational evidence
 - [ ] threat tests
 - [ ] recovery and incident exercises
 

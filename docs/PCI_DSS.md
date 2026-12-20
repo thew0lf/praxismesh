@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-24 |
-| Revision | 0.3 |
+| Revision | 0.4 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design review; scope and control treatment acceptance pending |
@@ -48,7 +48,7 @@ Maintain third-party service provider inventory, service scope, documented respo
 | 11 — Security testing | Applicable scans, penetration and segmentation testing, change detection and retests. | Qualified testing and remediation evidence |
 | 12 — Security program and third parties | Scope inventory, risk, training, incident response and provider responsibilities. | Policies, scope confirmation, agreements and evidence |
 
-Map each applicable subrequirement to the actual scoped environment, control owner, test, evidence and assessment disposition. This family-level crosswalk is a starting point. Confirm scope at applicable intervals and significant changes. Apply the standard's required testing, logging, remediation and retention intervals rather than generic product defaults.
+Map each applicable subrequirement to the planned scoped environment, control owner and verification test before affected implementation; verify actual controls and evidence before release, and complete assessment disposition as applicable. The basic package cannot defer applicable PCI DSS requirements merely to shorten delivery. This family-level crosswalk is a starting point. Confirm scope at applicable intervals and significant changes. Apply the standard's required testing, logging, remediation and retention intervals rather than generic product defaults.
 
 ## Secure development and repository protection
 
@@ -91,3 +91,4 @@ The [branch and environment governance design](ENVIRONMENT_BRANCH_GOVERNANCE.md)
 | 0.1 | 2026-12-20 | Initial PCI scope and control-family design |
 | 0.2 | 2026-12-20 | Added proposed configurable branch and environment safeguards |
 | 0.3 | 2026-12-20 | Recorded approved environment governance; PCI-specific scope remains subject to confirmation |
+| 0.4 | 2026-12-20 | Clarified requirement-level mapping and mandatory delivery controls |

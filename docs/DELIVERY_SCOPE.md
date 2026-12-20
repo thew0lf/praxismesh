@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-27 |
-| Revision | 0.1 |
+| Revision | 0.2 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved delivery policy |
@@ -30,6 +30,10 @@ Demonstrate a complete software task and infrastructure task, including knowledg
 ## Incremental extensions
 
 Deliver expanded advisory councils, dashboard modules, team and enterprise collaboration, provider modules, integrations, distributed execution and advanced observability through measured demand and phase acceptance. Preserve the nine-phase roadmap and fourteen review gates. Apply all relevant safeguards as each capability is enabled; phase gates are scoped to actual deliverables. Do not defer required security or applicable compliance merely to shorten delivery.
+
+## Non-negotiable security and compliance
+
+Scope reduction applies to optional product features, not applicable security or compliance requirements. Determine applicability and map requirements to controls, owners and tests before affected implementation. Implement, verify and collect evidence for applicable controls as each capability is delivered; unresolved blocking gaps prevent release acceptance. A required control may be satisfied through a verified existing tool or documented operating procedure rather than custom software. A control is not inapplicable merely because the package is small. Record justified scope exclusions separately from deferred optional tooling. Formal examinations or certifications have their own scope, prerequisites and timing.
 
 ## Reuse before build
 
@@ -72,3 +76,4 @@ Default to backlog or rejection for optional work without demonstrated current n
 | Revision | Date | Change |
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Adopted basic-package-first delivery, reuse-before-build and proactive scope challenge |
+| 0.2 | 2026-12-20 | Clarified mandatory compliance boundary for basic-package delivery |
