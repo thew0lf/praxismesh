@@ -200,7 +200,11 @@ Every significant phase requires independent architecture, AI, software, platfor
 | [Platform engineering standards](docs/PLATFORM_ENGINEERING.md) | Secure delivery and operational readiness |
 | [DevOps and platform review](docs/reviews/2026-12-20-senior-devops-platform-engineering.md) | Findings and verification |
 | [Architecture remediation](docs/REMEDIATION_PROCESS.md) | Reconciliation and acceptance |
+| [Open-source licensing review](docs/reviews/2026-12-20-open-source-licensing.md) | Licensing qualification and release gates |
+| [Performance and reliability review](docs/reviews/2026-12-20-performance-reliability-scalability.md) | Measured capacity, resilience and scalability |
+| [Testing architecture review](docs/reviews/2026-12-20-testing-architecture.md) | Verification and regression architecture |
 | [Remediation plan](docs/REMEDIATION_PLAN.md) | Shared treatments and evidence |
+| [Architecture reconciliation and owner decision packet](docs/reviews/2026-12-20-architecture-reconciliation.md) | Recommendations and decisions pending acceptance |
 | [Roadmap](ROADMAP.md) | Phased delivery |
 
 ## Contributing

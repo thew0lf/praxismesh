@@ -10,7 +10,8 @@ The approved [basic package and scope governance](docs/DELIVERY_SCOPE.md) establ
 
 - [x] Approve [architecture remediation and reconciliation](docs/REMEDIATION_PROCESS.md)
 - [x] Prepare remaining specialist design reviews (licensing, performance and testing)
-- [ ] Obtain owner acceptance of each remaining review
+- [x] Prepare [owner decision packet and reconciliation review](docs/reviews/2026-12-20-architecture-reconciliation.md)
+- [ ] Obtain owner acceptance of each remaining review and confirm pending PCI/SOC 2 design decisions
 - [x] Draft reconciliation of all 140 findings and 18 risks in [PM-37](docs/REMEDIATION_PLAN.md)
 - [ ] Approve proposed treatments, assign actual accountable owners and individual verification criteria
 - [ ] Resolve blocking design issues and reconcile contracts, ADRs and roadmap

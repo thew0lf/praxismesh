@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-15 |
-| Revision | 0.16 |
+| Revision | 0.17 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -73,6 +73,7 @@ Reviewers receive only authorized evidence and scoped access. Do not expose secr
 - [Open-Source Licensing review](reviews/2026-12-20-open-source-licensing.md)
 - [Performance, Reliability and Scalability review](reviews/2026-12-20-performance-reliability-scalability.md)
 - [Testing Architecture review](reviews/2026-12-20-testing-architecture.md)
+- [Architecture reconciliation and owner decision packet](reviews/2026-12-20-architecture-reconciliation.md)
 - [Consolidated findings register](FINDINGS_REGISTER.md)
 
 ## Revision history
@@ -95,3 +96,4 @@ Reviewers receive only authorized evidence and scoped access. Do not expose secr
 | 0.14 | 2026-12-20 | Linked platform review |
 | 0.15 | 2026-12-20 | Linked remaining specialist design reviews |
 | 0.16 | 2026-12-20 | Linked reconciliation plan and remaining approvals |
+| 0.17 | 2026-12-20 | Linked owner decision packet and author-level reconciliation check |
