@@ -47,6 +47,10 @@ Reviewed the 19 Requirement 1 IDs against the PCI SSC source copy (printed pages
 
 Reviewed the 11 Requirement 2 IDs against the source copy, printed pages 62–73. [PM-40](../PCI_DSS_IMPLEMENTATION_MATRIX.md#requirement-2-source-reconciliation) now records the proposed project-specific hardening and verification designs, including protected co-location and PM-47 scanner coverage. Cumulative 30 IDs source reviewed; independent review, actual scope and test execution pending. Resume at Requirement 3.
 
+## Requirements 3–4 reconciliation follow-up
+
+Reviewed 29 Requirement 3 and 6 Requirement 4 IDs against the PCI SSC copy and source excerpts (printed pages 75–109 and 111–118); representative pages 75 and 112 visually checked. PM-40 records separate applicability and baseline relevance, control mappings, proposed roles and stable verification intents. Cumulative 65 source-reviewed IDs. Payment processing/storage remains excluded from the basic scope; no formal exemption approved. Full source conditions/testing-procedure reconciliation, actual owners, deployment evidence and independent acceptance remain pending. Resume at Requirement 5.
+
 ## Blocking dependencies
 
 Obtain authorized source texts (PCI v4.0.1 incl. appendices, AICPA TSC and description criteria, ISO/IEC 27001:2022+Amd1 and licensed control guidance). Reconcile every exact ID and condition, refine control decomposition, record separate formal applicability and baseline relevance, scope and owner; complete tests and evidence planning before affected ADR acceptance. Actual supplier assurance and runtime evidence require selected deployments. Do not declare RM-08 resolved or approve affected ADRs yet. Keep RM-08 active and exhaust feasible reconciliation before switching packages. No new dependencies, paid services or formal attestation approved.

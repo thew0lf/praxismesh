@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-45 |
-| Revision | 0.4 |
+| Revision | 0.5 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Proposed project control designs under approved RM-08; normative mapping, owners, qualification and verification pending |
@@ -59,9 +59,11 @@ The existing matrix IDs and mappings are provisional, not authoritative inventor
 
 ## Individual requirement reconciliation progress
 
-[PM-40](PCI_DSS_IMPLEMENTATION_MATRIX.md#requirement-1-source-reconciliation) now records 30 source-reviewed PCI Requirement 1–2 IDs, proposed project designs, separate applicability/relevance and stable verification intents. AICPA's [2022 red-lined TSC](https://assets.ctfassets.net/rb9cdnjh59cm/2sK6Ih6dzy6t7aU6RQvoeD/d97a2a14609e74a1af1ce9ab0b142b69/92317096_trust_services_criteria_red-lined_version.pdf) is readable; obtain clean authorized version and description criteria before final reconciliation. All other source and scope gates remain active.
+[PM-40](PCI_DSS_IMPLEMENTATION_MATRIX.md#requirement-1-source-reconciliation) now records 65 source-reviewed PCI Requirements 1–4 IDs, proposed project designs, separate applicability/relevance and stable verification intents. AICPA's [2022 red-lined TSC](https://assets.ctfassets.net/rb9cdnjh59cm/2sK6Ih6dzy6t7aU6RQvoeD/d97a2a14609e74a1af1ce9ab0b142b69/92317096_trust_services_criteria_red-lined_version.pdf) is readable; obtain clean authorized version and description criteria before final reconciliation. All other source and scope gates remain active.
 
 Requirement 2 detailed control designs are in [PM-40](PCI_DSS_IMPLEMENTATION_MATRIX.md#requirement-2-source-reconciliation); configuration qualification includes PM-47 and protected isolation. No exact tool selection or runtime verification is implied.
+
+[Requirement 3](PCI_DSS_IMPLEMENTATION_MATRIX.md#requirement-3-source-reconciliation) and [Requirement 4](PCI_DSS_IMPLEMENTATION_MATRIX.md#requirement-4-source-reconciliation) extend the individual designs for account-data exclusion, retention, cryptography, key custody, transport and messaging. Actual provider configuration and scope remain pending; do not treat masking or encryption as permission to ingest real payment data.
 
 ## Acceptance criteria
 
@@ -82,3 +84,4 @@ Requirement 2 detailed control designs are in [PM-40](PCI_DSS_IMPLEMENTATION_MAT
 | 0.2 | 2026-12-20 | Updated PCI access status and blocker reference |
 | 0.3 | 2026-12-20 | Linked first source-backed PCI control mapping and SOC source progress |
 | 0.4 | 2026-12-20 | Linked source-backed secure configuration mapping |
+| 0.5 | 2026-12-20 | Linked data protection and transport design intents |
