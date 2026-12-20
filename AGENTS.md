@@ -17,3 +17,5 @@ Scope challenge must not reject or defer applicable security and compliance requ
 Maintain [the consolidated findings register](docs/FINDINGS_REGISTER.md) for every review. Preserve source IDs and do not close findings without appropriate verification evidence and acceptance.
 
 Apply [PM-32 design-system direction](docs/UI_DESIGN_SYSTEM.md) and [PM-33 licensing policy](docs/LICENSE_GOVERNANCE.md). Do not select unverified dependencies, duplicate component libraries or close findings without evidence.
+
+Follow [PM-35 architecture remediation](docs/REMEDIATION_PROCESS.md). Do not begin affected product implementation with unresolved blocking design decisions. Reconcile shared treatments to each original finding; do not close findings without independent evidence and authorized disposition.

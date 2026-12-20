@@ -7,7 +7,7 @@
 | Owner | GGCLTMGT |
 | Reviewed revision | `19c7b48f04c363e0ba6a626222274df40c27b761` |
 | Reviewer | AI-assisted documentation author applying the senior software engineering lens |
-| Status | Design review recorded; owner confirmation and independent acceptance pending |
+| Status | Owner-approved design; findings and independent acceptance pending |
 
 ## Scope and disposition
 
@@ -31,9 +31,9 @@ Reviewed the system architecture, architecture contracts, configuration, testing
 
 All findings remain open pending implementation and verification. Priorities are design judgments. Link overlapping PA, SE, DP, PCI, SOC, ISO and AI findings to common evidence without duplicating control implementations or automatically closing related findings. Record actual accountable owners before affected implementation. Mandatory gaps block acceptance.
 
-## Decision requested
+## Owner decision — approved 2026-12-20
 
-Approve PM-34, including a modular core as the preferred initial architecture for evaluation, explicit state and data invariants, contract-first interfaces, reproducible development and verification. Preserve independently enforced security boundaries and basic-package-first delivery. Select actual topology and dependencies only after the planned Phase 1 prototype and ADR.
+The owner approved PM-34, including a modular core as the preferred initial architecture for evaluation, explicit state and data invariants, contract-first interfaces, reproducible development and verification. Preserve independently enforced security boundaries and basic-package-first delivery. Select actual topology and dependencies only after the planned Phase 1 prototype and ADR.
 
 ## Related documentation
 
@@ -48,3 +48,4 @@ Approve PM-34, including a modular core as the preferred initial architecture fo
 | Revision | Date | Change |
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Recorded software design findings and proposed treatments |
+| 0.2 | 2026-12-20 | Recorded owner approval; findings remain open |

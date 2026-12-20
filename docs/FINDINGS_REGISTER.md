@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-31 |
-| Revision | 0.3 |
+| Revision | 0.4 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Active tracking register |
@@ -125,6 +125,10 @@ Open → design addressed/approved → implemented → independently verified �
 | SW-10 | Medium | Operational compatibility and supportability | Open — treatment/verification | [Source](reviews/2026-12-20-senior-software-engineering.md) |
 | SW-11 | Medium | Code review and traceability consistency | Open — treatment/verification | [Source](reviews/2026-12-20-senior-software-engineering.md) |
 
+## Remediation and reconciliation
+
+Apply [PM-35](REMEDIATION_PROCESS.md) after the specialist design reviews. Reconcile every finding and linked risk to common treatment packages, owners, milestones and individual verification criteria. Resolve design blockers before implementation; preserve all original IDs and evidence obligations.
+
 ## Follow-up
 
 - Assign accountable owners and affected milestones before implementation.
@@ -139,3 +143,4 @@ Open → design addressed/approved → implemented → independently verified �
 | 0.1 | 2026-12-20 | Consolidated 91 existing numbered review findings |
 | 0.2 | 2026-12-20 | Added UI and licensing findings; 93 total |
 | 0.3 | 2026-12-20 | Added SW-01–SW-11; 104 total |
+| 0.4 | 2026-12-20 | Linked approved remediation and reconciliation process |

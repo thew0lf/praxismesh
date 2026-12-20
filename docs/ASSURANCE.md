@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-15 |
-| Revision | 0.12 |
+| Revision | 0.13 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -34,6 +34,10 @@ Record reviewer identity and role, revision, date, scope, findings, supporting e
 ## Review lifecycle
 
 Submit evidence; independently review; record findings; resolve blocking issues; re-test; obtain approval. Maintain separate review records for each lens. A technical writing pass by the documentation author is not independent architecture, security or compliance validation.
+
+## Pre-implementation remediation and reconciliation
+
+After the remaining specialist design reviews, execute the owner-approved [architecture remediation and reconciliation process](REMEDIATION_PROCESS.md). Resolve blocking design findings, independently re-review treatments and obtain architecture acceptance before affected implementation. The existing fourteen phase gates remain unchanged; no finding is closed without appropriate evidence.
 
 ## Consolidated findings tracking
 
@@ -81,3 +85,4 @@ Reviewers receive only authorized evidence and scoped access. Do not expose secr
 | 0.10 | 2026-12-20 | Adopted consolidated findings register |
 | 0.11 | 2026-12-20 | Linked UI/licensing review and register |
 | 0.12 | 2026-12-20 | Linked senior software engineering review |
+| 0.13 | 2026-12-20 | Adopted mandatory pre-implementation remediation review |

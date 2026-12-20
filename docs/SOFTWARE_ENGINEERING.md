@@ -3,10 +3,10 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-34 |
-| Revision | 0.1 |
+| Revision | 0.2 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
-| Status | Proposed design refinements; owner approval pending |
+| Status | Owner-approved design; implementation and independent verification pending |
 
 ## Purpose and scope
 
@@ -38,6 +38,8 @@ Demonstrate one complete software task and one DevOps task through the approved 
 
 ## Acceptance criteria
 
+- [x] Owner approval of software engineering design (2026-12-20).
+
 - [ ] Approve module boundaries, dependency rules and minimum service graph.
 - [ ] Verify state transitions, concurrency, schema integrity and safe migrations.
 - [ ] Verify authorization, input validation, bounded failures and recovery.
@@ -60,3 +62,4 @@ Demonstrate one complete software task and one DevOps task through the approved 
 | Revision | Date | Change |
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Proposed software architecture, correctness and maintainability refinements |
+| 0.2 | 2026-12-20 | Recorded owner approval; retained evidence gates |

@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-02 |
-| Revision | 0.4 |
+| Revision | 0.5 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -65,7 +65,7 @@ The [proposed architecture contracts](ARCHITECTURE_CONTRACTS.md) refine tenant i
 
 ## Software architecture and quality
 
-[PM-34](SOFTWARE_ENGINEERING.md) proposes a modular core, explicit module ownership, transaction and lifecycle invariants, typed contracts and independently enforced execution boundaries. Evaluate the smallest governed deployment before selecting mandatory services. Owner confirmation pending.
+[PM-34](SOFTWARE_ENGINEERING.md) establishes the approved modular-core direction, explicit module ownership, transaction and lifecycle invariants, typed contracts and independently enforced execution boundaries. Evaluate the smallest governed deployment before selecting mandatory services. Owner-approved; topology qualification and implementation verification pending.
 
 ## Security and compliance considerations
 
@@ -93,3 +93,4 @@ Authorize each operation at its service boundary. Treat retrieved content and mo
 | 0.2 | 2026-12-20 | Technical writing review; clarified requirements, boundaries and verification criteria |
 | 0.3 | 2026-12-20 | Linked principal architecture review and proposed cross-cutting contracts |
 | 0.4 | 2026-12-20 | Linked proposed senior software engineering refinements |
+| 0.5 | 2026-12-20 | Recorded approved software engineering direction |

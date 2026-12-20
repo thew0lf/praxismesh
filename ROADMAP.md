@@ -6,9 +6,18 @@
 
 The approved [basic package and scope governance](docs/DELIVERY_SCOPE.md) establishes the first usable milestone across relevant phase deliverables. Optional extensions remain staged; applicable safeguards and the fourteen phase gates remain mandatory. Material additions require owner approval. Mandatory security and applicable compliance requirements are not optional scope additions. Determine requirement-level applicability and planned evidence before affected implementation; implement and verify controls as each capability is delivered. Phase 6 consolidates validation and readiness, not initial security implementation.
 
+## Pre-implementation architecture remediation
+
+- [x] Approve [architecture remediation and reconciliation](docs/REMEDIATION_PROCESS.md)
+- [ ] Complete remaining specialist design reviews
+- [ ] Reconcile all findings and linked risks into traceable treatment work packages; assign owners and verification criteria
+- [ ] Resolve blocking design issues and reconcile contracts, ADRs and roadmap
+- [ ] Independently re-review treatments and obtain final architecture acceptance before affected product implementation
+
 ## Phase 1 · Foundation and CI
 
-- [ ] Review [software engineering standards](docs/SOFTWARE_ENGINEERING.md); resolve module boundaries, schema and contract design, dependency rules and reproducible build/test criteria before affected implementation
+- [x] Approve software engineering design PM-34
+- [ ] Resolve and verify [software engineering standards](docs/SOFTWARE_ENGINEERING.md), including module boundaries, schema and contract design, dependency rules and reproducible builds
 
 - [ ] Implement [license governance](docs/LICENSE_GOVERNANCE.md) checks and SBOM in CI/CD
 
