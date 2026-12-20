@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-15 |
-| Revision | 0.9 |
+| Revision | 0.10 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -34,6 +34,10 @@ Record reviewer identity and role, revision, date, scope, findings, supporting e
 ## Review lifecycle
 
 Submit evidence; independently review; record findings; resolve blocking issues; re-test; obtain approval. Maintain separate review records for each lens. A technical writing pass by the documentation author is not independent architecture, security or compliance validation.
+
+## Consolidated findings tracking
+
+Maintain [PM-31](FINDINGS_REGISTER.md) as the authoritative disposition register. Preserve original IDs and evidence, assign owners and milestones, attach implementation and verification evidence, and obtain authorized closure. Design approval is not technical closure.
 
 ## Security and compliance considerations
 
@@ -71,3 +75,4 @@ Reviewers receive only authorized evidence and scoped access. Do not expose secr
 | 0.7 | 2026-12-20 | Linked SOC 2 readiness review; independent acceptance pending |
 | 0.8 | 2026-12-20 | Linked ISO design review |
 | 0.9 | 2026-12-20 | Linked AI engineering design review |
+| 0.10 | 2026-12-20 | Adopted consolidated findings register |

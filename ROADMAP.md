@@ -8,6 +8,9 @@ The approved [basic package and scope governance](docs/DELIVERY_SCOPE.md) establ
 
 ## Phase 1 · Foundation and CI
 
+- [x] Establish [consolidated findings register](docs/FINDINGS_REGISTER.md)
+- [ ] Assign owners, milestones and verification evidence; resolve applicable blocking findings before acceptance
+
 - [x] Approve ISO/IEC 27001 readiness architecture PM-29
 - [ ] Review [AI qualification plan](docs/AI_ENGINEERING.md) and define the initial backend/host evaluation and acceptance criteria
 

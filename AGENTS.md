@@ -13,3 +13,5 @@ Follow [secure CI/CD and repository data loss prevention](docs/SECURE_CICD.md). 
 Follow [delivery scope governance](docs/DELIVERY_SCOPE.md) and [ADR 0010](docs/adr/0010-progressive-delivery.md). Proactively push back on unnecessary features, duplicated established tools, excessive dependencies and requests that expand the basic package. Explain impact and propose reuse, simplification or deferral. Material scope changes require explicit owner approval. Do not silently enlarge the first milestone. Preserve mandatory security and applicable compliance requirements.
 
 Scope challenge must not reject or defer applicable security and compliance requirements. Identify required controls and evidence before affected implementation, reuse verified tools where appropriate, and block release on unresolved mandatory control gaps. Only optional features and redundant tooling are candidates for deferral.
+
+Maintain [the consolidated findings register](docs/FINDINGS_REGISTER.md) for every review. Preserve source IDs and do not close findings without appropriate verification evidence and acceptance.
