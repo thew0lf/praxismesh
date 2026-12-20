@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-24 |
-| Revision | 0.4 |
+| Revision | 0.5 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design review; scope and control treatment acceptance pending |
@@ -58,6 +58,10 @@ Apply the owner-approved [secure CI/CD and repository DLP architecture](SECURE_C
 
 The [branch and environment governance design](ENVIRONMENT_BRANCH_GOVERNANCE.md) requires configurable ref and runtime classifications, segregated credentials and approved test data, with protected production promotion. Map applicable PCI DSS v4.0.1 Requirements 6.5.1–6.5.6 to implementation evidence. In particular, 6.5.3–6.5.6 address separation, role accountability, live PAN restrictions and removal of test data/accounts from production components. Repository branch protection is not a substitute for actual environment separation.
 
+## Implementation planning
+
+Use the [individual implementation matrix](PCI_DSS_IMPLEMENTATION_MATRIX.md) and [unified control register](CONTROL_REGISTER.md). Complete authoritative reconciliation, applicability, individual design, owner, test and evidence before affected ADR approval; verify actual implementation before closure. Initial rows are planning entries, not compliance evidence.
+
 ## Acceptance criteria
 
 - [ ] Confirm owner acceptance of PCI scope and control design.
@@ -92,3 +96,4 @@ The [branch and environment governance design](ENVIRONMENT_BRANCH_GOVERNANCE.md)
 | 0.2 | 2026-12-20 | Added proposed configurable branch and environment safeguards |
 | 0.3 | 2026-12-20 | Recorded approved environment governance; PCI-specific scope remains subject to confirmation |
 | 0.4 | 2026-12-20 | Clarified requirement-level mapping and mandatory delivery controls |
+| 0.5 | 2026-12-20 | Linked individual control planning and pre-ADR requirements |

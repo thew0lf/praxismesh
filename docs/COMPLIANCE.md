@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-11 |
-| Revision | 0.10 |
+| Revision | 0.11 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -39,6 +39,10 @@ Apply this policy to PCI DSS, SOC 2, ISO/IEC 27001, privacy and security across 
 | Availability | Monitoring, restore results, change control |
 | Suppliers and models | Provider scope, allowlists, terms, decisions and approvals |
 | Audit | Attributable records, integrity protections and retention |
+
+## Mandatory implementation planning
+
+Use [PM-39](CONTROL_REGISTER.md) and the [PCI DSS](PCI_DSS_IMPLEMENTATION_MATRIX.md), [SOC 2](SOC2_IMPLEMENTATION_MATRIX.md) and [ISO 27001/SoA](ISO27001_IMPLEMENTATION_MATRIX.md) matrices. Complete authoritative requirement reconciliation, scope-specific applicability, control design, proposed implementation, accountable owner, verification and evidence plan before affected ADR approval. Technology evaluation must demonstrate control suitability; finalize the implementation plan after ADR selection. Phase 6 validates accumulated evidence, not initial mapping.
 
 ## Evidence contract
 
@@ -95,3 +99,4 @@ Apply data minimization to audit evidence. Restrict access, retention and extern
 | 0.8 | 2026-12-20 | Linked SOC 2 readiness design and reusable evidence contract |
 | 0.9 | 2026-12-20 | Clarified early control mapping, continuous evidence and release gates for all frameworks |
 | 0.10 | 2026-12-20 | Linked ISO ISMS and SoA readiness design |
+| 0.11 | 2026-12-20 | Established unified control register and framework matrices before ADR approval |
