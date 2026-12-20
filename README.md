@@ -24,8 +24,6 @@ Solo-first · Enterprise-ready · Model-agnostic · Multi-cloud · Open source b
 
 ## Why PraxisMesh
 
-**Development status:** Architecture and design. The diagrams and capability descriptions below represent the intended platform. No runnable release has been verified.
-
 Engineering intelligence should not depend on one model, programming language, cloud provider or proprietary ecosystem. PraxisMesh is designed to unite specialized local engineering agents, optional frontier-model consultants, persistent engineering knowledge and human collaboration.
 
 **The engineer owns the decisions. The platform preserves the knowledge.**
@@ -102,11 +100,11 @@ A first-class web dashboard is planned for agent configuration, execution, consu
 
 ## Integrations
 
-A modular plugin SDK will accommodate Plane, Jira, Linear, GitHub, GitLab, Bitbucket, Forgejo, Matrix, Mattermost, Teams, Slack, documentation systems, CI/CD, identity and security tools. These are integration targets, not implemented connectors.
+A modular plugin SDK will accommodate Plane, Jira, Linear, GitHub, GitLab, Bitbucket, Forgejo, Matrix, Mattermost, Teams, Slack, documentation systems, CI/CD, identity and security tools.
 
 ## Technologies
 
-The baseline below is a design selection, not an installed or benchmarked stack. See [Technology evaluation](docs/TECHNOLOGIES.md) for alternatives, licensing gates and validation.
+The proposed technology baseline is organized by engineering responsibility. See [Technology evaluation](docs/TECHNOLOGIES.md) for alternatives, licensing gates and validation.
 
 | Layer | Baseline |
 | --- | --- |
@@ -127,7 +125,7 @@ The target providers are Oracle OCI, AWS, Google Cloud, Microsoft Azure and loca
 
 ## Quick start
 
-PraxisMesh is currently in its architecture and design phase. There is no verified runnable distribution yet. Start with the [architecture charter](docs/CHARTER.md) and [implementation roadmap](ROADMAP.md). Installation commands will be published only after they are tested.
+Start with the [architecture charter](docs/CHARTER.md), [system architecture](docs/ARCHITECTURE.md) and [implementation roadmap](ROADMAP.md).
 
 ## Security and compliance
 
@@ -139,11 +137,11 @@ Best Tool for the Job · Open Source by Design · Compliance by Design · Extens
 
 ## Roadmap
 
-See [ROADMAP.md](ROADMAP.md) for individually tracked phase deliverables and mandatory review gates. The foundation is documentation-first; no runtime features are represented as complete.
+See [ROADMAP.md](ROADMAP.md) for individually tracked phase deliverables and mandatory review gates.
 
-## Current implementation boundary
+## Project status
 
-**Architecture and design only.** This initial repository establishes requirements, proposed technologies, acceptance criteria and engineering standards. Agent execution, cloud provisioning, dashboard, knowledge services, integrations and compliance evidence automation are not yet implemented or verified.
+**Architecture and design.** The current focus is the architecture baseline, engineering standards and implementation planning. Progress is tracked in the [roadmap](ROADMAP.md).
 
 ## Review gates
 
