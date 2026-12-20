@@ -195,6 +195,8 @@ Every significant phase requires independent architecture, AI, software, platfor
 | [Consolidated findings](docs/FINDINGS_REGISTER.md) | Review findings and closure tracking |
 | [Design system](docs/UI_DESIGN_SYSTEM.md) | Accessible UI and evaluation |
 | [License governance](docs/LICENSE_GOVERNANCE.md) | Dependency and asset licensing |
+| [Software engineering standards](docs/SOFTWARE_ENGINEERING.md) | Module boundaries, correctness and quality |
+| [Senior software engineering review](docs/reviews/2026-12-20-senior-software-engineering.md) | Findings and verification |
 | [Roadmap](ROADMAP.md) | Phased delivery |
 
 ## Contributing

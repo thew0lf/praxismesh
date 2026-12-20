@@ -8,6 +8,8 @@ The approved [basic package and scope governance](docs/DELIVERY_SCOPE.md) establ
 
 ## Phase 1 · Foundation and CI
 
+- [ ] Review [software engineering standards](docs/SOFTWARE_ENGINEERING.md); resolve module boundaries, schema and contract design, dependency rules and reproducible build/test criteria before affected implementation
+
 - [ ] Implement [license governance](docs/LICENSE_GOVERNANCE.md) checks and SBOM in CI/CD
 
 - [x] Establish [consolidated findings register](docs/FINDINGS_REGISTER.md)

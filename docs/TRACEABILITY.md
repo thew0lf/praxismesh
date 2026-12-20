@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-18 |
-| Revision | 0.16 |
+| Revision | 0.17 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -79,6 +79,10 @@ The [principal architecture review](reviews/2026-12-20-principal-architecture.md
 
 [PM-REV-010](reviews/2026-12-20-ui-licensing-directive.md) identifies UI-01 and LIC-01. PM-R23 and PM-R24 implement the approved direction; candidate selection and enforcement verification remain open. See the [consolidated findings register](FINDINGS_REGISTER.md) for dispositions.
 
+## Senior software engineering review traceability
+
+[PM-REV-011](reviews/2026-12-20-senior-software-engineering.md) records SW-01 through SW-11. [PM-34](SOFTWARE_ENGINEERING.md) proposes refinements to PM-R02, PM-R04–PM-R07, PM-R09–PM-R15 and PM-R18–PM-R24. Findings are tracked in PM-31. Owner confirmation and verification remain pending; no new product scope or dependency is introduced.
+
 ## Security and compliance considerations
 
 Traceability records must not contain confidential client data, credentials or sensitive evidence in the public repository.
@@ -115,3 +119,4 @@ Traceability records must not contain confidential client data, credentials or s
 | 0.14 | 2026-12-20 | Linked ISO readiness findings |
 | 0.15 | 2026-12-20 | Linked AI engineering findings |
 | 0.16 | 2026-12-20 | Added directive requirements and recorded AI approval |
+| 0.17 | 2026-12-20 | Linked software engineering findings and proposed implementation standards |

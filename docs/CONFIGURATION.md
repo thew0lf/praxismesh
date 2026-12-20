@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-08 |
-| Revision | 0.2 |
+| Revision | 0.3 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -21,6 +21,10 @@ Use Git-versioned YAML, Pydantic schema validation, Markdown instructions and co
 Resolve global and domain guidance, organization/client requirements, project conventions, agent role and task preferences. This is instruction precedence, not permission precedence. Mandatory security, compliance and model policies always constrain the result.
 
 Each agent definition must identify a stable role, instruction revision, model profile, capabilities, permitted tools, approval rules, resource budget, output contract and evaluation references. Validate configuration before activation. Maintain revision provenance and support rollback.
+
+## Software contract validation
+
+The [software engineering standards](SOFTWARE_ENGINEERING.md) propose versioned configuration/API schemas, bounded input validation, compatible migrations and fail-closed behavior for invalid security-sensitive configuration. Verify before activation.
 
 ## Security and compliance considerations
 
@@ -45,3 +49,4 @@ Never store credentials in YAML or prompt templates. Restrict template capabilit
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Initial architecture baseline |
 | 0.2 | 2026-12-20 | Technical writing review; clarified requirements, boundaries and verification criteria |
+| 0.3 | 2026-12-20 | Linked proposed software contract validation |

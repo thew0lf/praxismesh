@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-16 |
-| Revision | 0.4 |
+| Revision | 0.5 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -39,6 +39,10 @@ Routine CI must run without paid services. Live model/provider tests require exp
 
 The [AI qualification plan](AI_ENGINEERING.md) requires repeatable software and infrastructure tasks, independent review-quality fixtures, deterministic CI and separately approved live trials. Required security tests are never optional; mock tests must be supplemented by real enforcement and integration verification before acceptance.
 
+## Software correctness and lifecycle tests
+
+[PM-34](SOFTWARE_ENGINEERING.md) proposes state-transition and concurrency tests, schema constraint and migration tests, contract compatibility, failure/reconciliation tests and reproducible clean builds. Retain actual integration tests for required controls; mocks alone cannot establish enforcement.
+
 ## Security and compliance considerations
 
 Use synthetic or authorized fixtures, never production secrets or unapproved client data. Security tests and policy denials are required wherever relevant.
@@ -64,3 +68,4 @@ Use synthetic or authorized fixtures, never production secrets or unapproved cli
 | 0.2 | 2026-12-20 | Technical writing review; clarified requirements, boundaries and verification criteria |
 | 0.3 | 2026-12-20 | Linked proposed model qualification tests |
 | 0.4 | 2026-12-20 | Recorded approved AI evaluation approach |
+| 0.5 | 2026-12-20 | Linked proposed software correctness and upgrade testing |
