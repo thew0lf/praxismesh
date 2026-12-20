@@ -80,7 +80,7 @@ See [Architecture](docs/ARCHITECTURE.md), [Agent architecture](docs/AGENTS.md) a
 | Team | Shared workspaces, human/agent messaging, project channels and collaborative decisions |
 | Enterprise | Multiple teams, federated identity, cross-team policy and scalable operations |
 
-One codebase. Security and compliance capabilities are foundational in every mode, not premium features.
+One codebase. Security and compliance capabilities are foundational in every mode, not premium features. Solo-to-Team-to-Enterprise growth preserves identity, personal knowledge, projects, history and evidence without implicit sharing. See [organizational scalability](docs/ORGANIZATION.md).
 
 ## Engineering agents
 
@@ -88,11 +88,11 @@ Claude Code with Opus is the preferred initial interactive profile; an open-sour
 
 ## Technical advisory council
 
-On-demand, independent high-capability models provide alternative designs, trade-offs and risk analysis. The platform collects each initial recommendation independently and presents the evidence for the engineer's decision. External providers are optional.
+On-demand, independent high-capability models provide alternative designs, trade-offs and risk analysis. The platform collects each initial recommendation independently and presents the evidence for the engineer's decision. External providers are optional. Role defaults and council membership are configurable, with enforced organization, team and project restrictions. See [model governance](docs/MODEL_GOVERNANCE.md).
 
 ## Shared engineering knowledge
 
-Versioned engineering documentation, persistent memory, evidence, task state and decision records are shared through an authenticated knowledge API and MCP. Scope-aware hybrid retrieval combines exact technical terms with semantic search. Proposed findings do not silently become approved engineering standards.
+Versioned engineering documentation, persistent memory, evidence, task state and decision records are shared through an authenticated knowledge API and MCP. Scope-aware hybrid retrieval combines exact technical terms with semantic search. Proposed findings do not silently become approved engineering standards. Personal, client, project, team, department and enterprise knowledge are independently scoped. Many-to-many memberships never merge unrelated knowledge bases.
 
 ## Dashboard and collaboration
 
@@ -167,6 +167,9 @@ Every significant phase requires independent architecture, AI, software, platfor
 | [Observability](docs/OBSERVABILITY.md) | Telemetry, cost and evaluation |
 | [Documentation standards](DOCUMENTATION_STANDARDS.md) | GGCLTMGT documentation requirements |
 | [Architecture decisions](docs/adr/README.md) | Accepted decisions and open validations |
+| [Model governance](docs/MODEL_GOVERNANCE.md) | Model defaults, restrictions and policy |
+| [Organizational scalability](docs/ORGANIZATION.md) | Knowledge ownership and in-place growth |
+| [Testing](docs/TESTING.md) | Mandatory automated test suites |
 | [Roadmap](ROADMAP.md) | Phased delivery |
 
 ## Contributing
