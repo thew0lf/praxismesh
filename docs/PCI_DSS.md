@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-24 |
-| Revision | 0.1 |
+| Revision | 0.2 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design review; scope and control treatment acceptance pending |
@@ -54,12 +54,17 @@ Map each applicable subrequirement to the actual scoped environment, control own
 
 Apply the owner-approved [secure CI/CD and repository DLP architecture](SECURE_CICD.md) to all PCI-related engineering and PraxisMesh itself. Protect pre-commit, pre-push, server-side repository controls, managed agent/API writes, CI identity and release integrity. Keep payment data and secrets out of source, logs and artifacts. Independently enforce review and approvals for protected changes.
 
+## Development and production separation
+
+The [branch and environment governance design](ENVIRONMENT_BRANCH_GOVERNANCE.md) proposes configurable ref and runtime classifications, segregated credentials and approved test data, with protected production promotion. Map applicable PCI DSS v4.0.1 Requirements 6.5.1–6.5.6 to implementation evidence. In particular, 6.5.3–6.5.6 address separation, role accountability, live PAN restrictions and removal of test data/accounts from production components. Repository branch protection is not a substitute for actual environment separation.
+
 ## Acceptance criteria
 
 - [ ] Confirm owner acceptance of PCI scope and control design.
 - [ ] Determine actual CDE influence and applicable subrequirements.
 - [ ] Verify payment-data exclusion, scoped access, segmentation and model routing.
 - [ ] Verify repository DLP and protected release controls.
+- [ ] Verify environment separation, approved test data, test-account exclusion and production-grade promotion policies.
 - [ ] Establish provider responsibility matrix, evidence and operational testing.
 - [ ] Obtain independent PCI DSS review and appropriate scoped assessment.
 
@@ -84,3 +89,4 @@ Apply the owner-approved [secure CI/CD and repository DLP architecture](SECURE_C
 | Revision | Date | Change |
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Initial PCI scope and control-family design |
+| 0.2 | 2026-12-20 | Added proposed configurable branch and environment safeguards |

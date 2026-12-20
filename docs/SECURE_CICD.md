@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-25 |
-| Revision | 0.1 |
+| Revision | 0.2 |
 | Date | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved design; implementation and independent verification pending |
@@ -33,6 +33,10 @@ Evaluate Gitleaks, pre-commit hooks, GitHub native push protection, equivalent h
 
 Use short-lived scoped workload identities (OIDC federation where supported), least-privilege workflow permissions, protected deployment environments, isolated runners, immutable action references and signed artifacts. Never expose secrets to untrusted fork/PR jobs, command lines, build layers, logs, caches or artifacts. Protect signing keys and pipeline definitions. Scan packaged artifacts and container layers. Redact security findings and restrict evidence access.
 
+## Branch and environment governance
+
+[PM-26](ENVIRONMENT_BRANCH_GOVERNANCE.md) proposes configurable ref classifications, authorized test data, production-grade approval and release controls, and actual runtime separation. All branch classifications retain mandatory repository DLP and security controls.
+
 ## Exposure response
 
 Immediately revoke/rotate exposed credentials, contain disclosure, notify responsible parties and investigate history, mirrors, forks and artifacts. Coordinate authorized removal; history rewriting cannot guarantee removal from other copies. Record redacted evidence and add regression tests.
@@ -58,3 +62,4 @@ Immediately revoke/rotate exposed credentials, contain disclosure, notify respon
 | Revision | Date | Change |
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Recorded owner-approved layered publication and CI/CD protection |
+| 0.2 | 2026-12-20 | Linked proposed branch and environment governance |

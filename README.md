@@ -183,6 +183,7 @@ Every significant phase requires independent architecture, AI, software, platfor
 | [Secure CI/CD](docs/SECURE_CICD.md) | Secret and sensitive-information leakage prevention |
 | [PCI DSS architecture](docs/PCI_DSS.md) | Payment-data boundaries and control alignment |
 | [PCI DSS design review](docs/reviews/2026-12-20-pci-dss.md) | Scope findings and verification |
+| [Environment and branch governance](docs/ENVIRONMENT_BRANCH_GOVERNANCE.md) | Configurable development and production-grade policies |
 | [Roadmap](ROADMAP.md) | Phased delivery |
 
 ## Contributing

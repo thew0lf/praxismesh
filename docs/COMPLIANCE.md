@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-11 |
-| Revision | 0.5 |
+| Revision | 0.6 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -42,6 +42,10 @@ Record framework/version, control ID, applicability rationale, owner, implementa
 
 [PM-24](PCI_DSS.md) and [PM-REV-005](reviews/2026-12-20-pci-dss.md) define the proposed PCI DSS v4.0.1 scope and twelve-family control mapping. Apply the approved [secure CI/CD architecture](SECURE_CICD.md). Requirement-level applicability and evidence are deployment-specific.
 
+## Environment and branch governance
+
+[PM-26](ENVIRONMENT_BRANCH_GOVERNANCE.md) proposes configurable development and production-grade policies, permitted test data, environment isolation and protected release promotion. Apply across relevant PCI DSS, SOC 2 and ISO/IEC 27001 reviews; mandatory security requirements remain in force across all refs.
+
 ## Privacy and data protection
 
 The [privacy architecture](PRIVACY_DATA_PROTECTION.md) and [privacy review](reviews/2026-12-20-privacy-data-protection.md) define approved privacy-by-default and data processing contracts. Applicable privacy law, roles, transfer safeguards and obligations are assessed for each deployment. Framework-specific control reviews remain separate.
@@ -72,3 +76,4 @@ Apply data minimization to audit evidence. Restrict access, retention and extern
 | 0.3 | 2026-12-20 | Linked privacy design and deployment-specific applicability requirements |
 | 0.4 | 2026-12-20 | Recorded approved privacy architecture |
 | 0.5 | 2026-12-20 | Linked PCI design and approved secure CI/CD controls |
+| 0.6 | 2026-12-20 | Linked proposed environment and branch governance across frameworks |

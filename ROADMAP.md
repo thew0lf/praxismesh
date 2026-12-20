@@ -4,6 +4,8 @@
 
 ## Phase 1 · Foundation and CI
 
+- [ ] Approve [environment and branch governance](docs/ENVIRONMENT_BRANCH_GOVERNANCE.md); define configurable ref/data/target policies and verify protected promotion and environment isolation
+
 - [ ] Confirm [PCI DSS scope and control design](docs/PCI_DSS.md), including payment-data exclusion and CDE-connected engineering boundaries
 
 - [x] Approve mandatory secret and sensitive-information protection across source control and CI/CD
