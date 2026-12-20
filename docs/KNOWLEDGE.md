@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-05 |
-| Revision | 0.2 |
+| Revision | 0.3 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -33,6 +33,10 @@ flowchart LR
 
 Record source, revision, owner, author/agent, scope, classification, evidence, timestamp, status, retention and embedding version. Agents may capture permitted observations. Approval is required for standards, architectural decisions and promotion to a wider scope. Source material is evidence, not executable instruction.
 
+## Privacy lifecycle contracts
+
+The [privacy architecture](PRIVACY_DATA_PROTECTION.md) proposes purpose-limited capture, inherited restrictions for derivatives, explicit retention and deletion propagation across indexes, caches, artifacts, version history and backups. These refinements require owner approval and verification.
+
 ## Security and compliance considerations
 
 Use PostgreSQL row-level security (RLS), non-bypass runtime roles and explicit scoped joins. Apply isolation to search, caches, exports, logs, artifacts and backups. Support dedicated databases/deployments when stronger isolation is required.
@@ -56,3 +60,4 @@ Use PostgreSQL row-level security (RLS), non-bypass runtime roles and explicit s
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Initial architecture baseline |
 | 0.2 | 2026-12-20 | Technical writing review; clarified requirements, boundaries and verification criteria |
+| 0.3 | 2026-12-20 | Linked proposed privacy lifecycle requirements |

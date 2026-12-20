@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-11 |
-| Revision | 0.2 |
+| Revision | 0.3 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -38,6 +38,10 @@ All deployment modes and providers must support applicable controls. Cloud provi
 
 Record framework/version, control ID, applicability rationale, owner, implementation reference, evidence URI/hash, date, status, exception and remediation. OPA/Conftest and security scanners supplement rather than replace organizational evidence. A detailed crosswalk and independent assessment remain pending.
 
+## Privacy and data protection
+
+The [privacy architecture](PRIVACY_DATA_PROTECTION.md) and [privacy review](reviews/2026-12-20-privacy-data-protection.md) define proposed privacy-by-default and data processing contracts. Applicable privacy law, roles, transfer safeguards and obligations are assessed for each deployment. Framework-specific control reviews remain separate.
+
 ## Security and compliance considerations
 
 Apply data minimization to audit evidence. Restrict access, retention and external transfer. Do not describe alignment as compliance or certification.
@@ -61,3 +65,4 @@ Apply data minimization to audit evidence. Restrict access, retention and extern
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Initial architecture baseline |
 | 0.2 | 2026-12-20 | Technical writing review; clarified requirements, boundaries and verification criteria |
+| 0.3 | 2026-12-20 | Linked privacy design and deployment-specific applicability requirements |

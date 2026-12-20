@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-06 |
-| Revision | 0.2 |
+| Revision | 0.3 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -53,6 +53,10 @@ Solo provisions an organization and its owner. Team adds invited members and sha
 
 Explicit publication or authorized reference sharing must govern scope promotion. Offboarding, retention, ownership transfer and export must be governed workflows.
 
+## Privacy and ownership boundaries
+
+The [privacy architecture](PRIVACY_DATA_PROTECTION.md) proposes an explicit distinction between individually owned personal knowledge and private organization-managed work knowledge. Visibility, legal ownership, retention and export authorization are separate attributes; membership or operating mode alone must not transfer ownership. Owner approval of the refinements is pending.
+
 ## Security and compliance considerations
 
 Membership alone does not grant access to unrelated scopes. Isolate organizations; a member with access to more than one must select an explicit tenant context. Do not merge personal knowledge with shared team or enterprise knowledge automatically.
@@ -76,3 +80,4 @@ Membership alone does not grant access to unrelated scopes. Isolate organization
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Initial architecture baseline |
 | 0.2 | 2026-12-20 | Technical writing review; clarified requirements, boundaries and verification criteria |
+| 0.3 | 2026-12-20 | Linked proposed personal and organization-managed ownership refinements |

@@ -178,6 +178,8 @@ Every significant phase requires independent architecture, AI, software, platfor
 | [Security risk register](docs/SECURITY_RISK_REGISTER.md) | Risk treatments and verification |
 | [AI threat defense](docs/AI_THREAT_DEFENSE.md) | Prevention, detection, containment and recovery architecture |
 | [Security engineering review](docs/reviews/2026-12-20-security-engineering.md) | Security design findings |
+| [Privacy and data protection](docs/PRIVACY_DATA_PROTECTION.md) | Ownership, data processing, residency and lifecycle |
+| [Privacy engineering review](docs/reviews/2026-12-20-privacy-data-protection.md) | Privacy findings and verification requirements |
 | [Roadmap](ROADMAP.md) | Phased delivery |
 
 ## Contributing

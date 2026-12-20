@@ -4,6 +4,8 @@
 
 ## Phase 1 · Foundation and CI
 
+- [ ] Review and approve [privacy architecture](docs/PRIVACY_DATA_PROTECTION.md) and [privacy review findings](docs/reviews/2026-12-20-privacy-data-protection.md); establish ownership, processing and lifecycle contracts
+
 - [x] Approve AI-Assisted Adversarial Threat Prevention by Design as an architectural principle
 - [ ] Review [security threat model](docs/THREAT_MODEL.md), approve [risk register](docs/SECURITY_RISK_REGISTER.md) treatments and verify the [AI threat defense architecture](docs/AI_THREAT_DEFENSE.md) design; track applicable security blockers
 
@@ -145,6 +147,8 @@ Evidence: pending.
 Evidence: pending.
 
 ## Phase 6 · Security and compliance hardening
+
+- [ ] Verify privacy controls, authorized processing, deletion/recovery reconciliation, rights workflows and applicable privacy obligations
 
 - [ ] Verify AI threat prevention, detection, containment and recovery controls as approved; review residual risks
 

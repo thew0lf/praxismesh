@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-07 |
-| Revision | 0.2 |
+| Revision | 0.3 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -25,6 +25,10 @@ Keycloak, Open Policy Agent (OPA) and a LiteLLM-compatible gateway are preferred
 ## Advisory council and evaluation
 
 Council membership is selectable within the same policy. If policy permits one provider or local models only, the workflow must respect that limitation. Compare candidate models using versioned fixtures across programming languages, infrastructure, security, troubleshooting, architecture, tool safety, latency and cost. Public benchmarks supplement, not replace, project-specific testing. Review checkpoint licenses before recommending or redistributing models.
+
+## Data processing restrictions
+
+The [privacy architecture](PRIVACY_DATA_PROTECTION.md) proposes purpose, data classification, provider retention/training terms, processing location and transfer authorization checks at model invocation. Model approval alone does not authorize disclosure. Detailed policy rules require owner approval and verification.
 
 ## Security and compliance considerations
 
@@ -49,3 +53,4 @@ Record selection reason, model, policy revision, allowed/denied decision, usage 
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Initial architecture baseline |
 | 0.2 | 2026-12-20 | Technical writing review; clarified requirements, boundaries and verification criteria |
+| 0.3 | 2026-12-20 | Linked proposed privacy-aware model processing contracts |
