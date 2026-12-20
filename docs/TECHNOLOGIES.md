@@ -1,24 +1,75 @@
 # Technology Selection and Licensing
 
-**GGCLTMGT · Revision 0.1 · 2026-12-20 · Architecture baseline; implementation pending**
+| Document control | Value |
+| --- | --- |
+| Identifier | PM-14 |
+| Revision | 0.2 |
+| Updated | 2026-12-20 |
+| Owner | GGCLTMGT |
+| Status | Design baseline; implementation and independent acceptance pending |
 
-Open-source core is a mandatory gate; commercial integrations optional. Evaluate technical suitability 25%, security/reliability 20%, license 20%, maintainability 15%, performance 10%, portability 5%, cost 5%.
+## Purpose and scope
 
-| Responsibility | Baseline / candidate |
+Document technology candidates and the evaluation policy. The table is not a validated dependency lockfile.
+
+## Selection gates
+
+Reject components that make a proprietary service or paid subscription mandatory for the core. Review security maintenance, reproducibility, portability and license obligations before comparative scoring.
+
+| Criterion | Weight |
+| --- | ---: |
+| Technical suitability | 25% |
+| Security and reliability | 20% |
+| Open-source licensing | 20% |
+| Maintainability and community | 15% |
+| Performance | 10% |
+| Portability and interoperability | 5% |
+| Operating cost | 5% |
+
+## Candidate baseline
+
+| Responsibility | Candidate technologies |
 | --- | --- |
 | AI, API and knowledge | Python, FastAPI, Pydantic, uv, Alembic |
-| Runners/CLI | Go where justified |
-| Web | React/TypeScript, Vite |
-| Performance | Rust only with evidence |
-| Agents/workflows | Pydantic AI, Temporal |
-| Inference/gateway | LiteLLM Core, llama.cpp, vLLM |
-| Knowledge | PostgreSQL, pgvector, Git, BGE-M3 |
-| Storage | S3-compatible interface, SeaweedFS candidate |
-| Identity/security | Keycloak, OpenBao, OPA, Conftest |
-| Network | NetBird/Headscale, optional Tailscale |
-| Events/chat | NATS JetStream, Matrix |
-| Infrastructure | OpenTofu, Ansible, Docker Engine/Podman, Compose |
-| Telemetry | OpenTelemetry, Prometheus, Grafana, optional Loki/Tempo/Langfuse |
-| Delivery | GitHub Actions, Renovate, SBOM, Cosign, SemVer |
+| Runners and CLI | Go when justified |
+| Web | React, TypeScript, Vite |
+| Performance-critical components | Rust only with measured justification |
+| Agents and workflows | Pydantic AI, Temporal |
+| Inference and gateway | LiteLLM Core, llama.cpp, vLLM |
+| Knowledge | PostgreSQL, pgvector, full-text search, Git, BGE-M3 |
+| Artifacts | S3-compatible interface, SeaweedFS candidate |
+| Identity and policy | Keycloak, OpenBao, OPA, Conftest |
+| Networking | NetBird, Headscale, optional Tailscale |
+| Events and chat | NATS JetStream, Matrix |
+| Infrastructure | OpenTofu, Ansible, Docker Engine or Podman, Compose |
+| Telemetry | OpenTelemetry, Prometheus, Grafana; optional Loki, Tempo, Langfuse |
+| Quality | Ruff, mypy, pytest, native Go tests, Vitest, Playwright |
+| Delivery and docs | GitHub Actions, Renovate, SBOM, Cosign, SemVer, MkDocs Material |
 
-Validate exact versions, dependency licenses and SPDX, security maintenance, ARM64/AMD64 and integration compatibility. Open-weight models need separate license review. Copyleft distribution boundaries require review; Apache-2.0 does not relicense dependencies. No benchmark or integration test is claimed.
+## Decision record
+
+Evaluate alternatives with repeatable workloads and evidence. Record exact versions, supported platforms, dependency graph, SPDX identifiers, redistribution obligations and operational footprint. Open-weight models require separate checkpoint license review; open weights are not automatically open source. Apache-2.0 does not relicense dependencies. Copyleft components require review of integration and distribution boundaries. GitHub is the intended distribution channel, not a runtime prerequisite.
+
+## Security and compliance considerations
+
+Check known vulnerabilities, release provenance, dependency updates, permission model and transitive licensing. Do not claim blanket license compatibility or vendor benchmarks.
+
+## Acceptance criteria
+
+- [ ] Complete version-specific license and dependency review.
+- [ ] Prove minimal Solo operation and test ARM64/AMD64.
+- [ ] Benchmark candidate components against representative workloads.
+- [ ] Document alternatives and acceptance in individual ADRs.
+
+## Related documentation
+
+- [Charter](CHARTER.md)
+- [Testing](TESTING.md)
+- [Infrastructure](INFRASTRUCTURE.md)
+
+## Revision history
+
+| Revision | Date | Change |
+| --- | --- | --- |
+| 0.1 | 2026-12-20 | Initial architecture baseline |
+| 0.2 | 2026-12-20 | Technical writing review; clarified requirements, boundaries and verification criteria |

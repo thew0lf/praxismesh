@@ -1,13 +1,51 @@
 # Configurable Intelligence and Model Governance
 
-**GGCLTMGT · Revision 0.1 · 2026-12-20 · Architecture baseline; implementation pending**
+| Document control | Value |
+| --- | --- |
+| Identifier | PM-07 |
+| Revision | 0.2 |
+| Updated | 2026-12-20 |
+| Owner | GGCLTMGT |
+| Status | Design baseline; implementation and independent acceptance pending |
 
-Catalog models by provider, endpoint, version, license, execution location, region, capabilities, evaluation and costs. Role defaults are configurable; user/team/project overrides may only narrow or operate within authorized policy. Organization constraints and client/classification rules intersect. Deny wins; unknown models fail closed. No unauthorized fallback, hidden escalation or gateway bypass.
+## Purpose and scope
 
-Keycloak identity, OPA and LiteLLM-compatible gateway; local runners enforce policy too. Check model, endpoint, version, data classification, region, tool access and budgets at dispatch and invocation. Record model, policy revision, reason, decision and usage without private prompt bodies by default.
+Define how role defaults, overrides, provider restrictions and evaluation coexist in all deployment modes.
 
-Council membership is configurable and subject to the same allowlists. If policy permits only one model or provider, disclose reduced diversity. Local-only deployment is supported.
+## Model catalog
 
-Benchmark model checkpoints against multi-language software, infrastructure, security, troubleshooting, architecture, tool safety, cost and latency; review licensing separately. Public rankings supplemental.
+Versioned entries must include provider, endpoint, model/checkpoint, license, execution location, processing region, supported capabilities, tool support, evaluation evidence, cost profile and data-handling characteristics. Defaults are recommendations, not hard-coded role identities.
 
-Acceptance: test role defaults, override, conflicting policies, prohibited regions, unavailable providers, denied fallback, budget exhaustion, direct-call bypass and audit.
+## Policy resolution
+
+Resolve user, role, team and project preferences within mandatory organization, client and classification constraints. Effective authorization is the intersection of applicable restrictions; explicit deny prevails. An unknown model or endpoint must fail closed. No unauthorized fallback, hidden escalation or direct-provider bypass.
+
+Keycloak, Open Policy Agent (OPA) and a LiteLLM-compatible gateway are preferred candidates. The local execution boundary must enforce equivalent rules. Check provider, endpoint, version, region, data classification, capabilities and budget at dispatch and invocation.
+
+## Advisory council and evaluation
+
+Council membership is selectable within the same policy. If policy permits one provider or local models only, the workflow must respect that limitation. Compare candidate models using versioned fixtures across programming languages, infrastructure, security, troubleshooting, architecture, tool safety, latency and cost. Public benchmarks supplement, not replace, project-specific testing. Review checkpoint licenses before recommending or redistributing models.
+
+## Security and compliance considerations
+
+Record selection reason, model, policy revision, allowed/denied decision, usage and approvals. Avoid retaining raw prompts by default. Organizational restrictions cannot be bypassed by a lower-level preference.
+
+## Acceptance criteria
+
+- [ ] Verify authorized role defaults and overrides.
+- [ ] Reject disallowed models, endpoints, regions and fallbacks.
+- [ ] Test policy changes mid-task, budget exhaustion and direct-call bypass attempts.
+- [ ] Provide a local-only configuration and auditable council selection.
+
+## Related documentation
+
+- [Agents](AGENTS.md)
+- [Configuration](CONFIGURATION.md)
+- [Testing](TESTING.md)
+
+## Revision history
+
+| Revision | Date | Change |
+| --- | --- | --- |
+| 0.1 | 2026-12-20 | Initial architecture baseline |
+| 0.2 | 2026-12-20 | Technical writing review; clarified requirements, boundaries and verification criteria |

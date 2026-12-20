@@ -16,13 +16,15 @@ Solo-first · Enterprise-ready · Model-agnostic · Multi-cloud · Open source b
 ![Status](https://img.shields.io/badge/Status-Architecture%20%26%20Design-64748b)
 ![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)
 
-[Architecture](#architecture) · [Operating modes](#operating-modes) · [Technologies](#technologies) · [Security](#security-and-compliance) · [Roadmap](#roadmap) · [Documentation](#documentation)
+[Quick start](#quick-start) · [Architecture](#architecture) · [Operating modes](#operating-modes) · [Engineering agents](#engineering-agents) · [Technologies](#technologies) · [Security](#security-and-compliance) · [Roadmap](#roadmap) · [Documentation](#documentation)
 
 </div>
 
 ---
 
 ## Why PraxisMesh
+
+**Development status:** Architecture and design. The diagrams and capability descriptions below represent the intended platform. No runnable release has been verified.
 
 Engineering intelligence should not depend on one model, programming language, cloud provider or proprietary ecosystem. PraxisMesh is designed to unite specialized local engineering agents, optional frontier-model consultants, persistent engineering knowledge and human collaboration.
 
@@ -68,7 +70,7 @@ flowchart TB
     V --> U
 ```
 
-Routine tasks may be delegated automatically. Complex or high-risk work requires interactive planning, independent recommendations and appropriate human approval. The advisory council is optional and does not own engineering decisions.
+The design permits automatic delegation for routine tasks within authorized scope. Complex work requires interactive planning; high-risk actions require explicit approval and appropriate independent validation. The advisory council is optional and does not own engineering decisions.
 
 See [Architecture](docs/ARCHITECTURE.md), [Agent architecture](docs/AGENTS.md) and [Orchestration](docs/ORCHESTRATION.md).
 
@@ -84,19 +86,19 @@ One codebase. Security and compliance capabilities are foundational in every mod
 
 ## Engineering agents
 
-Claude Code with Opus is the preferred initial interactive profile; an open-source OpenCode path is also planned. Local software and platform agents perform real engineering work across languages. Review agents provide independent findings. Model identities are configurable; the selection of specific checkpoints is subject to licensing, capability and reproducible evaluation.
+Claude Code with Opus is the preferred initial interactive profile; an open-source OpenCode path is also planned. Local software and platform agents are intended to perform engineering work across languages. Independent review agents will evaluate findings. Agent identities are separate from configurable model profiles; the selection of specific checkpoints is subject to licensing, capability and reproducible evaluation.
 
 ## Technical advisory council
 
-On-demand, independent high-capability models provide alternative designs, trade-offs and risk analysis. The platform collects each initial recommendation independently and presents the evidence for the engineer's decision. External providers are optional. Role defaults and council membership are configurable, with enforced organization, team and project restrictions. See [model governance](docs/MODEL_GOVERNANCE.md).
+On-demand, independent high-capability models provide alternative designs, trade-offs and risk analysis. The planned workflow collects each initial recommendation independently and presents the evidence for the engineer's decision. External providers are optional. Role defaults and council membership are configurable, subject to organization, team and project restrictions that must be enforced at execution boundaries. See [model governance](docs/MODEL_GOVERNANCE.md).
 
 ## Shared engineering knowledge
 
-Versioned engineering documentation, persistent memory, evidence, task state and decision records are shared through an authenticated knowledge API and MCP. Scope-aware hybrid retrieval combines exact technical terms with semantic search. Proposed findings do not silently become approved engineering standards. Personal, client, project, team, department and enterprise knowledge are independently scoped. Many-to-many memberships never merge unrelated knowledge bases.
+Versioned engineering documentation, persistent memory, evidence, task state and decision records will be shared through an authenticated knowledge API and MCP. Scope-aware hybrid retrieval is intended to combine exact technical terms with semantic search. Proposed findings do not silently become approved engineering standards. Personal, client, project, team, department and enterprise knowledge are independently scoped. Many-to-many memberships never merge unrelated knowledge bases.
 
 ## Dashboard and collaboration
 
-A first-class web dashboard is planned for agent configuration, execution, consultations, knowledge, approvals, integration management, security and costs. CLI and API capabilities remain independently usable. Solo, Team and Enterprise share the same communication architecture.
+A first-class web dashboard is planned for agent configuration, execution, consultations, knowledge, approvals, integration management, security and costs. The CLI and API must remain independently usable. Solo, Team and Enterprise share the same communication architecture.
 
 ## Integrations
 
@@ -121,7 +123,7 @@ The baseline below is a design selection, not an installed or benchmarked stack.
 
 ## Deployment
 
-The target providers are Oracle OCI, AWS, Google Cloud, Microsoft Azure and local/on-premises infrastructure. Provider-specific modules expose a common deployment contract. OCI is the initial preferred knowledge-hosting candidate; free-tier eligibility, capacity and pricing must be checked before deployment. No cloud provider is mandatory.
+The target providers are Oracle OCI, AWS, Google Cloud, Microsoft Azure and local/on-premises infrastructure. Provider-specific modules will expose a common deployment contract. OCI is the initial preferred knowledge-hosting candidate; free-tier eligibility, capacity and pricing must be checked before deployment. No cloud provider is mandatory.
 
 ## Quick start
 
@@ -129,11 +131,11 @@ PraxisMesh is currently in its architecture and design phase. There is no verifi
 
 ## Security and compliance
 
-Zero trust, least privilege, client and project isolation, secure communication, scoped agent identities, encrypted backups, policy-controlled external context and auditable actions are design requirements. SOC 2, ISO/IEC 27001 and PCI DSS controls are mapped according to applicable scope. Alignment does not constitute certification, attestation or a PCI assessment. See [Security](docs/SECURITY_ARCHITECTURE.md), [Compliance](docs/COMPLIANCE.md) and [SECURITY.md](SECURITY.md).
+Zero trust, least privilege, client and project isolation, secure communication, scoped agent identities, encrypted backups, policy-controlled external context and auditable actions are design requirements. Applicable SOC 2, ISO/IEC 27001 and PCI DSS controls must be mapped to implementation and evidence; the detailed crosswalk is pending. Alignment does not constitute certification, attestation or a PCI assessment. See [Security](docs/SECURITY_ARCHITECTURE.md), [Compliance](docs/COMPLIANCE.md) and [SECURITY.md](SECURITY.md).
 
 ## Design principles
 
-Best Tool for the Job · Open Source by Design · Compliance by Design · Extensibility by Design · Cloud, Model and Language Agnosticism · Security and Privacy by Design · Human-in-the-Loop · Interoperability and Resilience by Design · Unified Engineering Experience · Collaboration and Secure Communication by Design · Simplicity by Design.
+Best Tool for the Job · Open Source by Design · Compliance by Design · Extensibility by Design · Cloud, Model and Language Agnosticism · Security and Privacy by Design · Human-in-the-Loop · Interoperability and Resilience by Design · Unified Engineering Experience · Collaboration and Secure Communication by Design · Simplicity by Design · Configurable Intelligence by Design · Independent Knowledge Ownership · Multi-Tenancy and Organizational Scalability · Evolutionary Scalability by Design. See the [architecture charter](docs/CHARTER.md) for binding definitions.
 
 ## Roadmap
 
@@ -145,7 +147,7 @@ See [ROADMAP.md](ROADMAP.md) for individually tracked phase deliverables and man
 
 ## Review gates
 
-Every significant phase requires independent architecture, AI, software, platform, security, privacy, compliance, licensing, reliability, documentation and test reviews. Findings and evidence must be recorded before acceptance. See [Engineering assurance](docs/ASSURANCE.md).
+Every significant phase requires independent architecture, AI, software, platform, security, privacy, compliance, licensing, reliability, documentation and test reviews. Findings and evidence must be recorded before acceptance. See [Engineering assurance](docs/ASSURANCE.md) and [Testing standards](docs/TESTING.md).
 
 ## Documentation
 
@@ -170,6 +172,8 @@ Every significant phase requires independent architecture, AI, software, platfor
 | [Model governance](docs/MODEL_GOVERNANCE.md) | Model defaults, restrictions and policy |
 | [Organizational scalability](docs/ORGANIZATION.md) | Knowledge ownership and in-place growth |
 | [Testing](docs/TESTING.md) | Mandatory automated test suites |
+| [Requirements traceability](docs/TRACEABILITY.md) | Approved requirements, design references and verification |
+| [Technical writing review](docs/reviews/2026-12-20-technical-writing.md) | Findings, corrections and remaining acceptance work |
 | [Roadmap](ROADMAP.md) | Phased delivery |
 
 ## Contributing

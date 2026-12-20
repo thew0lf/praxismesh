@@ -1,11 +1,67 @@
-# Multi-cloud Infrastructure and Recovery
+# Multi-Cloud Infrastructure and Recovery
 
-**GGCLTMGT · Revision 0.1 · 2026-12-20 · Architecture baseline; implementation pending**
+| Document control | Value |
+| --- | --- |
+| Identifier | PM-09 |
+| Revision | 0.2 |
+| Updated | 2026-12-20 |
+| Owner | GGCLTMGT |
+| Status | Design baseline; implementation and independent acceptance pending |
 
-OCI preferred initial low-cost knowledge host, AWS, GCP, Azure and local/on-premises are interchangeable targets. OpenTofu provider modules share an input/output contract; Ansible and Compose configure services. OCI free capacity and costs are not guaranteed. Verify ARM64 and AMD64. No mandatory cloud.
+## Purpose and scope
 
-Private networking via NetBird/Headscale candidates or optional Tailscale. Authenticated gateway; no public database. Separate persistent knowledge and inference.
+Define portable deployment targets, operational profiles, private connectivity and recovery objectives. Costs and recovery times are estimates or targets until measured.
 
-Recovery baseline: pgBackRest, WAL archiving, encrypted Restic backups, independent copies in local and cloud object storage, Git remotes; keys protected separately. Target RPO 15 minutes, RTO 2 hours, 30 daily and 12 monthly recovery points, monthly restore exercises. Targets pending actual tests. Retention respects client obligations.
+## Deployment targets
 
-Acceptance: local deploy, provider contracts, cross-provider restoration, drift/rollback tests and measured recovery. Cost estimates include storage, networking, backup and inference.
+| Target | Intent |
+| --- | --- |
+| Oracle Cloud Infrastructure (OCI) | Preferred initial low-cost knowledge hosting candidate |
+| Amazon Web Services (AWS) | Interchangeable deployment and optional backup storage |
+| Google Cloud (GCP) | Interchangeable deployment |
+| Microsoft Azure | Interchangeable deployment |
+| Local / on-premises | Fully self-hosted independent deployment |
+
+Use OpenTofu provider modules with a shared input/output contract, Ansible for configuration and Compose for the minimal deployment. Validate ARM64 and AMD64. Provider changes must not require application code changes. OCI free-tier entitlement, capacity, service scope and pricing must be verified for the selected account and region; zero cost is not guaranteed.
+
+Private connectivity candidates are NetBird and Headscale; Tailscale is an optional integration. Separate durable state from inference and runner compute.
+
+## Recovery objectives
+
+| Objective | Design target |
+| --- | --- |
+| Recovery point objective (RPO) | 15 minutes |
+| Recovery time objective (RTO) | 2 hours |
+| Daily recovery points | 30 days |
+| Monthly recovery points | 12 months |
+| Restore exercises | Monthly |
+
+Use pgBackRest, PostgreSQL write-ahead log archiving, encrypted Restic backups, Git remotes and independent local/off-site copies. Actual recovery capability must be tested. Retention may be adjusted to satisfy applicable legal and client requirements.
+
+## Cost model
+
+Estimate compute, storage, data transfer, backups, IP/networking, identity and inference separately. Solo should minimize operational overhead; Team and Enterprise enable additional capacity and services when necessary.
+
+## Security and compliance considerations
+
+Use private services, scoped identities, encrypted storage and backups, separate key protection and authenticated gateways. Confirm cloud service and region scope for applicable compliance controls.
+
+## Acceptance criteria
+
+- [ ] Demonstrate a reproducible local deployment and test each provider module.
+- [ ] Verify ARM64/AMD64 images and provider contract compatibility.
+- [ ] Restore independently encrypted backups across providers; measure RPO and RTO.
+- [ ] Record region-specific costs, drift and rollback results.
+
+## Related documentation
+
+- [Architecture](ARCHITECTURE.md)
+- [Compliance](COMPLIANCE.md)
+- [Observability](OBSERVABILITY.md)
+
+## Revision history
+
+| Revision | Date | Change |
+| --- | --- | --- |
+| 0.1 | 2026-12-20 | Initial architecture baseline |
+| 0.2 | 2026-12-20 | Technical writing review; clarified requirements, boundaries and verification criteria |

@@ -1,11 +1,55 @@
 # Agent Orchestration
 
-**GGCLTMGT · Revision 0.1 · 2026-12-20 · Architecture baseline; implementation pending**
+| Document control | Value |
+| --- | --- |
+| Identifier | PM-04 |
+| Revision | 0.2 |
+| Updated | 2026-12-20 |
+| Owner | GGCLTMGT |
+| Status | Design baseline; implementation and independent acceptance pending |
 
-Hybrid delegation: routine tasks automatic within scope; moderate tasks coordinated planning and review; complex work interactive; architectural decisions may invoke the council; high-risk actions require explicit approval. Unexpected risk escalates. Risk is not change size.
+## Purpose and scope
 
-Task contract: task ID, actor, organization/client/project, role, policy version, input provenance, tool allowlist, budget, stop condition, acceptance criteria, artifacts and idempotency key. States include submitted, planned, awaiting approval, queued, running, reviewing, accepted, failed and canceled.
+Specify hybrid task delegation, the task contract and durable execution boundaries.
 
-Pydantic AI and Temporal are baseline candidates; prove minimal Solo footprint. MCP provides tools/resources; A2A provides agent interoperability; NATS JetStream candidate for durable events, not competing workflow authority. REST APIs for services.
+## Risk-based routing
 
-Acceptance: restart/resume, cancellation, bounded retry, deduplication, tool authorization, protected approvals and policy-safe escalation.
+| Task class | Intended handling |
+| --- | --- |
+| Routine | Automatic delegation within authorized scope |
+| Moderate | Coordinated planning, execution and independent review |
+| Complex | Interactive planning and targeted specialists |
+| Architectural | On-demand advisory council and human design decision |
+| High risk | Explicit approval before protected action and documented rollback |
+
+Risk is based on impact, reversibility, sensitivity and uncertainty, not change size. Unexpected complexity or conflicting requirements must trigger escalation.
+
+## Execution contract
+
+Each task must record its identifier, actor, organization/client/project scope, role, policy revision, input provenance, authorized tools, budget, deadline or stop condition, acceptance criteria, artifacts and idempotency key. Proposed states: submitted, planned, awaiting approval, queued, running, reviewing, accepted, failed and canceled. Persist decisions and side effects separately.
+
+Pydantic AI and Temporal are preferred candidates, subject to proof of compatibility and a minimal Solo footprint. MCP provides scoped tool and resource access; A2A supports cross-agent exchanges. NATS JetStream may distribute events without becoming a competing workflow authority.
+
+## Security and compliance considerations
+
+Check permissions and approval state before tool execution and again after policy changes. Retrying a workflow must not repeat non-idempotent side effects without reconciliation.
+
+## Acceptance criteria
+
+- [ ] Verify restart and resume, cancellation and bounded retries.
+- [ ] Verify duplicate suppression and recovery after partial side effects.
+- [ ] Reject unauthorized escalation, tools and protected actions.
+- [ ] Measure Solo operational overhead before requiring distributed services.
+
+## Related documentation
+
+- [Architecture](ARCHITECTURE.md)
+- [Model governance](MODEL_GOVERNANCE.md)
+- [Assurance](ASSURANCE.md)
+
+## Revision history
+
+| Revision | Date | Change |
+| --- | --- | --- |
+| 0.1 | 2026-12-20 | Initial architecture baseline |
+| 0.2 | 2026-12-20 | Technical writing review; clarified requirements, boundaries and verification criteria |

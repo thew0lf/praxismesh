@@ -1,21 +1,59 @@
 # Engineering Assurance
 
-**GGCLTMGT · Revision 0.1 · 2026-12-20 · Architecture baseline; implementation pending**
+| Document control | Value |
+| --- | --- |
+| Identifier | PM-15 |
+| Revision | 0.2 |
+| Updated | 2026-12-20 |
+| Owner | GGCLTMGT |
+| Status | Design baseline; implementation and independent acceptance pending |
 
-## Independent phase gates
-- Principal architecture review
-- Senior AI engineering review
-- Senior software engineering review
-- Senior DevOps and platform engineering review
-- Security engineering review
-- Privacy and data protection review
-- PCI DSS control review
-- SOC 2 control review
-- ISO/IEC 27001 control review
-- Open-source licensing review
-- Performance and reliability review
-- Documentation accuracy review
-- Automated test and regression validation
-- Final engineering acceptance
+## Purpose and scope
 
-Each gate requires reviewer, date, revision, scope, findings, evidence and disposition. Independent reviewers do not simply repeat builder assertions. Human acceptance required; justified N/A only. No fabricated pass. AI and human contributions meet the same requirements. See [Testing](TESTING.md).
+Define independent phase gates and evidence standards for human and AI contributions.
+
+## Mandatory phase gates
+
+1. Principal architecture review
+2. Senior AI engineering review
+3. Senior software engineering review
+4. Senior DevOps and platform engineering review
+5. Security engineering review
+6. Privacy and data protection review
+7. PCI DSS control review
+8. SOC 2 control review
+9. ISO/IEC 27001 control review
+10. Open-source licensing review
+11. Performance and reliability review
+12. Documentation accuracy review
+13. Automated test and regression validation
+14. Final engineering acceptance
+
+Record reviewer identity and role, revision, date, scope, findings, supporting evidence, severity, remediation and disposition. Reviewers must challenge the implementation against approved decisions; builder assertions are insufficient. A gate may be not applicable only with documented justification. Final acceptance belongs to an authorized human.
+
+## Review lifecycle
+
+Submit evidence; independently review; record findings; resolve blocking issues; re-test; obtain approval. Maintain separate review records for each lens. A technical writing pass by the documentation author is not independent architecture, security or compliance validation.
+
+## Security and compliance considerations
+
+Reviewers receive only authorized evidence and scoped access. Do not expose secrets or private client data in public findings. Compliance evidence is not a certification claim.
+
+## Acceptance criteria
+
+- [ ] Record each mandatory review individually.
+- [ ] Resolve blocking findings and link retest evidence.
+- [ ] Obtain human phase acceptance before advancing accepted status.
+
+## Related documentation
+
+- [Testing](TESTING.md)
+- [Roadmap](../ROADMAP.md)
+- [Technical writing review](reviews/2026-12-20-technical-writing.md)
+
+## Revision history
+
+| Revision | Date | Change |
+| --- | --- | --- |
+| 0.1 | 2026-12-20 | Initial architecture baseline |
+| 0.2 | 2026-12-20 | Technical writing review; clarified requirements, boundaries and verification criteria |

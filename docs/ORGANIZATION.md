@@ -1,25 +1,78 @@
 # Organizational and Evolutionary Scalability
 
-**GGCLTMGT · Revision 0.1 · 2026-12-20 · Architecture baseline; implementation pending**
-
-## Ownership
-| Scope | Access |
+| Document control | Value |
 | --- | --- |
-| Personal | Individual and specifically authorized agents |
-| Client | Explicit client membership |
+| Identifier | PM-06 |
+| Revision | 0.2 |
+| Updated | 2026-12-20 |
+| Owner | GGCLTMGT |
+| Status | Design baseline; implementation and independent acceptance pending |
+
+## Purpose and scope
+
+Define multi-tenant membership, knowledge ownership and in-place expansion from a single engineer to multiple departments, teams and projects.
+
+## Scope ownership
+
+| Scope | Authorized access |
+| --- | --- |
+| Personal | Individual and explicitly authorized agents |
+| Client | Explicitly authorized client engagement members |
 | Project | Authorized project members and assigned teams |
-| Team | Members and assigned agents |
+| Team | Team members and assigned agents |
 | Department | Authorized department members |
 | Enterprise | Authorized organization members |
-| Community | Explicitly public contributions |
+| Community | Deliberately public contributions |
 
-Solo has personal, client and project scopes. Team adds a shared team knowledge base while preserving each engineer's personal base and separate project bases. Enterprise adds departments, multiple teams/projects and enterprise knowledge.
+| Mode | Knowledge capabilities |
+| --- | --- |
+| Solo | Personal, client and project |
+| Team | All Solo scopes plus independently shared team knowledge |
+| Enterprise | All Team scopes plus departments and enterprise knowledge |
 
-## Many-to-many data model
-Stable organization, department, team, member, client, project, agent, channel and knowledge-scope IDs. Explicit user-to-team, user-to-project, team-to-project and agent-to-scope assignments. A project may span teams; engineers may belong to multiple projects and teams. Membership does not expose unrelated resources. Organization boundaries are isolated; select explicit tenant context.
+## Membership model
 
-## In-place growth
-Solo starts with one organization and owner. Team adds members and shared scopes; Enterprise adds departments, federation, delegated governance and distributed infrastructure as needed. Mode is configuration/capability policy, not a new product. Preserve IDs, personal knowledge, projects, client records, agent profiles, decisions, communication, integrations, policies and evidence. No automatic sharing or manual re-entry. Infrastructure changes may require managed migrations; do not promise zero operational migration.
+Stable identifiers identify organizations, departments, teams, members, clients, projects, agents, channels and knowledge scopes. Use explicit many-to-many membership and assignment records for members-to-teams, members-to-projects, teams-to-projects and agents-to-scopes. One project may span several teams; one engineer may belong to multiple teams and projects.
 
-## Acceptance
-Seed Solo data, invite members, create two teams and several projects, assign cross-team membership, expand to Enterprise, verify unchanged IDs/history, isolation, revocation, cost attribution and audit. Test cross-organization denials and failed expansion recovery.
+```mermaid
+flowchart TB
+ O["Organization"] --> T1["Team A"]
+ O --> T2["Team B"]
+ T1 --> P1["Project 1"]
+ T1 --> P2["Project 2"]
+ T2 --> P1
+ T2 --> P3["Project 3"]
+ U["Individual"] --> T1
+ U --> T2
+ U --> PK["Private personal knowledge"]
+```
+
+## Evolutionary growth
+
+Solo provisions an organization and its owner. Team adds invited members and shared resources. Enterprise adds departments, delegated governance, federation and optional distributed infrastructure. Preserve stable identities, knowledge ownership, project and client IDs, agent profiles, decisions, conversation history, integrations, policies and audit evidence. Growth must not require manual re-entry or a separate product edition. Infrastructure expansion may still require managed migrations.
+
+Explicit publication or authorized reference sharing must govern scope promotion. Offboarding, retention, ownership transfer and export must be governed workflows.
+
+## Security and compliance considerations
+
+Membership alone does not grant access to unrelated scopes. Isolate organizations; a member with access to more than one must select an explicit tenant context. Do not merge personal knowledge with shared team or enterprise knowledge automatically.
+
+## Acceptance criteria
+
+- [ ] Seed Solo data and expand into Team and Enterprise without changing existing identifiers.
+- [ ] Assign one engineer and one project to multiple teams; verify allowed and denied access.
+- [ ] Verify revocation, offboarding and explicit knowledge publication.
+- [ ] Exercise failed expansion recovery and preserve audit/cost attribution.
+
+## Related documentation
+
+- [Shared engineering knowledge](KNOWLEDGE.md)
+- [Security](SECURITY_ARCHITECTURE.md)
+- [Collaboration](COLLABORATION.md)
+
+## Revision history
+
+| Revision | Date | Change |
+| --- | --- | --- |
+| 0.1 | 2026-12-20 | Initial architecture baseline |
+| 0.2 | 2026-12-20 | Technical writing review; clarified requirements, boundaries and verification criteria |

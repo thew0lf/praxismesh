@@ -1,9 +1,47 @@
 # Observability, Evaluation and Cost Management
 
-**GGCLTMGT · Revision 0.1 · 2026-12-20 · Architecture baseline; implementation pending**
+| Document control | Value |
+| --- | --- |
+| Identifier | PM-17 |
+| Revision | 0.2 |
+| Updated | 2026-12-20 |
+| Owner | GGCLTMGT |
+| Status | Design baseline; implementation and independent acceptance pending |
 
-OpenTelemetry, Prometheus, Grafana, optional Loki/Tempo and Langfuse. Correlate project, agent, task, model, policy and cost while excluding secrets and private prompts. Audit differs from ordinary logs.
+## Purpose and scope
 
-Track provider-reported tokens, prices/version, estimated versus actual costs, local utilization, retries and context overhead. Enforce budgets and allowed providers. Benchmark representative tasks with repeatable fixtures and independent review.
+Define privacy-aware metrics, traces, logs, AI evaluation and expenditure attribution.
 
-Acceptance: trace correlation, redaction, policy budgets, tenant-specific reports, telemetry failure handling and no commercial dependency.
+## Telemetry
+
+OpenTelemetry, Prometheus and Grafana form the candidate baseline; Loki, Tempo and Langfuse are optional. Correlate task, agent, model, organization/project, policy revision and outcome. Distinguish operational logs from protected audit records. Optional observability must not block minimal deployment.
+
+## Cost and evaluation
+
+Track provider-reported tokens, cache usage where available, versioned prices and currency, estimated versus actual cost, local resource use, retries and handoff overhead. Attribute expenditure to authorized individuals, teams and projects. Enforce configured budgets and report failures without unauthorized model escalation.
+
+Evaluate representative multi-language coding, infrastructure, architecture, troubleshooting, security and tool-use workloads using versioned fixtures, comparable environments and independent review. Record quality, latency and cost together.
+
+## Security and compliance considerations
+
+Exclude secrets and private prompt bodies by default. Apply scoped dashboard access and retention. Control telemetry egress and redact sensitive fields before collection.
+
+## Acceptance criteria
+
+- [ ] Demonstrate trace correlation and tenant-specific cost reporting.
+- [ ] Verify redaction, budget enforcement and telemetry failure handling.
+- [ ] Compare models using repeatable evaluation evidence.
+- [ ] Operate the core without mandatory commercial observability.
+
+## Related documentation
+
+- [Model governance](MODEL_GOVERNANCE.md)
+- [Security](SECURITY_ARCHITECTURE.md)
+- [Testing](TESTING.md)
+
+## Revision history
+
+| Revision | Date | Change |
+| --- | --- | --- |
+| 0.1 | 2026-12-20 | Initial architecture baseline |
+| 0.2 | 2026-12-20 | Technical writing review; clarified requirements, boundaries and verification criteria |

@@ -1,9 +1,47 @@
 # Agent Configuration and Standards
 
-**GGCLTMGT · Revision 0.1 · 2026-12-20 · Architecture baseline; implementation pending**
+| Document control | Value |
+| --- | --- |
+| Identifier | PM-08 |
+| Revision | 0.2 |
+| Updated | 2026-12-20 |
+| Owner | GGCLTMGT |
+| Status | Design baseline; implementation and independent acceptance pending |
 
-Git-versioned YAML, Pydantic schema validation, Markdown and constrained Jinja2 templates. AGENTS.md contains shared instructions; CLAUDE.md explicitly references them. Generate compatible host adapters rather than assume universal discovery.
+## Purpose and scope
 
-Resolve global, domain, organization/client, project, role and task preferences under mandatory security constraints. Lower-level instructions cannot weaken policy. Agent records include stable identity, role, instruction revision, model profile, tools, approval rules, budget, output schema and evaluation references. Credentials never appear in configuration templates.
+Define the versioned configuration and instruction contracts used across models and execution hosts.
 
-Acceptance: invalid schema, conflicting policies, unauthorized model substitution, template injection and backward-compatible migration.
+## Configuration sources
+
+Use Git-versioned YAML, Pydantic schema validation, Markdown instructions and constrained Jinja2 templates as the baseline. AGENTS.md holds shared engineering instructions. CLAUDE.md references them for compatible hosts. Provider-specific adapters must explicitly load instructions where automatic discovery is unavailable.
+
+## Precedence
+
+Resolve global and domain guidance, organization/client requirements, project conventions, agent role and task preferences. This is instruction precedence, not permission precedence. Mandatory security, compliance and model policies always constrain the result.
+
+Each agent definition must identify a stable role, instruction revision, model profile, capabilities, permitted tools, approval rules, resource budget, output contract and evaluation references. Validate configuration before activation. Maintain revision provenance and support rollback.
+
+## Security and compliance considerations
+
+Never store credentials in YAML or prompt templates. Restrict template capabilities and treat project content as untrusted data. Model and tool authorization must be enforced outside the prompt.
+
+## Acceptance criteria
+
+- [ ] Reject invalid schemas and unauthorized overrides.
+- [ ] Verify deterministic resolution and revision traceability.
+- [ ] Test template injection and backward-compatible migration.
+- [ ] Demonstrate provider replacement without duplicating role instructions.
+
+## Related documentation
+
+- [Model governance](MODEL_GOVERNANCE.md)
+- [Charter](CHARTER.md)
+- [Security](SECURITY_ARCHITECTURE.md)
+
+## Revision history
+
+| Revision | Date | Change |
+| --- | --- | --- |
+| 0.1 | 2026-12-20 | Initial architecture baseline |
+| 0.2 | 2026-12-20 | Technical writing review; clarified requirements, boundaries and verification criteria |

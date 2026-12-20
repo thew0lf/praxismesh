@@ -1,19 +1,63 @@
 # Compliance by Design
 
-**GGCLTMGT · Revision 0.1 · 2026-12-20 · Architecture baseline; implementation pending**
-
-Applicable PCI DSS, SOC 2 and ISO/IEC 27001 alignment across all modes and providers. Establish actual scope and framework versions; provider attestations do not establish application compliance. PCI applicability depends on cardholder data and security impact. No cardholder data by default.
-
-| Control theme | Evidence |
+| Document control | Value |
 | --- | --- |
-| Access | MFA, scoped grants, reviews, denied-access tests |
-| Data protection | Classification, encryption, retention, keys, transfer controls |
+| Identifier | PM-11 |
+| Revision | 0.2 |
+| Updated | 2026-12-20 |
+| Owner | GGCLTMGT |
+| Status | Design baseline; implementation and independent acceptance pending |
+
+## Purpose and scope
+
+Define control alignment and evidence requirements. This document is a design baseline, not an audit report, certification or assertion of compliance.
+
+## Framework scope
+
+| Framework | Intended treatment |
+| --- | --- |
+| PCI DSS | Assess applicability to payment account data and systems that can affect the cardholder data environment. Avoid storing cardholder data by default. |
+| SOC 2 | Design for relevant Trust Services Criteria and Type II readiness; the attestation and period of operating effectiveness require independent examination. |
+| ISO/IEC 27001 | Support information security management and risk-based controls; certification concerns the scoped information security management system (ISMS). |
+
+All deployment modes and providers must support applicable controls. Cloud provider attestations do not establish customer workload compliance. Establish exact framework versions, scope, service eligibility, responsibility and applicability before formal assessment.
+
+## Preliminary control themes
+
+| Theme | Planned evidence |
+| --- | --- |
+| Access | MFA, scoped grants, access reviews, denied-access tests |
+| Data protection | Classification, encryption, retention, key and transfer controls |
 | Secure development | Reviews, automated tests, SBOM, signatures, remediation |
-| Risk and incidents | Threat model, register, response and exercises |
-| Availability | Monitoring, restore tests, change control |
-| Suppliers/models | Provider scope, allowlists, terms and approvals |
-| Audit | Attributable records, evidence provenance and retention |
+| Risk and incidents | Threat model, risk register, incident procedures and exercises |
+| Availability | Monitoring, restore results, change control |
+| Suppliers and models | Provider scope, allowlists, terms, decisions and approvals |
+| Audit | Attributable records, integrity protections and retention |
 
-Evidence records include framework/version, control ID, applicability, owner, implementation, test/evidence hash, timestamp, status and exceptions. OPA/Conftest and scanners supplement human operational evidence.
+## Evidence contract
 
-Acceptance: verified framework-specific crosswalk and independent review before compliance claims. No certification or attestation is claimed.
+Record framework/version, control ID, applicability rationale, owner, implementation reference, evidence URI/hash, date, status, exception and remediation. OPA/Conftest and security scanners supplement rather than replace organizational evidence. A detailed crosswalk and independent assessment remain pending.
+
+## Security and compliance considerations
+
+Apply data minimization to audit evidence. Restrict access, retention and external transfer. Do not describe alignment as compliance or certification.
+
+## Acceptance criteria
+
+- [ ] Publish verified framework-specific control crosswalks and scope decisions.
+- [ ] Trace implemented controls to tests and operational evidence.
+- [ ] Record gaps, exceptions and remediation owners.
+- [ ] Obtain appropriate independent assessment before making formal compliance claims.
+
+## Related documentation
+
+- [Security](SECURITY_ARCHITECTURE.md)
+- [Assurance](ASSURANCE.md)
+- [Infrastructure](INFRASTRUCTURE.md)
+
+## Revision history
+
+| Revision | Date | Change |
+| --- | --- | --- |
+| 0.1 | 2026-12-20 | Initial architecture baseline |
+| 0.2 | 2026-12-20 | Technical writing review; clarified requirements, boundaries and verification criteria |

@@ -1,10 +1,13 @@
 # Implementation Roadmap
 
-Planned; no phase accepted. Security, testing, documentation and compliance apply from Phase 1.
+**Status:** Planned. No phase has received final engineering acceptance. Security, testing, documentation and compliance apply continuously, beginning with Phase 1. The author-level technical writing review is recorded in [review PM-REV-001](docs/reviews/2026-12-20-technical-writing.md); it does not satisfy independent phase acceptance.
 
 ## Phase 1 · Foundation and CI
 
-- [ ] Architecture/ADRs
+- [ ] Validate architecture and individual ADRs through independent review
+- [ ] Verify GitHub rendering, diagram syntax and documentation-site publishing
+- [ ] Establish requirements traceability and evidence records
+- [ ] Confirm technology versions, licensing and minimal Solo footprint
 - [ ] reproducible toolchain
 - [ ] test and CI scaffolding
 
@@ -29,7 +32,7 @@ Evidence: pending.
 
 ## Phase 2 · Knowledge platform and organizational schema
 
-- [ ] RLS
+- [ ] Implement organization schema, scoped personal/team/project knowledge and row-level security (RLS)
 - [ ] hybrid retrieval
 - [ ] provenance
 - [ ] backup restore
@@ -57,7 +60,7 @@ Evidence: pending.
 ## Phase 3 · Agent orchestration and model governance
 
 - [ ] Local runner
-- [ ] gateway policy
+- [ ] Implement gateway and runner model policy, approved defaults and denied fallback tests
 - [ ] workflows
 - [ ] CLI
 - [ ] mock end-to-end
@@ -133,7 +136,7 @@ Evidence: pending.
 
 ## Phase 6 · Security and compliance hardening
 
-- [ ] Control crosswalk
+- [ ] Complete framework-specific PCI DSS, SOC 2 and ISO/IEC 27001 control crosswalks
 - [ ] threat tests
 - [ ] recovery and incident exercises
 
@@ -186,7 +189,7 @@ Evidence: pending.
 - [ ] Native UI
 - [ ] communication
 - [ ] plugin SDK
-- [ ] multi-team/project and growth tests
+- [ ] Verify in-place Solo-to-Team-to-Enterprise growth, multi-team/project memberships and private knowledge preservation
 
 ### Completion gates
 
@@ -212,7 +215,7 @@ Evidence: pending.
 - [ ] Verified deployment targets
 - [ ] signed releases
 - [ ] examples
-- [ ] PDF portfolio
+- [ ] Generate and visually validate individual and consolidated PDF architecture portfolio
 
 ### Completion gates
 

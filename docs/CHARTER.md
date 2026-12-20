@@ -1,20 +1,64 @@
 # Architecture Charter
 
-**GGCLTMGT · Revision 0.1 · 2026-12-20 · Architecture baseline; implementation pending**
+| Document control | Value |
+| --- | --- |
+| Identifier | PM-01 |
+| Revision | 0.2 |
+| Updated | 2026-12-20 |
+| Owner | GGCLTMGT |
+| Status | Design baseline; implementation and independent acceptance pending |
 
-PraxisMesh is an open engineering intelligence platform for Solo, Team and Enterprise. Software and DevOps/platform engineering are equal disciplines. Engineers own decisions; the platform preserves knowledge.
+## Purpose and scope
 
-## Binding principles
-- Best Tool for the Job; measurable suitability, licensing, security, reliability and cost.
-- Open Source by Design; core self-hostable without commercial dependencies.
-- Cloud, model and language agnosticism; replaceable components and provider adapters.
-- Compliance by Design; applicable PCI DSS, SOC 2 and ISO/IEC 27001 control alignment, not certification.
-- Security, privacy, secure communication and resilience by design; all modes.
-- Configurable Intelligence; validated defaults, allowed overrides and fail-closed policy.
-- Extensibility, interoperability, collaboration and unified engineering experience.
-- Human-in-the-loop; risk-based autonomy and protected approvals.
-- Independent Knowledge Ownership; scoped knowledge and explicit publication.
-- Multi-Tenancy and Organizational Scalability; many-to-many membership.
-- Simplicity and Evolutionary Scalability; one codebase, Solo-first, enterprise-ready, in-place growth.
+Define the binding architectural principles for the GGCLTMGT PraxisMesh project. The platform is intended for independent software, DevOps and platform engineers, teams and enterprises.
 
-Acceptance: satisfy the independent phase gates in [Assurance](ASSURANCE.md); document deviations through ADRs.
+## Mission
+
+Deliver correct, verified engineering outcomes using local engineering agents, optional technical consultants, persistent knowledge and human collaboration. The engineer retains decision authority. Software engineering and DevOps/platform engineering are equal disciplines.
+
+## Principles
+
+| Principle | Requirement |
+| --- | --- |
+| Best Tool for the Job | Select technology through documented evaluation of suitability, security, reliability, licensing, maintainability, interoperability, performance and cost. |
+| Open Source by Design | The self-hosted core must operate without required proprietary services or paid model subscriptions. |
+| Compliance by Design | Map applicable PCI DSS, SOC 2 and ISO/IEC 27001 requirements to implemented controls and evidence. |
+| Extensibility and Interoperability by Design | Provide versioned contracts and replaceable adapters. |
+| Cloud, Model and Language Agnosticism | Permit provider, model and component-language changes without redesigning unrelated services. |
+| Configurable Intelligence by Design | Support validated role defaults, authorized overrides and enforceable model restrictions. |
+| Security and Privacy by Design | Use zero trust, least privilege, data minimization and explicit sharing. |
+| Secure Communication by Design | Protect human-to-human, human-to-agent and agent-to-agent exchanges. |
+| Collaboration and Unified Engineering Experience | Provide native dashboard, CLI and API access with optional external integrations. |
+| Human-in-the-Loop | Automate within approved scope; require human decisions for major designs and protected actions. |
+| Resilience by Design | Recover durable state and reproduce infrastructure using tested procedures. |
+| Independent Knowledge Ownership | Keep personal, client, project, team and organization knowledge separately authorized. |
+| Multi-Tenancy and Organizational Scalability | Support multiple organizations, teams, projects and many-to-many memberships. |
+| Simplicity and Evolutionary Scalability by Design | Use one codebase; permit in-place growth from Solo to Team to Enterprise with complexity introduced only as needed. |
+
+## Requirement language
+
+**Must** identifies a binding requirement. **Should** identifies a preferred approach subject to a documented exception. **May** identifies an optional capability. Candidate technologies are not claims of implementation, superiority or verified compatibility. Changes to accepted direction require an architecture decision record (ADR).
+
+## Security and compliance considerations
+
+Core security controls are mandatory across all operating modes. Compliance alignment is not certification; scope and evidence require separate assessment.
+
+## Acceptance criteria
+
+- [ ] Trace every principle to a design document and roadmap deliverable.
+- [ ] Demonstrate self-hosted operation without commercial dependencies.
+- [ ] Record accepted exceptions and superseding ADRs.
+
+## Related documentation
+
+- [Architecture](ARCHITECTURE.md)
+- [Compliance](COMPLIANCE.md)
+- [Assurance](ASSURANCE.md)
+- [Requirements traceability](TRACEABILITY.md)
+
+## Revision history
+
+| Revision | Date | Change |
+| --- | --- | --- |
+| 0.1 | 2026-12-20 | Initial architecture baseline |
+| 0.2 | 2026-12-20 | Technical writing review; clarified requirements, boundaries and verification criteria |

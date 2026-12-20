@@ -1,0 +1,60 @@
+# Architecture Requirements Traceability
+
+| Document control | Value |
+| --- | --- |
+| Identifier | PM-18 |
+| Revision | 0.2 |
+| Updated | 2026-12-20 |
+| Owner | GGCLTMGT |
+| Status | Design baseline; implementation and independent acceptance pending |
+
+## Purpose and scope
+
+Map the approved architectural requirements to design specifications, planned phases and evidence. Identifiers introduced here are documentation references, not implemented control IDs.
+
+## Requirement register
+
+| ID | Requirement | Design | Planned verification phase |
+| --- | --- | --- | --- |
+| PM-R01 | Open-source, Apache-2.0 core; best tool for job | [Charter](CHARTER.md), [Technology](TECHNOLOGIES.md) | 1, 9 |
+| PM-R02 | Solo-first, one codebase, evolutionary growth | [Organization](ORGANIZATION.md) | 2, 8 |
+| PM-R03 | Personal, client, team, project and enterprise knowledge ownership | [Knowledge](KNOWLEDGE.md), [Organization](ORGANIZATION.md) | 2, 8 |
+| PM-R04 | Multi-tenant, many-to-many memberships | [Organization](ORGANIZATION.md) | 2, 8 |
+| PM-R05 | Hybrid engineering delegation and human approvals | [Orchestration](ORCHESTRATION.md) | 3, 5 |
+| PM-R06 | Configurable models, restrictions and independent consultation | [Model governance](MODEL_GOVERNANCE.md), [Agents](AGENTS.md) | 3, 4 |
+| PM-R07 | Scoped memory, hybrid retrieval and provenance | [Knowledge](KNOWLEDGE.md) | 2 |
+| PM-R08 | Portable OCI, AWS, GCP, Azure and local deployments | [Infrastructure](INFRASTRUCTURE.md) | 1, 9 |
+| PM-R09 | Backup, recovery and reproducibility | [Infrastructure](INFRASTRUCTURE.md) | 2, 6, 9 |
+| PM-R10 | Security, privacy and secure communication in all modes | [Security](SECURITY_ARCHITECTURE.md) | All; formal validation 6 |
+| PM-R11 | PCI DSS, SOC 2, ISO/IEC 27001 control alignment | [Compliance](COMPLIANCE.md) | All; crosswalk 6 |
+| PM-R12 | Native collaboration and extensible integrations | [Collaboration](COLLABORATION.md) | 8 |
+| PM-R13 | Dashboard, CLI, APIs and model hosts | [Dashboard](DASHBOARD.md) | 3, 8 |
+| PM-R14 | Disciplined polyglot technology and licensing | [Technology](TECHNOLOGIES.md) | All |
+| PM-R15 | Automated tests and independent review gates | [Testing](TESTING.md), [Assurance](ASSURANCE.md) | All |
+| PM-R16 | Observability, model evaluation and cost attribution | [Observability](OBSERVABILITY.md) | 7 |
+| PM-R17 | Professional GGCLTMGT docs and open-source distribution | [Standards](../DOCUMENTATION_STANDARDS.md) | 1, 9 |
+
+All requirements have design references; implementation evidence remains pending. Link each ID to acceptance tests, commit and review evidence as work progresses.
+
+## Security and compliance considerations
+
+Traceability records must not contain confidential client data, credentials or sensitive evidence in the public repository.
+
+## Acceptance criteria
+
+- [ ] Verify coverage against approved requirements and ADRs.
+- [ ] Attach implementation and test evidence to applicable requirement IDs.
+- [ ] Track changes, exceptions and final acceptance.
+
+## Related documentation
+
+- [Roadmap](../ROADMAP.md)
+- [Charter](CHARTER.md)
+- [Assurance](ASSURANCE.md)
+
+## Revision history
+
+| Revision | Date | Change |
+| --- | --- | --- |
+| 0.1 | 2026-12-20 | Initial architecture baseline |
+| 0.2 | 2026-12-20 | Technical writing review; clarified requirements, boundaries and verification criteria |

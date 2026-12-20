@@ -1,20 +1,60 @@
 # Engineering Agents and Advisory Council
 
-**GGCLTMGT · Revision 0.1 · 2026-12-20 · Architecture baseline; implementation pending**
+| Document control | Value |
+| --- | --- |
+| Identifier | PM-03 |
+| Revision | 0.2 |
+| Updated | 2026-12-20 |
+| Owner | GGCLTMGT |
+| Status | Design baseline; implementation and independent acceptance pending |
 
-| Agent | Initial profile / candidate | Responsibility |
+## Purpose and scope
+
+Define the proposed agent roles, configurable model profiles, independent consultation and engineering responsibilities across programming languages.
+
+## Role catalog
+
+| Role | Candidate profile | Responsibility |
 | --- | --- | --- |
-| Primary | Claude Code / Opus, optional; OpenCode local alternative | Daily planning and engineering |
-| Forge | Mistral coding family | Multi-language design and implementation |
-| Vector | Qwen coding family | Debugging, testing, refactoring |
-| Titan | DeepSeek family | Infrastructure and platform engineering |
-| Atlas | Qwen family | IaC, CI/CD, automation |
-| Council | Configurable approved high-end models | Independent recommendations |
-| Hawk | Approved engineering review model | Correctness, design, standards |
-| Sentinel | Independent reasoning model; GPT-OSS candidate | Security, regression, risk |
+| Primary | Claude Code with Opus, optional; OpenCode with an approved local model | Daily engineering, planning, delegation and implementation |
+| Forge | Evaluated Mistral coding-family model | Software design and implementation |
+| Vector | Evaluated Qwen coding-family model | Debugging, testing, refactoring and repository analysis |
+| Titan | Evaluated DeepSeek-family model | Infrastructure, platform engineering and reliability |
+| Atlas | Evaluated Qwen-family model | Infrastructure as code (IaC), CI/CD and automation |
+| Advisory council | Configurable high-capability models | Independent recommendations and trade-offs |
+| Hawk | Approved engineering-review model | Architecture, code quality and standards |
+| Sentinel | Independent reasoning model; GPT-OSS family candidate | Security, risk and regression analysis |
 
-These are role profiles and model families, not tested checkpoint rankings. Model selection is configurable; evaluate actual versions and licenses before recommending defaults.
+Model families are candidates, not proven rankings or fixed dependencies. Checkpoint selection requires reproducible evaluations, licensing and policy approval. Agent identity must survive model replacement.
 
-Council members independently receive an authorized evidence packet, return alternatives, risks and trade-offs; compare after initial responses. Engineers decide. External providers are optional. Use isolated worktrees and scoped tools. Return diffs, tests, evidence and unresolved risks. Reviewers are independent of builders.
+## Consultation workflow
 
-Acceptance: replace a model without changing role identity; demonstrate local-only engineering and independent review. See [Model governance](MODEL_GOVERNANCE.md).
+Prepare an authorized evidence packet and ask each consultant to analyze it independently. Collect initial recommendations before exposing other opinions. Compare alternatives, assumptions, evidence, dissent and risks. The engineer decides the direction. If policy limits the council to fewer models, report that limitation rather than bypassing the policy.
+
+## Engineering workflow
+
+Provide task scope, permitted tools, acceptance criteria and stop conditions. Use isolated workspaces for concurrent modifications. Return changes, test results, evidence and unresolved risks. The implementing agent must not be the sole reviewer.
+
+## Security and compliance considerations
+
+External models are optional; share only authorized context. Review and consultation are not permissions to deploy or modify protected resources.
+
+## Acceptance criteria
+
+- [ ] Replace a model without changing its role identity.
+- [ ] Demonstrate a local-only software and DevOps workflow.
+- [ ] Record independent recommendations and human decisions.
+- [ ] Demonstrate builder/reviewer separation.
+
+## Related documentation
+
+- [Model governance](MODEL_GOVERNANCE.md)
+- [Orchestration](ORCHESTRATION.md)
+- [Testing](TESTING.md)
+
+## Revision history
+
+| Revision | Date | Change |
+| --- | --- | --- |
+| 0.1 | 2026-12-20 | Initial architecture baseline |
+| 0.2 | 2026-12-20 | Technical writing review; clarified requirements, boundaries and verification criteria |

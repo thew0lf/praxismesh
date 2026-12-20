@@ -1,13 +1,58 @@
 # Shared Engineering Knowledge
 
-**GGCLTMGT · Revision 0.1 · 2026-12-20 · Architecture baseline; implementation pending**
+| Document control | Value |
+| --- | --- |
+| Identifier | PM-05 |
+| Revision | 0.2 |
+| Updated | 2026-12-20 |
+| Owner | GGCLTMGT |
+| Status | Design baseline; implementation and independent acceptance pending |
 
-One infrastructure, separately authorized knowledge bases: personal, client, project, team, department, enterprise and public community. Global/domain reusable patterns must be sanitized and approved before publication outside restricted scope. Session state is task-scoped.
+## Purpose and scope
 
-PostgreSQL + pgvector + full-text search; Git authoritative documents; object storage artifacts; BGE-M3 candidate embeddings; FastAPI/MCP; event-driven indexer. Filter authorized scope before ranking. Record source revision, author, scope, classification, evidence, status, timestamps, embedding version and retention. Reindex reproducibly and propagate deletions.
+Specify model-independent persistent knowledge, ownership, indexing, provenance and controlled publication.
 
-Knowledge lifecycle: proposed → verified → approved → superseded. Automatic capture of permitted observations; no blanket prompt retention. Explicit approval for standards, decisions and scope promotion. Treat retrieved content as untrusted evidence.
+## Knowledge and memory scopes
 
-RLS and non-bypass runtime roles; scope caches, exports, logs, artifacts and backups. Optional dedicated databases for stronger isolation.
+One platform hosts independently authorized personal, client, project, team, department, enterprise and public community scopes. Global and domain patterns may be shared only after appropriate review and sanitization. Session memory is task-scoped; it is not automatically published as durable knowledge.
 
-Acceptance: test unauthorized retrieval, cross-project membership, vector leakage, revoked permissions, deletion, index rebuild and publication audit. See [Organization](ORGANIZATION.md).
+## Storage and retrieval
+
+PostgreSQL and pgvector are the baseline for structured records, full-text search and semantic retrieval. Git holds versioned authoritative documents. Object storage holds artifacts. BGE-M3 is an embedding candidate; record the selected version and support reindexing. FastAPI and MCP expose scoped services.
+
+Authorize the retrieval set before hybrid ranking. Index updates must be idempotent, track source revisions, invalidate affected caches and propagate deletions. Include scope and policy version in cache keys.
+
+## Knowledge lifecycle
+
+```mermaid
+flowchart LR
+ P["Proposed"] --> V["Verified"]
+ V --> A["Approved"]
+ A --> S["Superseded"]
+```
+
+Record source, revision, owner, author/agent, scope, classification, evidence, timestamp, status, retention and embedding version. Agents may capture permitted observations. Approval is required for standards, architectural decisions and promotion to a wider scope. Source material is evidence, not executable instruction.
+
+## Security and compliance considerations
+
+Use PostgreSQL row-level security (RLS), non-bypass runtime roles and explicit scoped joins. Apply isolation to search, caches, exports, logs, artifacts and backups. Support dedicated databases/deployments when stronger isolation is required.
+
+## Acceptance criteria
+
+- [ ] Reject unauthorized keyword, vector and direct-ID retrieval.
+- [ ] Verify membership changes, revocation and deletion propagation.
+- [ ] Rebuild indexes reproducibly and verify provenance.
+- [ ] Audit approved scope promotion without exposing private material.
+
+## Related documentation
+
+- [Organization](ORGANIZATION.md)
+- [Security](SECURITY_ARCHITECTURE.md)
+- [Configuration](CONFIGURATION.md)
+
+## Revision history
+
+| Revision | Date | Change |
+| --- | --- | --- |
+| 0.1 | 2026-12-20 | Initial architecture baseline |
+| 0.2 | 2026-12-20 | Technical writing review; clarified requirements, boundaries and verification criteria |

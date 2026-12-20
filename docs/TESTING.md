@@ -1,21 +1,60 @@
 # Automated Testing Standards
 
-**GGCLTMGT · Revision 0.1 · 2026-12-20 · Architecture baseline; implementation pending**
-
-Ship source, tests, fixtures, repeatable commands and CI evidence. New behavior needs tests; defects require regression reproduction failing before and passing after. Coverage targets set by component risk; critical authorization and isolation need positive and negative cases.
-
-| Layer | Tools |
+| Document control | Value |
 | --- | --- |
-| Python | pytest |
-| Go | native testing |
-| TypeScript | Vitest, Testing Library |
-| Browser | Playwright |
-| Services | Testcontainers, OpenAPI contract tests, Schemathesis candidate |
-| Infrastructure | OpenTofu tests, Terratest candidate |
-| Security/policy | OPA tests, Conftest, Trivy, Checkov, OWASP ZAP |
-| Load/recovery | k6 candidate, fault and restore tests |
-| AI | deterministic mocks in CI, opt-in versioned live evaluations |
+| Identifier | PM-16 |
+| Revision | 0.2 |
+| Updated | 2026-12-20 |
+| Owner | GGCLTMGT |
+| Status | Design baseline; implementation and independent acceptance pending |
 
-Required scenarios: cross-tenant and scope denials, many-to-many membership, Solo→Team→Enterprise growth, model allowlists/fallback, credential handling, untrusted instructions, publication, indexing/deletion, retries/cancellation, integration replay, backups and provider contracts.
+## Purpose and scope
 
-CI works without paid services. Live provider tests explicitly configured with budgets; no secrets in fixtures. Publish results and block on failures. No runtime tests exist yet in this documentation-only baseline.
+Require repeatable test suites with delivered software and risk-based verification across software, infrastructure and AI workflows.
+
+## Test requirements
+
+Ship source, tests, fixtures, documented commands and CI evidence together. New behavior requires meaningful assertions. Defect fixes require regression reproductions that fail before the fix and pass after it. Define coverage targets per component based on risk; critical authorization and isolation require positive and negative cases. No fabricated coverage values.
+
+| Layer | Proposed approach |
+| --- | --- |
+| Python | pytest, Ruff, mypy |
+| Go | Native testing and race checks where appropriate |
+| TypeScript | Vitest and Testing Library |
+| Browser and workflow | Playwright |
+| Service integration | Testcontainers and OpenAPI contract tests; Schemathesis candidate |
+| Infrastructure | OpenTofu tests; Terratest candidate |
+| Policy | OPA tests and Conftest |
+| Security | Trivy, Checkov, OWASP ZAP as applicable |
+| Performance and recovery | k6 candidate, fault injection and restore tests |
+| AI | Deterministic mocks in routine CI; opt-in live model evaluation |
+
+## Required scenarios
+
+Verify tenant and scope isolation, many-to-many membership, Solo-to-Team-to-Enterprise growth, model allowlists and fallback denial, secret handling, untrusted inputs, knowledge publication and deletion, retries, cancellation, integration replay, backup restore and provider contracts.
+
+Routine CI must run without paid services. Live model/provider tests require explicit credentials and budgets. Record test commands, environment, revision and results. Quarantined tests need an owner, rationale and expiry.
+
+## Security and compliance considerations
+
+Use synthetic or authorized fixtures, never production secrets or unapproved client data. Security tests and policy denials are required wherever relevant.
+
+## Acceptance criteria
+
+- [ ] Deliver reproducible unit, integration and applicable end-to-end tests with code.
+- [ ] Block merge on required failing tests.
+- [ ] Record regression reproductions and risk-based coverage.
+- [ ] Run independent security, infrastructure and recovery checks before relevant release acceptance.
+
+## Related documentation
+
+- [Assurance](ASSURANCE.md)
+- [Model governance](MODEL_GOVERNANCE.md)
+- [Roadmap](../ROADMAP.md)
+
+## Revision history
+
+| Revision | Date | Change |
+| --- | --- | --- |
+| 0.1 | 2026-12-20 | Initial architecture baseline |
+| 0.2 | 2026-12-20 | Technical writing review; clarified requirements, boundaries and verification criteria |
