@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-13 |
-| Revision | 0.2 |
+| Revision | 0.3 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -18,7 +18,7 @@ All interfaces must use the same authorization and service contracts. The dashbo
 
 ## Technology baseline
 
-React and TypeScript, Vite, shadcn/ui and Radix, Tailwind, OpenAPI-generated clients, WebSockets or server-sent events, Apache ECharts, Grafana and Playwright are candidates or preferred tools. Validate accessibility, maintenance and compatibility before release.
+All frontend technologies are evaluation candidates, not mandates. Follow the library-independent [design system](UI_DESIGN_SYSTEM.md) and [license governance](LICENSE_GOVERNANCE.md). Evaluate cohesive component foundations and specialist tools only as needed. Target WCAG 2.2 AA, light/dark/system themes and consistent tokens. No dashboard dependency is required for the basic package.
 
 ## Design workflow
 
@@ -47,3 +47,4 @@ Enforce authorization server-side. Do not expose protected fields through client
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Initial architecture baseline |
 | 0.2 | 2026-12-20 | Technical writing review; clarified requirements, boundaries and verification criteria |
+| 0.3 | 2026-12-20 | Removed preference ambiguity; linked design system and license gates |

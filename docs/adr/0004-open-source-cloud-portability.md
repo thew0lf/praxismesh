@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-ADR-0004 |
-| Revision | 0.1 |
+| Revision | 0.2 |
 | Date | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Architectural direction approved; implementation and independent review pending |
@@ -19,6 +19,8 @@ Provider-native implementations can optimize a single platform but increase lock
 ## Decision
 
 Use an Apache-2.0 project, open-source runtime dependencies and OpenTofu provider modules with a common contract. Keep commercial integrations optional.
+
+Apply [ADR 0011](0011-design-system-licensing.md) and PM-33 to actual dependency and distribution choices.
 
 ## Consequences
 
@@ -41,3 +43,4 @@ Apply the scoped access, data protection and evidence requirements in [Security]
 | Revision | Date | Change |
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Expanded approved direction into an individual decision record during technical writing review |
+| 0.2 | 2026-12-20 | Linked approved license governance |

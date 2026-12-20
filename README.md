@@ -108,7 +108,7 @@ The proposed technology baseline is organized by engineering responsibility. See
 
 | Layer | Baseline |
 | --- | --- |
-| Application and interfaces | Python, FastAPI, Pydantic; Go; React + TypeScript |
+| Application and interfaces | Python, FastAPI, Pydantic; Go; frontend candidates subject to evaluation |
 | Agent and workflow execution | Pydantic AI, Temporal, MCP, A2A |
 | Model access | LiteLLM Core, llama.cpp, vLLM |
 | Knowledge | PostgreSQL, pgvector, Git, BGE-M3 candidate |
@@ -133,7 +133,7 @@ Zero trust, least privilege, client and project isolation, secure communication,
 
 ## Design principles
 
-Best Tool for the Job · Open Source by Design · Compliance by Design · Extensibility by Design · Cloud, Model and Language Agnosticism · Security and Privacy by Design · AI-Assisted Adversarial Threat Prevention by Design · Secure CI/CD and Repository Data Loss Prevention by Design · Environment and Branch Governance by Design · Human-in-the-Loop · Interoperability and Resilience by Design · Unified Engineering Experience · Collaboration and Secure Communication by Design · Progressive Delivery by Design · Simplicity by Design · Configurable Intelligence by Design · Independent Knowledge Ownership · Multi-Tenancy and Organizational Scalability · Evolutionary Scalability by Design. See the [architecture charter](docs/CHARTER.md) for binding definitions.
+Best Tool for the Job · Open Source by Design · Modern UI and UX by Design · Open-Source Licensing by Design · Compliance by Design · Extensibility by Design · Cloud, Model and Language Agnosticism · Security and Privacy by Design · AI-Assisted Adversarial Threat Prevention by Design · Secure CI/CD and Repository Data Loss Prevention by Design · Environment and Branch Governance by Design · Human-in-the-Loop · Interoperability and Resilience by Design · Unified Engineering Experience · Collaboration and Secure Communication by Design · Progressive Delivery by Design · Simplicity by Design · Configurable Intelligence by Design · Independent Knowledge Ownership · Multi-Tenancy and Organizational Scalability · Evolutionary Scalability by Design. See the [architecture charter](docs/CHARTER.md) for binding definitions.
 
 ## Roadmap
 
@@ -192,6 +192,9 @@ Every significant phase requires independent architecture, AI, software, platfor
 | [ISO design review](docs/reviews/2026-12-20-iso27001.md) | Readiness findings |
 | [AI engineering qualification](docs/AI_ENGINEERING.md) | Model selection, evaluation and execution assurance |
 | [Senior AI engineering review](docs/reviews/2026-12-20-senior-ai-engineering.md) | Findings and qualification plan |
+| [Consolidated findings](docs/FINDINGS_REGISTER.md) | Review findings and closure tracking |
+| [Design system](docs/UI_DESIGN_SYSTEM.md) | Accessible UI and evaluation |
+| [License governance](docs/LICENSE_GOVERNANCE.md) | Dependency and asset licensing |
 | [Roadmap](ROADMAP.md) | Phased delivery |
 
 ## Contributing

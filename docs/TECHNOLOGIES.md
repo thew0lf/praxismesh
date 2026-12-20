@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-14 |
-| Revision | 0.2 |
+| Revision | 0.3 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -32,7 +32,7 @@ Reject components that make a proprietary service or paid subscription mandatory
 | --- | --- |
 | AI, API and knowledge | Python, FastAPI, Pydantic, uv, Alembic |
 | Runners and CLI | Go when justified |
-| Web | React, TypeScript, Vite |
+| Web | Evaluate React, TypeScript, Vite and cohesive UI candidates against PM-32; no mandatory library |
 | Performance-critical components | Rust only with measured justification |
 | Agents and workflows | Pydantic AI, Temporal |
 | Inference and gateway | LiteLLM Core, llama.cpp, vLLM |
@@ -45,6 +45,10 @@ Reject components that make a proprietary service or paid subscription mandatory
 | Telemetry | OpenTelemetry, Prometheus, Grafana; optional Loki, Tempo, Langfuse |
 | Quality | Ruff, mypy, pytest, native Go tests, Vitest, Playwright |
 | Delivery and docs | GitHub Actions, Renovate, SBOM, Cosign, SemVer, MkDocs Material |
+
+## License governance
+
+Apply [PM-33](LICENSE_GOVERNANCE.md) to exact direct/transitive versions, copied component code, fonts, icons, themes, templates, model checkpoints and bundled assets. Enforce SPDX inventory, SBOM, notices and release policy. No candidate is approved by listing it here.
 
 ## Decision record
 
@@ -73,3 +77,4 @@ Check known vulnerabilities, release provenance, dependency updates, permission 
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Initial architecture baseline |
 | 0.2 | 2026-12-20 | Technical writing review; clarified requirements, boundaries and verification criteria |
+| 0.3 | 2026-12-20 | Incorporated directive licensing and candidate policy |

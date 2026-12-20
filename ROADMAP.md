@@ -8,6 +8,8 @@ The approved [basic package and scope governance](docs/DELIVERY_SCOPE.md) establ
 
 ## Phase 1 · Foundation and CI
 
+- [ ] Implement [license governance](docs/LICENSE_GOVERNANCE.md) checks and SBOM in CI/CD
+
 - [x] Establish [consolidated findings register](docs/FINDINGS_REGISTER.md)
 - [ ] Assign owners, milestones and verification evidence; resolve applicable blocking findings before acceptance
 
@@ -235,6 +237,8 @@ Evidence: pending.
 Evidence: pending.
 
 ## Phase 8 · Dashboard and collaboration
+
+- [ ] Evaluate frontend candidates against [design system](docs/UI_DESIGN_SYSTEM.md), accessibility and license requirements before selection
 
 - [ ] Native UI
 - [ ] communication

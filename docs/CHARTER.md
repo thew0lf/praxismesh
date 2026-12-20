@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-01 |
-| Revision | 0.7 |
+| Revision | 0.8 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -22,6 +22,8 @@ Deliver correct, verified engineering outcomes using local engineering agents, o
 | --- | --- |
 | Best Tool for the Job | Select technology through documented evaluation of suitability, security, reliability, licensing, maintainability, interoperability, performance and cost. |
 | Open Source by Design | The self-hosted core must operate without required proprietary services or paid model subscriptions. |
+| Modern UI and UX by Design | Establish a cohesive accessible design system independently of component libraries; evaluate technologies before adoption. |
+| Open-Source Licensing by Design | Verify direct and transitive licenses, assets, distribution obligations, SPDX inventory and SBOM; enforce approved license policy in CI/CD. |
 | Compliance by Design | Map applicable PCI DSS, SOC 2 and ISO/IEC 27001 requirements to implemented controls and evidence. |
 | Extensibility and Interoperability by Design | Provide versioned contracts and replaceable adapters. |
 | Cloud, Model and Language Agnosticism | Permit provider, model and component-language changes without redesigning unrelated services. |
@@ -73,3 +75,4 @@ Core security controls are mandatory across all operating modes. Compliance alig
 | 0.5 | 2026-12-20 | Adopted owner-approved repository and CI/CD protection |
 | 0.6 | 2026-12-20 | Adopted owner-approved environment and branch governance |
 | 0.7 | 2026-12-20 | Adopted approved progressive delivery, reuse-before-build and scope challenge |
+| 0.8 | 2026-12-20 | Incorporated approved UI and licensing directive |

@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-31 |
-| Revision | 0.1 |
+| Revision | 0.2 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Active tracking register |
@@ -111,6 +111,8 @@ Open → design addressed/approved → implemented → independently verified �
 | AI-09 | Medium | Knowledge capture quality | Open — treatment/verification | [Source](reviews/2026-12-20-senior-ai-engineering.md) |
 | AI-10 | Medium | Excessive first-package complexity | Design approved — verification open | [Source](reviews/2026-12-20-senior-ai-engineering.md) |
 | AI-11 | Medium | Model operational compatibility | Open — treatment/verification | [Source](reviews/2026-12-20-senior-ai-engineering.md) |
+| UI-01 | Medium | Candidate/preference ambiguity and incomplete design-system acceptance | Design addressed — verification open | [Directive review](reviews/2026-12-20-ui-licensing-directive.md) |
+| LIC-01 | High | License policy, asset obligations and enforcement needed | Design addressed — verification open | [Directive review](reviews/2026-12-20-ui-licensing-directive.md) |
 
 ## Follow-up
 
@@ -124,3 +126,4 @@ Open → design addressed/approved → implemented → independently verified �
 | Revision | Date | Change |
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Consolidated 91 existing numbered review findings |
+| 0.2 | 2026-12-20 | Added UI and licensing findings; 93 total |
