@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-09 |
-| Revision | 0.5 |
+| Revision | 0.6 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -37,6 +37,10 @@ Use the optional [OCI Always Free profile](OCI_SOLO_PROFILE.md) as the preferred
 ## Project-scoped operational objectives
 
 Recovery, monitoring, backup, cost and performance objectives apply to PraxisMesh-managed state and project-specific resources. Reuse qualified enterprise backup, identity and monitoring services where available. Verify project recoverability and integration behavior during dependency outages; distinguish external availability commitments from project objectives. No guarantee or administration of provider-wide services.
+
+## Performance and reliability qualification
+
+Apply the owner-approved [PM-REV-014](reviews/2026-12-20-performance-reliability-scalability.md) to the minimal local and optional OCI Solo reference profiles. Measure resource footprint, bound concurrency and qualify recovery and dependency failure behavior. Scale only for demonstrated capacity or isolation needs. Existing RPO and RTO are design targets, not verified outcomes. Respect the project responsibility boundary.
 
 ## Recovery objectives
 
@@ -80,3 +84,4 @@ Use private services, scoped identities, encrypted storage and backups, separate
 | 0.3 | 2026-12-20 | Linked proposed platform engineering standards |
 | 0.4 | 2026-12-20 | Added OCI Solo reference profile and free-tier qualification |
 | 0.5 | 2026-12-20 | Scoped operational objectives to PraxisMesh resources |
+| 0.6 | 2026-12-20 | Recorded approved project-scoped reliability and capacity treatments |

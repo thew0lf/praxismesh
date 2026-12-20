@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-17 |
-| Revision | 0.4 |
+| Revision | 0.5 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -26,9 +26,11 @@ Evaluate representative multi-language coding, infrastructure, architecture, tro
 
 Exclude secrets and private prompt bodies by default. Apply scoped dashboard access and retention. Control telemetry egress and redact sensitive fields before collection.
 
-## Proposed performance qualification
+## Approved performance qualification
 
 The [performance review](reviews/2026-12-20-performance-reliability-scalability.md) recommends measured resource envelopes, scoped SLOs, bounded concurrency, retrieval benchmarks, failure testing and telemetry overhead limits. Establish numerical acceptance criteria before tests; do not assert unmeasured results.
+
+The owner-approved [PM-REV-014](reviews/2026-12-20-performance-reliability-scalability.md) requires measurable project-scoped resource, throughput, latency, reliability and cost qualification; establish numerical acceptance thresholds before affected acceptance, preserve audit completeness and qualify external dependency failures. No measurements are asserted.
 
 ## Acceptance criteria
 
@@ -51,3 +53,4 @@ The [performance review](reviews/2026-12-20-performance-reliability-scalability.
 | 0.2 | 2026-12-20 | Technical writing review; clarified requirements, boundaries and verification criteria |
 | 0.3 | 2026-12-20 | Distinguished optional telemetry infrastructure from mandatory operational evidence |
 | 0.4 | 2026-12-20 | Linked proposed performance qualification |
+| 0.5 | 2026-12-20 | Recorded approved performance qualification |

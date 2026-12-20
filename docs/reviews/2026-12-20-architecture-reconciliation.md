@@ -23,7 +23,7 @@ Review each decision independently. Approval authorizes the design direction or 
 | PCI design confirmation — approved 2026-12-20 | [PM-REV-005](2026-12-20-pci-dss.md) | Owner approved design direction, real account-data exclusion and risk-based baseline. Actual CDE influence assessment, detailed control mapping and independent verification remain pending. |
 | SOC 2 design confirmation — approved 2026-12-20 | [PM-REV-007](2026-12-20-soc2.md) | Owner approved common evidence, scoped commitments, control ownership and mandatory risk-based baseline. Individual mapping, implementation and independent verification pending. |
 | Licensing — approved 2026-12-20 | [PM-REV-013](2026-12-20-open-source-licensing.md) | Owner approved exact-version/edition screening, SPDX/SBOM enforcement, model terms and distribution review; qualification and verification pending. |
-| Performance, reliability, scalability | [PM-REV-014](2026-12-20-performance-reliability-scalability.md) | Approve measurable local-first baseline, capacity and failure qualification; scale when justified. |
+| Performance, reliability, scalability — approved 2026-12-20 | [PM-REV-014](2026-12-20-performance-reliability-scalability.md) | Owner approved measurable local-first baseline, project-scoped capacity and failure qualification; scale when justified. Measurements and verification pending. |
 | Testing | [PM-REV-015](2026-12-20-testing-architecture.md) | Approve traceable risk-based tests, deterministic CI, real enforcement verification and independent closure. |
 | Reconciliation | [PM-37](../REMEDIATION_PLAN.md) | Approve common treatments and phase sequencing; confirm accountable owners and remaining blocking decisions. |
 

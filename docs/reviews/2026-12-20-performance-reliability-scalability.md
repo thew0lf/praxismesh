@@ -7,13 +7,13 @@
 | Owner | GGCLTMGT |
 | Reviewed revision | `328536999ad62d82193860d55aa97e116d1a966e` |
 | Reviewer | AI-assisted documentation author |
-| Status | Design review completed; owner approval and independent verification pending |
+| Status | Owner-approved design; numerical qualification, implementation and independent verification pending |
 
 ## Scope
 
 Review the existing Solo-first delivery scope, modular core, task and model contracts, PostgreSQL and knowledge retrieval design, platform recovery and observability. No actual load test, benchmark or recovery measurement is available. Targets are proposed until measured.
 
-The owner-approved project responsibility boundary limits these treatments and recovery objectives to PraxisMesh-managed components, project-specific resources, data and integration behavior. Reuse qualified enterprise services; evaluate dependency availability and failures without assuming responsibility for provider-wide operations. This clarification is approved; the complete performance review remains pending owner confirmation.
+The owner-approved project responsibility boundary limits these treatments and recovery objectives to PraxisMesh-managed components, project-specific resources, data and integration behavior. Reuse qualified enterprise services; evaluate dependency availability and failures without assuming responsibility for provider-wide operations. The owner approved this boundary and the complete performance design review on 2026-12-20.
 
 ## Findings and proposed corrective actions
 
@@ -32,6 +32,6 @@ The owner-approved project responsibility boundary limits these treatments and r
 
 Measure a single-node control plane, durable database, isolated runner and one model runtime first. Use bounded queues, explicit resource and token budgets, query plans, indexed tenant-scoped retrieval and backpressure. Scale independently only at measured bottlenecks. Retain 15-minute RPO and two-hour RTO as existing design targets, not achieved results. Define numerical performance thresholds against a measured baseline before acceptance.
 
-## Decision requested
+## Owner decision — approved 2026-12-20
 
-Approve the recommended design direction and treatment plan. Actual technology selection, implementation, tests and independent acceptance remain outstanding. All findings are open. No new mandatory service, product feature or waiver of applicable security/compliance is introduced. Reconcile overlapping findings through [PM-35](../REMEDIATION_PROCESS.md).
+Owner approved all eight proposed treatments, including measurement within the eligible OCI Solo envelope and project-scoped dependency behavior. No benchmark or recovery target is represented as achieved. Actual technology selection, implementation, tests and independent acceptance remain outstanding. All findings are open. No new mandatory service, product feature or waiver of applicable security/compliance is introduced. Reconcile overlapping findings through [PM-35](../REMEDIATION_PROCESS.md).
