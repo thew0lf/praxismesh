@@ -3,10 +3,10 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-33 |
-| Revision | 0.2 |
+| Revision | 0.3 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
-| Status | Approved directive; dependency review and enforcement pending |
+| Status | Owner-approved policy and review treatments; dependency review and enforcement pending |
 
 ## Policy
 
@@ -18,9 +18,9 @@ Review direct and transitive dependencies, copied component source, fonts, icons
 
 Reuse established inventory and SPDX-based policy tooling; evaluate candidates and exact versions before choosing them. Generate an SBOM for distributed releases, scan changes and lockfiles, record SPDX expressions and source evidence, block unknown/disallowed/unreviewed reciprocal or restricted dependencies, validate notices and obligations, and enforce review at release. Exceptions require explicit owner approval, scope, rationale, obligations, expiry/review and evidence; an exception does not override third-party rights. Apply to human and AI-generated changes. Keep evidence in existing assurance records; no new licensing platform.
 
-## Proposed qualification refinements
+## Approved qualification requirements
 
-The [licensing review](reviews/2026-12-20-open-source-licensing.md) recommends exact-version and edition qualification, intended integration/distribution review, model checkpoint terms, upgrade reassessment and reusable SPDX/SBOM gates. Approval pending; existing mandatory licensing requirements remain binding.
+The [licensing review](reviews/2026-12-20-open-source-licensing.md) requires exact-version and edition qualification, intended integration/distribution review, model checkpoint terms, upgrade reassessment and reusable SPDX/SBOM gates. Owner approved the review treatments on 2026-12-20. Actual dependency decisions, distribution obligations and independent verification remain pending.
 
 ## Acceptance criteria
 
@@ -43,3 +43,4 @@ The [licensing review](reviews/2026-12-20-open-source-licensing.md) recommends e
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Incorporated approved licensing directive |
 | 0.2 | 2026-12-20 | Linked proposed licensing review recommendations |
+| 0.3 | 2026-12-20 | Recorded licensing review approval |

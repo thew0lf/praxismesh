@@ -7,7 +7,7 @@
 | Owner | GGCLTMGT |
 | Reviewed revision | `328536999ad62d82193860d55aa97e116d1a966e` |
 | Reviewer | AI-assisted documentation author |
-| Status | Design review completed; owner approval and independent verification pending |
+| Status | Owner-approved design; dependency evaluation, implementation and independent verification pending |
 
 ## Scope
 
@@ -30,6 +30,6 @@ Review LICENSE, NOTICE, technology catalog and PM-33. Apache-2.0 remains the pro
 
 Reuse an SPDX-aware inventory and SBOM tool; select it only after version-specific license and capability review. Prefer permissive dependencies, but assess reciprocal components in their actual integration and distribution context. Do not bundle commercial components by default. Preserve all attribution and distribution obligations. No new license-management service.
 
-## Decision requested
+## Owner decision — approved 2026-12-20
 
-Approve the recommended design direction and treatment plan. Actual technology selection, implementation, tests and independent acceptance remain outstanding. All findings are open. No new mandatory service, product feature or waiver of applicable security/compliance is introduced. Reconcile overlapping findings through [PM-35](../REMEDIATION_PROCESS.md).
+Owner approved the recommended design direction and all eight proposed treatments. Actual technology selection, implementation, tests and independent acceptance remain outstanding. All findings are open. No new mandatory service, product feature or waiver of applicable security/compliance is introduced. Reconcile overlapping findings through [PM-35](../REMEDIATION_PROCESS.md).
