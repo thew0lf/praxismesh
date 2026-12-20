@@ -1,0 +1,180 @@
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark.svg">
+  <img src="docs/assets/logo.svg" alt="PraxisMesh" width="110">
+</picture>
+
+# PraxisMesh
+
+### An Open Engineering Intelligence Project by GGCLTMGT
+
+**Multiple models. Shared knowledge. Unified engineering.**
+
+Solo-first · Enterprise-ready · Model-agnostic · Multi-cloud · Open source by design
+
+![Status](https://img.shields.io/badge/Status-Architecture%20%26%20Design-64748b)
+![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)
+
+[Architecture](#architecture) · [Operating modes](#operating-modes) · [Technologies](#technologies) · [Security](#security-and-compliance) · [Roadmap](#roadmap) · [Documentation](#documentation)
+
+</div>
+
+---
+
+## Why PraxisMesh
+
+Engineering intelligence should not depend on one model, programming language, cloud provider or proprietary ecosystem. PraxisMesh is designed to unite specialized local engineering agents, optional frontier-model consultants, persistent engineering knowledge and human collaboration.
+
+**The engineer owns the decisions. The platform preserves the knowledge.**
+
+The objective is correct, verified engineering outcomes across software development, DevOps and platform engineering, from an independent consultant to a distributed engineering organization.
+
+## PraxisMesh in 60 seconds
+
+```mermaid
+flowchart LR
+    H[Engineer] --> P[Primary engineering interface]
+    P --> O[Hybrid orchestration]
+    O --> E[Software and DevOps agents]
+    O -. On demand .-> C[Independent advisory council]
+    C --> H
+    E --> R[Independent assurance]
+    R --> Q[Automated validation]
+    Q --> H
+    O <--> K[(Shared engineering knowledge)]
+    E <--> K
+    R <--> K
+```
+
+## Architecture
+
+```mermaid
+flowchart TB
+    U[Principal Software DevOps Platform Engineer]
+    U --> UI[Dashboard / CLI / Claude Code / OpenCode]
+    UI <--> G[Authenticated API and integration gateway]
+    G <--> O[Model-independent orchestration]
+    O <--> S[Local software agents]
+    O <--> D[Local DevOps and platform agents]
+    O -. Consultation .-> C[Frontier advisory council]
+    C -. Recommendations .-> U
+    O <--> A[Independent assurance agents]
+    O <--> K[Shared engineering knowledge]
+    K --> PG[(PostgreSQL / pgvector)]
+    K --> Git[Versioned knowledge]
+    G <--> I[Collaboration and plugin adapters]
+    O --> V[Testing and approval gates]
+    V --> U
+```
+
+Routine tasks may be delegated automatically. Complex or high-risk work requires interactive planning, independent recommendations and appropriate human approval. The advisory council is optional and does not own engineering decisions.
+
+See [Architecture](docs/ARCHITECTURE.md), [Agent architecture](docs/AGENTS.md) and [Orchestration](docs/ORCHESTRATION.md).
+
+## Operating modes
+
+| Mode | Intended experience |
+| --- | --- |
+| Solo | Low-overhead personal engineering environment, private knowledge, local agents and optional consultants |
+| Team | Shared workspaces, human/agent messaging, project channels and collaborative decisions |
+| Enterprise | Multiple teams, federated identity, cross-team policy and scalable operations |
+
+One codebase. Security and compliance capabilities are foundational in every mode, not premium features.
+
+## Engineering agents
+
+Claude Code with Opus is the preferred initial interactive profile; an open-source OpenCode path is also planned. Local software and platform agents perform real engineering work across languages. Review agents provide independent findings. Model identities are configurable; the selection of specific checkpoints is subject to licensing, capability and reproducible evaluation.
+
+## Technical advisory council
+
+On-demand, independent high-capability models provide alternative designs, trade-offs and risk analysis. The platform collects each initial recommendation independently and presents the evidence for the engineer's decision. External providers are optional.
+
+## Shared engineering knowledge
+
+Versioned engineering documentation, persistent memory, evidence, task state and decision records are shared through an authenticated knowledge API and MCP. Scope-aware hybrid retrieval combines exact technical terms with semantic search. Proposed findings do not silently become approved engineering standards.
+
+## Dashboard and collaboration
+
+A first-class web dashboard is planned for agent configuration, execution, consultations, knowledge, approvals, integration management, security and costs. CLI and API capabilities remain independently usable. Solo, Team and Enterprise share the same communication architecture.
+
+## Integrations
+
+A modular plugin SDK will accommodate Plane, Jira, Linear, GitHub, GitLab, Bitbucket, Forgejo, Matrix, Mattermost, Teams, Slack, documentation systems, CI/CD, identity and security tools. These are integration targets, not implemented connectors.
+
+## Technologies
+
+The baseline below is a design selection, not an installed or benchmarked stack. See [Technology evaluation](docs/TECHNOLOGIES.md) for alternatives, licensing gates and validation.
+
+| Layer | Baseline |
+| --- | --- |
+| Application and interfaces | Python, FastAPI, Pydantic; Go; React + TypeScript |
+| Agent and workflow execution | Pydantic AI, Temporal, MCP, A2A |
+| Model access | LiteLLM Core, llama.cpp, vLLM |
+| Knowledge | PostgreSQL, pgvector, Git, BGE-M3 candidate |
+| Events and collaboration | NATS JetStream, Matrix candidate |
+| Identity and policy | Keycloak, OpenBao, OPA, Conftest |
+| Infrastructure | OpenTofu, Ansible, Docker Engine / Podman, Compose |
+| Observability | OpenTelemetry, Prometheus, Grafana, optional Loki, Tempo, Langfuse |
+| Quality and security | pytest, Ruff, mypy, Playwright, Trivy, Checkov, Cosign, SBOM |
+| Documentation and delivery | Markdown, Mermaid, MkDocs Material, GitHub Actions |
+
+## Deployment
+
+The target providers are Oracle OCI, AWS, Google Cloud, Microsoft Azure and local/on-premises infrastructure. Provider-specific modules expose a common deployment contract. OCI is the initial preferred knowledge-hosting candidate; free-tier eligibility, capacity and pricing must be checked before deployment. No cloud provider is mandatory.
+
+## Quick start
+
+PraxisMesh is currently in its architecture and design phase. There is no verified runnable distribution yet. Start with the [architecture charter](docs/CHARTER.md) and [implementation roadmap](ROADMAP.md). Installation commands will be published only after they are tested.
+
+## Security and compliance
+
+Zero trust, least privilege, client and project isolation, secure communication, scoped agent identities, encrypted backups, policy-controlled external context and auditable actions are design requirements. SOC 2, ISO/IEC 27001 and PCI DSS controls are mapped according to applicable scope. Alignment does not constitute certification, attestation or a PCI assessment. See [Security](docs/SECURITY_ARCHITECTURE.md), [Compliance](docs/COMPLIANCE.md) and [SECURITY.md](SECURITY.md).
+
+## Design principles
+
+Best Tool for the Job · Open Source by Design · Compliance by Design · Extensibility by Design · Cloud, Model and Language Agnosticism · Security and Privacy by Design · Human-in-the-Loop · Interoperability and Resilience by Design · Unified Engineering Experience · Collaboration and Secure Communication by Design · Simplicity by Design.
+
+## Roadmap
+
+See [ROADMAP.md](ROADMAP.md) for individually tracked phase deliverables and mandatory review gates. The foundation is documentation-first; no runtime features are represented as complete.
+
+## Current implementation boundary
+
+**Architecture and design only.** This initial repository establishes requirements, proposed technologies, acceptance criteria and engineering standards. Agent execution, cloud provisioning, dashboard, knowledge services, integrations and compliance evidence automation are not yet implemented or verified.
+
+## Review gates
+
+Every significant phase requires independent architecture, AI, software, platform, security, privacy, compliance, licensing, reliability, documentation and test reviews. Findings and evidence must be recorded before acceptance. See [Engineering assurance](docs/ASSURANCE.md).
+
+## Documentation
+
+| Document | Contents |
+| --- | --- |
+| [Architecture charter](docs/CHARTER.md) | Foundational principles and requirements |
+| [Architecture](docs/ARCHITECTURE.md) | Components, boundaries and operating modes |
+| [Engineering agents](docs/AGENTS.md) | Roles, profiles and advisory council |
+| [Orchestration](docs/ORCHESTRATION.md) | Routing, execution and escalation |
+| [Shared engineering knowledge](docs/KNOWLEDGE.md) | Memory, indexing, provenance and isolation |
+| [Agent configuration](docs/CONFIGURATION.md) | Instructions, schemas and precedence |
+| [Infrastructure](docs/INFRASTRUCTURE.md) | Multi-cloud deployment and recovery |
+| [Security architecture](docs/SECURITY_ARCHITECTURE.md) | Identity, communication and threat controls |
+| [Compliance](docs/COMPLIANCE.md) | Control mapping and evidence |
+| [Collaboration](docs/COLLABORATION.md) | Human and agent communication, plugin contracts |
+| [Dashboard](docs/DASHBOARD.md) | Unified engineering experience |
+| [Technologies](docs/TECHNOLOGIES.md) | Selection criteria and licensing |
+| [Engineering assurance](docs/ASSURANCE.md) | Independent reviews and acceptance |
+| [Observability](docs/OBSERVABILITY.md) | Telemetry, cost and evaluation |
+| [Documentation standards](DOCUMENTATION_STANDARDS.md) | GGCLTMGT documentation requirements |
+| [Architecture decisions](docs/adr/README.md) | Accepted decisions and open validations |
+| [Roadmap](ROADMAP.md) | Phased delivery |
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Human and AI-generated contributions meet the same standards.
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
+Copyright © 2026 GGCLTMGT.
