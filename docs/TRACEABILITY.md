@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-18 |
-| Revision | 0.15 |
+| Revision | 0.16 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -38,6 +38,8 @@ Map the approved architectural requirements to design specifications, planned ph
 | PM-R20 | Layered repository data-loss prevention and secure CI/CD for human and agent changes | [Secure CI/CD](SECURE_CICD.md) | 1 and all subsequent phases |
 | PM-R21 | Configurable environment/ref governance, approved test data, isolated runtime access and protected production promotion | [Environment governance](ENVIRONMENT_BRANCH_GOVERNANCE.md) | 1 and all subsequent phases |
 | PM-R22 | Basic-package-first progressive delivery, reuse-before-build and proactive scope governance | [Delivery scope](DELIVERY_SCOPE.md), [ADR 0010](adr/0010-progressive-delivery.md) | All phases |
+| PM-R23 | Design-system-driven accessible UI with evaluated technology choices | [Design system](UI_DESIGN_SYSTEM.md) | Applicable UI phases |
+| PM-R24 | Apache-2.0 license governance, verified dependency/asset obligations and release enforcement | [License governance](LICENSE_GOVERNANCE.md) | All phases |
 
 All requirements have design references; implementation evidence remains pending. Link each ID to acceptance tests, commit and review evidence as work progresses.
 
@@ -71,7 +73,11 @@ The [principal architecture review](reviews/2026-12-20-principal-architecture.md
 
 ## Senior AI engineering review traceability
 
-[PM-REV-009](reviews/2026-12-20-senior-ai-engineering.md) records AI-01 through AI-11. [PM-30](AI_ENGINEERING.md) proposes qualification refinements to PM-R05, PM-R06, PM-R07, PM-R10, PM-R15, PM-R16 and PM-R18–PM-R22. Owner confirmation and implementation evidence remain pending. No new mandatory dependency.
+[PM-REV-009](reviews/2026-12-20-senior-ai-engineering.md) records AI-01 through AI-11. [PM-30](AI_ENGINEERING.md) proposes qualification refinements to PM-R05, PM-R06, PM-R07, PM-R10, PM-R15, PM-R16 and PM-R18–PM-R22. Owner approved AI qualification design on 2026-12-20; implementation evidence remains pending. No new mandatory dependency.
+
+## UI and licensing directive traceability
+
+[PM-REV-010](reviews/2026-12-20-ui-licensing-directive.md) identifies UI-01 and LIC-01. PM-R23 and PM-R24 implement the approved direction; candidate selection and enforcement verification remain open. See the [consolidated findings register](FINDINGS_REGISTER.md) for dispositions.
 
 ## Security and compliance considerations
 
@@ -108,3 +114,4 @@ Traceability records must not contain confidential client data, credentials or s
 | 0.13 | 2026-12-20 | Linked SOC 2 design findings and shared control evidence |
 | 0.14 | 2026-12-20 | Linked ISO readiness findings |
 | 0.15 | 2026-12-20 | Linked AI engineering findings |
+| 0.16 | 2026-12-20 | Added directive requirements and recorded AI approval |

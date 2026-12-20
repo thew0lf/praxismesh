@@ -3,10 +3,10 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-30 |
-| Revision | 0.1 |
+| Revision | 0.2 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
-| Status | Proposed design refinements; owner confirmation pending |
+| Status | Owner-approved design; qualification and verification pending |
 
 ## Purpose and scope
 
@@ -45,6 +45,8 @@ Keep a versioned registry of approved model/checkpoint, runtime, tool capabiliti
 
 ## Acceptance criteria
 
+- [x] Owner approval of AI engineering design (2026-12-20).
+
 - [ ] Approve the initial local backend and host through evidence-based evaluation and license review.
 - [ ] Demonstrate a complete software and DevOps workflow with independent review, scoped knowledge and protected publication.
 - [ ] Verify all mandatory authorization, isolation, privacy, DLP and AI threat defense gates.
@@ -75,3 +77,4 @@ These are design references, not additional mandatory certification frameworks.
 | Revision | Date | Change |
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Proposed qualification, execution and model lifecycle refinements |
+| 0.2 | 2026-12-20 | Recorded owner approval |

@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-15 |
-| Revision | 0.10 |
+| Revision | 0.11 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -61,6 +61,8 @@ Reviewers receive only authorized evidence and scoped access. Do not expose secr
 - [SOC 2 readiness design review](reviews/2026-12-20-soc2.md)
 - [ISO/IEC 27001 readiness design review](reviews/2026-12-20-iso27001.md)
 - [Senior AI engineering design review](reviews/2026-12-20-senior-ai-engineering.md)
+- [UI and licensing directive review](reviews/2026-12-20-ui-licensing-directive.md)
+- [Consolidated findings register](FINDINGS_REGISTER.md)
 
 ## Revision history
 
@@ -76,3 +78,4 @@ Reviewers receive only authorized evidence and scoped access. Do not expose secr
 | 0.8 | 2026-12-20 | Linked ISO design review |
 | 0.9 | 2026-12-20 | Linked AI engineering design review |
 | 0.10 | 2026-12-20 | Adopted consolidated findings register |
+| 0.11 | 2026-12-20 | Linked UI/licensing review and register |

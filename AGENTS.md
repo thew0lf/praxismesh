@@ -15,3 +15,5 @@ Follow [delivery scope governance](docs/DELIVERY_SCOPE.md) and [ADR 0010](docs/a
 Scope challenge must not reject or defer applicable security and compliance requirements. Identify required controls and evidence before affected implementation, reuse verified tools where appropriate, and block release on unresolved mandatory control gaps. Only optional features and redundant tooling are candidates for deferral.
 
 Maintain [the consolidated findings register](docs/FINDINGS_REGISTER.md) for every review. Preserve source IDs and do not close findings without appropriate verification evidence and acceptance.
+
+Apply [PM-32 design-system direction](docs/UI_DESIGN_SYSTEM.md) and [PM-33 licensing policy](docs/LICENSE_GOVERNANCE.md). Do not select unverified dependencies, duplicate component libraries or close findings without evidence.

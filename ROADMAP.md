@@ -14,7 +14,8 @@ The approved [basic package and scope governance](docs/DELIVERY_SCOPE.md) establ
 - [ ] Assign owners, milestones and verification evidence; resolve applicable blocking findings before acceptance
 
 - [x] Approve ISO/IEC 27001 readiness architecture PM-29
-- [ ] Review [AI qualification plan](docs/AI_ENGINEERING.md) and define the initial backend/host evaluation and acceptance criteria
+- [x] Approve AI engineering qualification design PM-30
+- [ ] Define and verify the initial backend/host evaluation and acceptance criteria in [PM-30](docs/AI_ENGINEERING.md)
 
 - [ ] Establish [ISO/IEC 27001 ISMS scope and control plan](docs/ISO27001.md), assess all Annex A controls using authorized standard text, and approve applicable treatments and SoA before affected implementation
 

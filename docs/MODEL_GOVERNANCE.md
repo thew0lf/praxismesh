@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-07 |
-| Revision | 0.5 |
+| Revision | 0.6 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -28,7 +28,7 @@ Council membership is selectable within the same policy. If policy permits one p
 
 ## Qualification and lifecycle
 
-[PM-30](AI_ENGINEERING.md) proposes versioned model/host qualification, repeated task-based evaluation, material-change requalification and approved rollback. All model policy, privacy and safety controls remain mandatory. Owner confirmation pending.
+[PM-30](AI_ENGINEERING.md) requires versioned model/host qualification, repeated task-based evaluation, material-change requalification and approved rollback. All model policy, privacy and safety controls remain mandatory. Owner-approved; implementation and verification pending.
 
 ## Data processing restrictions
 
@@ -60,3 +60,4 @@ Record selection reason, model, policy revision, allowed/denied decision, usage 
 | 0.3 | 2026-12-20 | Linked proposed privacy-aware model processing contracts |
 | 0.4 | 2026-12-20 | Adopted approved model privacy requirements |
 | 0.5 | 2026-12-20 | Linked AI qualification and lifecycle review |
+| 0.6 | 2026-12-20 | Recorded approved AI lifecycle design |
