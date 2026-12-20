@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.7 |
+| Revision | 0.8 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -21,8 +21,8 @@ Owner approved all twelve treatment packages on 2026-12-20. Work in dependency-a
 
 | Package | Findings | Status |
 | --- | ---: | --- |
-| RM-01 | 14 | Author remediation in progress; independent review pending |
-| RM-08 | 19 | Planned |
+| RM-01 | 14 | Author-level static remediation complete; independent, rendering and publication verification pending |
+| RM-08 | 19 | Next active treatment; normative mapping and design required |
 | RM-02 | 12 | Planned |
 | RM-03 | 6 | Planned |
 | RM-04 | 13 | Planned |
@@ -215,3 +215,4 @@ All applicable security, privacy, licensing and compliance controls remain manda
 | 0.5 | 2026-12-20 | Mapped new capability requirements to existing treatments |
 | 0.6 | 2026-12-20 | Recorded owner approval and dependency-aware execution order |
 | 0.7 | 2026-12-20 | Recorded verified package counts and RM-01 progress |
+| 0.8 | 2026-12-20 | Recorded RM-01 static completion and retained verification obligations |

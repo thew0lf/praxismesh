@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-38 |
-| Revision | 0.1 |
+| Revision | 0.2 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Owner-directed reference environment; topology and qualification pending |
@@ -14,7 +14,7 @@ Prefer OCI Always Free as the optional zero-cost cloud development and integrati
 
 ## Planning envelope
 
-The owner-supplied OCI resource summary dated 2026-12-20 provides the planning inputs below. Verify current official documentation, actual tenancy quotas, account type, home-region capacity, supported shapes and charges before provisioning. Introductory trial credits are not Always Free capacity.
+The owner-supplied OCI resource summary dated 2026-12-20 provides the planning inputs below. Oracle's official Always Free resource page was rechecked on 2026-12-20: A1 1,500 OCPU-hours and 9,000 GB-hours monthly (2 OCPUs/12 GB aggregate for free tenancies), two E2.1.Micro instances, 200 GB boot/block storage and five volume backups are confirmed as published allowances; actual tenancy capacity is not established. Verify current official documentation, actual tenancy quotas, account type, home-region capacity, supported shapes and charges before provisioning. Introductory trial credits are not Always Free capacity.
 
 | Resource | Planning allowance from supplied summary | Proposed use |
 | --- | --- | --- |
@@ -59,3 +59,4 @@ Free compute may be reclaimed or unavailable. Maintain independent encrypted bac
 | Revision | Date | Change |
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Incorporated owner direction and supplied OCI resource planning summary |
+| 0.2 | 2026-12-20 | Confirmed published core compute and block-storage allowances |

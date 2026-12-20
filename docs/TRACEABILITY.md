@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-18 |
-| Revision | 0.33 |
+| Revision | 0.34 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -173,3 +173,4 @@ Traceability records must not contain confidential client data, credentials or s
 | 0.31 | 2026-12-20 | Recorded testing review approval |
 | 0.32 | 2026-12-20 | Recorded consolidated remediation approval |
 | 0.33 | 2026-12-20 | Linked RM-01 verification record |
+| 0.34 | 2026-12-20 | Recorded whole-tree static verification and remaining independent review |

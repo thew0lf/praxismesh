@@ -41,7 +41,9 @@ See [repository onboarding](docs/REPOSITORY_ONBOARDING.md) and [modernization an
 - [x] Approve performance, reliability and scalability review and treatments (PM-REV-014)
 - [x] Approve testing architecture review and treatments (PM-REV-015)
 - [x] Obtain owner approval of consolidated remediation plan and execution order (PM-37)
-- [ ] Execute twelve remediation packages in dependency-aware order; [RM-01 author remediation](docs/reviews/2026-12-20-rm01-documentation-remediation.md) in progress; independent review pending
+- [x] Complete RM-01 author-level static documentation remediation; [verification record](docs/reviews/2026-12-20-rm01-documentation-remediation.md)
+- [ ] Independently review RM-01; complete rendering/accessibility and planned publication verification; retain TW-14 open
+- [ ] Execute RM-08 and remaining remediation packages in dependency-aware order
 - [x] Draft reconciliation of all 140 findings and 18 risks in [PM-37](docs/REMEDIATION_PLAN.md)
 - [ ] Approve proposed treatments, assign actual accountable owners and individual verification criteria
 - [ ] Complete [unified control register](docs/CONTROL_REGISTER.md), [PCI DSS](docs/PCI_DSS_IMPLEMENTATION_MATRIX.md), [SOC 2](docs/SOC2_IMPLEMENTATION_MATRIX.md) and [ISO 27001/SoA](docs/ISO27001_IMPLEMENTATION_MATRIX.md) authoritative mappings, scope, designs, owners and tests before affected ADR approval

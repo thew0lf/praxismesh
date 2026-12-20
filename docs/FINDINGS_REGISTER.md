@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-31 |
-| Revision | 0.8 |
+| Revision | 0.9 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Active tracking register |
@@ -163,7 +163,7 @@ Open → design addressed/approved → implemented → independently verified �
 
 ## Remediation and reconciliation
 
-All 140 findings have a primary treatment package in [PM-37](REMEDIATION_PLAN.md). RM-01 author-level recheck is recorded in [PM-REV-017](reviews/2026-12-20-rm01-documentation-remediation.md); no finding disposition was changed. Proposed roles, phase targets and common verification are documented there; actual accountable owners and individual evidence remain pending. Original dispositions are unchanged.
+All 140 findings have a primary treatment package in [PM-37](REMEDIATION_PLAN.md). RM-01 author-level static remediation is recorded in [PM-REV-017](reviews/2026-12-20-rm01-documentation-remediation.md); no finding disposition was changed. Proposed roles, phase targets and common verification are documented there; actual accountable owners and individual evidence remain pending. Original dispositions are unchanged.
 
 Apply [PM-35](REMEDIATION_PROCESS.md) after the specialist design reviews. Reconcile every finding and linked risk to common treatment packages, owners, milestones and individual verification criteria. Resolve design blockers before implementation; preserve all original IDs and evidence obligations.
 
@@ -186,3 +186,4 @@ Apply [PM-35](REMEDIATION_PROCESS.md) after the specialist design reviews. Recon
 | 0.6 | 2026-12-20 | Added 24 licensing, performance and testing findings; 140 total |
 | 0.7 | 2026-12-20 | Mapped all 140 findings to 12 proposed shared treatments |
 | 0.8 | 2026-12-20 | Linked RM-01 author-level evidence without changing dispositions |
+| 0.9 | 2026-12-20 | Recorded full static documentation verification; dispositions unchanged |
