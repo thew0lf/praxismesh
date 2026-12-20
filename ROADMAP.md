@@ -164,6 +164,8 @@ Evidence: pending.
 
 ## Phase 6 · Security and compliance hardening
 
+- [ ] Validate applicable [SOC 2 readiness controls](docs/SOC2.md), control ownership and recurring evidence using shared control records; confirm scope and criteria before independent assessment
+
 - [ ] Complete applicable PCI DSS v4.0.1 subrequirement mapping, provider responsibilities, evidence and scoped assessment readiness
 
 - [ ] Verify privacy controls, authorized processing, deletion/recovery reconciliation, rights workflows and applicable privacy obligations

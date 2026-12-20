@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-18 |
-| Revision | 0.12 |
+| Revision | 0.13 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -61,6 +61,10 @@ The [principal architecture review](reviews/2026-12-20-principal-architecture.md
 
 [PM-26](ENVIRONMENT_BRANCH_GOVERNANCE.md) refines PM-R05, PM-R10, PM-R11, PM-R15, PM-R19 and PM-R20. Owner approved PM-R21 on 2026-12-20; implementation evidence remains pending.
 
+## SOC 2 review traceability
+
+[PM-REV-007](reviews/2026-12-20-soc2.md) records SOC-01 through SOC-10. [PM-28](SOC2.md) maps common criteria and additional categories to existing controls and proposes shared evidence refinements for PM-R09, PM-R10, PM-R11, PM-R15 and PM-R18–PM-R22. Applicable criterion-level mapping and evidence remain deployment-specific. No new architectural requirement is introduced.
+
 ## Security and compliance considerations
 
 Traceability records must not contain confidential client data, credentials or sensitive evidence in the public repository.
@@ -93,3 +97,4 @@ Traceability records must not contain confidential client data, credentials or s
 | 0.10 | 2026-12-20 | Linked proposed configurable environment and ref policy |
 | 0.11 | 2026-12-20 | Added approved requirement PM-R21 |
 | 0.12 | 2026-12-20 | Added approved progressive delivery requirement PM-R22 |
+| 0.13 | 2026-12-20 | Linked SOC 2 design findings and shared control evidence |

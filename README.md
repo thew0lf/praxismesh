@@ -186,6 +186,8 @@ Every significant phase requires independent architecture, AI, software, platfor
 | [Environment and branch governance](docs/ENVIRONMENT_BRANCH_GOVERNANCE.md) | Configurable development and production-grade policies |
 | [Project scope and delivery review](docs/reviews/2026-12-20-project-scope.md) | Assessment and proposed delivery priorities |
 | [Delivery scope governance](docs/DELIVERY_SCOPE.md) | Basic package, reuse and scope challenge |
+| [SOC 2 readiness](docs/SOC2.md) | Control alignment and reusable evidence |
+| [SOC 2 design review](docs/reviews/2026-12-20-soc2.md) | Readiness findings and scope |
 | [Roadmap](ROADMAP.md) | Phased delivery |
 
 ## Contributing

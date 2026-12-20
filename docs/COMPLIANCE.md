@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-11 |
-| Revision | 0.7 |
+| Revision | 0.8 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -42,6 +42,10 @@ Record framework/version, control ID, applicability rationale, owner, implementa
 
 [PM-24](PCI_DSS.md) and [PM-REV-005](reviews/2026-12-20-pci-dss.md) define the proposed PCI DSS v4.0.1 scope and twelve-family control mapping. Apply the approved [secure CI/CD architecture](SECURE_CICD.md). Requirement-level applicability and evidence are deployment-specific.
 
+## SOC 2 readiness
+
+[PM-28](SOC2.md) and [PM-REV-007](reviews/2026-12-20-soc2.md) map current AICPA criteria families to existing controls and propose shared evidence requirements. Keep control implementation scoped to the basic package and actual service commitments; use existing evidence sources rather than building a separate GRC platform.
+
 ## Environment and branch governance
 
 [PM-26](ENVIRONMENT_BRANCH_GOVERNANCE.md) requires configurable development and production-grade policies, permitted test data, environment isolation and protected release promotion. Apply across relevant PCI DSS, SOC 2 and ISO/IEC 27001 reviews; mandatory security requirements remain in force across all refs.
@@ -78,3 +82,4 @@ Apply data minimization to audit evidence. Restrict access, retention and extern
 | 0.5 | 2026-12-20 | Linked PCI design and approved secure CI/CD controls |
 | 0.6 | 2026-12-20 | Linked proposed environment and branch governance across frameworks |
 | 0.7 | 2026-12-20 | Recorded approved environment and branch governance |
+| 0.8 | 2026-12-20 | Linked SOC 2 readiness design and reusable evidence contract |
