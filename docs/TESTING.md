@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-16 |
-| Revision | 0.2 |
+| Revision | 0.3 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -35,6 +35,10 @@ Verify tenant and scope isolation, many-to-many membership, Solo-to-Team-to-Ente
 
 Routine CI must run without paid services. Live model/provider tests require explicit credentials and budgets. Record test commands, environment, revision and results. Quarantined tests need an owner, rationale and expiry.
 
+## AI evaluation design
+
+The [AI qualification plan](AI_ENGINEERING.md) proposes repeatable software and infrastructure tasks, independent review-quality fixtures, deterministic CI and separately approved live trials. Required security tests are never optional; mock tests must be supplemented by real enforcement and integration verification before acceptance.
+
 ## Security and compliance considerations
 
 Use synthetic or authorized fixtures, never production secrets or unapproved client data. Security tests and policy denials are required wherever relevant.
@@ -58,3 +62,4 @@ Use synthetic or authorized fixtures, never production secrets or unapproved cli
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Initial architecture baseline |
 | 0.2 | 2026-12-20 | Technical writing review; clarified requirements, boundaries and verification criteria |
+| 0.3 | 2026-12-20 | Linked proposed model qualification tests |

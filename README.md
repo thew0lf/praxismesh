@@ -190,6 +190,8 @@ Every significant phase requires independent architecture, AI, software, platfor
 | [SOC 2 design review](docs/reviews/2026-12-20-soc2.md) | Readiness findings and scope |
 | [ISO/IEC 27001 readiness](docs/ISO27001.md) | ISMS, risk treatment and Statement of Applicability |
 | [ISO design review](docs/reviews/2026-12-20-iso27001.md) | Readiness findings |
+| [AI engineering qualification](docs/AI_ENGINEERING.md) | Model selection, evaluation and execution assurance |
+| [Senior AI engineering review](docs/reviews/2026-12-20-senior-ai-engineering.md) | Findings and qualification plan |
 | [Roadmap](ROADMAP.md) | Phased delivery |
 
 ## Contributing

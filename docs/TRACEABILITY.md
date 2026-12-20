@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-18 |
-| Revision | 0.14 |
+| Revision | 0.15 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -69,6 +69,10 @@ The [principal architecture review](reviews/2026-12-20-principal-architecture.md
 
 [PM-REV-008](reviews/2026-12-20-iso27001.md) records ISO-01 through ISO-10. [PM-29](ISO27001.md) refines PM-R09, PM-R10, PM-R11, PM-R15 and PM-R18–PM-R22 through ISMS requirements, risk treatment and shared evidence. Individual Annex A assessment and SoA require actual scope and authorized standard text.
 
+## Senior AI engineering review traceability
+
+[PM-REV-009](reviews/2026-12-20-senior-ai-engineering.md) records AI-01 through AI-11. [PM-30](AI_ENGINEERING.md) proposes qualification refinements to PM-R05, PM-R06, PM-R07, PM-R10, PM-R15, PM-R16 and PM-R18–PM-R22. Owner confirmation and implementation evidence remain pending. No new mandatory dependency.
+
 ## Security and compliance considerations
 
 Traceability records must not contain confidential client data, credentials or sensitive evidence in the public repository.
@@ -103,3 +107,4 @@ Traceability records must not contain confidential client data, credentials or s
 | 0.12 | 2026-12-20 | Added approved progressive delivery requirement PM-R22 |
 | 0.13 | 2026-12-20 | Linked SOC 2 design findings and shared control evidence |
 | 0.14 | 2026-12-20 | Linked ISO readiness findings |
+| 0.15 | 2026-12-20 | Linked AI engineering findings |

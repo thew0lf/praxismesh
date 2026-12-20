@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-03 |
-| Revision | 0.2 |
+| Revision | 0.3 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -26,6 +26,10 @@ Define the proposed agent roles, configurable model profiles, independent consul
 | Sentinel | Independent reasoning model; GPT-OSS family candidate | Security, risk and regression analysis |
 
 Model families are candidates, not proven rankings or fixed dependencies. Checkpoint selection requires reproducible evaluations, licensing and policy approval. Agent identity must survive model replacement.
+
+## Initial package qualification
+
+The [AI engineering qualification design](AI_ENGINEERING.md) proposes one evaluated local backend, one approved coding-host adapter and configurable roles rather than separate mandatory models for each role. Preserve the full role catalog and stage additional models based on evidence and scope. Owner confirmation pending.
 
 ## Consultation workflow
 
@@ -58,3 +62,4 @@ External models are optional; share only authorized context. Review and consulta
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Initial architecture baseline |
 | 0.2 | 2026-12-20 | Technical writing review; clarified requirements, boundaries and verification criteria |
+| 0.3 | 2026-12-20 | Linked proposed AI qualification and basic package role boundaries |

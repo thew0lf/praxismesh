@@ -8,6 +8,9 @@ The approved [basic package and scope governance](docs/DELIVERY_SCOPE.md) establ
 
 ## Phase 1 · Foundation and CI
 
+- [x] Approve ISO/IEC 27001 readiness architecture PM-29
+- [ ] Review [AI qualification plan](docs/AI_ENGINEERING.md) and define the initial backend/host evaluation and acceptance criteria
+
 - [ ] Establish [ISO/IEC 27001 ISMS scope and control plan](docs/ISO27001.md), assess all Annex A controls using authorized standard text, and approve applicable treatments and SoA before affected implementation
 
 - [ ] Establish applicable PCI DSS, SOC 2 and ISO/IEC 27001 requirement-level control mappings, owners, verification criteria and evidence plans before affected implementation; maintain them throughout delivery. Record justified applicability exclusions.
@@ -90,6 +93,8 @@ Evidence: pending.
 Evidence: pending.
 
 ## Phase 3 · Agent orchestration and model governance
+
+- [ ] Qualify the basic package software and DevOps workflows, scoped tools, independent review and model lifecycle according to approved AI qualification criteria
 
 - [ ] Local runner
 - [ ] Implement gateway and runner model policy, approved defaults and denied fallback tests
