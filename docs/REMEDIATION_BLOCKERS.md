@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-46 |
-| Revision | 0.24 |
+| Revision | 0.25 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Active |
@@ -76,6 +76,8 @@ Keep the current package active until all feasible corrective work is performed 
 
 2026-12-20 follow-up: actual visual source checks on PCI printed pages 25–26, 152, 369–379 and official FAQ 1593/1597/1304 plus SAQ A and TRA guidance. PM-40 records bounded verified locators and design implications. Full individual source and procedure reconciliation and publisher-copy identity remain open. No blocker closed.
 
+2026-12-20 follow-up: 11 selected high-impact PCI rows refined after visually examining 13 pages, documented in PM-40. Source edition identity and remaining per-row source/conditions/procedures, actual applicability and independent acceptance remain pending. No blocker closed.
+
 ## Related documentation
 
 [Remediation plan](REMEDIATION_PLAN.md), [Remediation process](REMEDIATION_PROCESS.md), [RM-08 evidence](reviews/2026-12-20-rm08-control-design.md), [RM-01 evidence](reviews/2026-12-20-rm01-documentation-remediation.md).
@@ -108,3 +110,4 @@ Keep the current package active until all feasible corrective work is performed 
 | 0.22 | 2026-12-20 | Recorded technological mapping progress; retained all nine blockers |
 | 0.23 | 2026-12-20 | Reconciled blocker status with all draft inventories and rechecked publisher access |
 | 0.24 | 2026-12-20 | Recorded bounded PCI source validation and timing/exception contract |
+| 0.25 | 2026-12-20 | Recorded high-impact source and evidence review |

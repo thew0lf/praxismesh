@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.35 |
+| Revision | 0.36 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -260,6 +260,8 @@ RM-08 consolidation: [structural review](reviews/2026-12-20-rm08-control-design.
 
 PCI source follow-up: actual visual checks of printed pages 25–26, 152 and 369–379 plus publisher FAQ/guidance checks are recorded in PM-40. PM-48 now adds six timing/exception verification intents (16 total) reusable across domains. Individual PCI source and procedure reconciliation, SOC 2 clean text/Description Criteria, ISO licensed text, scope, ownership and independent acceptance remain open. Next: audit high-impact individual PCI conditions/locators and correct discrepancies rather than repeat inventory counting. No finding closure.
 
+PCI high-impact source pass: 11 requirement rows refined using 13 actually inspected page images, with specific procedure locators and additional evidence qualification. Retain other PCI source/condition work and SOC 2/ISO dependencies; prepare bounded RM-02 topology options without accepting affected ADRs. No finding closed.
+
 ## Revision history
 
 | Revision | Date | Change |
@@ -299,3 +301,4 @@ PCI source follow-up: actual visual checks of printed pages 25–26, 152 and 369
 | 0.33 | 2026-12-20 | Recorded completion of provisional ISO draft inventory; cross-framework consolidation next |
 | 0.34 | 2026-12-20 | Consolidated framework mapping consistency, evidence crosswalk and finding-level gaps |
 | 0.35 | 2026-12-20 | Recorded PCI timing/assessment source pass and reusable rules contract |
+| 0.36 | 2026-12-20 | Refined PCI high-impact evidence requirements and locators |

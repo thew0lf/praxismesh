@@ -216,3 +216,7 @@ RM-08 remains primary while feasible source/control planning work is outstanding
 ### PCI source and timing follow-up
 
 Actually retrieved the 397-page college-hosted PCI DSS v4.0.1 copy and visually examined printed pages 25–26, 152, 369–379 (zero-based PDF indices 28–29, 155, 372–382). Consulted official FAQ 1593 and 1597 and publisher guidance on TRA, log-review frequency and SAQ A. [PM-40](../PCI_DSS_IMPLEMENTATION_MATRIX.md#pci-timing-assessment-method-and-lifecycle-reconciliation) records bounded source review and original design consequences. [PM-48](../RULES_ENGINE.md#obligation-timing-evidence-and-exception-contract) adds six shared timing/exception verification intents. No full per-row, publisher-copy, scope or implementation verification claimed. All 19 findings and nine blockers remain open.
+
+### High-impact PCI source review
+
+Visually inspected thirteen pages of the college-hosted June 2024 edition: printed 148, 199–201, 247, 250, 266, 268–270, 305, 307 and 321. Refined eleven individual requirement designs with procedure references, narrower locators and specific evidence criteria. See [PM-40](../PCI_DSS_IMPLEMENTATION_MATRIX.md#high-impact-pci-source-review--evidence-and-scope). This is a bounded source review, not full normative or operational verification. All nine blockers and 19 RM-08 findings remain open.
