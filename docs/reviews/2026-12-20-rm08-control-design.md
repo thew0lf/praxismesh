@@ -112,3 +112,7 @@ Added 16 project-specific draft controls, proposed accountable roles, cadences a
 ### SOC 2 additional category follow-up
 
 Added 28 draft criteria designs, proposed responsibilities, cadences and verification intents across availability, processing integrity, confidentiality and privacy. Selected AICPA red-lined source excerpts at printed pages 51–69 and visual checks at 58 and 66 support the design; full clean-edition source/index and guidance reconciliation remains open. All 61 provisional criterion IDs are mapped. No engagement category selection, actual commitments, operational testing or independent acceptance claimed. Next feasible task: ISO/IEC 27001 draft mapping.
+
+### ISO/IEC 27001 ISMS clause follow-up
+
+Drafted 30 leaf-clause design and verification intents across clauses 4–10. Checked authorized BSI/SIST previews, including SIST printed page 5 and ISO/IAF amendment guidance; full licensed text for clauses 7–10 and complete lettered requirement reconciliation remain outstanding. Annex A organizational controls next. No formal scope, risk acceptance, audit, implementation evidence or certification asserted. All PCI and SOC 2 dependencies remain tracked.

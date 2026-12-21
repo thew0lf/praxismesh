@@ -30,7 +30,7 @@ Maintain this record in authorized persistent storage. A missing transcript is a
 
 ## Current verified checkpoint
 
-The prior verified published checkpoint is `42be6596330fd9fba41271c5d55f17c7056212a3` (280 PCI draft IDs and 33 SOC 2 designs). This batch adds 28 SOC 2 additional category designs for 61 provisional criteria. Next feasible task: ISO/IEC 27001 clause and Annex A drafting; refresh actual repository head and authorized source access. Preserve full PCI normative reconciliation, clean AICPA source/Description Criteria, SOC 2 engagement scope and commitments, ISO authorized normative text, named ownership and independent acceptance. BL-009 remains a launch-readiness dependency; architecture documentation and ongoing engineering proceed. README attribution remains footer only. PM-R27 and all nine blocker IDs remain tracked. See [plan](REMEDIATION_PLAN.md), [blockers](REMEDIATION_BLOCKERS.md) and [roadmap](../ROADMAP.md).
+The prior verified published checkpoint is `68e56c838551c092a22f7f7c20546a4ee3c184b0` (280 PCI and 61 SOC 2 draft IDs). This batch adds 30 ISO/IEC 27001 ISMS leaf-clause designs (clauses 4–10). Authorized previews and climate amendment guidance checked; complete licensed-text and lettered requirement reconciliation remain open. Resume Annex A organizational controls A.5.1–A.5.37, then people, physical and technological controls. Preserve full PCI and SOC 2 source/scope obligations, ISO SoA, ownership and independent acceptance. BL-009 remains a launch-readiness dependency; current engineering proceeds. README attribution remains footer only. PM-R27 and all nine blocker IDs remain tracked. See [plan](REMEDIATION_PLAN.md), [blockers](REMEDIATION_BLOCKERS.md) and [roadmap](../ROADMAP.md).
 
 ## Verification
 
