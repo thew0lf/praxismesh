@@ -128,3 +128,87 @@ Drafted 22 A.6/A.7 designs, responsibilities, cadences and verification intents 
 ### ISO Annex A technological control follow-up
 
 Drafted 34 A.8 designs, responsibilities, cadences and verification intents (123 ISO total, 464 combined). Cross-checked all 34 IDs/topics against Citation ISO public index and official international edition listing. No licensed-text verification or operational test asserted. Shared rules engine, deterministic scanner and secure communications integrated in relevant designs. Formal risk linkage, SoA, scope, evidence and independent acceptance remain open. Next: RM-08 cross-framework consolidation and remaining feasible reconciliation. No finding closed.
+
+## Cross-framework consolidation — author-level structural review
+
+Reviewed GitHub checkpoint `e49a52a254d1dfc6f35b4077d5a1a799d4dc0807` on 2026-12-20. The following is an actual structural check of the repository, not an examination or a claim of normative accuracy.
+
+| Inventory | Index rows checked | Detailed design rows | Unique verification IDs | Detailed control links |
+| --- | ---: | ---: | ---: | ---: |
+| PCI DSS | 250 | 280 | 280 | 810 |
+| SOC 2 | 61 | 61 | 61 | 259 |
+| ISO/IEC 27001 | 93 | 123 | 123 | 440 |
+| Total | 404 | 464 | 464 | 1509 |
+
+PCI includes 30 Appendix A rows beyond its main index and three historical main IDs. ISO includes 30 leaf clauses beyond its 93 Annex A index rows. The inventory counts are provisional, not counts of verified applicable obligations. All 404 index rows have matching detailed family sets; all 464 detailed identifiers match their verification identifiers. All 1509 detailed references resolve to the 17 defined control bundles. No duplicate verification ID within any framework, missing indexed detail, index/detail family mismatch or undefined detailed control reference was detected. The 10 PM-48 verification intents are additional and are not part of the 464. No tests executed.
+
+### Shared implementation and evidence crosswalk
+
+Counts below are distinct requirement-to-family links; a requirement may refer to several families. Package IDs retain the primary ownership of the shared designs. Reuse control implementations and evidence where scope, revision, assertion, time window and actual coverage match; do not mark all linked requirements passed from one generic test.
+
+| Shared design | Primary package | PCI | SOC 2 | ISO | Evidence bundle | Minimum specific evidence |
+| --- | --- | ---: | ---: | ---: | --- | --- |
+| PM-C01-01 | RM-08 | 52 | 16 | 41 | Scope, obligation and authority records | Versioned scope and commitments, responsibility matrix, management decisions and applicable-requirement determinations |
+| PM-C02-01 | RM-08 | 53 | 17 | 47 | Risk and supplier qualification | Asset-linked risk assessment, supplier evidence, training eligibility and approved treatment decisions |
+| PM-C03-01 | RM-04 | 64 | 8 | 20 | Network and runner isolation | Effective boundary configuration plus allowed/denied connectivity and sandbox results |
+| PM-C04-01 | RM-07 | 60 | 10 | 17 | Inventory, configuration and drift | Component/version inventory, desired/actual state, drift remediation and reproducible build configuration |
+| PM-C05-01 | RM-03 | 92 | 22 | 40 | Identity and effective grants | Actual role/grant population, authentication, revocation and separation-of-duties tests |
+| PM-C06-01 | RM-06 | 51 | 28 | 34 | Data lifecycle | Classification, scoped ingest/retrieval/export, deletion, holds and restoration reconciliation |
+| PM-C07-01 | RM-04 | 75 | 14 | 20 | Cryptography and credentials | Qualified channel, key lifecycle, rotation and invalid-certificate/credential denial |
+| PM-C08-01 | RM-09 | 46 | 7 | 13 | Threat exposure and remediation | Scanner coverage and freshness, advisory, applicable deadline, remediation and retest |
+| PM-C09-01 | RM-07 | 36 | 12 | 28 | Secure change and delivery | Source revision, authorization, test and scanner evidence, artifact identity, license and promotion record |
+| PM-C10-01 | RM-08 | 95 | 30 | 43 | Audit integrity and completeness | Expected event population, attributable event stream, integrity checks, gaps, retention and access |
+| PM-C11-01 | RM-11 | 35 | 14 | 30 | Independent verification | Authorized scope, test plan, test execution and results, reviewer qualification, corrections and retest |
+| PM-C12-01 | RM-09 | 74 | 19 | 23 | Incident and failure handling | Detection, containment, evidence custody, notification assessment, recovery and corrective action |
+| PM-C13-01 | RM-09 | 18 | 10 | 17 | Recovery and continuity | Backup manifest, independent copy, measured isolated restore, deletion/revocation reconciliation |
+| PM-C14-01 | RM-08 | 33 | 4 | 19 | People, device and facility safeguards | Role eligibility, scoped asset custody, provider responsibility and authorized disposition |
+| PM-C15-01 | RM-05 | 18 | 21 | 18 | Processing and protected actions | Typed input, state transitions, rule decision, action-bound approval, external effect and reconciliation |
+| PM-C16-01 | RM-06 | 7 | 23 | 21 | Privacy and disclosure | Processing purpose, lawful scope, applicable rights, transfer decisions and disposition |
+| PM-C17-01 | RM-02 | 1 | 4 | 9 | Capacity and workload admission | Quota and budget decisions, workload benchmark, overload and measured resource constraints |
+| Total links | | 810 | 259 | 440 | | |
+
+Control-family links are not a substitute for independently testable subcontrols. Before affected ADRs, select the applicable requirement-level verification intents, decompose each needed bundle into narrower controls with stable IDs, and bind each to the actual enforcement boundary, implementation, owner, risk, cadence and pass/fail criteria. In particular, C10 event completeness is the shared treatment for SR-13; separate expected event population, actual receipt, integrity verification, access, redaction, retention and recovery. Reconcile failed and denied actions; a successful API response is not proof that all events or external effects were recorded.
+
+### Finding-specific open dispositions
+
+All 19 RM-08 findings retain their original IDs, severity and open status. The current drafts establish treatment directions; the remaining evidence is mandatory for closure.
+
+| Finding | Shared designs | Draft treatment available | Unresolved closure dependency |
+| --- | --- | --- | --- |
+| PA-12 | PM-C01-01, PM-C02-01, PM-C06-01, PM-C10-01, PM-C11-01 | Consolidated matrices, scope and evidence contracts | Complete normative, threat/risk and control decomposition review |
+| PCI-01 | PM-C01-01, PM-C03-01, PM-C05-01, PM-C06-01 | CDE-influence scoping and explicit activation boundary | Actual customer/service scope and independently reviewed segmentation/influence assessment |
+| PCI-07 | PM-C01-01, PM-C02-01, PM-C07-01 | Supplier and shared responsibility contracts | Actual supplier agreements, applicable PCI evidence and responsibility assignment |
+| PCI-08 | PM-C10-01, PM-C11-01, PM-C12-01 | Audit event population and integrity design | Qualify complete event coverage, retention, review and tamper/gap detection |
+| PCI-10 | PM-C02-01, PM-C14-01 | Project/device and hosting responsibility boundary | Actual locations, provider evidence, media and physical risk assessment |
+| PCI-11 | PM-C01-01, PM-C02-01, PM-C10-01, PM-C11-01 | Scope and assessment lifecycle design | Current source reconciliation, actual assessment path, cadence and scope change evidence |
+| SOC-01 | PM-C01-01, PM-C02-01, PM-C06-01 | System boundary and description template | Actual service commitments, components, subservice treatment and description criteria |
+| SOC-02 | PM-C01-01, PM-C02-01, PM-C10-01 | Proposed owners, triggers and cadence model | Named owners, approved schedule and actual responsibility assignment |
+| SOC-03 | PM-C10-01, PM-C11-01 | Shared evidence population and independent verification | Actual operating period, complete population, sampling and independent results |
+| SOC-06 | PM-C01-01, PM-C02-01, PM-C13-01, PM-C16-01 | Supplier and dependency assessment | Actual agreements, complementary controls, provider evidence and continuity tests |
+| SOC-10 | PM-C01-01, PM-C02-01, PM-C11-01 | Versioned framework and change register | Clean criteria and description source reconciliation; track 2027 exposure draft separately |
+| ISO-01 | PM-C01-01, PM-C02-01, PM-C04-01, PM-C06-01 | ISMS scope design and climate relevance | Actual organizational boundary, interested parties, obligations and approved scope |
+| ISO-02 | PM-C01-01, PM-C02-01, PM-C10-01 | Leadership and governance design | Accountable human appointments, resources, policy approval and management review |
+| ISO-03 | PM-C01-01, PM-C02-01, PM-C11-01 | Draft SoA inventory and risk-linked record contract | Licensed source, risk treatment, necessary additional controls and approved SoA/residual risk |
+| ISO-06 | PM-C01-01, PM-C05-01, PM-C10-01 | Control responsibility and scope contract | Named control owners and actual assigned authority |
+| ISO-07 | PM-C02-01, PM-C05-01, PM-C14-01 | Proportionate people and physical design | Actual eligibility and asset/facility scope, provider evidence and lawful handling |
+| ISO-08 | PM-C01-01, PM-C10-01, PM-C11-01 | Audit and management review intents | Qualified independent audit, management inputs/decisions and actual follow-up |
+| ISO-09 | PM-C06-01, PM-C09-01, PM-C10-01, PM-C13-01 | Document, evidence and recovery lifecycle | Qualified integrity, retention, controlled access, disposition and recovery evidence |
+| ISO-10 | PM-C01-01, PM-C10-01, PM-C11-01, PM-C12-01 | Corrective action and improvement design | Actual nonconformities, root causes, corrective results and independent retest |
+
+### Applicability and evidence record qualification
+
+Maintain a scope record keyed by organization, project, deployment profile and revision. Confirm service commitments, data classification, CDE influence, jurisdiction, controller/processor roles, supplier responsibilities and actual hosting. For each requirement or additional necessary control record source edition, exact locator, source review state, formal applicability and rationale, baseline relevance and risk link, designated accountable human, responsibility split, relevant controls and test criteria, cadence, implementation/ADR reference, evidence classification, evidence population and review state. Unknown is not non-applicable; do not infer an exemption from the deployment tier or lack of payment storage. Record historical requirements separately from current obligations. Keep all ISO Annex A inclusion/exclusion decisions and implementation status explicitly pending until authorized SoA risk assessment. For SOC 2 separate proposed engineering targets from actual service commitments and examination scope.
+
+For each reusable evidence record include stable ID, source revision, deployment scope, actor/service identity, time range, actual event population or sample with selection rationale, requirement/test links, artifact digest and restricted location, result, limitations, reviewer and lifecycle. Use an explicit result vocabulary (not run, missing, fail, pass) separate from approval and assessment status. A test may support multiple mapped obligations only where their assertions, actual scope and period are established; otherwise create separate verification. No evidence material containing confidential data belongs in the public repository. Do not duplicate enterprise-wide GRC or facility management; use existing qualified services and project-side evidence.
+
+PM-48 supplies versioned rule decisions, obligation resolution and explicit unknown/conflict states. Keep approval authority and enforcement at domain boundaries. Jurisdiction packs reuse these mappings; EU/France are candidates, Australia/China and others demand-driven. Do not extend this batch into national standards research.
+
+### Rechecked source access and exact remaining work
+
+- BL-004: the [PCI SSC library](https://www.pcisecuritystandards.org/document_library/) currently lists v4.0.1 and its summary of changes. Both official document links were attempted on 2026-12-20 and were inaccessible via the research tool. The existing college-hosted copy and secondary index remain research aids. Next feasible task: revisit available copy for individual clauses, exact conditions, procedures and appendices B–G; record source locators and observed evidence, and reconcile to official copies when accessible. Do not claim byte identity or treat historical rows as currently enforceable.
+- BL-005: AICPA's [2017 TSC with revised 2022 points of focus](https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022) and [2018 Description Criteria with revised 2022 implementation guidance](https://www.aicpa-cima.com/resources/download/get-description-criteria-for-your-organizations-soc-2-r-report) both explicitly require free-account access. Obtain authorized copies through the owner or qualified reviewer; use existing red-lined reference for permissible interim checks. AICPA's [November 2026 proposed 2027 revisions](https://www.aicpa-cima.com/news/article/aicpa-proposes-update-of-soc-2-r-trust-services-criteria-to-enhance-the-relevance-usability-and-value-of-cpas-reports) remain proposals; record as framework-change monitoring, not the adopted baseline.
+- BL-006: the [ISO/IEC 27001:2022 official listing](https://www.iso.org/standard/27001), [Amendment 1:2024](https://www.iso.org/standard/88435.html) and [ISO/IEC 27002:2022 guidance](https://www.iso.org/standard/75652.html) were rechecked. Full authorized text and relevant guidance remain needed, including permission for any AI-assisted use; respect publisher access and licensing terms. No purchase or use of restricted normative material authorized. Use the international standard, not country-specific adoption as the authority.
+- BL-007: obtain actual scope, accountable named owners and qualified independent reviewers from the project owner when needed. Do not invent a board, staff, assessor, client or provider commitments.
+- BL-008: preserve all 464 draft rows and review exact conditions, applicability, clause detail, source locators, control decomposition, evidence criteria and test plans. Prior review notes record historical source-check assertions; this structural review did not revalidate their individual page images, quotations or locators. Treat them as provisional until checked and recorded with reproducible source evidence. No row gains verified status from the structural checks.
+
+RM-08 remains primary while feasible source/control planning work is outstanding. Next execution point: perform the available PCI source/condition reconciliation with traceable evidence, then remaining permitted SOC 2/ISO reconciliation and dependency disposition. Continue non-conflicting preparation for RM-02 only within existing architecture gates. All nine blockers and 19 findings remain open; no source access, control implementation, test execution, independent acceptance or formal compliance claim is inferred.

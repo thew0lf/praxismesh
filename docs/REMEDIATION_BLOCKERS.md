@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-46 |
-| Revision | 0.22 |
+| Revision | 0.23 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Active |
@@ -21,7 +21,7 @@ Keep the current package active until all feasible corrective work is performed 
 | BL-005 | RM-08 / SOC 2 source access | Partial access: official AICPA clean download requires free account; [78-page 2022 red-lined AICPA TSC](https://assets.ctfassets.net/rb9cdnjh59cm/2sK6Ih6dzy6t7aU6RQvoeD/d97a2a14609e74a1af1ce9ab0b142b69/92317096_trust_services_criteria_red-lined_version.pdf) readable; clean edition and description criteria still needed | Compliance / assurance | Locate authorized accessible copies; if access requires account, identify specific access requirement; reconcile all criteria, scope and evidence | Now, RM-08 before affected ADR approval |
 | BL-006 | RM-08 / ISO source access | Open: ISO and IEC official edition pages confirmed; full normative text not reviewed | Compliance / assurance | Check authorized institutional access and licensed source options; request only necessary access from owner if unavoidable; reconcile clauses and Annex A/SoA | Now, RM-08 before affected ADR approval |
 | BL-007 | RM-08 / named control ownership | Open: roles proposed, individuals unconfirmed | Project owner | Establish actual scope, named accountable owners, responsibility and independent reviewer assignments | RM-08, before affected ADR approval |
-| BL-008 | RM-08 / individual mapping | In progress: 250 PCI Requirements 1–12 IDs (including historical 6.4.1, 8.3.10 and 10.7.1) mapped with project verification intents; full source reconciliation pending; A1–A3 draft-mapped (30 additional IDs; 280 total); other appendix detail and complete source reconciliation, SOC 2 and ISO unresolved | Compliance / engineering | Reconcile every requirement, separate formal applicability and baseline relevance, design controls, stable specific verification IDs, evidence and scope; record discrepancies and independent review | Now, after relevant source access; before affected ADR approval |
+| BL-008 | RM-08 / individual mapping | In progress: 464 provisional designs (280 PCI including three historical IDs, 61 SOC 2, 123 ISO); all index/detail IDs and 1509 shared-control references passed author-level structural check; source, conditions, applicability, narrower controls, evidence and independent review remain open | Compliance / engineering | Reconcile all exact requirements against authorized sources, including PCI appendices, SOC 2 Description Criteria and ISO clause detail; document formal applicability, baseline relevance, risk, specific tests, cadence and evidence | Now, after relevant source access; before affected ADR approval |
 | BL-009 | RM-07 / product release readiness | Open: public repository main unprotected; no rulesets; required managed publication and independent checks not demonstrated | Release / security / project owner | Configure and qualify authorized publication path and host protection, scan outgoing changes independently, obtain required review; no bypass | Before product launch / protected release acceptance; architecture documentation and ongoing engineering work may proceed |
 
 ## Update history
@@ -72,6 +72,8 @@ Keep the current package active until all feasible corrective work is performed 
 
 2026-12-20 follow-up: 34 ISO A.8 drafts added; all 93 Annex A references and 30 leaf clauses now draft-mapped (123 ISO; 464 combined). Public index and official edition checked; full licensed text and relevant guidance remain outstanding. Formal scope, risk linkage, SoA rationale, named ownership, evidence and independent acceptance remain open. Next: consolidate RM-08 cross-framework checks and remaining dependencies. No blocker closed.
 
+2026-12-20 follow-up: cross-framework structural review complete for this checkpoint; all 19 RM-08 findings remain open. PCI official standard and summary links inaccessible via research tool; AICPA clean TSC and Description Criteria require free account; ISO full licensed text/permission remains outstanding. See [reconciliation and resolution plan](reviews/2026-12-20-rm08-control-design.md#cross-framework-consolidation--author-level-structural-review). Next: available PCI source/condition checks. No blocker closed.
+
 ## Related documentation
 
 [Remediation plan](REMEDIATION_PLAN.md), [Remediation process](REMEDIATION_PROCESS.md), [RM-08 evidence](reviews/2026-12-20-rm08-control-design.md), [RM-01 evidence](reviews/2026-12-20-rm01-documentation-remediation.md).
@@ -102,3 +104,4 @@ Keep the current package active until all feasible corrective work is performed 
 | 0.20 | 2026-12-20 | Recorded Annex A organizational mapping and source-access limitation |
 | 0.21 | 2026-12-20 | Recorded ISO people and physical mapping progress |
 | 0.22 | 2026-12-20 | Recorded technological mapping progress; retained all nine blockers |
+| 0.23 | 2026-12-20 | Reconciled blocker status with all draft inventories and rechecked publisher access |

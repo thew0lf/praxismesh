@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-45 |
-| Revision | 0.5 |
+| Revision | 0.6 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Proposed project control designs under approved RM-08; normative mapping, owners, qualification and verification pending |
@@ -59,11 +59,7 @@ The existing matrix IDs and mappings are provisional, not authoritative inventor
 
 ## Individual requirement reconciliation progress
 
-[PM-40](PCI_DSS_IMPLEMENTATION_MATRIX.md#requirement-1-source-reconciliation) now records 65 source-reviewed PCI Requirements 1–4 IDs, proposed project designs, separate applicability/relevance and stable verification intents. AICPA's [2022 red-lined TSC](https://assets.ctfassets.net/rb9cdnjh59cm/2sK6Ih6dzy6t7aU6RQvoeD/d97a2a14609e74a1af1ce9ab0b142b69/92317096_trust_services_criteria_red-lined_version.pdf) is readable; obtain clean authorized version and description criteria before final reconciliation. All other source and scope gates remain active.
-
-Requirement 2 detailed control designs are in [PM-40](PCI_DSS_IMPLEMENTATION_MATRIX.md#requirement-2-source-reconciliation); configuration qualification includes PM-47 and protected isolation. No exact tool selection or runtime verification is implied.
-
-[Requirement 3](PCI_DSS_IMPLEMENTATION_MATRIX.md#requirement-3-source-reconciliation) and [Requirement 4](PCI_DSS_IMPLEMENTATION_MATRIX.md#requirement-4-source-reconciliation) extend the individual designs for account-data exclusion, retention, cryptography, key custody, transport and messaging. Actual provider configuration and scope remain pending; do not treat masking or encryption as permission to ingest real payment data.
+The planned inventories now contain 280 PCI DSS drafts (including 30 Appendix A rows and three historical IDs), 61 SOC 2 drafts and 123 ISO/IEC 27001 drafts (30 leaf clauses and 93 Annex A controls). See [RM-08 cross-framework consolidation](reviews/2026-12-20-rm08-control-design.md#cross-framework-consolidation--author-level-structural-review) for the author-level structural checks, control-family link counts, each open finding's treatment and unresolved dependencies. All 464 verification intents remain unexecuted; source locators, normative completeness, actual applicability, ownership, narrower tests and independent acceptance remain pending. Reuse evidence only where its scope, assertions, revision and period match. PM-47 and PM-48 supply deterministic scanner and rule decision contracts, not proof of enforcement.
 
 ## Acceptance criteria
 
@@ -85,3 +81,4 @@ Requirement 2 detailed control designs are in [PM-40](PCI_DSS_IMPLEMENTATION_MAT
 | 0.3 | 2026-12-20 | Linked first source-backed PCI control mapping and SOC source progress |
 | 0.4 | 2026-12-20 | Linked source-backed secure configuration mapping |
 | 0.5 | 2026-12-20 | Linked data protection and transport design intents |
+| 0.6 | 2026-12-20 | Corrected stale mapping summary and linked cross-framework structural review, evidence and outstanding gaps |

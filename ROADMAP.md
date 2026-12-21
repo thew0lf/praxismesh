@@ -80,7 +80,8 @@ Track [PM-47](docs/TECHNOLOGY_AWARE_SECURITY.md) / [issue #1](https://github.com
 - [x] Draft ISO Annex A organizational control designs (37 references; [PM-42](docs/ISO27001_IMPLEMENTATION_MATRIX.md#annex-a-organizational-control-designs)); formal source and SoA review pending
 - [x] Draft ISO Annex A people and physical controls (22 references; [PM-42](docs/ISO27001_IMPLEMENTATION_MATRIX.md#annex-a-people-and-physical-control-designs)); formal source and SoA review pending
 - [x] Draft ISO Annex A technological controls (34 references; [PM-42](docs/ISO27001_IMPLEMENTATION_MATRIX.md#annex-a-technological-control-designs)); all 93 Annex A and 30 leaf-clause designs drafted
-- [ ] Consolidate RM-08 cross-framework structural checks, applicability, SoA and evidence gaps; complete feasible source reconciliation and retain licensed-source, named-owner and independent acceptance dependencies (BL-004–008)
+- [x] Consolidate RM-08 author-level cross-framework structural checks and record all 19 open finding/evidence gaps ([review](docs/reviews/2026-12-20-rm08-control-design.md#cross-framework-consolidation--author-level-structural-review)); no acceptance implied
+- [ ] Continue feasible PCI source/condition reconciliation and remaining SOC 2/ISO source, applicability, SoA, control decomposition and evidence planning (BL-004–008); retain named-owner and independent acceptance prerequisites
 - [ ] Complete feasible RM-08 reconciliation; resolve or explicitly track external access dependencies before moving to the next package
 - [ ] Execute remaining remediation packages in dependency-aware order without approving affected ADRs while mandatory gaps remain
 - [x] Draft reconciliation of all 140 findings and 18 risks in [PM-37](docs/REMEDIATION_PLAN.md)

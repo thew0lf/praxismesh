@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.33 |
+| Revision | 0.34 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -22,7 +22,7 @@ Owner approved all twelve treatment packages on 2026-12-20. Work in dependency-a
 | Package | Findings | Status |
 | --- | ---: | --- |
 | RM-01 | 14 | Author-level static remediation complete; independent, rendering and publication verification pending |
-| RM-08 | 19 | Active; PCI Requirements 1–12 draft-mapped (250 IDs including historical 6.4.1, 8.3.10 and 10.7.1); A1–A3 draft-mapped (30 IDs; 280 total); remaining appendix detail, full source reconciliation and scope outstanding; SOC 2 all 61 provisional criteria draft-mapped; clean AICPA source and examination scope pending; ISO 30 leaf clauses and all 93 Annex A references draft-mapped (123 IDs); full licensed text and SoA pending |
+| RM-08 | 19 | Active; 464 provisional mappings (280 PCI, 61 SOC 2, 123 ISO); structural cross-framework checks complete for this checkpoint; all 19 findings remain open; source/condition, scope, SoA, ownership, decomposition and acceptance outstanding |
 | RM-02 | 12 | Planned |
 | RM-03 | 6 | Planned |
 | RM-04 | 13 | Planned |
@@ -256,6 +256,8 @@ ISO Annex A people and physical controls: 22 draft designs and verification inte
 
 ISO Annex A technological controls: 34 draft designs and verification intents added (123 ISO total; 464 combined compliance designs). All planned framework inventories now draft-mapped, not verified normative completeness. Official international edition and public technical-control index checked. Next: RM-08 cross-framework structural and applicability/evidence gap review; retain all source, scope, ownership, SoA and independent acceptance prerequisites. No finding closure.
 
+RM-08 consolidation: [structural review](reviews/2026-12-20-rm08-control-design.md#cross-framework-consolidation--author-level-structural-review) records 464 distinct draft verification IDs, 1509 valid shared-control links and each of the 19 open finding dispositions. Rechecked publisher access. Continue available PCI source/condition reconciliation, then remaining feasible SOC 2/ISO work; do not accept or abandon RM-08. No change to authorized execution order.
+
 ## Revision history
 
 | Revision | Date | Change |
@@ -293,3 +295,4 @@ ISO Annex A technological controls: 34 draft designs and verification intents ad
 | 0.31 | 2026-12-20 | Recorded cross-domain rules engine and pluggable profiles |
 | 0.32 | 2026-12-20 | Recorded ISO A.6/A.7 draft mapping and rules integration boundaries |
 | 0.33 | 2026-12-20 | Recorded completion of provisional ISO draft inventory; cross-framework consolidation next |
+| 0.34 | 2026-12-20 | Consolidated framework mapping consistency, evidence crosswalk and finding-level gaps |
