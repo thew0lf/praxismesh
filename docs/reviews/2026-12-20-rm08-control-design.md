@@ -108,3 +108,7 @@ Drafted 17 common criterion-specific controls, proposed responsibilities, cadenc
 ### SOC 2 CC6–CC9 follow-up
 
 Added 16 project-specific draft controls, proposed accountable roles, cadences and verification intents against AICPA red-lined reference pages 35–50; inspected criterion statements and representative screenshots at printed pages 35 and 46. All 33 common criterion designs now drafted (of 61 provisional criteria). Remaining category criteria, clean source, full guidance relevance, system description, actual commitments, formal scope and independent acceptance remain open. No operational testing claimed.
+
+### SOC 2 additional category follow-up
+
+Added 28 draft criteria designs, proposed responsibilities, cadences and verification intents across availability, processing integrity, confidentiality and privacy. Selected AICPA red-lined source excerpts at printed pages 51–69 and visual checks at 58 and 66 support the design; full clean-edition source/index and guidance reconciliation remains open. All 61 provisional criterion IDs are mapped. No engagement category selection, actual commitments, operational testing or independent acceptance claimed. Next feasible task: ISO/IEC 27001 draft mapping.

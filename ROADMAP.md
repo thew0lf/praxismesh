@@ -70,7 +70,9 @@ Track [PM-47](docs/TECHNOLOGY_AWARE_SECURITY.md) / [issue #1](https://github.com
 - [ ] Complete authoritative PCI per-row source, testing procedures, locators, conditions and applicability reconciliation including remaining appendix details (BL-004/007/008); retain before affected ADRs/acceptance
 - [x] Draft SOC 2 CC1–CC5 criterion mappings (17 of 61 provisional IDs; [PM-41](docs/SOC2_IMPLEMENTATION_MATRIX.md#cc15-control-environment-information-risk-monitoring-and-control-activities)); clean source and formal scope pending
 - [x] Draft SOC 2 CC6–CC9 criterion mappings ([PM-41](docs/SOC2_IMPLEMENTATION_MATRIX.md#cc69-access-operations-change-and-risk-mitigation)); 33 common criteria draft-mapped
-- [ ] Draft SOC 2 availability, processing integrity, confidentiality and privacy criteria; obtain clean AICPA source, Description Criteria and authorized ISO references; complete individual mapping
+- [x] Draft SOC 2 availability, processing integrity, confidentiality and privacy mappings ([PM-41](docs/SOC2_IMPLEMENTATION_MATRIX.md#additional-trust-services-category-designs)); all 61 provisional criterion IDs mapped
+- [ ] Obtain clean AICPA source and Description Criteria; complete SOC 2 authoritative source/index, engagement scope, guidance, commitments and applicability review (BL-005/007/008)
+- [ ] Draft ISO/IEC 27001 clause and Annex A mappings; obtain authorized ISO normative references and complete applicability and SoA reconciliation
 - [ ] Complete feasible RM-08 reconciliation; resolve or explicitly track external access dependencies before moving to the next package
 - [ ] Execute remaining remediation packages in dependency-aware order without approving affected ADRs while mandatory gaps remain
 - [x] Draft reconciliation of all 140 findings and 18 risks in [PM-37](docs/REMEDIATION_PLAN.md)

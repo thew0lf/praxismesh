@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.27 |
+| Revision | 0.28 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -22,7 +22,7 @@ Owner approved all twelve treatment packages on 2026-12-20. Work in dependency-a
 | Package | Findings | Status |
 | --- | ---: | --- |
 | RM-01 | 14 | Author-level static remediation complete; independent, rendering and publication verification pending |
-| RM-08 | 19 | Active; PCI Requirements 1–12 draft-mapped (250 IDs including historical 6.4.1, 8.3.10 and 10.7.1); A1–A3 draft-mapped (30 IDs; 280 total); remaining appendix detail, full source reconciliation and scope outstanding; SOC 2 CC1–CC9 draft-mapped (33 of 61 provisional criteria); clean AICPA source and examination scope pending |
+| RM-08 | 19 | Active; PCI Requirements 1–12 draft-mapped (250 IDs including historical 6.4.1, 8.3.10 and 10.7.1); A1–A3 draft-mapped (30 IDs; 280 total); remaining appendix detail, full source reconciliation and scope outstanding; SOC 2 all 61 provisional criteria draft-mapped; clean AICPA source and examination scope pending |
 | RM-02 | 12 | Planned |
 | RM-03 | 6 | Planned |
 | RM-04 | 13 | Planned |
@@ -244,6 +244,8 @@ SOC 2 CC1–CC5: 17 draft designs and verification intents published against sel
 
 SOC 2 CC6–CC9 adds 16 draft designs and verification intents, completing all 33 common criterion drafts. Continue availability, processing integrity, confidentiality and privacy category mappings. Clean edition, Description Criteria, formal engagement scope, ownership and independent acceptance remain open. No finding closure.
 
+SOC 2 additional categories: 28 draft designs added (3 availability, 5 processing integrity, 2 confidentiality, 18 privacy); all 61 provisional criteria mapped. Continue ISO/IEC 27001 drafting while retaining SOC 2 clean-source, Description Criteria, full source/index, actual scope and acceptance dependencies. No finding closure.
+
 ## Revision history
 
 | Revision | Date | Change |
@@ -275,3 +277,4 @@ SOC 2 CC6–CC9 adds 16 draft designs and verification intents, completing all 3
 | 0.25 | 2026-12-20 | Recorded PCI identifier consistency and selected source reconciliation; SOC 2 next feasible drafting task |
 | 0.26 | 2026-12-20 | Recorded SOC 2 CC1–CC5 criterion mapping progress |
 | 0.27 | 2026-12-20 | Recorded SOC 2 CC6–CC9 and completion of common criterion drafting |
+| 0.28 | 2026-12-20 | Recorded SOC 2 additional category drafts; 61 total criterion intents |

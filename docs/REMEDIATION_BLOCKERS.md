@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-46 |
-| Revision | 0.17 |
+| Revision | 0.18 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Active |
@@ -62,6 +62,8 @@ Keep the current package active until all feasible corrective work is performed 
 
 2026-12-20 follow-up: SOC 2 CC6–CC9 adds 16 draft mappings (33 of 61 provisional criteria). Reviewed all 16 criterion statements and selected guidance in AICPA red-lined source; clean edition and full guidance applicability, Description Criteria, scope, ownership and independent acceptance remain open. Continue additional category criteria. PCI reconciliation obligations remain open. No blocker closed.
 
+2026-12-20 follow-up: SOC 2 additional category draft mappings added (28; 61 cumulative). Clean source, complete source and guidance reconciliation, Description Criteria, category selection, actual scope and commitments, named owners and independent acceptance remain open. ISO/IEC 27001 draft mapping is next feasible work; do not close PCI or SOC 2 dependencies. No blocker closed.
+
 ## Related documentation
 
 [Remediation plan](REMEDIATION_PLAN.md), [Remediation process](REMEDIATION_PROCESS.md), [RM-08 evidence](reviews/2026-12-20-rm08-control-design.md), [RM-01 evidence](reviews/2026-12-20-rm01-documentation-remediation.md).
@@ -87,3 +89,4 @@ Keep the current package active until all feasible corrective work is performed 
 | 0.15 | 2026-12-20 | Recorded PCI structural reconciliation and retained all normative/ownership dependencies |
 | 0.16 | 2026-12-20 | Recorded first SOC 2 criterion mapping batch; retained BL-005/007/008 |
 | 0.17 | 2026-12-20 | Recorded SOC 2 common criterion drafting progress |
+| 0.18 | 2026-12-20 | Recorded SOC 2 additional category mapping progress; retained all blockers |
