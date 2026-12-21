@@ -120,3 +120,7 @@ Drafted 30 leaf-clause design and verification intents across clauses 4–10. Ch
 ### ISO Annex A organizational control follow-up
 
 Drafted 37 A.5 designs, proposed roles, cadences and verification intents (67 cumulative ISO designs). Publicly indexed BIS adoption extracted text and Citation ISO index corroborate the control inventory. PDF page-image retrieval failed; full licensed-source and relevant ISO 27002 guidance qualification, formal SoA risk rationale, actual scope and implementation state, named ownership and independent acceptance remain pending. A.6/A.7 next. No finding closed.
+
+### ISO Annex A people and physical control follow-up
+
+Drafted 22 A.6/A.7 designs, responsibilities, cadences and verification intents (89 ISO total). Checked international ISO edition listing and public 93-control index; no full licensed text or audit evidence claimed. Proportionate local and hosted responsibilities, personnel privacy and rules-engine integration recorded. No new HR/facility software or country-specific standards authorized. A.8 next; full normative, scope, SoA and acceptance dependencies remain open.

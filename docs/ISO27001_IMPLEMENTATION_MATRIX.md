@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-42 |
-| Revision | 0.5 |
+| Revision | 0.6 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Initial planning baseline; scope, authoritative verification and implementation pending |
@@ -109,28 +109,28 @@ Assess all 93 references and any necessary additional controls. For each row, ve
 | A.5.35 | PM-C01, PM-C11 | Pending | [Draft risk relevance and design](#annex-a-organizational-control-designs); formal rationale pending | Not verified |
 | A.5.36 | PM-C01, PM-C10, PM-C11, PM-C12 | Pending | [Draft risk relevance and design](#annex-a-organizational-control-designs); formal rationale pending | Not verified |
 | A.5.37 | PM-C01, PM-C09, PM-C10, PM-C12, PM-C13 | Pending | [Draft risk relevance and design](#annex-a-organizational-control-designs); formal rationale pending | Not verified |
-| A.6.1 | PM-C14 | Pending | Pending risk justification | Not verified |
-| A.6.2 | PM-C14 | Pending | Pending risk justification | Not verified |
-| A.6.3 | PM-C02 | Pending | Pending risk justification | Not verified |
-| A.6.4 | PM-C01 | Pending | Pending risk justification | Not verified |
-| A.6.5 | PM-C14 | Pending | Pending risk justification | Not verified |
-| A.6.6 | PM-C16 | Pending | Pending risk justification | Not verified |
-| A.6.7 | PM-C14 | Pending | Pending risk justification | Not verified |
-| A.6.8 | PM-C12 | Pending | Pending risk justification | Not verified |
-| A.7.1 | PM-C14 | Pending | Pending risk justification | Not verified |
-| A.7.2 | PM-C14 | Pending | Pending risk justification | Not verified |
-| A.7.3 | PM-C14 | Pending | Pending risk justification | Not verified |
-| A.7.4 | PM-C14 | Pending | Pending risk justification | Not verified |
-| A.7.5 | PM-C14 | Pending | Pending risk justification | Not verified |
-| A.7.6 | PM-C14 | Pending | Pending risk justification | Not verified |
-| A.7.7 | PM-C14 | Pending | Pending risk justification | Not verified |
-| A.7.8 | PM-C14 | Pending | Pending risk justification | Not verified |
-| A.7.9 | PM-C14 | Pending | Pending risk justification | Not verified |
-| A.7.10 | PM-C14 | Pending | Pending risk justification | Not verified |
-| A.7.11 | PM-C14 | Pending | Pending risk justification | Not verified |
-| A.7.12 | PM-C14 | Pending | Pending risk justification | Not verified |
-| A.7.13 | PM-C14 | Pending | Pending risk justification | Not verified |
-| A.7.14 | PM-C14 | Pending | Pending risk justification | Not verified |
+| A.6.1 | PM-C02, PM-C05, PM-C16 | Pending | [Draft risk relevance and design](#annex-a-people-and-physical-control-designs); formal rationale pending | Not verified |
+| A.6.2 | PM-C01, PM-C02, PM-C05, PM-C16 | Pending | [Draft risk relevance and design](#annex-a-people-and-physical-control-designs); formal rationale pending | Not verified |
+| A.6.3 | PM-C02, PM-C12, PM-C15 | Pending | [Draft risk relevance and design](#annex-a-people-and-physical-control-designs); formal rationale pending | Not verified |
+| A.6.4 | PM-C01, PM-C02, PM-C05, PM-C16 | Pending | [Draft risk relevance and design](#annex-a-people-and-physical-control-designs); formal rationale pending | Not verified |
+| A.6.5 | PM-C05, PM-C06, PM-C07, PM-C14 | Pending | [Draft risk relevance and design](#annex-a-people-and-physical-control-designs); formal rationale pending | Not verified |
+| A.6.6 | PM-C01, PM-C02, PM-C06, PM-C16 | Pending | [Draft risk relevance and design](#annex-a-people-and-physical-control-designs); formal rationale pending | Not verified |
+| A.6.7 | PM-C03, PM-C05, PM-C07, PM-C14 | Pending | [Draft risk relevance and design](#annex-a-people-and-physical-control-designs); formal rationale pending | Not verified |
+| A.6.8 | PM-C10, PM-C12, PM-C16 | Pending | [Draft risk relevance and design](#annex-a-people-and-physical-control-designs); formal rationale pending | Not verified |
+| A.7.1 | PM-C03, PM-C04, PM-C14 | Pending | [Draft risk relevance and design](#annex-a-people-and-physical-control-designs); formal rationale pending | Not verified |
+| A.7.2 | PM-C05, PM-C10, PM-C14 | Pending | [Draft risk relevance and design](#annex-a-people-and-physical-control-designs); formal rationale pending | Not verified |
+| A.7.3 | PM-C04, PM-C14 | Pending | [Draft risk relevance and design](#annex-a-people-and-physical-control-designs); formal rationale pending | Not verified |
+| A.7.4 | PM-C10, PM-C14, PM-C16 | Pending | [Draft risk relevance and design](#annex-a-people-and-physical-control-designs); formal rationale pending | Not verified |
+| A.7.5 | PM-C02, PM-C13, PM-C14 | Pending | [Draft risk relevance and design](#annex-a-people-and-physical-control-designs); formal rationale pending | Not verified |
+| A.7.6 | PM-C05, PM-C06, PM-C14 | Pending | [Draft risk relevance and design](#annex-a-people-and-physical-control-designs); formal rationale pending | Not verified |
+| A.7.7 | PM-C05, PM-C06, PM-C14 | Pending | [Draft risk relevance and design](#annex-a-people-and-physical-control-designs); formal rationale pending | Not verified |
+| A.7.8 | PM-C04, PM-C13, PM-C14 | Pending | [Draft risk relevance and design](#annex-a-people-and-physical-control-designs); formal rationale pending | Not verified |
+| A.7.9 | PM-C05, PM-C07, PM-C14 | Pending | [Draft risk relevance and design](#annex-a-people-and-physical-control-designs); formal rationale pending | Not verified |
+| A.7.10 | PM-C06, PM-C07, PM-C14 | Pending | [Draft risk relevance and design](#annex-a-people-and-physical-control-designs); formal rationale pending | Not verified |
+| A.7.11 | PM-C02, PM-C13, PM-C14, PM-C17 | Pending | [Draft risk relevance and design](#annex-a-people-and-physical-control-designs); formal rationale pending | Not verified |
+| A.7.12 | PM-C03, PM-C04, PM-C14 | Pending | [Draft risk relevance and design](#annex-a-people-and-physical-control-designs); formal rationale pending | Not verified |
+| A.7.13 | PM-C04, PM-C08, PM-C13, PM-C14 | Pending | [Draft risk relevance and design](#annex-a-people-and-physical-control-designs); formal rationale pending | Not verified |
+| A.7.14 | PM-C04, PM-C06, PM-C07, PM-C14 | Pending | [Draft risk relevance and design](#annex-a-people-and-physical-control-designs); formal rationale pending | Not verified |
 | A.8.1 | PM-C05 | Pending | Pending risk justification | Not verified |
 | A.8.2 | PM-C05 | Pending | Pending risk justification | Not verified |
 | A.8.3 | PM-C05 | Pending | Pending risk justification | Not verified |
@@ -219,6 +219,43 @@ Source basis: [ISO/IEC 27001 edition listing](https://www.iso.org/standard/27001
 - Use synthetic tests in authorized isolated environments. No live resource operations, contract acceptance, supplier selection, license purchase, examination or certification authorized or claimed.
 - Next: A.6 people and A.7 physical controls, then A.8 technological controls. Retain complete licensed-source reconciliation and SoA approval under BL-006/007/008.
 
+## Annex A people and physical control designs
+
+Source basis: [ISO/IEC 27001:2022 official international edition](https://www.iso.org/standard/27001) and [Citation ISO public control index](https://www.qmsuk.com/iso-standards/iso-27001/iso-27001-controls), people and physical sections, checked 2026-12-20. All 22 reference IDs and topics checked against the public index; the following are original engineering designs, not normative text, an approved SoA, or an audit program. Full authorized ISO/IEC 27001 text and relevant ISO/IEC 27002 guidance remain to be reconciled under BL-006.
+
+| Reference / risk relevance | Proposed detailed controls | Proposed accountability | Original PraxisMesh design | Proposed cadence | Planned verification and evidence |
+| --- | --- | --- | --- | --- | --- |
+| A.6.1 / Personnel qualification | PM-C02-01, PM-C05-01, PM-C16-01 | Owner / personnel authority | For human roles with access to protected assets, assess whether lawful, proportionate screening is required before access and periodically thereafter; rely on approved employer or customer processes. Store minimal eligibility evidence rather than private screening records. | Before role assignment and risk-based reassessment | PM-VISO-A-6-1: Inspect approved role criteria and synthetic eligibility decisions; deny access when required qualification is absent. |
+| A.6.2 / Engagement responsibilities | PM-C01-01, PM-C02-01, PM-C05-01, PM-C16-01 | Owner / contractual authority | Document security duties and acceptable-use obligations in applicable employment, contractor or collaboration terms; record acknowledgment before protected access. Do not invent employment relationships for Solo or public contributors. | On engagement and material terms change | PM-VISO-A-6-2: Sample applicable agreements and acknowledgments; verify a synthetic protected assignment lacks access until prerequisites are satisfied. |
+| A.6.3 / Human competence | PM-C02-01, PM-C12-01, PM-C15-01 | Security / training owner | Provide role-relevant awareness, secure development and platform practices, privacy, incident reporting and AI-assisted social-engineering scenarios; separate human competence from agent evaluation. | Onboarding, role change and planned refresh | PM-VISO-A-6-3: Review training coverage and completion; use benign scenarios to assess understanding and corrective follow-up. |
+| A.6.4 / Accountable misconduct handling | PM-C01-01, PM-C02-01, PM-C05-01, PM-C16-01 | Owner / authorized personnel authority | Define communicated, proportionate processes for alleged security violations. Route personnel matters to authorized humans under applicable agreements and law; no automatic disciplinary decisions by rules or AI. | On policy change and reported violation | PM-VISO-A-6-4: Tabletop synthetic violation; verify confidential handling, appropriate referral, access-risk response and accountable disposition. |
+| A.6.5 / Role transition | PM-C05-01, PM-C06-01, PM-C07-01, PM-C14-01 | Identity / asset owner | Revoke unneeded rights, expire credentials, recover assigned assets and communicate continuing confidentiality duties after role or engagement changes. Preserve authorized project records and customer ownership. | On departure or role change | PM-VISO-A-6-5: Exercise synthetic offboarding across identity, repositories, knowledge, runners and provider grants; reconcile asset return and retained obligations. |
+| A.6.6 / Confidentiality commitments | PM-C01-01, PM-C02-01, PM-C06-01, PM-C16-01 | Owner / contractual authority | Assess need for confidentiality agreements according to actual data and parties; track approved terms and acknowledgment, review when scope changes, and avoid conflicting obligations on legitimate open-source contributions. | Before applicable disclosure and planned review | PM-VISO-A-6-6: Inspect sample terms, scope and approval; test synthetic restricted sharing denied without applicable authorization. |
+| A.6.7 / Remote operation | PM-C03-01, PM-C05-01, PM-C07-01, PM-C14-01 | Platform / endpoint owner | Qualify remote work through approved devices, encrypted storage and transport, locked sessions, strong identity, restricted local copies and lost-device response. Reuse qualified enterprise endpoint controls when available. | Before remote access and material change | PM-VISO-A-6-7: Test isolated remote access, expired identity, screen locking and simulated lost-device revocation; inspect provider/device responsibilities. |
+| A.6.8 / Reporting | PM-C10-01, PM-C12-01, PM-C16-01 | Security / incident owner | Provide accessible private channels for reporting suspected security events; acknowledge, classify and escalate without requiring users to prove an incident. Restrict report content and preserve accountable follow-up. | Each report and periodic exercise | PM-VISO-A-6-8: Submit synthetic report and verify receipt, scope isolation, routing and corrective record. |
+| A.7.1 / Facility boundaries | PM-C03-01, PM-C04-01, PM-C14-01 | Platform / facility owner | Identify controlled locations of project hardware, media and information; document physical boundaries and provider/customer responsibility. Local workspaces require proportionate protection, not construction of facilities. | On location or deployment change | PM-VISO-A-7-1: Review scoped asset-location inventory, local safeguards and service-specific provider evidence. |
+| A.7.2 / Physical access | PM-C05-01, PM-C10-01, PM-C14-01 | Facility / asset owner | Limit entry to authorized persons in controlled areas; use approved visitor, credential and revocation processes where applicable. Reuse provider facilities rather than duplicate administration. | At physical grant change and periodic review | PM-VISO-A-7-2: Inspect authorized access and revocation records or provider evidence; exercise applicable synthetic visitor workflow. |
+| A.7.3 / Protected rooms and equipment | PM-C04-01, PM-C14-01 | Facility / asset owner | Select secure storage and workspace arrangements for project devices and restricted media; evaluate actual facility safeguards for hosted equipment. | On location or equipment change | PM-VISO-A-7-3: Inspect authorized local arrangements and responsibility-specific facility evidence. |
+| A.7.4 / Physical intrusion detection | PM-C10-01, PM-C14-01, PM-C16-01 | Facility / security owner | Require proportionate detection of unauthorized entry where necessary for the actual controlled premises; qualify provider monitoring and incident routing. Do not introduce unrelated household surveillance or collect unnecessary personal data. | Continuous where required by qualified facility scope; planned evidence review | PM-VISO-A-7-4: Inspect applicable monitoring and retention settings, or provider evidence; exercise benign alarm-routing scenario. |
+| A.7.5 / Environmental resilience | PM-C02-01, PM-C13-01, PM-C14-01 | Platform / continuity owner | Assess fire, flood, temperature, power, theft and relevant climate exposure by actual site; select appropriate safeguards, backup and recovery alternatives. | On location change and risk review | PM-VISO-A-7-5: Inspect site risk record, provider responsibility and isolated recovery exercise for a simulated site loss. |
+| A.7.6 / Secure-area work | PM-C05-01, PM-C06-01, PM-C14-01 | Facility / operations owner | Define authorized activities, access, handling and visitor rules within applicable restricted spaces; minimize records and avoid applying facility rules to unrelated premises. | Before applicable work and on procedure change | PM-VISO-A-7-6: Review scoped procedures and sample authorized activity or provider assurance. |
+| A.7.7 / Unattended information | PM-C05-01, PM-C06-01, PM-C14-01 | Endpoint / data owner | Require locked screens, protected papers and removable media, and no visible credentials or restricted prompts in shared spaces; provide secure storage or avoid printing. | During work and periodic review | PM-VISO-A-7-7: Test screen lock and inspect synthetic handling scenarios without monitoring private household activity. |
+| A.7.8 / Equipment protection | PM-C04-01, PM-C13-01, PM-C14-01 | Platform / asset owner | Position and secure managed devices against unauthorized access, damage and environmental exposure; assess ventilation and power needs for local inference hardware. | At installation and material change | PM-VISO-A-7-8: Inspect authorized equipment placement, environmental limits and documented provider boundary. |
+| A.7.9 / Mobile and off-site assets | PM-C05-01, PM-C07-01, PM-C14-01 | Endpoint / asset owner | Track approved portable assets and protect them with encryption, secure transport, lock and loss-reporting procedures; revoke credentials after suspected loss. | At assignment, transfer and loss | PM-VISO-A-7-9: Tabletop synthetic stolen-device event; verify asset record, credential revocation and protected data recovery. |
+| A.7.10 / Storage media lifecycle | PM-C06-01, PM-C07-01, PM-C14-01 | Data / asset owner | Track approved sensitive storage media, classification, custody, transfer, encryption, authorized reuse and disposal. Restrict removable media according to actual risk. | At media lifecycle events and inventory review | PM-VISO-A-7-10: Trace synthetic media through custody, approved transfer and disposition; test unauthorized transfer denial. |
+| A.7.11 / Utility dependencies | PM-C02-01, PM-C13-01, PM-C14-01, PM-C17-01 | Platform / continuity owner | Assess electricity, cooling, connectivity and other dependencies for selected deployment; qualify proportionate protection, alternate processing and recovery rather than assume redundant facilities. | At deployment selection and planned exercise | PM-VISO-A-7-11: Simulate utility loss in an isolated test; inspect provider commitments and measured recovery. |
+| A.7.12 / Cable protection | PM-C03-01, PM-C04-01, PM-C14-01 | Platform / facility owner | Protect managed power and communications cabling from damage and unauthorized connection where applicable; assess hosted responsibility and network admission controls. | On installation or physical change | PM-VISO-A-7-12: Inspect authorized physical arrangements and test denied unauthorized connection using isolated fixtures. |
+| A.7.13 / Equipment servicing | PM-C04-01, PM-C08-01, PM-C13-01, PM-C14-01 | Platform / asset owner | Schedule qualified maintenance for managed equipment; authorize service access, protect data and record changes, custody and post-maintenance verification. | On scheduled or corrective maintenance | PM-VISO-A-7-13: Trace synthetic maintenance request to scoped authorization, custody and verification; inspect service records. |
+| A.7.14 / Retirement and reuse | PM-C04-01, PM-C06-01, PM-C07-01, PM-C14-01 | Asset / data owner | Before reuse, transfer or disposal, verify approved sanitization of sensitive information and removal of licensed software where necessary; reconcile media type, hold, provider disposal and asset inventory. | Each applicable retirement or reuse | PM-VISO-A-7-14: Use isolated disposable synthetic media to verify sanitization evidence, hold protection and inventory reconciliation; never erase live assets. |
+
+### Applicability and integration boundaries
+
+- People controls apply to relevant humans and organizational relationships, not to AI agents as employees. Use existing employer, client or provider services and verified responsibility evidence. Do not implement HR screening or disciplinary automation. Formal applicability, specific risk link, lawful basis, named accountability and evidence remain pending.
+- Physical safeguards follow actual asset and facility scope. Do not require unnecessary facilities, surveillance or utilities for Solo; reuse qualified hosted provider safeguards and implement project-side device and media protections. No blanket exclusion or provider-wide assurance claim.
+- PM-R28/PM-48 rules engine may evaluate typed eligibility, training due dates, device policy, asset lifecycle and required escalation using approved facts; accountable humans determine employment and legal matters and domain services enforce access. Do not collect sensitive personnel records merely to feed rules. EU/France and other jurisdiction packs are demand-driven; no country-specific normative mapping introduced here.
+- Link to existing PCI Requirements 8/9/12, SOC 2 CC6/CC7, and ISO A.5 controls; reuse evidence without asserting equivalence. Proposed cadences are engineering intents, not fixed ISO intervals. No tests executed, actual scope approved, risks accepted, controls implemented or certification claimed.
+- Next: A.8.1–A.8.34 technological controls. Retain licensed-source, SoA, named owner and independent acceptance obligations.
+
 ## Initial control design and assessment status
 
 Use [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md) to refine each proposed family link into specific controls, verification IDs, scope and evidence. The family links are provisional and not exact equivalences. For each individual row record formal applicability and baseline relevance separately, risk/scope rationale, shared responsibility, accountable named owner, specific control design, cadence, test, implementation reference and evidence. Both applicability decisions remain pending until individual assessment. No row is approved, implemented or verified by the catalog. Authoritative text access and completeness reconciliation remain blocking.
@@ -239,3 +276,4 @@ Use [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md) to refine each proposed family lin
 | 0.3 | 2026-12-20 | Linked proposed control implementation contracts; individual mapping remains blocked |
 | 0.4 | 2026-12-20 | Added 30 leaf-clause designs for clauses 4–10; authorized previews and amendment checked; full normative text and Annex A drafting pending |
 | 0.5 | 2026-12-20 | Added 37 organizational control designs and verification intents; licensed-source and SoA approval remain pending |
+| 0.6 | 2026-12-20 | Added 22 people and physical control designs; international source/index checked; licensed-source and SoA approval pending |

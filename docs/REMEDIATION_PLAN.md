@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.31 |
+| Revision | 0.32 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -252,6 +252,8 @@ ISO Annex A organizational controls: 37 draft designs and verification intents a
 
 Shared rules engine (PM-R28/PM-48) is a cross-cutting capability; compliance profiles are one consumer. Define minimum contract before affected ADRs. EU/France initial candidates; Australia, China and other packs demand-driven. No exhaustive country mapping or change to active RM-08 order. Resume ISO A.6/A.7; preserve all existing findings, risks and blockers.
 
+ISO Annex A people and physical controls: 22 draft designs and verification intents added (89 ISO total; 430 combined compliance designs). International edition listing and public index checked; full licensed text and actual scope/SoA remain pending. PM-R28 rules capability retained as cross-cutting, with no country-specific mapping or HR/facility-management feature expansion. Next: A.8 technological controls. No finding closure.
+
 ## Revision history
 
 | Revision | Date | Change |
@@ -287,3 +289,4 @@ Shared rules engine (PM-R28/PM-48) is a cross-cutting capability; compliance pro
 | 0.29 | 2026-12-20 | Recorded ISO ISMS clause draft mapping progress; retained source and acceptance dependencies |
 | 0.30 | 2026-12-20 | Recorded ISO organizational control mapping progress |
 | 0.31 | 2026-12-20 | Recorded cross-domain rules engine and pluggable profiles |
+| 0.32 | 2026-12-20 | Recorded ISO A.6/A.7 draft mapping and rules integration boundaries |
