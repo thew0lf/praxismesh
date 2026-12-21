@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-46 |
-| Revision | 0.31 |
+| Revision | 0.32 |
 | Updated | 2026-12-21 |
 | Owner | GGCLTMGT |
 | Status | Active |
@@ -90,6 +90,8 @@ Keep the current package active until all feasible corrective work is performed 
 
 2026-12-21 follow-up: reviewed draft requirement assertions against existing narrower controls for all previously unlinked SOC 2 and ISO rows and seven PCI audit-event rows. Added 87 targeted links. Revalidated all 475 unique links against the 464 existing verification rows and their parent families. Coverage: 304/464 rows, 423/1509 parent pairs; 160 rows and 1086 parent pairs remain. These are draft semantic mappings and structural checks, not source or runtime verification. Historical source inspection statements have not been independently reproduced; treat them as provisional, including national adoption references. International ISO/IEC remains the baseline. No new source access, independent acceptance or runtime tests claimed. All nine blockers remain open.
 
+2026-12-21 follow-up: assigned initial narrower-control links for all 160 previously unlinked PCI draft rows based on their existing design assertions. Added 161 links. All 464 framework rows now have at least one narrower-control link; 636 unique links cover 584/1509 parent-family pairs, leaving 925 parent pairs without narrower coverage. Historical and conditional PCI rows retain their original disposition; a crosswalk link neither activates a historical requirement nor authorizes an excluded feature. All link identifiers and parent compatibility were revalidated. This is an initial draft crosswalk, not a complete semantic or normative validation, implemented control, or executed test. Remaining pairs require actual design review and source/scope reconciliation; do not mechanically generate links simply to eliminate gaps. All nine blockers remain open.
+
 ## Related documentation
 
 [Remediation plan](REMEDIATION_PLAN.md), [Remediation process](REMEDIATION_PROCESS.md), [RM-08 evidence](reviews/2026-12-20-rm08-control-design.md), [RM-01 evidence](reviews/2026-12-20-rm01-documentation-remediation.md).
@@ -129,3 +131,4 @@ Keep the current package active until all feasible corrective work is performed 
 | 0.29 | 2026-12-21 | Recorded full initial family decomposition, not compliance acceptance |
 | 0.30 | 2026-12-21 | Recorded exact remaining coverage gaps and static audit limitations |
 | 0.31 | 2026-12-21 | Updated narrower mapping progress; retained acceptance dependencies |
+| 0.32 | 2026-12-21 | Updated initial mapping coverage and remaining dependencies |

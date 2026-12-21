@@ -233,3 +233,30 @@ Related: [shared control designs](../CONTROL_IMPLEMENTATION_DESIGN.md), [remedia
 2026-12-21 follow-up: reviewed draft requirement assertions against existing narrower controls for all previously unlinked SOC 2 and ISO rows and seven PCI audit-event rows. Added 87 targeted links. Revalidated all 475 unique links against the 464 existing verification rows and their parent families. Coverage: 304/464 rows, 423/1509 parent pairs; 160 rows and 1086 parent pairs remain. These are draft semantic mappings and structural checks, not source or runtime verification. Historical source inspection statements have not been independently reproduced; treat them as provisional, including national adoption references. International ISO/IEC remains the baseline. No new source access, independent acceptance or runtime tests claimed.
 
 Current entirely unlinked IDs: PM-VPCI-1-1-1, PM-VPCI-1-1-2, PM-VPCI-1-2-2, PM-VPCI-1-2-4, PM-VPCI-1-2-6, PM-VPCI-1-2-7, PM-VPCI-1-3-3, PM-VPCI-1-4-1, PM-VPCI-1-4-3, PM-VPCI-1-4-4, PM-VPCI-1-4-5, PM-VPCI-1-5-1, PM-VPCI-2-1-1, PM-VPCI-2-1-2, PM-VPCI-2-2-3, PM-VPCI-2-2-5, PM-VPCI-2-2-6, PM-VPCI-2-3-1, PM-VPCI-2-3-2, PM-VPCI-3-1-1, PM-VPCI-3-1-2, PM-VPCI-3-3-1-1, PM-VPCI-3-3-1-2, PM-VPCI-3-3-1-3, PM-VPCI-3-3-2, PM-VPCI-3-3-3, PM-VPCI-3-4-2, PM-VPCI-3-5-1-1, PM-VPCI-3-5-1-2, PM-VPCI-3-5-1-3, PM-VPCI-3-6-1-1, PM-VPCI-3-6-1-3, PM-VPCI-3-6-1-4, PM-VPCI-3-7-2, PM-VPCI-3-7-6, PM-VPCI-3-7-7, PM-VPCI-3-7-9, PM-VPCI-4-1-1, PM-VPCI-4-1-2, PM-VPCI-4-2-1-2, PM-VPCI-5-1-1, PM-VPCI-5-1-2, PM-VPCI-5-2-2, PM-VPCI-5-2-3, PM-VPCI-5-2-3-1, PM-VPCI-5-3-2, PM-VPCI-5-3-2-1, PM-VPCI-5-3-3, PM-VPCI-5-3-4, PM-VPCI-6-1-1, PM-VPCI-6-1-2, PM-VPCI-6-2-1, PM-VPCI-6-2-2, PM-VPCI-6-4-1, PM-VPCI-6-4-2, PM-VPCI-6-4-3, PM-VPCI-6-5-6, PM-VPCI-7-1-1, PM-VPCI-7-1-2, PM-VPCI-7-2-5-1, PM-VPCI-7-2-6, PM-VPCI-7-3-3, PM-VPCI-8-1-1, PM-VPCI-8-1-2, PM-VPCI-8-2-2, PM-VPCI-8-2-3, PM-VPCI-8-2-7, PM-VPCI-8-2-8, PM-VPCI-8-3-3, PM-VPCI-8-3-4, PM-VPCI-8-3-6, PM-VPCI-8-3-7, PM-VPCI-8-3-8, PM-VPCI-8-3-9, PM-VPCI-8-3-10, PM-VPCI-8-3-10-1, PM-VPCI-8-3-11, PM-VPCI-9-1-1, PM-VPCI-9-1-2, PM-VPCI-9-2-1-1, PM-VPCI-9-2-2, PM-VPCI-9-2-3, PM-VPCI-9-2-4, PM-VPCI-9-3-1, PM-VPCI-9-3-1-1, PM-VPCI-9-3-2, PM-VPCI-9-3-3, PM-VPCI-9-3-4, PM-VPCI-9-4-1-1, PM-VPCI-9-4-1-2, PM-VPCI-9-4-2, PM-VPCI-9-4-4, PM-VPCI-9-4-5, PM-VPCI-9-4-5-1, PM-VPCI-9-5-1, PM-VPCI-9-5-1-1, PM-VPCI-9-5-1-2, PM-VPCI-9-5-1-2-1, PM-VPCI-9-5-1-3, PM-VPCI-10-1-1, PM-VPCI-10-1-2, PM-VPCI-10-6-1, PM-VPCI-10-6-2, PM-VPCI-10-6-3, PM-VPCI-10-7-1, PM-VPCI-10-7-3, PM-VPCI-11-1-1, PM-VPCI-11-1-2, PM-VPCI-11-2-1, PM-VPCI-11-2-2, PM-VPCI-11-5-1, PM-VPCI-11-5-1-1, PM-VPCI-11-6-1, PM-VPCI-12-1-1, PM-VPCI-12-1-2, PM-VPCI-12-1-3, PM-VPCI-12-1-4, PM-VPCI-12-2-1, PM-VPCI-12-3-2, PM-VPCI-12-3-3, PM-VPCI-12-3-4, PM-VPCI-12-4-1, PM-VPCI-12-4-2, PM-VPCI-12-4-2-1, PM-VPCI-12-5-3, PM-VPCI-12-6-3-1, PM-VPCI-12-6-3-2, PM-VPCI-12-7-1, PM-VPCI-12-9-1, PM-VPCI-12-9-2, PM-VPCI-12-10-3, PM-VPCI-12-10-4-1, PM-VPCI-12-10-7, PM-VPCI-A1-1-4, PM-VPCI-A1-2-1, PM-VPCI-A1-2-2, PM-VPCI-A1-2-3, PM-VPCI-A2-1-1, PM-VPCI-A2-1-2, PM-VPCI-A2-1-3, PM-VPCI-A3-1-1, PM-VPCI-A3-1-2, PM-VPCI-A3-1-3, PM-VPCI-A3-1-4, PM-VPCI-A3-2-1, PM-VPCI-A3-2-2, PM-VPCI-A3-2-2-1, PM-VPCI-A3-2-3, PM-VPCI-A3-2-4, PM-VPCI-A3-2-5, PM-VPCI-A3-2-5-1, PM-VPCI-A3-2-5-2, PM-VPCI-A3-2-6, PM-VPCI-A3-2-6-1, PM-VPCI-A3-3-1, PM-VPCI-A3-3-1-1, PM-VPCI-A3-3-2, PM-VPCI-A3-3-3, PM-VPCI-A3-4-1, PM-VPCI-A3-5-1. The preceding worklist is historical; current pair-level gaps must be computed against PM-45's revised crosswalk.
+
+## Initial row coverage complete — d599243 follow-up
+
+2026-12-21 follow-up: assigned initial narrower-control links for all 160 previously unlinked PCI draft rows based on their existing design assertions. Added 161 links. All 464 framework rows now have at least one narrower-control link; 636 unique links cover 584/1509 parent-family pairs, leaving 925 parent pairs without narrower coverage. Historical and conditional PCI rows retain their original disposition; a crosswalk link neither activates a historical requirement nor authorizes an excluded feature. All link identifiers and parent compatibility were revalidated. This is an initial draft crosswalk, not a complete semantic or normative validation, implemented control, or executed test. Remaining pairs require actual design review and source/scope reconciliation; do not mechanically generate links simply to eliminate gaps.
+
+| Family | Existing parent pairs | Initially linked | Remaining |
+| --- | ---: | ---: | ---: |
+| PM-C01 | 109 | 75 | 34 |
+| PM-C02 | 117 | 50 | 67 |
+| PM-C03 | 92 | 37 | 55 |
+| PM-C04 | 87 | 35 | 52 |
+| PM-C05 | 154 | 57 | 97 |
+| PM-C06 | 113 | 33 | 80 |
+| PM-C07 | 109 | 37 | 72 |
+| PM-C08 | 66 | 27 | 39 |
+| PM-C09 | 76 | 27 | 49 |
+| PM-C10 | 168 | 43 | 125 |
+| PM-C11 | 79 | 24 | 55 |
+| PM-C12 | 116 | 30 | 86 |
+| PM-C13 | 45 | 18 | 27 |
+| PM-C14 | 56 | 25 | 31 |
+| PM-C15 | 57 | 24 | 33 |
+| PM-C16 | 51 | 29 | 22 |
+| PM-C17 | 14 | 13 | 1 |
+| Total | 1509 | 584 | 925 |
+
+The earlier unlinked-row worklists are historical. No entirely unlinked row remains. This batch did not re-run the complete whole-tree static audit or reproduce earlier source checks. The next pass should review individual assertion and test fit for the uncovered pairs.
