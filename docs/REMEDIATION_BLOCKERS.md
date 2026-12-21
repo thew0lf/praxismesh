@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-46 |
-| Revision | 0.21 |
+| Revision | 0.22 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Active |
@@ -70,6 +70,8 @@ Keep the current package active until all feasible corrective work is performed 
 
 2026-12-20 follow-up: 22 ISO people and physical control designs drafted (89 ISO total). International edition listing and public reference index checked; full licensed normative text, ISO 27002 guidance, actual scope, SoA risk justification, named ownership and independent acceptance remain open. Resume A.8. No blocker closed.
 
+2026-12-20 follow-up: 34 ISO A.8 drafts added; all 93 Annex A references and 30 leaf clauses now draft-mapped (123 ISO; 464 combined). Public index and official edition checked; full licensed text and relevant guidance remain outstanding. Formal scope, risk linkage, SoA rationale, named ownership, evidence and independent acceptance remain open. Next: consolidate RM-08 cross-framework checks and remaining dependencies. No blocker closed.
+
 ## Related documentation
 
 [Remediation plan](REMEDIATION_PLAN.md), [Remediation process](REMEDIATION_PROCESS.md), [RM-08 evidence](reviews/2026-12-20-rm08-control-design.md), [RM-01 evidence](reviews/2026-12-20-rm01-documentation-remediation.md).
@@ -99,3 +101,4 @@ Keep the current package active until all feasible corrective work is performed 
 | 0.19 | 2026-12-20 | Recorded ISO ISMS draft mapping and authorized preview access |
 | 0.20 | 2026-12-20 | Recorded Annex A organizational mapping and source-access limitation |
 | 0.21 | 2026-12-20 | Recorded ISO people and physical mapping progress |
+| 0.22 | 2026-12-20 | Recorded technological mapping progress; retained all nine blockers |

@@ -124,3 +124,7 @@ Drafted 37 A.5 designs, proposed roles, cadences and verification intents (67 cu
 ### ISO Annex A people and physical control follow-up
 
 Drafted 22 A.6/A.7 designs, responsibilities, cadences and verification intents (89 ISO total). Checked international ISO edition listing and public 93-control index; no full licensed text or audit evidence claimed. Proportionate local and hosted responsibilities, personnel privacy and rules-engine integration recorded. No new HR/facility software or country-specific standards authorized. A.8 next; full normative, scope, SoA and acceptance dependencies remain open.
+
+### ISO Annex A technological control follow-up
+
+Drafted 34 A.8 designs, responsibilities, cadences and verification intents (123 ISO total, 464 combined). Cross-checked all 34 IDs/topics against Citation ISO public index and official international edition listing. No licensed-text verification or operational test asserted. Shared rules engine, deterministic scanner and secure communications integrated in relevant designs. Formal risk linkage, SoA, scope, evidence and independent acceptance remain open. Next: RM-08 cross-framework consolidation and remaining feasible reconciliation. No finding closed.
