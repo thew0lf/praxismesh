@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.44 |
+| Revision | 0.45 |
 | Updated | 2026-12-21 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -278,6 +278,8 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 
 2026-12-21 follow-up: assigned initial narrower-control links for all 160 previously unlinked PCI draft rows based on their existing design assertions. Added 161 links. All 464 framework rows now have at least one narrower-control link; 636 unique links cover 584/1509 parent-family pairs, leaving 925 parent pairs without narrower coverage. Historical and conditional PCI rows retain their original disposition; a crosswalk link neither activates a historical requirement nor authorizes an excluded feature. All link identifiers and parent compatibility were revalidated. This is an initial draft crosswalk, not a complete semantic or normative validation, implemented control, or executed test. Remaining pairs require actual design review and source/scope reconciliation; do not mechanically generate links simply to eliminate gaps.
 
+2026-12-21: reconciled all 125 remaining audit-family parent pairs against existing draft requirement assertions. Added PM-C10-08 for procedure/accountability evidence governance where existing event-specific controls were insufficient. All 168 PM-C10 pairs now have initial narrower coverage; 75 subcontrols, 761 links, 709/1509 covered parent pairs; 800 remain. This is a draft design reconciliation and structural validation, not full normative review, actual applicability or executed controls.
+
 ## Revision history
 
 | Revision | Date | Change |
@@ -326,3 +328,4 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 | 0.42 | 2026-12-21 | Recorded executed static audit and remaining exact mapping gaps |
 | 0.43 | 2026-12-21 | Expanded narrower control crosswalk |
 | 0.44 | 2026-12-21 | Completed initial framework row coverage; retained pair-level reconciliation |
+| 0.45 | 2026-12-21 | Reconciled audit-family narrower design links |

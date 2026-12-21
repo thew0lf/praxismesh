@@ -260,3 +260,7 @@ Current entirely unlinked IDs: PM-VPCI-1-1-1, PM-VPCI-1-1-2, PM-VPCI-1-2-2, PM-V
 | Total | 1509 | 584 | 925 |
 
 The earlier unlinked-row worklists are historical. No entirely unlinked row remains. This batch did not re-run the complete whole-tree static audit or reproduce earlier source checks. The next pass should review individual assertion and test fit for the uncovered pairs.
+
+## Audit-family reconciliation follow-up
+
+2026-12-21: reconciled all 125 remaining audit-family parent pairs against existing draft requirement assertions. Added PM-C10-08 for procedure/accountability evidence governance where existing event-specific controls were insufficient. All 168 PM-C10 pairs now have initial narrower coverage; 75 subcontrols, 761 links, 709/1509 covered parent pairs; 800 remain. This is a draft design reconciliation and structural validation, not full normative review, actual applicability or executed controls.
