@@ -32,6 +32,10 @@ Track requirements, tasks, owners, dependencies, acceptance tests and evidence i
 | TAS-02 | Minimum qualified existing scanner integrations for supported basic-package workflows | Phases 1–5 | Backlog |
 | TAS-03 | Findings, provenance, deterministic gates, offline freshness, exceptions and evidence tests | Before affected release acceptance | Backlog |
 | TAS-04 | Additional language/provider adapters and authorized cloud/dynamic scanning | Incremental, subject to applicable control requirements | Future |
+| RUL-01 | Shared rules contract, conflict resolution, extension schema and technology evaluation | Before affected ADR approval | Backlog |
+| RUL-02 | Smallest qualified shared evaluator and necessary basic-package integrations | Phases 1–5 | Backlog |
+| RUL-03 | Lifecycle, enforcement, evidence, failure and applicable profile qualification | Before affected acceptance | Backlog |
+| RUL-04 | Additional domain adapters and jurisdiction/sector packs | Incremental, demand-driven; applicable obligations remain mandatory | Future |
 
 See [repository onboarding](docs/REPOSITORY_ONBOARDING.md) and [modernization and migration](docs/MODERNIZATION_MIGRATION.md). Preserve the nine delivery phases and mandatory gates; no migration product is required for the initial release.
 

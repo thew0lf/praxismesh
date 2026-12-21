@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-01 |
-| Revision | 0.11 |
+| Revision | 0.12 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -48,6 +48,10 @@ Deliver correct, verified engineering outcomes using local engineering agents, o
 ## Security and compliance standards by default
 
 Regardless of whether an individual engineer, small business or enterprise is formally subject to PCI DSS, SOC 2 or ISO/IEC 27001, PraxisMesh shall adopt relevant controls from these frameworks as mandatory baseline engineering and operational standards. Given the increasing sophistication of AI-assisted cyberattacks, security, privacy, resilience, accountability and secure development are foundational requirements rather than optional considerations. Absence of a formal compliance obligation shall not justify weakening these controls or engineering standards. Assess every framework requirement for formal applicability and separately for relevance to the security baseline. Document the rationale, risk and verification for each determination. Apply controls proportionately to risk and operating scope; use simpler equivalent implementations and reuse existing evidence, not weaker safeguards. Formal certification, attestation and assessments remain dependent on organizational scope and applicable obligations. Do not claim compliance from control adoption alone.
+
+## Shared rules and extensible compliance
+
+Use a reusable deterministic [rules and decision engine](RULES_ENGINE.md) across engineering, operations, AI, security, compliance and other appropriate domains. Domain services retain enforcement and execution responsibility. Compose versioned jurisdiction and sector packs as needed; do not hardcode a country catalog or weaken the mandatory international baseline. EU and France are initial candidates; other regions are demand-driven. No applicable legal obligation may be disabled by configuration.
 
 ## Project responsibility boundary
 
@@ -95,3 +99,4 @@ Core security controls are mandatory across all operating modes. Compliance alig
 | 0.9 | 2026-12-20 | Required control planning before affected ADR approval |
 | 0.10 | 2026-12-20 | Recorded owner-approved mandatory risk-based security baseline |
 | 0.11 | 2026-12-20 | Recorded owner-approved project responsibility boundary |
+| 0.12 | 2026-12-20 | Recorded shared rules engine and demand-driven compliance profiles |

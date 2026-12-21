@@ -1,0 +1,95 @@
+# Shared rules and decision engine
+
+| Document control | Value |
+| --- | --- |
+| Identifier | PM-48 |
+| Revision | 0.1 |
+| Updated | 2026-12-20 |
+| Owner | GGCLTMGT |
+| Status | Owner-directed capability; draft design and verification intents; technology selection, implementation and independent acceptance pending |
+
+## Objective
+
+Use one reusable deterministic rules and decision capability across PraxisMesh, not hardcoded decisions or separate engines per feature or jurisdiction. Support software engineering and DevOps/platform engineering equally across Solo, Team and Enterprise, local/on-premises and OCI/AWS/GCP/Azure. Preserve Apache-2.0 core, minimal Solo footprint, shared control families and mandatory safeguards.
+
+## Consumers and boundaries
+
+| Domain | Example decisions | Actual enforcement owner |
+| --- | --- | --- |
+| Engineering workflow | Priority, risk routing, reviewer/test selection, runbook applicability and release eligibility | Orchestration, assurance and delivery |
+| AI orchestration | Model/agent eligibility, capability matching, sensitivity restrictions, budgets and fallback | Model gateway and action broker |
+| Security | Access conditions, tool/destination permissions, scanner selection, vulnerability triage and exception eligibility | Identity, scanner and resource boundaries |
+| Compliance | Applicable obligations, control mapping, evidence, cadence and jurisdiction/sector/customer profiles | Compliance records and domain enforcement |
+| Infrastructure and operations | Environment restrictions, resource admission, cost, deployments, incident escalation and recovery | Platform and operations adapters |
+| Knowledge and data | Classification, retrieval scope, retention, transfer and deletion eligibility | Knowledge and storage services |
+| Organization and collaboration | Membership constraints, routing, delegation and segregation of duties | Identity and workflow services |
+
+Rules evaluate and explain decisions; the engine is not a replacement for workflow orchestration, identity, inventory, scheduling or execution. Domain services own durable state and side effects. Actual resource boundaries authenticate and authorize actors, verify obligations and revalidate protected operations when facts or rules change. Essential safety invariants remain enforced even if evaluation is unavailable.
+
+```mermaid
+flowchart TB
+  P["Approved versioned rule packs"] --> V["Validation and qualification"]
+  V --> R["Shared deterministic evaluator"]
+  F["Trusted typed facts and scope"] --> R
+  R --> D["Decision, obligations and explanation"]
+  D --> O["Workflows, model routing and approvals"]
+  D --> S["Security, data and compliance"]
+  D --> I["Delivery, infrastructure and operations"]
+  O --> E["Domain enforcement and evidence"]
+  S --> E
+  I --> E
+```
+
+Use a stable technology-independent evaluation contract. An embedded evaluator or qualified library may suffice for Solo; separate services only when measured need justifies them. Evaluate established engines and simple typed implementations against the same corpus. No engine, language, distributed service, marketplace or paid dependency is selected here.
+
+## Rules and evaluation contract
+
+A package declares ID, version, schema compatibility, domain/namespace, purpose, dependencies, provenance, approval, input types, rule IDs, scope selectors, effective dates, priorities, conflict semantics, tests and obligation mappings. Prefer declarative data; prohibit arbitrary shell commands, network access, secrets and uncontrolled execution from rule text. Separately qualify any executable extension under least privilege. Verify package integrity and distribution/license rights; installing a pack does not activate it.
+
+Evaluation receives typed trusted facts with provenance and freshness, including actor, tenant/project/environment, resource, action, risk, evaluation time and applicable rule revision. Output contains decision ID, typed result (allow/deny/review/indeterminate as appropriate or non-security recommendations), obligations, matched IDs, versions/digests, reasons and redacted evidence references. Same inputs and pinned versions produce reproducible decisions. External lookups, clocks, randomness and AI suggestions are explicit facts rather than hidden behavior. Bound complexity, time, output and dependencies; reject invalid or cyclic rules. Missing facts are not permission.
+
+Compose baseline, organization, customer, project, environment, jurisdiction and sector packs. Additive obligations compose; more-specific business rules override defaults only when permitted. No lower scope may weaken mandatory controls or law. Protected decisions deny on explicit denial or unresolved required obligations. Conflicts and ambiguous applicability require human review, not silent precedence or a universal assumption that the strictest rule is legally correct. Non-protected decisions may have explicit safe fallback; never convert indeterminate security decisions to allow.
+
+Version, approve, test, stage, activate, roll back and retire rule packs under scoped human authorization. Prevent self-approval, cross-tenant edits and scope expansion. Bind protected decisions and approvals to facts, actor, action, versions and expiry; revalidate stale decisions. AI may propose or explain rules but does not activate them or determine legal applicability.
+
+## Pluggable compliance profiles
+
+Compliance is one consumer, not the engine's sole purpose. Use PM-39/45 control mappings and shared evidence across applicable obligations without treating mappings as equivalence or certification. A profile adds jurisdiction/sector/customer facts, official source references and effective dates, obligation IDs, control mappings, evidence/cadence, conflicts and reviewer requirements. Actual legal applicability is separate from optional organizational policy selection; a switch cannot disable an applicable law.
+
+| Profile | Disposition |
+| --- | --- |
+| International baseline | Existing PCI DSS, SOC 2 Type II readiness and ISO/IEC 27001; mandatory relevant engineering safeguards |
+| EU | Initial candidate; assess GDPR and other applicable EU obligations against actual activities |
+| France | Initial candidate layered on applicable EU obligations; assess relevant national and sector rules |
+| Australia | Illustrative future pack, demand-driven; no national mapping authorized |
+| China | Illustrative future pack, demand-driven; no national mapping authorized |
+| Other jurisdictions, industries, customers | Same extension contract, prioritized on demonstrated need |
+
+No exhaustive country-by-country research or implementation is in basic-package scope. Applicable obligations cannot be deferred by labeling a profile optional. Obtain current authoritative sources, qualified review, actual applicability, requirement mappings, evidence and approval before enabling affected deployments. No national profile is claimed compliant; unrelated national standards do not replace the international ISO baseline.
+
+## Verification intents
+
+| ID | Acceptance intent |
+| --- | --- |
+| PM-VRULE-01 | Identical typed facts and pinned packs yield identical results; invalid and cyclic rules fail validation. |
+| PM-VRULE-02 | Two domains reuse the contract with independent domain enforcement and no evaluator side effects. |
+| PM-VRULE-03 | Composition preserves mandatory denials and obligations; conflicts produce review. |
+| PM-VRULE-04 | Missing/stale facts, failure or unqualified packs cannot authorize protected operations; safe non-protected fallback is explicit. |
+| PM-VRULE-05 | Unauthorized and cross-tenant activation fails; approved changes are versioned, tested and reversible. |
+| PM-VRULE-06 | Protected decisions bind scope, actor, facts, revisions and expiry; stale approvals cannot bypass restrictions. |
+| PM-VRULE-07 | Synthetic EU/France and another illustrative pack compose without core engine code changes; legal applicability separately validated. |
+| PM-VRULE-08 | Synthetic engineering, AI, security and operational cases demonstrate typed recommendations, approvals and enforced obligations. |
+| PM-VRULE-09 | Measure embedded Solo overhead, evaluation latency and resource limits; qualify scale-out only if warranted. |
+| PM-VRULE-10 | Redacted decision evidence supports investigation, control mappings and independent review without sensitive-data leakage. |
+
+## Delivery scope
+
+RUL-01: establish typed contracts, threat model, baseline precedence, extension schema and candidate comparison before affected ADRs. Evaluate security, determinism, expressiveness, license compatibility, offline operation, portability, performance and maintenance.
+
+RUL-02: implement the smallest qualified shared evaluator and necessary basic-package decisions at existing domain enforcement points; avoid unnecessary distributed infrastructure.
+
+RUL-03: qualify lifecycle, composition, failure handling, reproducibility, decision evidence and independent verification. Add legally applicable profiles for selected deployments as required.
+
+RUL-04: expand domain adapters, authoring tooling and optional jurisdiction/sector packs incrementally after core acceptance.
+
+Integrate with RM-02/03/04/05/06/07/08/09/10/11 as applicable without renumbering approved findings, risks or packages. Resume active RM-08 ISO A.6/A.7; do not begin a global country catalog. Preserve launch controls at their designated gates. No technology selection, implementation, legal determination, executed tests or certification claimed.

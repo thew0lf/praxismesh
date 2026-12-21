@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.30 |
+| Revision | 0.31 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -250,6 +250,8 @@ ISO/IEC 27001 clauses 4–10: 30 leaf-clause draft designs and test intents. Aut
 
 ISO Annex A organizational controls: 37 draft designs and verification intents added (67 ISO designs cumulative). BIS-hosted adoption text and a secondary control index support preliminary reconciliation; PDF visual retrieval failed and full licensed-source qualification remains outstanding. Next: A.6 and A.7. No finding closure.
 
+Shared rules engine (PM-R28/PM-48) is a cross-cutting capability; compliance profiles are one consumer. Define minimum contract before affected ADRs. EU/France initial candidates; Australia, China and other packs demand-driven. No exhaustive country mapping or change to active RM-08 order. Resume ISO A.6/A.7; preserve all existing findings, risks and blockers.
+
 ## Revision history
 
 | Revision | Date | Change |
@@ -284,3 +286,4 @@ ISO Annex A organizational controls: 37 draft designs and verification intents a
 | 0.28 | 2026-12-20 | Recorded SOC 2 additional category drafts; 61 total criterion intents |
 | 0.29 | 2026-12-20 | Recorded ISO ISMS clause draft mapping progress; retained source and acceptance dependencies |
 | 0.30 | 2026-12-20 | Recorded ISO organizational control mapping progress |
+| 0.31 | 2026-12-20 | Recorded cross-domain rules engine and pluggable profiles |

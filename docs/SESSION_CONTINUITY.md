@@ -30,7 +30,7 @@ Maintain this record in authorized persistent storage. A missing transcript is a
 
 ## Current verified checkpoint
 
-The prior verified published checkpoint is `02bbb47f5c18706a92b6e1b0e98a59a32d6dfaf4` (280 PCI, 61 SOC 2 and 30 ISO draft designs). This batch adds 37 Annex A organizational designs for 67 ISO designs (408 total). Resume Annex A people A.6.1–A.6.8 and physical A.7.1–A.7.14, then technological controls. BIS-hosted extracted text accessible; PDF visual retrieval failed, licensed-source and SoA obligations remain open. Preserve PCI/SOC 2 source and scope obligations, ISO ownership and independent acceptance. BL-009 remains a launch-readiness dependency; current engineering proceeds. README attribution remains footer only. PM-R27 and all nine blocker IDs remain tracked. See [plan](REMEDIATION_PLAN.md), [blockers](REMEDIATION_BLOCKERS.md) and [roadmap](../ROADMAP.md).
+The prior verified published checkpoint is `1bb4266b2649f9827f36bcedcda51a2df548337d` (280 PCI, 61 SOC 2, 67 ISO draft designs; 408 total). Owner directed shared cross-domain rules, not only policy, including pluggable compliance profiles. PM-R28/PM-48 and RUL-01–04 record this direction; EU/France initial candidates, other jurisdictions demand-driven. No technology selected or country mapping added to RM-08. Resume ISO Annex A people A.6.1–A.6.8 and physical A.7.1–A.7.14, then technological controls. Preserve source, scope, ownership, SoA and independent acceptance dependencies. BL-009 remains a launch-readiness dependency; current engineering proceeds. README attribution footer only. PM-R27, PM-R28 and all nine blockers remain tracked. See [plan](REMEDIATION_PLAN.md), [blockers](REMEDIATION_BLOCKERS.md) and [roadmap](../ROADMAP.md).
 
 ## Verification
 

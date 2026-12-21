@@ -31,3 +31,7 @@ Follow the owner-approved project responsibility boundary in docs/CHARTER.md. Re
 ## Development and launch gates
 
 Apply product launch/release-readiness controls at their designated lifecycle gates. Do not block authorized architecture documentation or ongoing engineering work merely because a planned product control has not yet been implemented. Preserve sensitive-data restrictions, existing pre-implementation architecture decision gates, and independent acceptance requirements; track unresolved launch controls until verified.
+
+## Shared decision rules and jurisdiction profiles
+
+Follow [PM-48](docs/RULES_ENGINE.md). Reuse deterministic rules for applicable cross-domain decisions, with authorization and side effects at actual domain boundaries. Do not select a technology without evaluation, weaken safeguards, silently activate packs or treat AI output as rule authority. Assess jurisdiction obligations before affected deployment; do not expand RM-08 into exhaustive country mapping.
