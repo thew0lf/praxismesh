@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.34 |
+| Revision | 0.35 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -258,6 +258,8 @@ ISO Annex A technological controls: 34 draft designs and verification intents ad
 
 RM-08 consolidation: [structural review](reviews/2026-12-20-rm08-control-design.md#cross-framework-consolidation--author-level-structural-review) records 464 distinct draft verification IDs, 1509 valid shared-control links and each of the 19 open finding dispositions. Rechecked publisher access. Continue available PCI source/condition reconciliation, then remaining feasible SOC 2/ISO work; do not accept or abandon RM-08. No change to authorized execution order.
 
+PCI source follow-up: actual visual checks of printed pages 25–26, 152 and 369–379 plus publisher FAQ/guidance checks are recorded in PM-40. PM-48 now adds six timing/exception verification intents (16 total) reusable across domains. Individual PCI source and procedure reconciliation, SOC 2 clean text/Description Criteria, ISO licensed text, scope, ownership and independent acceptance remain open. Next: audit high-impact individual PCI conditions/locators and correct discrepancies rather than repeat inventory counting. No finding closure.
+
 ## Revision history
 
 | Revision | Date | Change |
@@ -296,3 +298,4 @@ RM-08 consolidation: [structural review](reviews/2026-12-20-rm08-control-design.
 | 0.32 | 2026-12-20 | Recorded ISO A.6/A.7 draft mapping and rules integration boundaries |
 | 0.33 | 2026-12-20 | Recorded completion of provisional ISO draft inventory; cross-framework consolidation next |
 | 0.34 | 2026-12-20 | Consolidated framework mapping consistency, evidence crosswalk and finding-level gaps |
+| 0.35 | 2026-12-20 | Recorded PCI timing/assessment source pass and reusable rules contract |

@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-46 |
-| Revision | 0.23 |
+| Revision | 0.24 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Active |
@@ -74,6 +74,8 @@ Keep the current package active until all feasible corrective work is performed 
 
 2026-12-20 follow-up: cross-framework structural review complete for this checkpoint; all 19 RM-08 findings remain open. PCI official standard and summary links inaccessible via research tool; AICPA clean TSC and Description Criteria require free account; ISO full licensed text/permission remains outstanding. See [reconciliation and resolution plan](reviews/2026-12-20-rm08-control-design.md#cross-framework-consolidation--author-level-structural-review). Next: available PCI source/condition checks. No blocker closed.
 
+2026-12-20 follow-up: actual visual source checks on PCI printed pages 25–26, 152, 369–379 and official FAQ 1593/1597/1304 plus SAQ A and TRA guidance. PM-40 records bounded verified locators and design implications. Full individual source and procedure reconciliation and publisher-copy identity remain open. No blocker closed.
+
 ## Related documentation
 
 [Remediation plan](REMEDIATION_PLAN.md), [Remediation process](REMEDIATION_PROCESS.md), [RM-08 evidence](reviews/2026-12-20-rm08-control-design.md), [RM-01 evidence](reviews/2026-12-20-rm01-documentation-remediation.md).
@@ -105,3 +107,4 @@ Keep the current package active until all feasible corrective work is performed 
 | 0.21 | 2026-12-20 | Recorded ISO people and physical mapping progress |
 | 0.22 | 2026-12-20 | Recorded technological mapping progress; retained all nine blockers |
 | 0.23 | 2026-12-20 | Reconciled blocker status with all draft inventories and rechecked publisher access |
+| 0.24 | 2026-12-20 | Recorded bounded PCI source validation and timing/exception contract |

@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-40 |
-| Revision | 0.18 |
+| Revision | 0.19 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Initial planning baseline; scope, authoritative verification and implementation pending |
@@ -741,6 +741,27 @@ Author-level structural check against the preceding GitHub checkpoint `347449e1d
 
 No omitted IDs were identified by this cross-check. The three superseded IDs remain historical. Full comparison against publisher-controlled bytes, all individual requirements and testing procedures, all page locators and conditions, B–G detail, actual deployment scope, named accountability, executed tests and independent acceptance remain outstanding under BL-004/BL-007/BL-008. No control is marked implemented or formally non-applicable. The next feasible parallel design task is SOC 2 criterion reconciliation; retain these PCI obligations as explicit prerequisites for affected ADRs/acceptance, not as abandoned work.
 
+## PCI timing, assessment method and lifecycle reconciliation
+
+Source check on 2026-12-20: the [June 2024 PCI DSS v4.0.1 copy hosted by Middlebury College](https://www.middlebury.edu/sites/default/files/2025-01/PCI-DSS-v4_0_1.pdf) was opened (397 PDF pages). Visually examined printed pages 25, 26, 152, 369–379 (PDF zero-based indices 28, 29, 155, 372–382). These locators are actually observed in this pass; publisher-copy identity and other earlier page checks are not independently established. The following original engineering dispositions apply conditionally to actual scope.
+
+| Source / reference | Project engineering disposition | Planned qualification |
+| --- | --- | --- |
+| Printed 25–26, section 7 | Distinguish calendar recurrence, event-triggered work, immediate response and risk-derived schedules; preserve expected versus actual occurrence and handle missed work explicitly. | Exercise weekend, leap-year, month-end, delayed worker, changed scope and missed-occurrence fixtures; ensure no silent completion or retroactive deadline reset. |
+| [PCI SSC FAQ 1593](https://www.pcisecuritystandards.org/faqs/1593/) | Keep 6.4.1, 8.3.10 and 10.7.1 for history only. In a current ROC/SAQ they are N/A; successors 6.4.2, 8.3.10.1 and 10.7.2 are assessed for actual applicability. | Test a versioned effective-date transition and prevent obsolete rules from satisfying the current obligation. |
+| [PCI SSC FAQ 1597](https://www.pcisecuritystandards.org/faqs/1597/) | Keep entity risk ranking, vendor release time, finding time and remediation evidence distinct. Critical applicable patches have a one-month release-based limit; other patch times follow assessed risk. Internal scan critical/high findings require resolution; lower-ranked findings follow documented risk treatment. | Synthetic patch and scan records must not allow detection date, severity relabeling or an ordinary exception to erase a mandatory deadline or closure condition. |
+| Printed 152, 6.4.2 | Require active automated protection ahead of applicable web applications, coverage and origin bypass checks, current configuration, audit and blocking or immediate investigation of alerts. | Review effective configuration and logs; interview actual responsible personnel when appointed; test synthetic block/alert and origin bypass. |
+| [PCI SSC TRA guidance](https://blog.pcisecuritystandards.org/just-published-pci-dss-v4-x-targeted-risk-analysis-guidance), [FAQ 1304](https://www.pcisecuritystandards.org/faqs/1304/) | Distinguish frequency analysis (12.3.1) from assessment-method analysis (12.3.2). Daily-review populations are not eligible for the flexible schedule for other components. | Test mandatory scope/frequency precedence, risk-review expiry and absent approved analysis. |
+| [PCI SSC SAQ A change notice](https://blog.pcisecuritystandards.org/important-updates-announced-for-merchants-validating-to-self-assessment-questionnaire-a) | Keep assessment-report eligibility and standard applicability separate. SAQ A changes are not a general exemption for a service provider or public-facing web applications. No SAQ is selected. | Reject scope decisions that use an unrelated questionnaire as sole evidence. |
+| Printed 369–371, appendices B/C | Compensating-control proposal requires documented legitimate constraint, additional protection, validated effectiveness and continued maintenance. No retrospective cure for skipped work. Use official worksheet if formally elected; no election now. | Reject expired, backdated or unsupported exceptions; require appropriate assessor review and maintenance evidence. |
+| Printed 372–374, appendices D/E | Customized approach is not an ordinary exception. It requires eligible assessment method, 12.3.2 analysis, required matrix/template information and independently derived procedures. No SAQ customized approach; no compensating controls for that customized control. No election now. | Reject incomplete proposals, ineligible assessment method, conflicting review role and mixed exception method. |
+| Printed 375–378, appendix F | Secure Software/Secure SLC evidence is usable only for qualified software and defined scope; retain deployment-side patching, change and other applicable Requirement 6 responsibilities. | Require exact product/version, evidence currency, assessed practice and assessor decision before any reliance. No SSF claim or new certification track. |
+| Printed 379, appendix G opening | Keep payment data classes and human/workload identities distinct in project vocabulary. | Review definitions relevant to individual requirements during remaining source review; no entire glossary verification claimed. |
+
+Historical traceability remains in the 280-row inventory (277 nonhistorical candidate rows, not a count of applicable controls). PM-48 now specifies a reusable obligation timing and exception contract. The engine computes decisions; domain schedulers and enforcement points perform and verify work. No actual assessment method, risk-based schedule, exemption, vendor product, legal conclusion or live operation approved.
+
+This pass reviewed section 7, appendices B–F and the opening of G, plus the cited official guidance. All 280 per-row testing procedures, locators and scope decisions still require individual reconciliation. Do not extrapolate this limited review to the full standard.
+
 ## Initial control design and assessment status
 
 Use [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md) to refine each proposed family link into specific controls, verification IDs, scope and evidence. The family links are provisional and not exact equivalences. For each individual row record formal applicability and baseline relevance separately, risk/scope rationale, shared responsibility, accountable named owner, specific control design, cadence, test, implementation reference and evidence. Both applicability decisions remain pending until individual assessment. No row is approved, implemented or verified by the catalog. Authoritative text access and completeness reconciliation remain blocking.
@@ -774,3 +795,4 @@ Use [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md) to refine each proposed family lin
 | 0.16 | 2026-12-20 | Added 10 Appendix A1/A2 draft mappings; 250 main IDs plus 10 appendix IDs; A3 pending |
 | 0.17 | 2026-12-20 | Added 20 A3 draft mappings; 280 total IDs; initial B–G disposition recorded |
 | 0.18 | 2026-12-20 | Cross-checked all 250 main IDs and 280 detailed verification IDs, confirmed control references and refined seven selected designs; full normative review remains open |
+| 0.19 | 2026-12-20 | Revalidated selected source pages and publisher guidance; refined timing, historical and assessment-method boundaries |

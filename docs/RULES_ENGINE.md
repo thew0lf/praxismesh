@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-48 |
-| Revision | 0.1 |
+| Revision | 0.2 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Owner-directed capability; draft design and verification intents; technology selection, implementation and independent acceptance pending |
@@ -81,6 +81,31 @@ No exhaustive country-by-country research or implementation is in basic-package 
 | PM-VRULE-08 | Synthetic engineering, AI, security and operational cases demonstrate typed recommendations, approvals and enforced obligations. |
 | PM-VRULE-09 | Measure embedded Solo overhead, evaluation latency and resource limits; qualify scale-out only if warranted. |
 | PM-VRULE-10 | Redacted decision evidence supports investigation, control mappings and independent review without sensitive-data leakage. |
+
+## Obligation timing, evidence and exception contract
+
+The following refinement is derived from the PCI source pass in [PM-40](PCI_DSS_IMPLEMENTATION_MATRIX.md#pci-timing-assessment-method-and-lifecycle-reconciliation). It is a general-purpose design for compliance, security, operations, engineering reviews, supplier renewals and other time-bound work, not a separate scheduler or legal engine.
+
+An obligation instance is keyed by stable rule and revision, scope, subject, trigger event, applicable source and obligation type. Its timing record includes recurrence or event trigger, explicit time zone/calendar semantics, effective interval, expected due time, earliest applicable controlling limit, risk-analysis reference where permitted, actual execution and evidence timestamps, outcome, responsible human and next-review date. Separate fixed maximum intervals, calendar deadlines, configurable internal targets, risk-approved intervals and immediate event responses. Preserve source timestamps (including upstream patch release and discovery); never reset a mandatory deadline by reclassification, redeployment, configuration change or late evidence. An approved shorter internal target does not change the normative deadline.
+
+For PCI, schedule daily work across calendar days, not business days. Use the source's calendar periods rather than treating all months as identical or an annual activity as a calendar-year checkbox. Evaluate significant changes using actual boundary, component, supplier and data-flow changes. Reuse existing domain job scheduling, queues and evidence sources. Evaluate against explicit trusted time facts; no hidden clock in the rules evaluator.
+
+The scheduler maintains expected occurrences with durable idempotency keys. Record actual completion separately from scheduling, dispatch or success responses; correlate evidence to scope and occurrence. Missed/late work remains visible, triggers notification, causal investigation, prompt corrective execution, and documented resumption or approved rescheduling; do not erase the missed event. Whether a late activity is acceptable for formal assessment is a qualified assessor decision, not an automatic engine outcome. Unavailable evidence produces missing/indeterminate status.
+
+Exception records distinguish ordinary business exceptions, authorized risk treatment, source-defined non-applicability, compensating controls and customized assessment methods. Do not collapse them into a waiver flag. Record source eligibility, rationale, scope, extra risk, compensating measures if applicable, reviewer authority, expiration and independent validation. Unapproved, expired, retrospective or legally ineligible exceptions cannot authorize protected work. Historical requirements are explicitly inactive for current evaluations; retain pinned historical records without granting current acceptance.
+
+### Additional timing verification intents
+
+| ID | Acceptance intent |
+| --- | --- |
+| PM-VRULE-11 | Deterministic calendar and event fixtures cover leap years, month ends, time zones, weekends and significant changes; internal schedules cannot exceed approved mandatory limits. |
+| PM-VRULE-12 | Late, missed, duplicate and interrupted executions remain attributable; corrective execution does not overwrite the original missed occurrence. |
+| PM-VRULE-13 | Mandatory and risk-derived intervals remain distinct; stale or absent risk analysis cannot enable a flexible schedule. |
+| PM-VRULE-14 | Historical and future-effective rules do not satisfy current requirements; version pinning preserves prior decisions. |
+| PM-VRULE-15 | Ordinary business exceptions cannot waive legal obligations; incompatible, expired or unsupported assessment methods require review. |
+| PM-VRULE-16 | Vendor release, discovery, risk ranking and closure evidence remain separate; test deadline preservation through reclassification and deployment change. |
+
+No additional technology selected. No executable rules, schedules, actual compliance exceptions or operational tests are created by this design. Include these cases in RUL-01/RUL-03 before affected decisions and acceptance.
 
 ## Delivery scope
 
