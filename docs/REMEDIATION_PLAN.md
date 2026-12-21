@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.40 |
+| Revision | 0.41 |
 | Updated | 2026-12-21 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -270,6 +270,8 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 
 2026-12-21: owner approved the detailed RM-08 design direction and continuation. PM-45 adds 22 independently testable proposed subcontrols for five execution and deployment families with 132 parent-compatible links. Total narrower controls: 42 across nine families. Remaining source, formal applicability, scope, named ownership, narrower mapping and independent acceptance remain open. Continue the eight remaining control families, then reconcile candidate requirements and prepare bounded RM-02/RUL-01 evaluation. No final ADR, product implementation or finding closure.
 
+2026-12-21: owner approved continuation and requested checks. PM-45 contains 74 narrower designs across all 17 families and 388 representative links. Initial decomposition complete; exact requirement-level coverage, source, applicability, ownership and independent acceptance remain open. Static audit follows; no finding closed.
+
 ## Revision history
 
 | Revision | Date | Change |
@@ -314,3 +316,4 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 | 0.38 | 2026-12-20 | Prepared SOC 2 description work, rules candidate comparison and owner review queue |
 | 0.39 | 2026-12-21 | Added primary RM-08 subcontrols and evidence qualification |
 | 0.40 | 2026-12-21 | Recorded owner direction and expanded shared subcontrol designs |
+| 0.41 | 2026-12-21 | Completed initial control family decomposition |

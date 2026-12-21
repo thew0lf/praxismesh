@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-46 |
-| Revision | 0.28 |
+| Revision | 0.29 |
 | Updated | 2026-12-21 |
 | Owner | GGCLTMGT |
 | Status | Active |
@@ -84,6 +84,8 @@ Keep the current package active until all feasible corrective work is performed 
 
 2026-12-21 follow-up: owner approved the detailed design direction and authorized continuing. 22 additional narrower control designs and 132 structurally checked links added in PM-45. No new normative source inspection, actual owner assignment, final scope decision or independent acceptance in this batch; BL-004–008 remain open. No blocker closed.
 
+2026-12-21: all 17 families initially decomposed, with 74 proposed subcontrols and 388 initial checked links. Full requirement-level mapping, normative sources, actual scope, owners and independent acceptance remain open. No new source inspection or operational tests claimed; no blocker closed.
+
 ## Related documentation
 
 [Remediation plan](REMEDIATION_PLAN.md), [Remediation process](REMEDIATION_PROCESS.md), [RM-08 evidence](reviews/2026-12-20-rm08-control-design.md), [RM-01 evidence](reviews/2026-12-20-rm01-documentation-remediation.md).
@@ -120,3 +122,4 @@ Keep the current package active until all feasible corrective work is performed 
 | 0.26 | 2026-12-20 | Rechecked SOC 2 source acquisition requirements and recorded description preparation |
 | 0.27 | 2026-12-21 | Recorded observed source access and narrower control designs |
 | 0.28 | 2026-12-21 | Recorded continued decomposition and retained source and acceptance dependencies |
+| 0.29 | 2026-12-21 | Recorded full initial family decomposition, not compliance acceptance |

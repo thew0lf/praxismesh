@@ -232,3 +232,7 @@ PM-45 rev 0.7 contains twenty proposed narrower controls and corresponding verif
 ### 2026-12-21 — continued control decomposition
 
 Owner approved the detailed design direction and authorized continuing. PM-45 rev 0.8 adds 22 proposed narrower controls for PM-C03/05/07/15/17 and 132 checked parent-compatible links to existing framework verification rows. The 464 original framework IDs remain unchanged. No new normative source review, actual technology selection or executed controls claimed. All 19 RM-08 findings and nine blockers remain open; continue remaining eight control families.
+
+### 2026-12-21 — complete initial shared-family decomposition
+
+Owner approved continuation and requested checks. PM-45 rev 0.9 adds 32 proposed narrower designs for the eight remaining families, with 158 structurally validated links. Total 74 narrower controls across all 17 families and 388 representative links. All 464 original framework IDs retained. Source, scope, remaining per-row decomposition and independent review open. No operational tests executed. Static audit follows.
