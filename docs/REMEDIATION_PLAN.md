@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.18 |
+| Revision | 0.19 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -22,7 +22,7 @@ Owner approved all twelve treatment packages on 2026-12-20. Work in dependency-a
 | Package | Findings | Status |
 | --- | ---: | --- |
 | RM-01 | 14 | Author-level static remediation complete; independent, rendering and publication verification pending |
-| RM-08 | 19 | Active; PCI Requirements 1–8 mapped (138 IDs including historical 6.4.1 and 8.3.10); Requirements 9–12, appendices and scope outstanding; AICPA red-lined source located |
+| RM-08 | 19 | Active; PCI Requirements 1–9 mapped (165 IDs including historical 6.4.1 and 8.3.10); Requirements 10–12, appendices and scope outstanding; AICPA red-lined source located |
 | RM-02 | 12 | Planned |
 | RM-03 | 6 | Planned |
 | RM-04 | 13 | Planned |
@@ -226,6 +226,8 @@ All applicable security, privacy, licensing and compliance controls remain manda
 
 PCI Requirement 8 adds 29 source-linked design and verification intents (138 cumulative including two historical IDs). Continue Requirement 9. No finding closure.
 
+PCI Requirement 9 adds 27 source-linked design and verification intents (165 cumulative including two historical IDs). Continue Requirement 10. No finding closure.
+
 ## Revision history
 
 | Revision | Date | Change |
@@ -248,3 +250,4 @@ PCI Requirement 8 adds 29 source-linked design and verification intents (138 cum
 | 0.16 | 2026-12-20 | Recorded Requirement 6 reconciliation and publication dependency |
 | 0.17 | 2026-12-20 | Recorded Requirement 7 design reconciliation |
 | 0.18 | 2026-12-20 | Recorded Requirement 8 identity and authentication reconciliation |
+| 0.19 | 2026-12-20 | Recorded Requirement 9 physical security reconciliation |

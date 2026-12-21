@@ -72,3 +72,7 @@ Obtain authorized source texts (PCI v4.0.1 incl. appendices, AICPA TSC and descr
 ### Requirement 8 follow-up
 
 Reconciled 29 IDs in the PCI SSC copy (printed pages 176–209; selected excerpts and visual checks at 190, 200 and 206). PM-40 records project-specific identity lifecycle, credential handling, MFA, workload accounts, proposed roles and test intents. 138 cumulative IDs, including historical 6.4.1 and 8.3.10. Structural verification only; no runtime tests, formal applicability decisions, named owners or independent acceptance. Resume Requirement 9.
+
+### Requirement 9 follow-up
+
+Reconciled 27 provisional IDs against selected PCI SSC copy excerpts (printed pages 211–235; visual checks at 214, 221 and 230). PM-40 records physical access, visitor, custody, disposal, backup and conditional payment-terminal controls, proposed roles and verification intents. 165 cumulative IDs including two historical rows. Formal applicability, named ownership, full procedure reconciliation, observed controls and independent acceptance remain pending. Resume Requirement 10.

@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-40 |
-| Revision | 0.11 |
+| Revision | 0.12 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Initial planning baseline; scope, authoritative verification and implementation pending |
@@ -156,33 +156,33 @@ Initial row-level planning index for requirements 1–12, with proposed shared c
 | 8.6.1 | PM-C05, PM-C10, PM-C12, PM-C15 | [Detailed design and test](#requirement-8-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
 | 8.6.2 | PM-C05, PM-C07, PM-C09 | [Detailed design and test](#requirement-8-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
 | 8.6.3 | PM-C02, PM-C05, PM-C07, PM-C12 | [Detailed design and test](#requirement-8-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
-| 9.1.1 | PM-C14 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 9.1.2 | PM-C14 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 9.2.1 | PM-C14 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 9.2.1.1 | PM-C14 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 9.2.2 | PM-C14 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 9.2.3 | PM-C14 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 9.2.4 | PM-C14 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 9.3.1 | PM-C14 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 9.3.1.1 | PM-C14 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 9.3.2 | PM-C14 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 9.3.3 | PM-C14 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 9.3.4 | PM-C14 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 9.4.1 | PM-C14 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 9.4.1.1 | PM-C14 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 9.4.1.2 | PM-C14 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 9.4.2 | PM-C14 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 9.4.3 | PM-C14 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 9.4.4 | PM-C14 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 9.4.5 | PM-C14 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 9.4.5.1 | PM-C14 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 9.4.6 | PM-C14 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 9.4.7 | PM-C14 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 9.5.1 | PM-C14 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 9.5.1.1 | PM-C14 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 9.5.1.2 | PM-C14 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 9.5.1.2.1 | PM-C14 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 9.5.1.3 | PM-C14 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
+| 9.1.1 | PM-C01, PM-C14 | [Detailed design and test](#requirement-9-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 9.1.2 | PM-C01, PM-C02, PM-C14 | [Detailed design and test](#requirement-9-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 9.2.1 | PM-C03, PM-C14 | [Detailed design and test](#requirement-9-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 9.2.1.1 | PM-C10, PM-C14, PM-C16 | [Detailed design and test](#requirement-9-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 9.2.2 | PM-C03, PM-C04, PM-C14 | [Detailed design and test](#requirement-9-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 9.2.3 | PM-C03, PM-C04, PM-C14 | [Detailed design and test](#requirement-9-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 9.2.4 | PM-C05, PM-C14 | [Detailed design and test](#requirement-9-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 9.3.1 | PM-C05, PM-C14 | [Detailed design and test](#requirement-9-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 9.3.1.1 | PM-C05, PM-C10, PM-C14 | [Detailed design and test](#requirement-9-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 9.3.2 | PM-C05, PM-C14 | [Detailed design and test](#requirement-9-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 9.3.3 | PM-C05, PM-C14 | [Detailed design and test](#requirement-9-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 9.3.4 | PM-C10, PM-C14, PM-C16 | [Detailed design and test](#requirement-9-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 9.4.1 | PM-C06, PM-C07, PM-C14 | [Detailed design and test](#requirement-9-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 9.4.1.1 | PM-C07, PM-C13, PM-C14 | [Detailed design and test](#requirement-9-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 9.4.1.2 | PM-C02, PM-C13, PM-C14 | [Detailed design and test](#requirement-9-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 9.4.2 | PM-C06, PM-C14 | [Detailed design and test](#requirement-9-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 9.4.3 | PM-C06, PM-C07, PM-C10, PM-C14 | [Detailed design and test](#requirement-9-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 9.4.4 | PM-C05, PM-C10, PM-C14, PM-C16 | [Detailed design and test](#requirement-9-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 9.4.5 | PM-C04, PM-C06, PM-C14 | [Detailed design and test](#requirement-9-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 9.4.5.1 | PM-C04, PM-C10, PM-C14 | [Detailed design and test](#requirement-9-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 9.4.6 | PM-C06, PM-C12, PM-C14 | [Detailed design and test](#requirement-9-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 9.4.7 | PM-C06, PM-C07, PM-C12, PM-C14 | [Detailed design and test](#requirement-9-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 9.5.1 | PM-C01, PM-C04, PM-C12, PM-C14 | [Detailed design and test](#requirement-9-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 9.5.1.1 | PM-C04, PM-C14 | [Detailed design and test](#requirement-9-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 9.5.1.2 | PM-C04, PM-C12, PM-C14 | [Detailed design and test](#requirement-9-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 9.5.1.2.1 | PM-C02, PM-C10, PM-C14 | [Detailed design and test](#requirement-9-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 9.5.1.3 | PM-C02, PM-C12, PM-C14 | [Detailed design and test](#requirement-9-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
 | 10.1.1 | PM-C10 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
 | 10.1.2 | PM-C10 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
 | 10.2.1 | PM-C10 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
@@ -500,6 +500,47 @@ Source: [PCI SSC PCI DSS v4.0.1, June 2024, college-hosted copy](https://www.mid
 - 8.3.10 is retained for traceability only after its replacement by 8.3.10.1. 8.4.2 has specific source exceptions, including qualifying phishing-resistant-only user authentication; assess formal applicability separately and do not assume that this waives 8.4.1 or 8.4.3. Keep separate required MFA events at external and CDE entry where applicable. Assess actual deployment, not a blanket scope exemption.
 - Link workload review and password lifecycle to 7.2.5.1 and 12.3.1; link authentication evidence to Requirement 10. Use synthetic identities and scoped isolated tests, never real secrets or unrelated customer data. No actual named owners, selected tools, deployed enforcement or executed control tests are claimed.
 
+## Requirement 9 source reconciliation
+
+Source: [PCI SSC PCI DSS v4.0.1, June 2024, college-hosted copy](https://www.middlebury.edu/sites/default/files/2025-01/PCI-DSS-v4_0_1.pdf), printed pages 211–235. Selected requirement and procedure excerpts reviewed; printed pages 214, 221 and 230 visually checked. The following are original PraxisMesh design and verification intents. Full procedure reconciliation, publisher-copy identity, formal scope, actual owners and independent acceptance remain open.
+
+| ID / printed page | Proposed detailed controls | Formal applicability | Engineering baseline / condition | Proposed role | PraxisMesh design | Planned verification and evidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| 9.1.1 / 211 | PM-C01-01, PM-C14-01 | Pending | Baseline | Operator / provider | Maintain versioned physical security and media procedures; communicate changes. | PM-VPCI-9-1-1: Review procedures, operator acknowledgment and custody records. |
+| 9.1.2 / 212 | PM-C01-01, PM-C02-01, PM-C14-01 | Pending | Baseline | Operator / provider | Assign facility, device and media accountability across project and provider boundaries. | PM-VPCI-9-1-2: Compare role records to operator interviews and provider agreements. |
+| 9.2.1 / 213 | PM-C03-01, PM-C14-01 | Pending | Applicable facilities; device custody baseline | Operator / provider | Keep project-managed equipment in access-controlled areas; qualify relevant hosted facility safeguards. | PM-VPCI-9-2-1: Inspect local entry arrangements and applicable provider assurance. |
+| 9.2.1.1 / 214 | PM-C10-01, PM-C14-01, PM-C16-01 | Pending | Sensitive CDE areas; legal retention limits | Operator / provider | Obtain applicable entrance monitoring, tamper protection and access-event correlation evidence; retain three months subject to law; no unrelated household surveillance. | PM-VPCI-9-2-1-1: Observe authorized facility controls or assess scoped provider evidence, review records and retention. |
+| 9.2.2 / 215 | PM-C03-01, PM-C04-01, PM-C14-01 | Pending | Public facility network ports | Operator / provider | Restrict untrusted physical network connections using port admission and isolation. | PM-VPCI-9-2-2: Test unauthorized connection in an isolated network and inspect port policy. |
+| 9.2.3 / 215 | PM-C03-01, PM-C04-01, PM-C14-01 | Pending | Project-controlled network equipment | Operator / provider | Protect physical access to network equipment and cabling within the project responsibility boundary. | PM-VPCI-9-2-3: Inspect equipment custody and provider physical assurance. |
+| 9.2.4 / 216 | PM-C05-01, PM-C14-01 | Pending | Sensitive-area consoles; local screen-lock baseline | Operator / provider | Lock unattended consoles and require authorized reauthentication. | PM-VPCI-9-2-4: Observe locked console and test unauthorized resume denial. |
+| 9.3.1 / 217 | PM-C05-01, PM-C14-01 | Pending | Applicable facilities | Operator / provider | Maintain staff identification, authorized access changes and restricted credential issuance. | PM-VPCI-9-3-1: Sample staff identity, access and issuance records or relevant provider evidence. |
+| 9.3.1.1 / 218 | PM-C05-01, PM-C10-01, PM-C14-01 | Pending | Sensitive areas; offboarding baseline | Operator / provider | Limit physical access to job duties; revoke immediately on termination and recover or disable credentials. | PM-VPCI-9-3-1-1: Sample offboarding, revocation and credential return evidence. |
+| 9.3.2 / 219 | PM-C05-01, PM-C14-01 | Pending | Visitors to in-scope facilities | Operator / provider | Require preauthorized escorted visits and visibly distinct time-limited visitor identification. | PM-VPCI-9-3-2: Observe authorized visitor process or assess provider evidence; verify expiry and escort restrictions. |
+| 9.3.3 / 220 | PM-C05-01, PM-C14-01 | Pending | Visitor access condition | Operator / provider | Recover or disable visitor credentials at departure or expiry. | PM-VPCI-9-3-3: Verify sample visitor checkout and credential deactivation. |
+| 9.3.4 / 220 | PM-C10-01, PM-C14-01, PM-C16-01 | Pending | Visitor records; three months subject to law | Operator / provider | Maintain restricted visitor records with identity, organization, visit time and authorizer; minimize extraneous personal information. | PM-VPCI-9-3-4: Inspect sample fields, retention, access restrictions and responsibility. |
+| 9.4.1 / 221 | PM-C06-01, PM-C07-01, PM-C14-01 | Pending | Account-data media; restricted project media baseline | Operator / privacy / platform | Protect sensitive project media physically and cryptographically; exclude real payment data from ordinary workflows. | PM-VPCI-9-4-1: Inspect media custody and encryption with synthetic fixtures. |
+| 9.4.1.1 / 221 | PM-C07-01, PM-C13-01, PM-C14-01 | Pending | Offline backup media condition | Operator / privacy / platform | Store offline project backups under controlled custody with separate protected keys; qualify external storage. | PM-VPCI-9-4-1-1: Inspect custody, access and encryption evidence; sample authorized retrieval. |
+| 9.4.1.2 / 222 | PM-C02-01, PM-C13-01, PM-C14-01 | Pending | Offline backup facilities; review within 12 months | Operator / privacy / platform | Review applicable backup storage security annually and on facility changes. | PM-VPCI-9-4-1-2: Check dated reviews, scope, findings and disposition. |
+| 9.4.2 / 222 | PM-C06-01, PM-C14-01 | Pending | Restricted media baseline | Operator / privacy / platform | Classify media by data sensitivity before custody, storage or transfer. | PM-VPCI-9-4-2: Compare synthetic media classifications with handling controls. |
+| 9.4.3 / 223 | PM-C06-01, PM-C07-01, PM-C10-01, PM-C14-01 | Pending | Offsite media transfer | Operator / privacy / platform | Use approved tracked transport, protected media and documented custody/location transitions. | PM-VPCI-9-4-3: Sample synthetic custody events, receipt and loss escalation. |
+| 9.4.4 / 224 | PM-C05-01, PM-C10-01, PM-C14-01, PM-C16-01 | Pending | Offsite media transfer | Operator / privacy / platform | Require accountable human authorization before restricted media leaves custody; bind to recipient and media. | PM-VPCI-9-4-4: Reject missing or mismatched approval; inspect custody and approval evidence. |
+| 9.4.5 / 224 | PM-C04-01, PM-C06-01, PM-C14-01 | Pending | Electronic media inventory baseline | Operator / privacy / platform | Maintain controlled inventory of restricted media, identity, classification, custody and disposition. | PM-VPCI-9-4-5: Reconcile authorized devices/media to inventory and flag missing entries. |
+| 9.4.5.1 / 225 | PM-C04-01, PM-C10-01, PM-C14-01 | Pending | Applicable electronic media; inventory within 12 months | Operator / privacy / platform | Reconcile applicable media annually and on material change; investigate discrepancies. | PM-VPCI-9-4-5-1: Inspect dated inventory verification and corrective records. |
+| 9.4.6 / 226 | PM-C06-01, PM-C12-01, PM-C14-01 | Pending | Restricted hard-copy media | Operator / privacy / platform | Avoid printing restricted information; secure material awaiting approved irreversible disposal. | PM-VPCI-9-4-6: Inspect procedure and synthetic disposal records; verify secure staging. |
+| 9.4.7 / 227 | PM-C06-01, PM-C07-01, PM-C12-01, PM-C14-01 | Pending | Restricted electronic media | Operator / privacy / platform | Select qualified sanitization or destruction by media type, retention and hold; obtain applicable provider evidence. | PM-VPCI-9-4-7: Verify authorized sanitization using isolated disposable synthetic media; never destroy live records. |
+| 9.5.1 / 228 | PM-C01-01, PM-C04-01, PM-C12-01, PM-C14-01 | Pending | Card-present POI devices; outside basic scope | Operator / security | No payment-terminal feature authorized; if scope changes, require approved inventory, inspection and reporting procedures. | PM-VPCI-9-5-1: Review deployment inventory and scope; if enabled, inspect procedures and exercise incident response. |
+| 9.5.1.1 / 229–230 | PM-C04-01, PM-C14-01 | Pending | Conditional POI scope | Operator / security | If enabled, record model, location, unique device identity and lifecycle changes. | PM-VPCI-9-5-1-1: Compare inventory to authorized devices and change records. |
+| 9.5.1.2 / 231–232 | PM-C04-01, PM-C12-01, PM-C14-01 | Pending | Conditional POI scope | Operator / security | If enabled, define periodic device-integrity checks and quarantine suspicious equipment. | PM-VPCI-9-5-1-2: Observe approved inspection using harmless fixture and verify escalation. |
+| 9.5.1.2.1 / 233 | PM-C02-01, PM-C10-01, PM-C14-01 | Pending | Conditional POI scope; targeted risk analysis 12.3.1 | Operator / security | If enabled, derive inspection type and interval from documented risk and vendor guidance; detect missed checks. | PM-VPCI-9-5-1-2-1: Compare targeted analysis to inspection schedule and evidence. |
+| 9.5.1.3 / 234–235 | PM-C02-01, PM-C12-01, PM-C14-01 | Pending | Conditional POI scope | Operator / security | If enabled, train personnel to verify service requests and replacements, recognize suspicious behavior and report concerns. | PM-VPCI-9-5-1-3: Review training and exercise benign maintenance-verification and reporting. |
+
+### Requirement 9 integration boundaries
+
+- Record actual responsibilities for local/on-premises systems and hosted OCI, AWS, GCP and Azure services. Reuse qualified facility controls and provider evidence specific to selected services, regions and responsibility allocation; do not claim provider-wide coverage or create facility-management software. Apply reasonable local device, console and restricted-media safeguards in every mode.
+- Physical monitoring and visitor records depend on actual facility scope and legal limits; no unrelated household surveillance, unnecessary private records or expansion of client physical administration is authorized.
+- Account-data media and payment terminals are excluded from ordinary engineering and the basic package. Retain conditional IDs for formal scope assessment and separately authorized changes. 9.5.1 applies to card-present physical interaction; assess source exclusions for manual-only PAN entry and qualifying mobile merchant COTS devices if scope changes. 9.5.1.2.1 is current where applicable.
+- Link 9.5.1.2.1 to 12.3.1, offboarding to Requirement 8, media lifecycle to 3.2.1 and backup recovery to PM-C13-01. Use qualified current media sanitization guidance and isolated synthetic fixtures. Named owners, observed controls and independent acceptance remain pending.
+
 ## Additional requirements
 
 Review appendices A1 (multi-tenant service providers), A2 (applicable legacy SSL/early TLS POS POI scenarios), A3 (designated entities), and every applicable nested requirement from the official standard. Record individual applicability and tests before affected ADRs. Do not infer applicability from absence of a payment workflow alone.
@@ -532,3 +573,4 @@ Use [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md) to refine each proposed family lin
 | 0.9 | 2026-12-20 | Reconciled 19 Requirement 6 source IDs including superseded 6.4.1; 97 cumulative IDs |
 | 0.10 | 2026-12-20 | Added 12 Requirement 7 source-linked designs and verification intents; 109 cumulative IDs |
 | 0.11 | 2026-12-20 | Added 29 Requirement 8 source-linked designs and verification intents; 138 cumulative IDs including two historical rows |
+| 0.12 | 2026-12-20 | Added 27 Requirement 9 source-linked designs and verification intents; 165 cumulative IDs including two historical rows |
