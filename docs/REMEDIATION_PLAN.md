@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.41 |
+| Revision | 0.42 |
 | Updated | 2026-12-21 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -272,6 +272,8 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 
 2026-12-21: owner approved continuation and requested checks. PM-45 contains 74 narrower designs across all 17 families and 388 representative links. Initial decomposition complete; exact requirement-level coverage, source, applicability, ownership and independent acceptance remain open. Static audit follows; no finding closed.
 
+2026-12-21: [whole-tree static audit](reviews/2026-12-21-static-control-audit.md) completed on the 94-file checkpoint. All structural ID, assignment and reference checks passed after correcting parser artifacts; 206 entirely unlinked framework rows and 1,168 parent-pair gaps remain. Use the explicit worklist, prioritize applicable basic-package requirements, and add genuinely relevant narrower tests as needed. All nine blockers, independent acceptance and source/actual scope dependencies remain. No finding closed.
+
 ## Revision history
 
 | Revision | Date | Change |
@@ -317,3 +319,4 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 | 0.39 | 2026-12-21 | Added primary RM-08 subcontrols and evidence qualification |
 | 0.40 | 2026-12-21 | Recorded owner direction and expanded shared subcontrol designs |
 | 0.41 | 2026-12-21 | Completed initial control family decomposition |
+| 0.42 | 2026-12-21 | Recorded executed static audit and remaining exact mapping gaps |

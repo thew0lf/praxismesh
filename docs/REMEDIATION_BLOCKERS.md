@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-46 |
-| Revision | 0.29 |
+| Revision | 0.30 |
 | Updated | 2026-12-21 |
 | Owner | GGCLTMGT |
 | Status | Active |
@@ -21,7 +21,7 @@ Keep the current package active until all feasible corrective work is performed 
 | BL-005 | RM-08 / SOC 2 source access | Partial access: official AICPA clean download requires free account; [78-page 2022 red-lined AICPA TSC](https://assets.ctfassets.net/rb9cdnjh59cm/2sK6Ih6dzy6t7aU6RQvoeD/d97a2a14609e74a1af1ce9ab0b142b69/92317096_trust_services_criteria_red-lined_version.pdf) readable; clean edition and description criteria still needed | Compliance / assurance | Locate authorized accessible copies; if access requires account, identify specific access requirement; reconcile all criteria, scope and evidence | Now, RM-08 before affected ADR approval |
 | BL-006 | RM-08 / ISO source access | Open: ISO and IEC official edition pages confirmed; full normative text not reviewed | Compliance / assurance | Check authorized institutional access and licensed source options; request only necessary access from owner if unavoidable; reconcile clauses and Annex A/SoA | Now, RM-08 before affected ADR approval |
 | BL-007 | RM-08 / named control ownership | Open: roles proposed, individuals unconfirmed | Project owner | Establish actual scope, named accountable owners, responsibility and independent reviewer assignments | RM-08, before affected ADR approval |
-| BL-008 | RM-08 / individual mapping | In progress: 464 provisional designs (280 PCI including three historical IDs, 61 SOC 2, 123 ISO); all index/detail IDs and 1509 shared-control references passed author-level structural check; source, conditions, applicability, narrower controls, evidence and independent review remain open | Compliance / engineering | Reconcile all exact requirements against authorized sources, including PCI appendices, SOC 2 Description Criteria and ISO clause detail; document formal applicability, baseline relevance, risk, specific tests, cadence and evidence | Now, after relevant source access; before affected ADR approval |
+| BL-008 | RM-08 / individual mapping | In progress: 464 provisional designs, 17 parent bundles, 74 subcontrols and 388 valid narrower links; 206 rows lack a narrower link; 1,168 of 1,509 parent pairs remain unlinked; [exact worklist](reviews/2026-12-21-static-control-audit.md) | Compliance / engineering | Complete source and condition reconciliation, semantic subcontrol links, formal applicability and baseline relevance, risk, specific tests, cadence, actual evidence and independent review | Now, before affected ADR approval |
 | BL-009 | RM-07 / product release readiness | Open: public repository main unprotected; no rulesets; required managed publication and independent checks not demonstrated | Release / security / project owner | Configure and qualify authorized publication path and host protection, scan outgoing changes independently, obtain required review; no bypass | Before product launch / protected release acceptance; architecture documentation and ongoing engineering work may proceed |
 
 ## Update history
@@ -86,6 +86,8 @@ Keep the current package active until all feasible corrective work is performed 
 
 2026-12-21: all 17 families initially decomposed, with 74 proposed subcontrols and 388 initial checked links. Full requirement-level mapping, normative sources, actual scope, owners and independent acceptance remain open. No new source inspection or operational tests claimed; no blocker closed.
 
+2026-12-21 static audit: structural checks passed; full mapping coverage remains incomplete as recorded under BL-008. BL-001 rendered/accessibility verification, BL-004–006 source access, BL-007 assignments, BL-002 independent review, and BL-009 launch protection remain open. The main branch is reported unprotected; current ruleset endpoint was not accessible in this check. No blocker closed.
+
 ## Related documentation
 
 [Remediation plan](REMEDIATION_PLAN.md), [Remediation process](REMEDIATION_PROCESS.md), [RM-08 evidence](reviews/2026-12-20-rm08-control-design.md), [RM-01 evidence](reviews/2026-12-20-rm01-documentation-remediation.md).
@@ -123,3 +125,4 @@ Keep the current package active until all feasible corrective work is performed 
 | 0.27 | 2026-12-21 | Recorded observed source access and narrower control designs |
 | 0.28 | 2026-12-21 | Recorded continued decomposition and retained source and acceptance dependencies |
 | 0.29 | 2026-12-21 | Recorded full initial family decomposition, not compliance acceptance |
+| 0.30 | 2026-12-21 | Recorded exact remaining coverage gaps and static audit limitations |

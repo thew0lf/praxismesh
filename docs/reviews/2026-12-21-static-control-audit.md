@@ -1,0 +1,229 @@
+# PraxisMesh static architecture and control audit
+
+| Document control | Value |
+| --- | --- |
+| Identifier | RM08-STATIC-2026-12-21 (author-level checkpoint) |
+| Date | 2026-12-21 |
+| Reviewed Git revision | `9cb8de5ecadd5c84cf4bd94d304837f4f663960d` |
+| Scope | Whole-tree documentation and control-traceability checks |
+| Status | Author-level static verification performed; gaps retained; independent acceptance pending |
+
+## Executive disposition
+
+The owner approved continuation and requested all feasible checks. All 17 shared control families now have narrower implementation designs. The initial decomposition contains 74 subcontrols in addition to the 17 parent bundles. These are design intents, not deployed controls or executed verification tests.
+
+The checked Git tree contained 94 files, including 89 Markdown documents, two SVGs, LICENSE, NOTICE and .gitignore. All 94 files were retrieved and subjected to relevant static checks. There is no application code or GitHub Actions workflow in this snapshot. The branch response reported main as unprotected; a fresh ruleset API request was rejected by the connector, so current ruleset state was not independently re-established. BL-009 remains a product launch and protected-release acceptance dependency, not a block on authorized architecture documentation.
+
+## Executed checks
+
+| Check | Observed result | Disposition |
+| --- | --- | --- |
+| Framework detail rows and unique verification IDs | PCI 280; SOC 2 61; ISO 123; 464 total; no duplicate or identifier mismatch | Pass — structural |
+| Framework index-to-detail sets | 250 PCI, 61 SOC 2 and 93 ISO; 404 checked; no missing or mismatched detail sets | Pass — structural |
+| Parent references | 1,509 links; all resolve to 17 defined bundles | Pass — structural |
+| Shared control IDs and verification IDs | 91 of each (17 parents, 74 subcontrols); unique and one-to-one | Pass — structural |
+| Initial narrower crosswalk | 388 unique links; every subcontrol has an initial link; all linked requirements exist and have compatible parent | Pass — structural |
+| Per-requirement narrower coverage | 258 of 464 have at least one link; 206 have none | Open — incomplete coverage |
+| Per-parent narrower coverage | 341 of 1,509 requirement/family pairs have at least one linked subcontrol; 1,168 remain | Open — incomplete coverage |
+| Architecture requirements | 28 unique IDs | Pass — inventory |
+| Findings and package assignments | 140 unique findings; 140 unique package assignments; no missing or duplicate assignment | Pass — inventory |
+| Risk records and primary package assignments | 18 unique risks; 18 unique assignments; no omissions or unexpected IDs | Pass — inventory |
+| Active findings | RM-08 19 and RM-02 12, all present | Pass — retention |
+| Rules and topology verification IDs | 16 rules and 12 topology intents; unique | Pass — inventory |
+| Blocker register | Nine unique blockers, all retained | Pass — retention |
+| Roadmap completion gates | Nine phases; 14 gates each; 126 total; none marked accepted | Pass — retention |
+| Relative file targets | 972 Markdown/HTML relative target occurrences across 89 Markdown files; all target paths exist in tree | Pass — static path check |
+| Internal heading fragments | 592 occurrences, 49 distinct target/fragment pairs; all resolve using GitHub-style heading normalization | Pass — static heading check, not rendered verification |
+| Markdown structure | No detected table-width mismatch or unclosed fenced code blocks in 89 files | Pass — limited parser |
+| Sensitive-data pattern screen | No matches in 94 file bodies for the limited credential, private-key, internal-brand and private-link patterns | Pass — basic screen only |
+| License and attribution | LICENSE contains Apache 2.0 identification; NOTICE and README retain GGCLTMGT attribution; no header byline reintroduced | Pass — presence and attribution check, not full license audit |
+| Logo assets | Both SVGs have opening/closing root tags; no detected scripts, event-handler attributes or external href/src | Pass — limited static screen, not XML/rendering certification |
+| Hosted repository protection | Branch response reports main unprotected; current ruleset query unavailable | Open — BL-009 |
+| CI and executable software | No application code or workflow in snapshot | Not run — no applicable executable target |
+
+The initial check rejected a proposed PCI 1.2.2 link to PM-C04 because the existing parent assignment did not support it. Corrected the candidate link to PCI 1.2.8 before publication, and revalidated the complete crosswalk. Two audit-parser artifacts were also resolved: an auxiliary PCI source-review table was initially counted as 11 extra index rows, and a first finding-ID pattern omitted the LIC namespace. The corrected audit excludes the source-review table and includes every finding namespace. These are corrections to the checking method, not unresolved repository defects.
+
+### Method and limits
+
+Retrieved file bodies at the immutable commit, enumerated the recursive Git tree, and checked unique identifiers, corresponding control/test IDs, matching parent sets and assignment populations. Crosswalk pairs were parsed only from narrower-control crosswalk rows. Relative Markdown and HTML link targets were normalized against the Git tree; heading fragment targets were checked against normalized headings outside fenced blocks, including duplicate-heading suffix handling. Table column counts were compared with their separators, ignoring escaped pipes. Pattern screening is intentionally narrow; it is not a qualified DLP/secret scanner, history audit or independent security review. External URL reachability, all normative source locators and publisher-copy identity were not reverified in this pass. Prior source-review statements are historical and remain provisional where not reproducibly confirmed. The full normative source review, actual scope, SoA, named control owners, precise acceptance criteria, license compatibility of future dependencies, rendered Mermaid/site/PDF accessibility, runtime/negative/security tests and independent acceptance remain pending.
+
+## Coverage gaps by family
+
+Each parent-to-requirement pair must receive one or more genuinely relevant narrower control links or a documented, reviewed reason that an additional decomposition is needed. The counts below are a structural planning measure only, not a compliance score. Do not add generic links simply to improve the count.
+
+| Family | Parent links | Pairs with a narrower link | Remaining pairs | Existing narrower links |
+| --- | ---: | ---: | ---: | ---: |
+| PM-C01 | 109 | 23 | 86 | 23 |
+| PM-C02 | 117 | 25 | 92 | 27 |
+| PM-C03 | 92 | 21 | 71 | 24 |
+| PM-C04 | 87 | 16 | 71 | 18 |
+| PM-C05 | 154 | 32 | 122 | 36 |
+| PM-C06 | 113 | 17 | 96 | 21 |
+| PM-C07 | 109 | 24 | 85 | 26 |
+| PM-C08 | 66 | 19 | 47 | 22 |
+| PM-C09 | 76 | 16 | 60 | 19 |
+| PM-C10 | 168 | 22 | 146 | 28 |
+| PM-C11 | 79 | 17 | 62 | 17 |
+| PM-C12 | 116 | 20 | 96 | 21 |
+| PM-C13 | 45 | 15 | 30 | 18 |
+| PM-C14 | 56 | 19 | 37 | 20 |
+| PM-C15 | 57 | 21 | 36 | 28 |
+| PM-C16 | 51 | 21 | 30 | 22 |
+| PM-C17 | 14 | 13 | 1 | 18 |
+| Total | 1509 | 341 | 1168 | 388 |
+
+The 206 completely unlinked framework rows are the first priority; then address remaining parent-family gaps, beginning with the affected basic-package audit, identity, execution, data and release controls. For each candidate link review the actual requirement design, parent responsibility, source condition and test assertion. If no narrower design fits, create an independently testable subcontrol with a stable ID; never invent applicability or approval. This worklist is generated from the reviewed immutable checkpoint. A subsequent change requires regeneration rather than silently deleting entries.
+
+### Explicit unlinked framework rows
+
+**PCI (167):** 1-1-1, 1-1-2, 1-2-2, 1-2-4, 1-2-6, 1-2-7, 1-3-3, 1-4-1, 1-4-3, 1-4-4, 1-4-5, 1-5-1, 2-1-1, 2-1-2, 2-2-3, 2-2-5, 2-2-6, 2-3-1, 2-3-2, 3-1-1, 3-1-2, 3-3-1-1, 3-3-1-2, 3-3-1-3, 3-3-2, 3-3-3, 3-4-2, 3-5-1-1, 3-5-1-2, 3-5-1-3, 3-6-1-1, 3-6-1-3, 3-6-1-4, 3-7-2, 3-7-6, 3-7-7, 3-7-9, 4-1-1, 4-1-2, 4-2-1-2, 5-1-1, 5-1-2, 5-2-2, 5-2-3, 5-2-3-1, 5-3-2, 5-3-2-1, 5-3-3, 5-3-4, 6-1-1, 6-1-2, 6-2-1, 6-2-2, 6-4-1, 6-4-2, 6-4-3, 6-5-6, 7-1-1, 7-1-2, 7-2-5-1, 7-2-6, 7-3-3, 8-1-1, 8-1-2, 8-2-2, 8-2-3, 8-2-7, 8-2-8, 8-3-3, 8-3-4, 8-3-6, 8-3-7, 8-3-8, 8-3-9, 8-3-10, 8-3-10-1, 8-3-11, 9-1-1, 9-1-2, 9-2-1-1, 9-2-2, 9-2-3, 9-2-4, 9-3-1, 9-3-1-1, 9-3-2, 9-3-3, 9-3-4, 9-4-1-1, 9-4-1-2, 9-4-2, 9-4-4, 9-4-5, 9-4-5-1, 9-5-1, 9-5-1-1, 9-5-1-2, 9-5-1-2-1, 9-5-1-3, 10-1-1, 10-1-2, 10-2-1-1, 10-2-1-2, 10-2-1-3, 10-2-1-4, 10-2-1-5, 10-2-1-6, 10-2-1-7, 10-6-1, 10-6-2, 10-6-3, 10-7-1, 10-7-3, 11-1-1, 11-1-2, 11-2-1, 11-2-2, 11-5-1, 11-5-1-1, 11-6-1, 12-1-1, 12-1-2, 12-1-3, 12-1-4, 12-2-1, 12-3-2, 12-3-3, 12-3-4, 12-4-1, 12-4-2, 12-4-2-1, 12-5-3, 12-6-3-1, 12-6-3-2, 12-7-1, 12-9-1, 12-9-2, 12-10-3, 12-10-4-1, 12-10-7, A1-1-4, A1-2-1, A1-2-2, A1-2-3, A2-1-1, A2-1-2, A2-1-3, A3-1-1, A3-1-2, A3-1-3, A3-1-4, A3-2-1, A3-2-2, A3-2-2-1, A3-2-3, A3-2-4, A3-2-5, A3-2-5-1, A3-2-5-2, A3-2-6, A3-2-6-1, A3-3-1, A3-3-1-1, A3-3-2, A3-3-3, A3-4-1, A3-5-1.
+
+**SOC (10):** CC1-1, CC2-2, CC5-1, CC5-2, CC5-3, P3-2, P4-1, P6-2, P6-7, P7-1.
+
+**ISO (29):** 4-1, 4-4, 6-1-1, 6-3, 7-5-1, 7-5-2, 8-1, 8-2, 8-3, 10-1, A-5-1, A-5-4, A-5-6, A-5-7, A-5-8, A-5-10, A-5-24, A-6-1, A-6-2, A-6-4, A-6-6, A-7-3, A-7-4, A-7-6, A-8-1, A-8-4, A-8-21, A-8-30, A-8-33.
+
+### Missing parent-to-subcontrol worklist
+
+Within each family, the framework label plus the listed suffix identifies the existing verification ID (for example PCI 6-3-3 means PM-VPCI-6-3-3). No new framework IDs are implied.
+
+#### PM-C01 — 86 remaining
+
+**PCI (49):** 1-1-1, 1-1-2, 1-2-3, 1-2-4, 2-1-1, 2-1-2, 3-1-1, 3-1-2, 3-3-3, 3-6-1-1, 3-7-8, 4-1-1, 4-1-2, 5-1-1, 5-1-2, 5-2-1, 6-1-1, 6-1-2, 6-2-1, 6-5-2, 7-1-1, 7-1-2, 8-1-1, 8-1-2, 9-1-1, 9-1-2, 9-5-1, 10-1-1, 10-1-2, 11-1-1, 11-1-2, 12-1-1, 12-1-2, 12-1-3, 12-1-4, 12-2-1, 12-4-1, 12-4-2, 12-4-2-1, 12-5-3, 12-9-1, 12-9-2, A3-1-1, A3-1-2, A3-1-3, A3-2-1, A3-2-2, A3-2-3, A3-3-3.
+
+**SOC (11):** CC1-1, CC1-4, CC2-2, CC2-3, CC5-1, CC5-3, CC8-1, CC9-2, PI1-1, P1-1, P8-1.
+
+**ISO (26):** 4-1, 4-4, 6-1-1, 6-2, 6-3, 7-1, 7-4, 7-5-1, 7-5-2, 10-1, A-5-1, A-5-3, A-5-4, A-5-5, A-5-8, A-5-10, A-5-20, A-5-24, A-5-36, A-5-37, A-6-2, A-6-4, A-6-6, A-8-25, A-8-27, A-8-32.
+
+#### PM-C02 — 92 remaining
+
+**PCI (43):** 3-7-9, 5-2-3, 5-2-3-1, 5-3-2-1, 5-4-1, 6-2-2, 6-3-1, 6-3-3, 7-2-5-1, 8-3-8, 8-3-10, 8-6-3, 9-1-2, 9-4-1-2, 9-5-1-2-1, 9-5-1-3, 10-4-2, 11-3-1-1, 11-3-2, 11-4-1, 11-4-7, 12-1-1, 12-1-2, 12-1-3, 12-1-4, 12-3-2, 12-3-3, 12-3-4, 12-4-1, 12-4-2, 12-4-2-1, 12-6-3-1, 12-6-3-2, 12-7-1, 12-9-1, 12-9-2, A2-1-1, A2-1-2, A3-1-1, A3-1-2, A3-1-4, A3-2-3, A3-3-2.
+
+**SOC (12):** CC1-1, CC1-5, CC2-3, CC3-1, CC5-1, CC6-4, CC9-1, A1-2, P3-1, P6-1, P6-4, P6-5.
+
+**ISO (37):** 4-1, 4-2, 4-4, 5-1, 5-2, 6-1-1, 6-2, 6-3, 7-1, 7-4, 8-1, 8-2, 8-3, 9-2-2, 9-3-1, 9-3-2, 9-3-3, 10-2, A-5-1, A-5-4, A-5-5, A-5-6, A-5-7, A-5-8, A-5-31, A-5-32, A-6-1, A-6-2, A-6-4, A-6-6, A-7-5, A-7-11, A-8-21, A-8-25, A-8-26, A-8-27, A-8-30.
+
+#### PM-C03 — 71 remaining
+
+**PCI (52):** 1-1-1, 1-1-2, 1-2-1, 1-2-2, 1-2-6, 1-2-7, 1-3-3, 1-4-1, 1-4-3, 1-4-4, 1-4-5, 1-5-1, 2-2-3, 2-2-4, 3-4-2, 4-2-1, 4-2-1-2, 5-3-3, 6-2-4, 6-4-2, 6-5-3, 6-5-5, 7-2-1, 7-2-5, 7-3-1, 7-3-3, 8-2-3, 8-4-1, 8-4-2, 8-4-3, 9-2-1, 9-2-2, 9-2-3, 10-3-2, 10-3-3, 10-6-2, 10-7-2, 11-2-1, 11-4-1, 11-4-2, 11-4-3, 11-5-1, 11-5-1-1, 12-5-1, 12-5-2-1, 12-5-3, A1-1-4, A1-2-1, A3-2-1, A3-2-2, A3-2-4, A3-2-6.
+
+**SOC (5):** CC1-3, CC3-2, CC5-2, CC6-1, CC9-2.
+
+**ISO (14):** 4-3, 6-1-2, A-5-14, A-5-15, A-5-23, A-5-29, A-6-7, A-7-1, A-7-12, A-8-12, A-8-14, A-8-21, A-8-26, A-8-31.
+
+#### PM-C04 — 71 remaining
+
+**PCI (50):** 1-2-5, 1-2-7, 1-5-1, 2-1-1, 2-1-2, 2-2-3, 2-2-5, 2-2-6, 2-3-1, 3-6-1-1, 3-6-1-4, 4-2-1-1, 5-2-1, 5-2-3, 5-3-1, 5-3-3, 6-3-1, 6-3-3, 6-4-2, 6-4-3, 6-5-6, 7-3-1, 9-2-2, 9-2-3, 9-4-5, 9-4-5-1, 9-5-1, 9-5-1-1, 9-5-1-2, 10-2-1, 10-2-1-6, 10-2-1-7, 10-3-4, 10-6-1, 10-6-2, 10-7-2, 11-2-1, 11-2-2, 11-3-1, 12-2-1, 12-5-2, 12-5-2-1, 12-5-3, A1-1-3, A2-1-1, A3-2-1, A3-2-2-1, A3-2-5, A3-3-1, A3-3-2.
+
+**SOC (7):** CC3-2, CC3-4, CC5-2, CC6-1, A1-1, PI1-1, C1-1.
+
+**ISO (14):** 4-3, 8-2, A-5-11, A-7-1, A-7-3, A-7-8, A-7-12, A-7-13, A-7-14, A-8-1, A-8-7, A-8-8, A-8-17, A-8-20.
+
+#### PM-C05 — 122 remaining
+
+**PCI (73):** 2-2-2, 2-2-6, 2-2-7, 2-3-2, 3-4-1, 3-4-2, 3-5-1-3, 3-6-1, 3-6-1-2, 3-6-1-3, 3-7-2, 3-7-6, 3-7-7, 3-7-8, 5-3-5, 6-1-2, 6-2-3-1, 6-2-4, 6-5-1, 6-5-3, 6-5-6, 7-1-1, 7-1-2, 7-2-5-1, 7-2-6, 7-3-3, 8-1-1, 8-1-2, 8-2-2, 8-2-3, 8-2-7, 8-2-8, 8-3-2, 8-3-3, 8-3-4, 8-3-6, 8-3-7, 8-3-8, 8-3-9, 8-3-10, 8-3-10-1, 8-3-11, 8-6-2, 8-6-3, 9-2-4, 9-3-1, 9-3-1-1, 9-3-2, 9-3-3, 9-4-4, 10-2-1-1, 10-2-1-2, 10-2-1-3, 10-2-1-4, 10-2-1-5, 10-2-2, 10-3-1, 10-3-2, 10-6-3, 10-7-2, 11-3-1-2, 12-2-1, 12-6-1, 12-6-2, 12-6-3, 12-6-3-1, 12-6-3-2, A1-1-1, A1-1-2, A1-1-3, A1-2-1, A3-1-3, A3-4-1.
+
+**SOC (18):** CC1-3, CC2-2, CC3-3, CC5-1, CC5-2, CC6-4, CC6-6, CC6-7, CC6-8, CC7-4, PI1-2, PI1-4, C1-1, P2-1, P3-2, P4-1, P5-1, P6-1.
+
+**ISO (31):** 5-3, 7-5-3, A-5-2, A-5-10, A-5-14, A-5-17, A-5-26, A-5-29, A-5-34, A-6-1, A-6-2, A-6-4, A-6-7, A-7-2, A-7-6, A-7-7, A-7-9, A-8-1, A-8-4, A-8-12, A-8-15, A-8-18, A-8-20, A-8-22, A-8-23, A-8-24, A-8-26, A-8-27, A-8-31, A-8-33, A-8-34.
+
+#### PM-C06 — 96 remaining
+
+**PCI (46):** 1-2-4, 1-4-4, 1-4-5, 3-1-1, 3-1-2, 3-3-1-1, 3-3-1-2, 3-3-1-3, 3-3-2, 3-3-3, 3-4-2, 3-5-1, 3-5-1-1, 3-5-1-2, 4-1-1, 4-2-1, 6-4-3, 6-5-5, 6-5-6, 7-2-1, 7-2-6, 9-4-1, 9-4-2, 9-4-3, 9-4-5, 9-4-6, 10-2-1-1, 10-3-1, 10-5-1, 12-5-1, 12-5-2, 12-5-2-1, 12-5-3, 12-8-1, 12-8-2, 12-8-3, 12-8-4, 12-8-5, A1-1-2, A1-2-2, A3-2-1, A3-2-5, A3-2-5-1, A3-2-5-2, A3-2-6, A3-2-6-1.
+
+**SOC (22):** CC2-1, CC2-3, CC3-2, CC6-1, CC6-5, CC7-3, CC9-2, PI1-2, PI1-4, PI1-5, P1-1, P2-1, P3-2, P4-1, P5-1, P5-2, P6-1, P6-2, P6-3, P6-4, P6-7, P7-1.
+
+**ISO (28):** 4-3, 6-1-2, 7-5-3, A-5-9, A-5-10, A-5-11, A-5-14, A-5-19, A-5-20, A-5-23, A-5-28, A-5-32, A-5-33, A-5-34, A-6-5, A-6-6, A-7-6, A-7-7, A-7-10, A-7-14, A-8-3, A-8-4, A-8-15, A-8-24, A-8-26, A-8-30, A-8-31, A-8-33.
+
+#### PM-C07 — 85 remaining
+
+**PCI (61):** 1-2-6, 1-3-2, 2-2-2, 2-2-5, 2-3-1, 2-3-2, 3-1-1, 3-1-2, 3-3-2, 3-3-3, 3-5-1-1, 3-5-1-2, 3-5-1-3, 3-6-1-1, 3-6-1-3, 3-6-1-4, 3-7-2, 3-7-6, 3-7-7, 3-7-9, 4-1-1, 4-1-2, 4-2-1-2, 4-2-2, 5-4-1, 6-2-4, 6-4-3, 6-5-3, 7-2-5, 8-2-3, 8-2-5, 8-3-1, 8-3-5, 8-3-6, 8-3-7, 8-3-11, 8-4-1, 8-4-2, 8-4-3, 8-5-1, 9-4-1, 9-4-1-1, 9-4-3, 9-4-7, 10-2-1-5, 10-3-2, 10-3-3, 10-5-1, 11-3-1-2, 12-3-1, 12-3-2, 12-3-3, 12-3-4, 12-8-1, 12-8-2, 12-8-3, 12-8-4, 12-8-5, A2-1-1, A2-1-2, A2-1-3.
+
+**SOC (9):** CC5-2, CC6-5, CC6-6, CC9-2, PI1-5, P4-2, P4-3, P6-1, P6-4.
+
+**ISO (15):** A-5-19, A-5-23, A-5-28, A-5-33, A-6-5, A-6-7, A-7-9, A-7-10, A-7-14, A-8-1, A-8-5, A-8-10, A-8-12, A-8-21, A-8-33.
+
+#### PM-C08 — 47 remaining
+
+**PCI (32):** 1-5-1, 2-2-1, 2-2-6, 5-1-1, 5-1-2, 5-2-2, 5-2-3, 5-2-3-1, 5-3-2, 5-3-2-1, 5-3-3, 5-3-4, 6-2-3, 6-2-4, 6-4-1, 6-4-2, 10-4-1, 10-6-1, 10-7-2, 11-4-4, 11-5-1, 11-5-1-1, 11-6-1, 12-3-2, 12-3-3, 12-3-4, A1-2-3, A2-1-1, A2-1-2, A3-3-1, A3-3-2, A3-5-1.
+
+**SOC (5):** CC3-2, CC4-1, CC5-2, CC6-6, CC7-2.
+
+**ISO (10):** A-5-6, A-5-7, A-5-21, A-7-13, A-8-1, A-8-16, A-8-19, A-8-23, A-8-25, A-8-28.
+
+#### PM-C09 — 60 remaining
+
+**PCI (29):** 1-2-2, 1-2-8, 2-2-1, 3-7-7, 6-1-1, 6-1-2, 6-2-1, 6-2-2, 6-2-3-1, 6-3-3, 6-4-1, 6-4-3, 6-5-4, 6-5-6, 7-1-1, 8-6-2, 10-2-1-7, 10-7-2, 11-3-1-3, 11-3-2-1, 11-4-1, 11-4-2, 11-4-3, 11-5-2, 11-6-1, A2-1-2, A3-2-2, A3-2-2-1, A3-3-1.
+
+**SOC (9):** CC3-3, CC3-4, CC5-1, CC5-2, CC5-3, CC7-1, PI1-1, PI1-2, PI1-3.
+
+**ISO (22):** 4-4, 6-3, 7-5-2, 7-5-3, 8-1, 8-3, 10-1, A-5-3, A-5-8, A-5-27, A-5-37, A-8-4, A-8-7, A-8-8, A-8-9, A-8-18, A-8-19, A-8-26, A-8-27, A-8-28, A-8-29, A-8-30.
+
+#### PM-C10 — 146 remaining
+
+**PCI (84):** 1-2-7, 1-4-5, 3-2-1, 3-4-1, 3-7-4, 4-2-1-1, 5-3-1, 5-3-2, 5-3-2-1, 5-3-4, 5-3-5, 6-2-3-1, 6-3-1, 6-4-2, 6-5-1, 6-5-2, 6-5-4, 7-1-2, 7-2-2, 7-2-3, 7-2-4, 7-2-5-1, 7-2-6, 8-1-2, 8-2-1, 8-2-2, 8-2-4, 8-2-6, 8-2-7, 8-3-3, 8-3-4, 8-3-9, 8-3-10-1, 8-5-1, 8-6-1, 9-2-1-1, 9-3-1-1, 9-3-4, 9-4-3, 9-4-4, 9-4-5-1, 9-5-1-2-1, 10-1-1, 10-1-2, 10-2-1-1, 10-2-1-2, 10-2-1-3, 10-2-1-4, 10-2-1-5, 10-2-1-6, 10-2-1-7, 10-4-2-1, 10-6-1, 10-6-2, 10-6-3, 10-7-1, 10-7-2, 10-7-3, 11-5-1, 11-5-1-1, 11-5-2, 11-6-1, 12-4-1, 12-4-2, 12-4-2-1, 12-10-1, 12-10-2, 12-10-3, 12-10-4, 12-10-4-1, 12-10-5, 12-10-6, 12-10-7, A1-1-1, A1-2-1, A1-2-2, A1-2-3, A3-2-6, A3-2-6-1, A3-3-1, A3-3-1-1, A3-3-3, A3-4-1, A3-5-1.
+
+**SOC (26):** CC1-5, CC2-2, CC3-3, CC4-2, CC5-3, CC6-2, CC6-3, CC6-6, CC6-7, CC6-8, CC7-3, CC7-4, CC8-1, A1-1, A1-2, PI1-3, PI1-4, PI1-5, P5-1, P5-2, P6-2, P6-3, P6-5, P6-6, P6-7, P8-1.
+
+**ISO (36):** 4-4, 5-3, 6-2, 7-4, 7-5-1, 7-5-2, 8-1, 8-3, 9-2-2, 9-3-1, 9-3-2, 9-3-3, 10-2, A-5-4, A-5-7, A-5-13, A-5-16, A-5-18, A-5-22, A-5-24, A-5-25, A-5-26, A-5-36, A-5-37, A-6-8, A-7-2, A-7-4, A-8-2, A-8-4, A-8-5, A-8-6, A-8-9, A-8-18, A-8-20, A-8-32, A-8-34.
+
+#### PM-C11 — 62 remaining
+
+**PCI (30):** 6-2-1, 6-2-3, 6-2-4, 6-4-1, 6-4-3, 6-5-1, 6-5-2, 11-1-1, 11-1-2, 11-2-1, 11-2-2, 11-3-1, 11-3-1-1, 11-3-1-2, 11-3-1-3, 11-3-2, 11-3-2-1, 11-4-5, 11-4-6, 11-4-7, 11-6-1, A1-1-4, A2-1-3, A3-1-2, A3-1-3, A3-2-2-1, A3-2-4, A3-2-5, A3-2-5-1, A3-3-3.
+
+**SOC (10):** CC1-4, CC5-1, CC5-3, CC7-1, CC7-5, CC8-1, A1-3, PI1-4, P7-1, P8-1.
+
+**ISO (22):** 4-4, 5-1, 6-1-1, 6-1-3, 7-2, 8-1, 8-3, 9-1, 9-3-2, 10-1, A-5-3, A-5-8, A-5-18, A-5-27, A-5-30, A-8-2, A-8-8, A-8-25, A-8-28, A-8-30, A-8-32, A-8-33.
+
+#### PM-C12 — 96 remaining
+
+**PCI (68):** 2-3-2, 3-2-1, 3-3-1, 3-3-1-1, 3-3-1-2, 3-3-1-3, 3-3-2, 3-7-5, 5-1-1, 5-2-2, 5-3-5, 5-4-1, 6-3-1, 6-3-3, 6-4-2, 6-5-5, 7-2-4, 7-2-5-1, 8-2-2, 8-2-5, 8-2-7, 8-3-3, 8-3-4, 8-3-8, 8-3-9, 8-3-10-1, 8-5-1, 8-6-1, 8-6-3, 9-4-6, 9-4-7, 9-5-1, 9-5-1-2, 9-5-1-3, 10-1-1, 10-1-2, 10-2-1-4, 10-2-1-6, 10-3-4, 10-4-1, 10-4-1-1, 10-4-2-1, 10-4-3, 10-6-3, 10-7-1, 10-7-3, 11-2-1, 11-4-4, 11-5-1, 11-5-1-1, 11-5-2, 11-6-1, 12-6-1, 12-6-2, 12-6-3, 12-6-3-1, 12-6-3-2, 12-10-3, 12-10-4-1, 12-10-7, A1-2-2, A1-2-3, A3-2-5-2, A3-2-6, A3-2-6-1, A3-3-1, A3-3-1-1, A3-5-1.
+
+**SOC (13):** CC1-1, CC1-5, CC2-2, CC4-1, CC4-2, CC5-3, CC6-8, CC9-1, C1-2, P4-3, P6-3, P6-5, P8-1.
+
+**ISO (15):** 7-3, 9-2-2, 9-3-2, 9-3-3, 10-1, A-5-22, A-5-24, A-5-29, A-5-36, A-5-37, A-6-3, A-8-7, A-8-15, A-8-16, A-8-34.
+
+#### PM-C13 — 30 remaining
+
+**PCI (15):** 3-2-1, 3-5-1-2, 3-7-5, 6-5-1, 9-4-1-1, 9-4-1-2, 10-7-3, 12-10-2, 12-10-3, 12-10-4, 12-10-4-1, 12-10-5, 12-10-6, 12-10-7, A3-3-1-1.
+
+**SOC (4):** CC1-4, CC5-2, CC7-4, P4-2.
+
+**ISO (11):** 4-1, 7-5-3, A-5-23, A-5-24, A-5-26, A-5-33, A-7-5, A-7-8, A-7-11, A-7-13, A-8-21.
+
+#### PM-C14 — 37 remaining
+
+**PCI (29):** 1-3-3, 1-5-1, 2-3-1, 2-3-2, 4-2-1-2, 9-1-1, 9-1-2, 9-2-1-1, 9-2-2, 9-2-3, 9-2-4, 9-3-1, 9-3-1-1, 9-3-2, 9-3-3, 9-3-4, 9-4-1-1, 9-4-1-2, 9-4-2, 9-4-4, 9-4-5, 9-4-5-1, 9-4-7, 9-5-1, 9-5-1-1, 9-5-1-2, 9-5-1-2-1, 9-5-1-3, 10-7-2.
+
+**SOC (2):** A1-2, C1-2.
+
+**ISO (6):** A-5-11, A-5-15, A-7-3, A-7-4, A-7-6, A-8-1.
+
+#### PM-C15 — 36 remaining
+
+**PCI (12):** 6-2-1, 7-2-1, 7-2-3, 7-3-2, 7-3-3, 8-2-4, 8-2-8, 8-6-1, 10-2-1-2, 10-4-1-1, 10-4-3, A1-1-2.
+
+**SOC (13):** CC1-3, CC2-1, CC3-2, CC3-3, CC3-4, CC5-2, CC6-1, CC6-3, CC7-2, P3-1, P4-1, P5-2, P7-1.
+
+**ISO (11):** 6-1-2, 8-2, A-5-7, A-5-9, A-5-10, A-5-13, A-5-34, A-6-3, A-8-3, A-8-11, A-8-16.
+
+#### PM-C16 — 30 remaining
+
+**PCI (6):** 5-4-1, 9-2-1-1, 9-3-4, 9-4-4, 11-4-7, 12-7-1.
+
+**SOC (10):** CC2-3, CC3-2, CC7-3, CC7-4, P3-2, P4-1, P4-2, P6-2, P6-7, P7-1.
+
+**ISO (14):** 6-1-2, 7-4, A-5-5, A-5-12, A-5-20, A-5-31, A-6-1, A-6-2, A-6-4, A-6-6, A-7-4, A-8-11, A-8-12, A-8-33.
+
+#### PM-C17 — 1 remaining
+
+**PCI (0):** None.
+
+**SOC (0):** None.
+
+**ISO (1):** 5-1.
+
+## Next actions and unresolved gates
+
+Continue RM-08 with the explicit worklist, source/condition checks and scope-specific evidence mapping; reconcile critical obligations before affected ADR approval. Do not repeat approvals for routine corrective work. Advance bounded RM-02 and RUL-01 preparation where it does not depend on those decisions. Use qualified existing tools before selecting mandatory infrastructure. Keep all 19 RM-08 findings, 12 RM-02 findings and nine blockers open. No operational test, source access, paid resource, final technology decision, certification or independent acceptance is asserted.
+
+Related: [shared control designs](../CONTROL_IMPLEMENTATION_DESIGN.md), [remediation plan](../REMEDIATION_PLAN.md), [blockers](../REMEDIATION_BLOCKERS.md), [roadmap](../../ROADMAP.md).

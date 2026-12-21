@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-45 |
-| Revision | 0.9 |
+| Revision | 0.10 |
 | Updated | 2026-12-21 |
 | Owner | GGCLTMGT |
 | Status | Proposed project control designs under approved RM-08; normative mapping, owners, qualification and verification pending |
@@ -263,6 +263,10 @@ The existing matrix IDs and mappings are provisional, not authoritative inventor
 
 The planned inventories now contain 280 PCI DSS drafts (including 30 Appendix A rows and three historical IDs), 61 SOC 2 drafts and 123 ISO/IEC 27001 drafts (30 leaf clauses and 93 Annex A controls). See [RM-08 cross-framework consolidation](reviews/2026-12-20-rm08-control-design.md#cross-framework-consolidation--author-level-structural-review) for the author-level structural checks, control-family link counts, each open finding's treatment and unresolved dependencies. All 464 verification intents remain unexecuted; source locators, normative completeness, actual applicability, ownership, narrower tests and independent acceptance remain pending. Reuse evidence only where its scope, assertions, revision and period match. PM-47 and PM-48 supply deterministic scanner and rule decision contracts, not proof of enforcement.
 
+## Static audit and coverage gap worklist
+
+The [2026-12-21 static audit](reviews/2026-12-21-static-control-audit.md) verifies the repository inventory, 464 unique framework IDs, 91 control and test IDs, and 388 narrower links. All 17 families have initial designs; 206 framework rows lack any narrower link and 1,168 of 1,509 parent pairs still lack a narrower link. The explicit worklist is preserved in the audit record. Continue semantic mapping and source/condition reconciliation rather than treating family coverage as complete compliance.
+
 ## Acceptance criteria
 
 - [ ] Reconcile exact requirement IDs, conditions and verification procedures from authorized text; add omitted IDs and remove erroneous entries with history.
@@ -287,3 +291,4 @@ The planned inventories now contain 280 PCI DSS drafts (including 30 Appendix A 
 | 0.7 | 2026-12-21 | Decomposed four primary RM-08 bundles into twenty proposed subcontrols with initial framework crosswalk and evidence contract |
 | 0.8 | 2026-12-21 | Recorded owner-approved direction and 22 proposed execution, identity, cryptography, workflow and resource subcontrols |
 | 0.9 | 2026-12-21 | Completed initial narrower design coverage across 17 families; full requirement reconciliation remains open |
+| 0.10 | 2026-12-21 | Linked executed whole-tree static checks and exact outstanding coverage worklist |
