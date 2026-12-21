@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-40 |
-| Revision | 0.15 |
+| Revision | 0.16 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Initial planning baseline; scope, authoritative verification and implementation pending |
@@ -670,9 +670,27 @@ Source: [PCI SSC PCI DSS v4.0.1, June 2024, college-hosted copy](https://www.mid
 
 ## Additional requirements
 
-Review appendices A1 (multi-tenant service providers), A2 (applicable legacy SSL/early TLS POS POI scenarios), A3 (designated entities), and every applicable nested requirement from the official standard. Record individual applicability and tests before affected ADRs. Do not infer applicability from absence of a payment workflow alone.
+### Appendix A1 and A2 source reconciliation
 
-No normative text reproduced. Validate all IDs against PCI SSC source; no secondary numbering source is relied upon.
+Source: [PCI DSS v4.0.1 June 2024](https://www.middlebury.edu/sites/default/files/2025-01/PCI-DSS-v4_0_1.pdf), printed pages 335–345 (PDF indices 338–348). All ten individual A1/A2 requirement IDs and their source conditions were examined; printed pages 336 and 344 visually checked. Original project design intents follow; full independent reconciliation and actual applicability remain open.
+
+| ID / printed page | Proposed controls | Formal applicability | Engineering relevance | PraxisMesh design | Planned verification |
+| --- | --- | --- | --- | --- | --- |
+| A1.1.1 / 336 | PM-C03-01, PM-C05-01, PM-C10-01 | Pending | Tenant/provider boundary | Require explicit scoped support authorization, separate administrative identities and tenant-facing interfaces; deny access in both directions by default. | PM-VPCI-A1-1-1: Exercise synthetic provider and tenant identities against control plane, workspace and data-plane boundaries; inspect grant expiry and audit. |
+| A1.1.2 / 337 | PM-C03-01, PM-C05-01, PM-C06-01, PM-C15-01 | Pending | Tenant data isolation | Bind data retrieval, vector search, caches, exports, tools and storage to tenant identity; no shared unscoped agent retrieval. | PM-VPCI-A1-1-2: Exercise two synthetic tenants with conflicting record IDs, search terms and tool requests; verify no cross-tenant data returned. |
+| A1.1.3 / 337 | PM-C03-01, PM-C04-01, PM-C05-01, PM-C17-01 | Pending | Tenant resource allocation | Scope queues, runner credentials, storage, quotas and execution workspaces to approved tenant resources. | PM-VPCI-A1-1-3: Test denied cross-tenant resource allocation and inspect actual policy configuration. |
+| A1.1.4 / 338 | PM-C03-01, PM-C11-01 | Pending | Separation testing; six-month interval when applicable | Qualify tenant separation through independently authorized representative environment tests; retain additional evidence distinct from 11.4.6. | PM-VPCI-A1-1-4: Review dated independent results and boundary coverage; trace remediation and retests. |
+| A1.2.1 / 339 | PM-C03-01, PM-C05-01, PM-C10-01 | Pending | Tenant audit capability | Enable audit sources by default, including applicable integrated applications; provide tenant-scoped access and documented evidence locations with Requirement 10 retention. | PM-VPCI-A1-2-1: Verify default event delivery, scoped retrieval and denial of another tenant's records; inspect retention and availability. |
+| A1.2.2 / 340 | PM-C06-01, PM-C10-01, PM-C12-01 | Pending | Forensic support | Provide authorized incident evidence collection using scoped access, integrity checks, case records and accountable escalation. | PM-VPCI-A1-2-2: Tabletop tenant incident; verify evidence preservation, access isolation and timely approved export. |
+| A1.2.3 / 341 | PM-C08-01, PM-C10-01, PM-C12-01 | Pending | Secure incident reporting | Provide private, authenticated vulnerability and incident reporting with accountable triage and remediation linked to 6.3.1. | PM-VPCI-A1-2-3: Submit harmless synthetic report, verify isolation, escalation, corrective action and appropriate notification. |
+| A2.1.1 / 343 | PM-C02-01, PM-C04-01, PM-C07-01, PM-C08-01 | Pending | Conditional legacy merchant POI only | Prohibit SSL/early TLS in PraxisMesh endpoints; if separately authorized legacy merchant scope arises, require device-specific vulnerability assessment and migration evidence. | PM-VPCI-A2-1-1: Test endpoint protocol policy; if legacy scope is approved, inspect vendor/configuration evidence and reassess emerging vulnerabilities. |
+| A2.1.2 / 344 | PM-C02-01, PM-C07-01, PM-C08-01, PM-C09-01 | Pending | Conditional legacy POI service provider only | No legacy connection feature authorized; if separately approved, require inventory, risk treatment, emerging-vulnerability monitoring, change restrictions and dated migration plan. | PM-VPCI-A2-1-2: Inspect conditional migration plan and verify new environment policy denies legacy protocols. |
+| A2.1.3 / 345 | PM-C07-01, PM-C11-01 | Pending | Conditional POI service provider only | Maintain supported secure transport baseline; any separately approved terminal service must offer a secure protocol path. | PM-VPCI-A2-1-3: Verify authorized endpoint configuration and secure client handshake; legacy protocol path is not a general exception. |
+
+- A1 formal applicability depends on actual PCI multi-tenant service-provider scope and allocated responsibility, not a Solo/Team/Enterprise label. Tenant isolation, secure support access, audit and incident support remain project safeguards. Apply the same principles to shared models, retrieval, runners, integrations and provider boundaries. Link RM-03, RM-04, RM-06, RM-09 and Requirements 8, 10, 11 and 12. Provider evidence does not replace project-side tests.
+- A2 is restricted to applicable existing card-present terminal scenarios; its requirements cannot use the customized approach. No payment-terminal feature or legacy protocol exception is authorized for PraxisMesh. Preserve strong transport by default.
+- A3 is a separate designated-entity supplemental validation regime triggered by applicable payment-brand or acquirer designation (or applicable external standard reference). No designation is assumed; individual A3 mapping remains the next task. Review other relevant appendices and reconcile all source conditions before affected acceptance gates.
+- Proposed accountable roles: identity/platform and security/assurance for A1; platform/security and applicable merchant/provider owner for A2. Named ownership, actual scope, qualified controls, executed tests and independent acceptance remain outstanding.
 
 ## Initial control design and assessment status
 
@@ -704,3 +722,4 @@ Use [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md) to refine each proposed family lin
 | 0.13 | 2026-12-20 | Added 27 Requirement 10 source-linked designs and verification intents; 192 cumulative IDs including three historical rows |
 | 0.14 | 2026-12-20 | Added 21 Requirement 11 design and verification intents; 213 cumulative IDs including three historical rows |
 | 0.15 | 2026-12-20 | Added 37 Requirement 12 draft mappings; 250 cumulative IDs including three historical rows |
+| 0.16 | 2026-12-20 | Added 10 Appendix A1/A2 draft mappings; 250 main IDs plus 10 appendix IDs; A3 pending |

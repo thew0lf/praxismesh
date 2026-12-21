@@ -88,3 +88,7 @@ Added 21 draft mappings against the existing index and selected PCI SSC source e
 ### Requirement 12 follow-up
 
 Added 37 draft mappings against the existing index and selected PCI SSC source excerpts (printed pages 292–333; visual checks at 296, 299 and 306). PM-40 records governance, risk-derived cadence, cryptographic and technology lifecycle, provider responsibilities, security awareness and incident response. 250 cumulative main-requirement IDs including three historical rows. Section-level source locators are provisional; full source, formal applicability, named owners, executed tests and independent acceptance remain pending. Resume Appendix A.
+
+### Appendix A1/A2 follow-up
+
+Examined ten source IDs and conditions from printed pages 335–345; visual checks at 336 and 344. Drafted tenant/provider boundary, isolated data and resources, independent separation testing, scoped audit/incident support and conditional legacy terminal protocols. 250 main IDs plus 10 appendix IDs (260 total). A3 individual mapping next. No formal scope approval, named owners, executed tests or independent acceptance.

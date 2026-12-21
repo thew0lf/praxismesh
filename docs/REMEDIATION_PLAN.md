@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.22 |
+| Revision | 0.23 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -22,7 +22,7 @@ Owner approved all twelve treatment packages on 2026-12-20. Work in dependency-a
 | Package | Findings | Status |
 | --- | ---: | --- |
 | RM-01 | 14 | Author-level static remediation complete; independent, rendering and publication verification pending |
-| RM-08 | 19 | Active; PCI Requirements 1–12 draft-mapped (250 IDs including historical 6.4.1, 8.3.10 and 10.7.1); appendices, full source reconciliation and scope outstanding; AICPA red-lined source located |
+| RM-08 | 19 | Active; PCI Requirements 1–12 draft-mapped (250 IDs including historical 6.4.1, 8.3.10 and 10.7.1); A1/A2 draft-mapped (10 IDs); A3, remaining appendices, full source reconciliation and scope outstanding; AICPA red-lined source located |
 | RM-02 | 12 | Planned |
 | RM-03 | 6 | Planned |
 | RM-04 | 13 | Planned |
@@ -234,6 +234,8 @@ PCI Requirement 11 adds 21 draft design and verification intents (213 cumulative
 
 PCI Requirement 12 adds 37 draft design and verification intents (250 cumulative including three historical IDs). All 12 main groups have draft mappings; reconcile Appendix A and remaining source conditions, then SOC 2 and ISO 27001. No finding closure.
 
+Appendix A1/A2 adds 10 source-linked design and verification intents (260 cumulative IDs, including three historical main rows). Continue A3. No finding closure.
+
 ## Revision history
 
 | Revision | Date | Change |
@@ -260,3 +262,4 @@ PCI Requirement 12 adds 37 draft design and verification intents (250 cumulative
 | 0.20 | 2026-12-20 | Recorded Requirement 10 logging and security-control failure reconciliation |
 | 0.21 | 2026-12-20 | Recorded Requirement 11 security testing design reconciliation |
 | 0.22 | 2026-12-20 | Recorded Requirement 12 governance and incident-response design mapping |
+| 0.23 | 2026-12-20 | Recorded Appendix A1/A2 multi-tenant and legacy-protocol mappings |
