@@ -228,3 +228,7 @@ Directly opened the AICPA public landing pages for the clean 2017 TSC (2022 revi
 ### 2026-12-21 — primary control decomposition
 
 PM-45 rev 0.7 contains twenty proposed narrower controls and corresponding verification intents for PM-C01, PM-C02, PM-C10 and PM-C14. Checked all 98 initial crosswalk links against the existing 464 framework detail rows and their parent controls. No existing framework ID changed; no normative scope, executed test or independent acceptance claimed. Actual source observations: college-hosted PCI DSS v4.0.1 cover and printed pages 9–10 visually inspected; official PDF link inaccessible; both AICPA clean criteria landing pages show free-account access; ISO official edition page shows edition 3 and one amendment. The limited review does not reproduce prior individual-source checks. Scope and evidence completeness contracts refine SR-13. All 19 findings and nine blockers remain open.
+
+### 2026-12-21 — continued control decomposition
+
+Owner approved the detailed design direction and authorized continuing. PM-45 rev 0.8 adds 22 proposed narrower controls for PM-C03/05/07/15/17 and 132 checked parent-compatible links to existing framework verification rows. The 464 original framework IDs remain unchanged. No new normative source review, actual technology selection or executed controls claimed. All 19 RM-08 findings and nine blockers remain open; continue remaining eight control families.

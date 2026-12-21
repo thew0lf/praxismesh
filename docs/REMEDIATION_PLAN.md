@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.39 |
+| Revision | 0.40 |
 | Updated | 2026-12-21 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -268,6 +268,8 @@ SOC 2 source follow-up: rechecked clean TSC and Description Criteria account req
 
 RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-independently-testable-subcontrols) adds twenty narrower control and verification designs covering scope, risk/supplier qualification, audit evidence and physical/people responsibilities, with 98 initial validated parent-compatible crosswalk links. Rechecked PCI scoping source and publisher access; all remaining source, actual applicability, ownership, detailed decomposition and independent acceptance remain open. Owner review queue marked reviewed in conversation; not final acceptance. Next: extend requirement-to-subcontrol crosswalk and derive remaining architecture-package control boundaries; continue candidate qualification preparation without selecting technologies prematurely.
 
+2026-12-21: owner approved the detailed RM-08 design direction and continuation. PM-45 adds 22 independently testable proposed subcontrols for five execution and deployment families with 132 parent-compatible links. Total narrower controls: 42 across nine families. Remaining source, formal applicability, scope, named ownership, narrower mapping and independent acceptance remain open. Continue the eight remaining control families, then reconcile candidate requirements and prepare bounded RM-02/RUL-01 evaluation. No final ADR, product implementation or finding closure.
+
 ## Revision history
 
 | Revision | Date | Change |
@@ -311,3 +313,4 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 | 0.37 | 2026-12-20 | Prepared bounded RM-02 topology and portability qualification without changing primary remediation sequence |
 | 0.38 | 2026-12-20 | Prepared SOC 2 description work, rules candidate comparison and owner review queue |
 | 0.39 | 2026-12-21 | Added primary RM-08 subcontrols and evidence qualification |
+| 0.40 | 2026-12-21 | Recorded owner direction and expanded shared subcontrol designs |
