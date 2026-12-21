@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-40 |
-| Revision | 0.14 |
+| Revision | 0.15 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Initial planning baseline; scope, authoritative verification and implementation pending |
@@ -231,43 +231,43 @@ Initial row-level planning index for requirements 1–12, with proposed shared c
 | 11.5.1.1 | PM-C03, PM-C08, PM-C10, PM-C12 | [Detailed design and test](#requirement-11-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
 | 11.5.2 | PM-C04, PM-C09, PM-C10, PM-C12 | [Detailed design and test](#requirement-11-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
 | 11.6.1 | PM-C08, PM-C09, PM-C10, PM-C11, PM-C12 | [Detailed design and test](#requirement-11-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
-| 12.1.1 | PM-C01 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 12.1.2 | PM-C01 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 12.1.3 | PM-C01 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 12.1.4 | PM-C01 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 12.2.1 | PM-C02 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 12.3.1 | PM-C02 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 12.3.2 | PM-C02 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 12.3.3 | PM-C02 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 12.3.4 | PM-C02 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 12.4.1 | PM-C02 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 12.4.2 | PM-C02 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 12.4.2.1 | PM-C02 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 12.5.1 | PM-C01 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 12.5.2 | PM-C01 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 12.5.2.1 | PM-C01 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 12.5.3 | PM-C01 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 12.6.1 | PM-C02 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 12.6.2 | PM-C02 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 12.6.3 | PM-C02 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 12.6.3.1 | PM-C02 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 12.6.3.2 | PM-C02 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 12.7.1 | PM-C02 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 12.8.1 | PM-C02 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 12.8.2 | PM-C02 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 12.8.3 | PM-C02 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 12.8.4 | PM-C02 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 12.8.5 | PM-C02 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 12.9.1 | PM-C02 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 12.9.2 | PM-C02 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 12.10.1 | PM-C12 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 12.10.2 | PM-C12 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 12.10.3 | PM-C12 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 12.10.4 | PM-C12 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 12.10.4.1 | PM-C12 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 12.10.5 | PM-C12 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 12.10.6 | PM-C12 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 12.10.7 | PM-C12 | Quarantine accidental PAN exposure, restrict access, investigate and prevent recurrence. | Pending scope and source validation |
+| 12.1.1 | PM-C01, PM-C02 | [Detailed design and test](#requirement-12-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 12.1.2 | PM-C01, PM-C02 | [Detailed design and test](#requirement-12-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 12.1.3 | PM-C01, PM-C02 | [Detailed design and test](#requirement-12-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 12.1.4 | PM-C01, PM-C02 | [Detailed design and test](#requirement-12-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 12.2.1 | PM-C01, PM-C04, PM-C05 | [Detailed design and test](#requirement-12-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 12.3.1 | PM-C02, PM-C07, PM-C08 | [Detailed design and test](#requirement-12-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 12.3.2 | PM-C02, PM-C07, PM-C08 | [Detailed design and test](#requirement-12-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 12.3.3 | PM-C02, PM-C07, PM-C08 | [Detailed design and test](#requirement-12-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 12.3.4 | PM-C02, PM-C07, PM-C08 | [Detailed design and test](#requirement-12-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 12.4.1 | PM-C01, PM-C02, PM-C10 | [Detailed design and test](#requirement-12-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 12.4.2 | PM-C01, PM-C02, PM-C10 | [Detailed design and test](#requirement-12-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 12.4.2.1 | PM-C01, PM-C02, PM-C10 | [Detailed design and test](#requirement-12-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 12.5.1 | PM-C01, PM-C03, PM-C04, PM-C06 | [Detailed design and test](#requirement-12-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 12.5.2 | PM-C01, PM-C03, PM-C04, PM-C06 | [Detailed design and test](#requirement-12-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 12.5.2.1 | PM-C01, PM-C03, PM-C04, PM-C06 | [Detailed design and test](#requirement-12-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 12.5.3 | PM-C01, PM-C03, PM-C04, PM-C06 | [Detailed design and test](#requirement-12-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 12.6.1 | PM-C02, PM-C05, PM-C12 | [Detailed design and test](#requirement-12-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 12.6.2 | PM-C02, PM-C05, PM-C12 | [Detailed design and test](#requirement-12-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 12.6.3 | PM-C02, PM-C05, PM-C12 | [Detailed design and test](#requirement-12-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 12.6.3.1 | PM-C02, PM-C05, PM-C12 | [Detailed design and test](#requirement-12-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 12.6.3.2 | PM-C02, PM-C05, PM-C12 | [Detailed design and test](#requirement-12-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 12.7.1 | PM-C02, PM-C16 | [Detailed design and test](#requirement-12-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 12.8.1 | PM-C02, PM-C06, PM-C07 | [Detailed design and test](#requirement-12-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 12.8.2 | PM-C02, PM-C06, PM-C07 | [Detailed design and test](#requirement-12-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 12.8.3 | PM-C02, PM-C06, PM-C07 | [Detailed design and test](#requirement-12-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 12.8.4 | PM-C02, PM-C06, PM-C07 | [Detailed design and test](#requirement-12-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 12.8.5 | PM-C02, PM-C06, PM-C07 | [Detailed design and test](#requirement-12-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 12.9.1 | PM-C01, PM-C02 | [Detailed design and test](#requirement-12-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 12.9.2 | PM-C01, PM-C02 | [Detailed design and test](#requirement-12-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 12.10.1 | PM-C10, PM-C12, PM-C13 | [Detailed design and test](#requirement-12-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 12.10.2 | PM-C10, PM-C12, PM-C13 | [Detailed design and test](#requirement-12-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 12.10.3 | PM-C10, PM-C12, PM-C13 | [Detailed design and test](#requirement-12-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 12.10.4 | PM-C10, PM-C12, PM-C13 | [Detailed design and test](#requirement-12-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 12.10.4.1 | PM-C10, PM-C12, PM-C13 | [Detailed design and test](#requirement-12-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 12.10.5 | PM-C10, PM-C12, PM-C13 | [Detailed design and test](#requirement-12-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 12.10.6 | PM-C10, PM-C12, PM-C13 | [Detailed design and test](#requirement-12-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 12.10.7 | PM-C10, PM-C12, PM-C13 | [Detailed design and test](#requirement-12-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
 
 ## Requirement 1 source reconciliation
 
@@ -617,6 +617,57 @@ Source: [PCI SSC PCI DSS v4.0.1, June 2024, college-hosted copy](https://www.mid
 - Link risk-derived cadence to 12.3.1, significant changes to 6.5.2, vulnerability ranking to 6.3.1, critical-control failure handling to 10.7.2/10.7.3 and incident response to 12.10.1. Assess Appendix A1 if applicable. No payment page or cardholder-data functionality is authorized.
 - Formal scope, complete source verification, actual named roles, qualified tools, observed evidence and independent acceptance remain open. Use isolated synthetic fixtures for qualification; obtain authorization separately for testing actual infrastructure.
 
+## Requirement 12 source reconciliation
+
+Source: [PCI SSC PCI DSS v4.0.1, June 2024, college-hosted copy](https://www.middlebury.edu/sites/default/files/2025-01/PCI-DSS-v4_0_1.pdf). Requirement 12 spans printed pages 292–333. Selected policy, targeted-risk, customized-approach, supplier, scope, awareness and incident-response excerpts were checked; printed pages 296, 299 and 306 were visually checked. Section-level locators below are provisional. These are original project design and planned test intents, not normative text or completed assessment procedures.
+
+| ID / provisional section pages | Proposed controls | Formal applicability | Engineering baseline / proposed responsibility | PraxisMesh design | Planned verification |
+| --- | --- | --- | --- | --- | --- |
+| 12.1.1 / 292–294 | PM-C01-01, PM-C02-01 | Pending | Governance | Maintain a versioned project security policy, make it available to relevant personnel and integrations. | PM-VPCI-12-1-1: Review policy versions, distribution and operator acknowledgment. |
+| 12.1.2 / 292–294 | PM-C01-01, PM-C02-01 | Pending | Governance | Review the policy annually and after material environmental changes; reconcile approved revisions. | PM-VPCI-12-1-2: Inspect dated reviews and change-triggered updates. |
+| 12.1.3 / 292–294 | PM-C01-01, PM-C02-01 | Pending | Governance | Specify security responsibilities for each human role; require documented acknowledgment. | PM-VPCI-12-1-3: Compare named assignments and acknowledgment records; interview operators. |
+| 12.1.4 / 292–294 | PM-C01-01, PM-C02-01 | Pending | Governance | Assign accountable senior management responsibility for the security program; Solo ownership must be explicit. | PM-VPCI-12-1-4: Inspect the appointment, authority and management review records. |
+| 12.2.1 / 295 | PM-C01-01, PM-C04-01, PM-C05-01 | Pending | Acceptable use | Define approved tools, devices and permitted uses; require accountable approval before new end-user technology is enabled. | PM-VPCI-12-2-1: Sample approved inventory, usage policy and denied unauthorized additions. |
+| 12.3.1 / 296–300 | PM-C02-01, PM-C07-01, PM-C08-01 | Pending | Risk and technology | Maintain a requirement-specific risk record linking assets, threats, likelihood and impact factors, justified activity cadence and annual review or revision when warranted. | PM-VPCI-12-3-1: Check completeness, decision rationale, review date and cadence enforcement against the applicable requirement. |
+| 12.3.2 / 296–300 | PM-C02-01, PM-C07-01, PM-C08-01 | Pending | Risk and technology | Only if a customized PCI approach is authorized, document control matrix and targeted risk assessment against Appendix D, obtain senior management approval and reassess annually. | PM-VPCI-12-3-2: Inspect approved evidence and annual reassessment; do not treat a project-specific design as an approved customized approach. |
+| 12.3.3 / 296–300 | PM-C02-01, PM-C07-01, PM-C08-01 | Pending | Risk and technology | Maintain crypto inventory including usage and purpose; review annually, monitor deprecation and plan migration to supported alternatives. | PM-VPCI-12-3-3: Inspect inventory, dated review, threat monitoring and migration plan. |
+| 12.3.4 / 296–300 | PM-C02-01, PM-C07-01, PM-C08-01 | Pending | Risk and technology | Review hardware and software technologies annually for vendor support, security updates and continued suitability; plan replacement of obsolete technologies. | PM-VPCI-12-3-4: Compare inventory and support dates to approved remediation and migration plans. |
+| 12.4.1 / 301–303 | PM-C01-01, PM-C02-01, PM-C10-01 | Pending | Service-provider condition | If assessed as a service provider, establish executive responsibility for PCI program oversight and reporting. | PM-VPCI-12-4-1: Inspect charter, assigned accountability and executive review records. |
+| 12.4.2 / 301–303 | PM-C01-01, PM-C02-01, PM-C10-01 | Pending | Service-provider condition | If applicable, arrange independent quarterly checks that required operating procedures are being performed, including logging, configuration, alert handling and changes. | PM-VPCI-12-4-2: Sample completed quarterly reviews and verify reviewers did not perform the reviewed tasks. |
+| 12.4.2.1 / 301–303 | PM-C01-01, PM-C02-01, PM-C10-01 | Pending | Service-provider condition | Record review findings, corrective actions and accountable management sign-off for the applicable quarterly checks. | PM-VPCI-12-4-2-1: Trace sampled discrepancies through review, corrective verification and sign-off. |
+| 12.5.1 / 304–308 | PM-C01-01, PM-C03-01, PM-C04-01, PM-C06-01 | Pending | Scope | Maintain a current system-component inventory including function, scope classification and responsible boundary. | PM-VPCI-12-5-1: Reconcile deployed assets and functions to the versioned inventory. |
+| 12.5.2 / 304–308 | PM-C01-01, PM-C03-01, PM-C04-01, PM-C06-01 | Pending | Scope | Confirm actual PCI scope annually and after significant change using data flows, storage locations, connected and security-impacting systems, segmentation and external dependencies; retain rationale and evidence. | PM-VPCI-12-5-2: Trace synthetic flow and topology changes into inventory and scope review; verify discovery and exclusion evidence. |
+| 12.5.2.1 / 304–308 | PM-C01-01, PM-C03-01, PM-C04-01, PM-C06-01 | Pending | Scope | If assessed as a service provider, perform scope confirmation every six months and after significant change. | PM-VPCI-12-5-2-1: Inspect applicable scope review cadence and supporting evidence. |
+| 12.5.3 / 304–308 | PM-C01-01, PM-C03-01, PM-C04-01, PM-C06-01 | Pending | Scope | If assessed as a service provider, review significant organizational restructuring for scope and control impact and communicate results to executive management. | PM-VPCI-12-5-3: Trace a material organizational change through documented analysis and executive communication. |
+| 12.6.1 / 309–313 | PM-C02-01, PM-C05-01, PM-C12-01 | Pending | Awareness | Maintain role-appropriate human security awareness program for applicable personnel across operating modes. | PM-VPCI-12-6-1: Inspect program, coverage, learning materials and accountable owner. |
+| 12.6.2 / 309–313 | PM-C02-01, PM-C05-01, PM-C12-01 | Pending | Awareness | Review the program annually and refresh content for emerging threats and risks. | PM-VPCI-12-6-2: Inspect dated review, threat inputs and updated materials. |
+| 12.6.3 / 309–313 | PM-C02-01, PM-C05-01, PM-C12-01 | Pending | Awareness | Provide awareness training on joining and annually using multiple formats; collect annual policy acknowledgment. | PM-VPCI-12-6-3: Compare personnel roster to training and acknowledgment dates and sample understanding. |
+| 12.6.3.1 / 309–313 | PM-C02-01, PM-C05-01, PM-C12-01 | Pending | Awareness | Cover social engineering and phishing; include AI-assisted impersonation and malicious instructions as additional project threat scenarios. | PM-VPCI-12-6-3-1: Exercise harmless simulated scenarios and inspect course coverage. |
+| 12.6.3.2 / 309–313 | PM-C02-01, PM-C05-01, PM-C12-01 | Pending | Awareness | Include approved-use policy and safe handling of end-user technology in awareness training. | PM-VPCI-12-6-3-2: Inspect materials and assess operator understanding of tool and device boundaries. |
+| 12.7.1 / 314 | PM-C02-01, PM-C16-01 | Pending | Personnel | Where applicable and lawful, screen human personnel before hire for roles accessing the CDE; distinguish employer or customer responsibilities and minimize personal evidence. | PM-VPCI-12-7-1: Inspect authorized screening policy and completion indicators without collecting unrelated private records. |
+| 12.8.1 / 315–322 | PM-C02-01, PM-C06-01, PM-C07-01 | Pending | Supplier governance | Inventory relevant external services and their functions, data exposure and security impact, including model, cloud and integration providers. | PM-VPCI-12-8-1: Compare service inventory to actual integrations and scoped dependencies. |
+| 12.8.2 / 315–322 | PM-C02-01, PM-C06-01, PM-C07-01 | Pending | Supplier governance | Obtain applicable written agreements acknowledging provider security responsibilities; document unresolved terms before use. | PM-VPCI-12-8-2: Review scoped agreements and responsibility acknowledgments. |
+| 12.8.3 / 315–322 | PM-C02-01, PM-C06-01, PM-C07-01 | Pending | Supplier governance | Perform security, privacy, licensing and capability due diligence before onboarding external services. | PM-VPCI-12-8-3: Sample onboarding decisions, scope and supporting evidence. |
+| 12.8.4 / 315–322 | PM-C02-01, PM-C06-01, PM-C07-01 | Pending | Supplier governance | Review relevant providers' PCI status annually where applicable and track unsupported or expired evidence. | PM-VPCI-12-8-4: Inspect dated status reviews and escalation of missing evidence. |
+| 12.8.5 / 315–322 | PM-C02-01, PM-C06-01, PM-C07-01 | Pending | Supplier governance | Maintain per-control shared responsibility matrix with customer, project and provider obligations; identify nested providers where relevant. | PM-VPCI-12-8-5: Reconcile obligations to selected service scope, contracts and evidence. |
+| 12.9.1 / 323–326 | PM-C01-01, PM-C02-01 | Pending | Service-provider customer support condition | If assessed as a service provider, acknowledge in writing applicable security responsibilities to customers. | PM-VPCI-12-9-1: Inspect customer agreement acknowledgments against actual service boundaries. |
+| 12.9.2 / 323–326 | PM-C01-01, PM-C02-01 | Pending | Service-provider customer support condition | If applicable, provide customers requested PCI status and allocated control responsibilities without exposing unrelated tenant data. | PM-VPCI-12-9-2: Exercise an authorized evidence request and verify scope, response and disclosure controls. |
+| 12.10.1 / 327–333 | PM-C10-01, PM-C12-01, PM-C13-01 | Pending | Incident response | Maintain actionable incident plan with roles, communications, containment, recovery, notification assessment, legal obligations, coverage of critical systems and payment-brand procedures if applicable. | PM-VPCI-12-10-1: Tabletop a synthetic incident from detection through recovery and notification decisions. |
+| 12.10.2 / 327–333 | PM-C10-01, PM-C12-01, PM-C13-01 | Pending | Incident response | Review, update and exercise the incident plan at least annually; capture gaps and corrective actions. | PM-VPCI-12-10-2: Inspect dated exercises, scope, plan revisions and corrective evidence. |
+| 12.10.3 / 327–333 | PM-C10-01, PM-C12-01, PM-C13-01 | Pending | Incident response | Establish qualified 24-hour response availability where applicable; Solo profile must explicitly assess operational coverage before launch. | PM-VPCI-12-10-3: Inspect response roster and simulate authorized alert escalation outside normal hours. |
+| 12.10.4 / 327–333 | PM-C10-01, PM-C12-01, PM-C13-01 | Pending | Incident response | Train designated incident responders on their actual duties and procedures. | PM-VPCI-12-10-4: Review role-specific training and demonstrate response competency in a tabletop. |
+| 12.10.4.1 / 327–333 | PM-C10-01, PM-C12-01, PM-C13-01 | Pending | Incident response | Determine responder refresher frequency through documented targeted risk analysis and monitor due dates. | PM-VPCI-12-10-4-1: Verify approved risk record, training schedule and completion evidence. |
+| 12.10.5 / 327–333 | PM-C10-01, PM-C12-01, PM-C13-01 | Pending | Incident response | Route alerts from applicable network detection, integrity, malware, segmentation, payment-page monitoring and other security systems into incident response workflows. | PM-VPCI-12-10-5: Inject benign synthetic alerts from each relevant source and verify triage and routing. |
+| 12.10.6 / 327–333 | PM-C10-01, PM-C12-01, PM-C13-01 | Pending | Incident response | Update the plan based on lessons learned and industry changes; preserve corrective action and regression records. | PM-VPCI-12-10-6: Trace exercise or incident findings into reviewed procedures and corrective retests. |
+| 12.10.7 / 327–333 | PM-C10-01, PM-C12-01, PM-C13-01 | Pending | Incident response | On unexpected payment-data discovery, restrict access, assess presence of sensitive authentication data, trace source and leakage path, preserve authorized evidence and securely remove or otherwise handle according to approved scope and legal obligations. | PM-VPCI-12-10-7: Use synthetic markers to exercise quarantine, classification, source investigation, remediation and verification; do not introduce real payment data. |
+
+### Requirement 12 integration boundaries
+
+- Maintain requirement-specific risk analyses for flexible control intervals; an enterprise risk register alone is insufficient. Keep fixed minimum intervals separate from risk-derived cadence. No customized approach, payment functionality or formal exemption is authorized by this mapping.
+- Apply baseline governance, supplier evaluation, secure-use guidance and incident readiness in Solo, Team and Enterprise. Formal service-provider obligations depend on actual scope, not product tier. Retain customer/provider responsibility records for applicable OCI, AWS, GCP, Azure, local and on-premises profiles.
+- Link 12.3.1 to earlier risk-derived control cadences; reconcile complete cross-reference coverage during full source review. Link 12.5 to asset inventory, data flows, isolation and onboarding; link 12.10 to monitoring, privacy, recovery and secure evidence. Treat AI-assisted threats as an additional project risk category, not a new PCI requirement.
+- Keep BL-009 at product launch and protected release acceptance. Architecture documentation continues. All planned test intents, actual applicability, ownership, deployment evidence, independent acceptance and publisher-copy identity remain open. No compliance or certification claim.
+
 ## Additional requirements
 
 Review appendices A1 (multi-tenant service providers), A2 (applicable legacy SSL/early TLS POS POI scenarios), A3 (designated entities), and every applicable nested requirement from the official standard. Record individual applicability and tests before affected ADRs. Do not infer applicability from absence of a payment workflow alone.
@@ -652,3 +703,4 @@ Use [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md) to refine each proposed family lin
 | 0.12 | 2026-12-20 | Added 27 Requirement 9 source-linked designs and verification intents; 165 cumulative IDs including two historical rows |
 | 0.13 | 2026-12-20 | Added 27 Requirement 10 source-linked designs and verification intents; 192 cumulative IDs including three historical rows |
 | 0.14 | 2026-12-20 | Added 21 Requirement 11 design and verification intents; 213 cumulative IDs including three historical rows |
+| 0.15 | 2026-12-20 | Added 37 Requirement 12 draft mappings; 250 cumulative IDs including three historical rows |

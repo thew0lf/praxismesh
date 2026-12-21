@@ -84,3 +84,7 @@ Reconciled 27 IDs using selected PCI SSC copy excerpts (printed pages 237–258;
 ### Requirement 11 follow-up
 
 Added 21 draft mappings against the existing index and selected PCI SSC source excerpts (printed pages 261–289; visual checks at 267, 281 and 287). PM-40 separates authenticated internal scanning, ASV evidence, change-triggered scans, independent testing, network/file integrity monitoring and conditional browser-side payment-page monitoring. 213 cumulative IDs including three historical rows. Full page-by-page reconciliation, formal applicability, named owners, executed tests and independent acceptance remain pending. Resume Requirement 12.
+
+### Requirement 12 follow-up
+
+Added 37 draft mappings against the existing index and selected PCI SSC source excerpts (printed pages 292–333; visual checks at 296, 299 and 306). PM-40 records governance, risk-derived cadence, cryptographic and technology lifecycle, provider responsibilities, security awareness and incident response. 250 cumulative main-requirement IDs including three historical rows. Section-level source locators are provisional; full source, formal applicability, named owners, executed tests and independent acceptance remain pending. Resume Appendix A.
