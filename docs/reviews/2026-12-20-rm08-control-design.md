@@ -100,3 +100,7 @@ Added 20 draft mappings using PCI SSC copy excerpts, printed pages 346–368, wi
 ### PCI identifier consistency and selected source follow-up
 
 Verified 250 main IDs match a separate non-authoritative machine-readable index, 280 distinct detailed IDs match their verification IDs, and all detailed control references resolve to PM-45. Revisited selected original-source provisions and corrected seven designs; printed page and PDF index distinction confirmed on A3.2.6. No authoritative completeness or independent acceptance claim. Full source/condition/procedure and applicability work remains tracked. SOC 2 criterion drafting is the next feasible mapping task.
+
+### SOC 2 CC1–CC5 follow-up
+
+Drafted 17 common criterion-specific controls, proposed responsibilities, cadences and planned tests from the AICPA 2017 TSC with revised 2022 points of focus, red-lined reference, printed pages 15–34. No actual examination scope or named owner asserted. Clean edition, full guidance relevance, Description Criteria, service commitments, subservice treatment and independent acceptance remain open. Resume CC6–CC9. Preserve all PCI reconciliation obligations.

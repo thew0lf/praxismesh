@@ -30,7 +30,7 @@ Maintain this record in authorized persistent storage. A missing transcript is a
 
 ## Current verified checkpoint
 
-The prior verified published checkpoint is `347449e1df9025515e36317210a1353422e8b77a` (280 IDs). This batch cross-checks all 250 main IDs against a non-authoritative index, all 280 detailed verification IDs and detailed control references; seven selected design corrections applied. Next feasible design task: SOC 2 criterion drafting. Retain PCI authoritative per-row source/condition/procedure, remaining appendix details, scope, ownership and independent acceptance under BL-004/007/008 before affected gates. No finding or blocker closed. README attribution stays in footer only. BL-009 remains a launch-readiness dependency; ongoing engineering proceeds. PM-R27 and all nine blocker IDs remain tracked. See [plan](REMEDIATION_PLAN.md), [blockers](REMEDIATION_BLOCKERS.md) and [roadmap](../ROADMAP.md).
+The prior verified published checkpoint is `0aa409c943907bb7d6fb86b200ba104a3860b7db` (280 PCI draft IDs; main identifier consistency checked). This batch adds 17 SOC 2 common criterion designs (CC1–CC5 of 61 provisional IDs). Resume SOC 2 CC6–CC9 after refreshing actual repository head, then remaining categories. Keep clean AICPA source/Description Criteria, actual commitments/scope, named ownership, full PCI source/conditions and independent acceptance tracked. BL-009 remains a launch-readiness dependency; architecture documentation and ongoing engineering proceed. README attribution remains footer only. No finding or blocker closed; PM-R27 and all nine blocker IDs remain tracked. See [plan](REMEDIATION_PLAN.md), [blockers](REMEDIATION_BLOCKERS.md) and [roadmap](../ROADMAP.md).
 
 ## Verification
 

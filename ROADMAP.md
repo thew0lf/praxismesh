@@ -68,7 +68,8 @@ Track [PM-47](docs/TECHNOLOGY_AWARE_SECURITY.md) / [issue #1](https://github.com
 - [x] Draft PCI Appendix A3 mappings and initial B–G disposition ([PM-40](docs/PCI_DSS_IMPLEMENTATION_MATRIX.md#appendix-a3-source-reconciliation)); designation and scope remain pending
 - [x] Cross-check main PCI identifier set, all 280 detail/test IDs and control references; refine selected source conditions ([PM-40](docs/PCI_DSS_IMPLEMENTATION_MATRIX.md#identifier-and-selected-source-reconciliation--2026-12-20))
 - [ ] Complete authoritative PCI per-row source, testing procedures, locators, conditions and applicability reconciliation including remaining appendix details (BL-004/007/008); retain before affected ADRs/acceptance
-- [ ] Draft SOC 2 individual criterion mapping; obtain clean AICPA source and authorized ISO references; complete individual mapping
+- [x] Draft SOC 2 CC1–CC5 criterion mappings (17 of 61 provisional IDs; [PM-41](docs/SOC2_IMPLEMENTATION_MATRIX.md#cc15-control-environment-information-risk-monitoring-and-control-activities)); clean source and formal scope pending
+- [ ] Draft SOC 2 CC6–CC9 and additional category criteria; obtain clean AICPA source, Description Criteria and authorized ISO references; complete individual mapping
 - [ ] Complete feasible RM-08 reconciliation; resolve or explicitly track external access dependencies before moving to the next package
 - [ ] Execute remaining remediation packages in dependency-aware order without approving affected ADRs while mandatory gaps remain
 - [x] Draft reconciliation of all 140 findings and 18 risks in [PM-37](docs/REMEDIATION_PLAN.md)

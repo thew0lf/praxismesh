@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-46 |
-| Revision | 0.15 |
+| Revision | 0.16 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Active |
@@ -58,6 +58,8 @@ Keep the current package active until all feasible corrective work is performed 
 
 2026-12-20 follow-up: 250 main IDs exactly match a separate non-authoritative index; all 280 detailed IDs/test IDs and control references passed structural checks; seven selected designs refined. Publisher-copy identity, full per-row requirements, locators and procedure review, remaining appendix details, formal scope and owners remain open under BL-004/007/008. Proceed with feasible SOC 2 drafting while retaining PCI reconciliation as an explicit acceptance dependency. No blocker closed.
 
+2026-12-20 follow-up: SOC 2 CC1–CC5 draft-mapped (17 of 61 provisional criteria). Red-lined AICPA source supports selected heading and guidance checks; clean edition, full point-of-focus assessment, Description Criteria, named roles, service commitments, engagement scope and independent acceptance remain outstanding. Continue CC6–CC9. PCI obligations remain open. No blocker closed.
+
 ## Related documentation
 
 [Remediation plan](REMEDIATION_PLAN.md), [Remediation process](REMEDIATION_PROCESS.md), [RM-08 evidence](reviews/2026-12-20-rm08-control-design.md), [RM-01 evidence](reviews/2026-12-20-rm01-documentation-remediation.md).
@@ -81,3 +83,4 @@ Keep the current package active until all feasible corrective work is performed 
 | 0.13 | 2026-12-20 | Recorded Appendix A1/A2 mapping progress |
 | 0.14 | 2026-12-20 | Recorded A3 mapping progress and remaining source reconciliation |
 | 0.15 | 2026-12-20 | Recorded PCI structural reconciliation and retained all normative/ownership dependencies |
+| 0.16 | 2026-12-20 | Recorded first SOC 2 criterion mapping batch; retained BL-005/007/008 |

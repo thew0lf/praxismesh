@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.25 |
+| Revision | 0.26 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -22,7 +22,7 @@ Owner approved all twelve treatment packages on 2026-12-20. Work in dependency-a
 | Package | Findings | Status |
 | --- | ---: | --- |
 | RM-01 | 14 | Author-level static remediation complete; independent, rendering and publication verification pending |
-| RM-08 | 19 | Active; PCI Requirements 1–12 draft-mapped (250 IDs including historical 6.4.1, 8.3.10 and 10.7.1); A1–A3 draft-mapped (30 IDs; 280 total); remaining appendix detail, full source reconciliation and scope outstanding; AICPA red-lined source located |
+| RM-08 | 19 | Active; PCI Requirements 1–12 draft-mapped (250 IDs including historical 6.4.1, 8.3.10 and 10.7.1); A1–A3 draft-mapped (30 IDs; 280 total); remaining appendix detail, full source reconciliation and scope outstanding; SOC 2 CC1–CC5 draft-mapped (17 of 61 provisional criteria); clean AICPA source and examination scope pending |
 | RM-02 | 12 | Planned |
 | RM-03 | 6 | Planned |
 | RM-04 | 13 | Planned |
@@ -240,6 +240,8 @@ Appendix A3 adds 20 source-linked design intents (280 cumulative including three
 
 PCI structural reconciliation: all 250 main IDs match a separate non-authoritative index; all 280 detailed IDs match unique verification IDs and defined control references. Seven selected design corrections applied. Full normative procedure and applicability review remains open in BL-004/007/008; proceed with feasible SOC 2 criteria drafting without claiming PCI acceptance or closing findings.
 
+SOC 2 CC1–CC5: 17 draft designs and verification intents published against selected criterion and point-of-focus excerpts from the AICPA red-lined reference. Continue CC6–CC9; preserve clean edition, Description Criteria, actual engagement scope and PCI reconciliation dependencies. No finding closure.
+
 ## Revision history
 
 | Revision | Date | Change |
@@ -269,3 +271,4 @@ PCI structural reconciliation: all 250 main IDs match a separate non-authoritati
 | 0.23 | 2026-12-20 | Recorded Appendix A1/A2 multi-tenant and legacy-protocol mappings |
 | 0.24 | 2026-12-20 | Recorded A3 mappings and initial B–G appendix disposition |
 | 0.25 | 2026-12-20 | Recorded PCI identifier consistency and selected source reconciliation; SOC 2 next feasible drafting task |
+| 0.26 | 2026-12-20 | Recorded SOC 2 CC1–CC5 criterion mapping progress |
