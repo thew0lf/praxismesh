@@ -3,8 +3,8 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.38 |
-| Updated | 2026-12-20 |
+| Revision | 0.39 |
+| Updated | 2026-12-21 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
 | Reviewed baseline | `4be0c7771656eab8b2e1ada28457f3b68ba783f8` |
@@ -266,6 +266,8 @@ Non-conflicting RM-02 preparation: [PM-36](PLATFORM_ENGINEERING.md#rm-02-bounded
 
 SOC 2 source follow-up: rechecked clean TSC and Description Criteria account requirements, corrected exposure-draft announcement dates, and prepared nine system-description work items (PM-41). Non-conflicting RUL-01 preparation: PM-48 compares OPA, CEL, DMN and a narrow typed reference, with 16 common synthetic scenarios tied to existing verification IDs. Exact source/conditions, implementation selection, measurements and independent acceptance remain pending. Owner review queue in session continuity; no change to RM-08 primary sequence.
 
+RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-independently-testable-subcontrols) adds twenty narrower control and verification designs covering scope, risk/supplier qualification, audit evidence and physical/people responsibilities, with 98 initial validated parent-compatible crosswalk links. Rechecked PCI scoping source and publisher access; all remaining source, actual applicability, ownership, detailed decomposition and independent acceptance remain open. Owner review queue marked reviewed in conversation; not final acceptance. Next: extend requirement-to-subcontrol crosswalk and derive remaining architecture-package control boundaries; continue candidate qualification preparation without selecting technologies prematurely.
+
 ## Revision history
 
 | Revision | Date | Change |
@@ -308,3 +310,4 @@ SOC 2 source follow-up: rechecked clean TSC and Description Criteria account req
 | 0.36 | 2026-12-20 | Refined PCI high-impact evidence requirements and locators |
 | 0.37 | 2026-12-20 | Prepared bounded RM-02 topology and portability qualification without changing primary remediation sequence |
 | 0.38 | 2026-12-20 | Prepared SOC 2 description work, rules candidate comparison and owner review queue |
+| 0.39 | 2026-12-21 | Added primary RM-08 subcontrols and evidence qualification |

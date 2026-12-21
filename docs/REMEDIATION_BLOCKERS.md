@@ -3,8 +3,8 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-46 |
-| Revision | 0.26 |
-| Updated | 2026-12-20 |
+| Revision | 0.27 |
+| Updated | 2026-12-21 |
 | Owner | GGCLTMGT |
 | Status | Active |
 
@@ -80,6 +80,8 @@ Keep the current package active until all feasible corrective work is performed 
 
 2026-12-20 follow-up: directly rechecked AICPA clean TSC and Description Criteria publisher access pages; both require free account access. The actual PDFs were not retrieved. PM-41 adds nine original system-description work items and corrects TSC proposal announcement date to October 28, 2026, with Description Criteria proposal November 17, 2026. These proposals remain unadopted. All source, scope, ownership and acceptance dependencies remain open. No blocker closed.
 
+2026-12-21: PCI college-hosted June 2024 PDF cover and printed pages 9–10 (zero-based 0,12,13) visually checked; publisher PDF inaccessible. AICPA clean criteria landing pages rechecked and free-account access confirmed; ISO official listing shows edition 3 and one amendment, with purchase option; full text not obtained. Prior historical source review assertions are not independently revalidated by this pass beyond these specific observations. PM-45 adds 20 draft subcontrols and 98 initial parent-compatible links. BL-004–008 remain open. Owner reviewed queue, no external access or final acceptance supplied. No blocker closed.
+
 ## Related documentation
 
 [Remediation plan](REMEDIATION_PLAN.md), [Remediation process](REMEDIATION_PROCESS.md), [RM-08 evidence](reviews/2026-12-20-rm08-control-design.md), [RM-01 evidence](reviews/2026-12-20-rm01-documentation-remediation.md).
@@ -114,3 +116,4 @@ Keep the current package active until all feasible corrective work is performed 
 | 0.24 | 2026-12-20 | Recorded bounded PCI source validation and timing/exception contract |
 | 0.25 | 2026-12-20 | Recorded high-impact source and evidence review |
 | 0.26 | 2026-12-20 | Rechecked SOC 2 source acquisition requirements and recorded description preparation |
+| 0.27 | 2026-12-21 | Recorded observed source access and narrower control designs |
