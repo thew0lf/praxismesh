@@ -218,6 +218,7 @@ Every significant phase requires independent architecture, AI, software, platfor
 | [Shared control implementation design](docs/CONTROL_IMPLEMENTATION_DESIGN.md) | Proposed project control contracts and verification intents |
 | [RM-08 remediation record](docs/reviews/2026-12-20-rm08-control-design.md) | Control designs and outstanding normative mapping |
 | [Technology-aware security](docs/TECHNOLOGY_AWARE_SECURITY.md) | Proposed scanner architecture, SEC requirements and backlog |
+| [Shared rules engine](docs/RULES_ENGINE.md) | Reusable cross-domain decisions and pluggable compliance profiles |
 | [Roadmap](ROADMAP.md) | Phased delivery |
 
 ## Contributing

@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-39 |
-| Revision | 0.4 |
+| Revision | 0.5 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Initial planning baseline; scope, authoritative verification and implementation pending |
@@ -48,6 +48,10 @@ For every required control, record the project-owned implementation, external de
 
 Requirements and scope → control design and individual framework mappings → evaluate technologies against the controls → affected ADRs with impact analysis → detailed tasks and tests → implementation → independent verification. Preliminary mapping may be refined by bounded evaluation, but no affected ADR receives final approval until applicable requirements, control design, feasibility evidence and tests are resolved. Formal certification or attestation remains separately scoped.
 
+## Extensible compliance mapping
+
+[PM-48](RULES_ENGINE.md) defines a common decision engine and jurisdiction/sector/customer rule-pack contract. Reuse control IDs and verified evidence across applicable obligations without asserting equivalence. Record source/version, applicability facts, obligation IDs, mappings, ownership, conflicts and evidence per profile. Mandatory baseline and applicable legal requirements remain enforceable regardless of profile selection. No global country catalog is a prerequisite to the basic package.
+
 ## Framework matrices
 
 - [PCI DSS](PCI_DSS_IMPLEMENTATION_MATRIX.md)
@@ -64,3 +68,4 @@ Use the existing findings register and RM-08; no separate GRC application. Keep 
 | 0.2 | 2026-12-20 | Separated formal applicability from mandatory baseline relevance |
 | 0.3 | 2026-12-20 | Required shared responsibility and project-scoped evidence |
 | 0.4 | 2026-12-20 | Linked detailed control designs and stable verification intents |
+| 0.5 | 2026-12-20 | Linked extensible obligation profiles and shared rules contract |

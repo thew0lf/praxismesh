@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-04 |
-| Revision | 0.2 |
+| Revision | 0.3 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -23,6 +23,8 @@ Specify hybrid task delegation, the task contract and durable execution boundari
 | High risk | Explicit approval before protected action and documented rollback |
 
 Risk is based on impact, reversibility, sensitivity and uncertainty, not change size. Unexpected complexity or conflicting requirements must trigger escalation.
+
+Use the [shared rules engine](RULES_ENGINE.md) for applicable classification, routing, approval requirements, model eligibility and task budgets. Orchestration retains durable workflow state and execution ownership; a rule result is not authority to execute. Revalidate protected actions at the actual enforcement point.
 
 ## Execution contract
 
@@ -53,3 +55,4 @@ Check permissions and approval state before tool execution and again after polic
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Initial architecture baseline |
 | 0.2 | 2026-12-20 | Technical writing review; clarified requirements, boundaries and verification criteria |
+| 0.3 | 2026-12-20 | Linked shared deterministic decision contract for routing and approvals |

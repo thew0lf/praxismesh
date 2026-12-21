@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-02 |
-| Revision | 0.5 |
+| Revision | 0.6 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -51,6 +51,10 @@ flowchart TB
 | Assurance | Independent review, tests and evidence before acceptance. |
 | Integration gateway | Versioned plugin contracts and scoped external actions. |
 
+## Shared decision capability
+
+The [shared rules engine](RULES_ENGINE.md) evaluates versioned typed rules for engineering routing, security, compliance, model selection, data handling and operations. Logical consumers use the same decision contract; domain enforcement points retain authorization, state and external effects. Keep the Solo deployment minimal; choose embedded or service topology only after evaluation. Compliance packs extend the same engine rather than creating a parallel country-specific subsystem.
+
 ## Operating modes
 
 Solo uses minimal services and one owner. Team enables shared workspaces and memberships. Enterprise adds organizational hierarchy, federation, delegated administration and optional distributed infrastructure. All modes use the same application contracts and identity model.
@@ -94,3 +98,4 @@ Authorize each operation at its service boundary. Treat retrieved content and mo
 | 0.3 | 2026-12-20 | Linked principal architecture review and proposed cross-cutting contracts |
 | 0.4 | 2026-12-20 | Linked proposed senior software engineering refinements |
 | 0.5 | 2026-12-20 | Recorded approved software engineering direction |
+| 0.6 | 2026-12-20 | Linked shared cross-domain rules and decision architecture |
