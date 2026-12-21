@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.14 |
+| Revision | 0.17 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -22,7 +22,7 @@ Owner approved all twelve treatment packages on 2026-12-20. Work in dependency-a
 | Package | Findings | Status |
 | --- | ---: | --- |
 | RM-01 | 14 | Author-level static remediation complete; independent, rendering and publication verification pending |
-| RM-08 | 19 | Active; PCI Requirements 1–4 mapped (65 IDs); Requirements 5–12, appendices and scope outstanding; AICPA red-lined source located |
+| RM-08 | 19 | Active; PCI Requirements 1–7 mapped (109 IDs including historical 6.4.1); Requirements 8–12, appendices and scope outstanding; AICPA red-lined source located |
 | RM-02 | 12 | Planned |
 | RM-03 | 6 | Planned |
 | RM-04 | 13 | Planned |
@@ -184,6 +184,12 @@ PCI Requirement 2 adds 11 mapped IDs in [PM-40](PCI_DSS_IMPLEMENTATION_MATRIX.md
 
 PCI Requirements 3–4 add 35 source-linked design and verification intents in PM-40 (65 cumulative); resume at Requirement 5. Complete source applicability and procedure reconciliation before affected ADR approval. No finding closure.
 
+PCI Requirement 5 adds 13 source-linked design and verification intents in PM-40 (78 cumulative). Continue Requirement 6, preserving source, scope, ownership and independent acceptance obligations. No finding closure.
+
+PCI Requirement 6 adds 19 source-linked IDs including superseded 6.4.1 (97 cumulative). Continue Requirement 7. Publication bootstrap remains tracked separately in PM-46; no finding closure.
+
+PCI Requirement 7 adds 12 source-linked design and verification intents (109 cumulative including historical 6.4.1). Continue Requirement 8; BL-009 remains open. No finding closure.
+
 ## Project responsibility qualification
 
 Apply the owner-approved charter boundary across RM-01–RM-12. Identify project-owned resources, external service responsibilities, integration controls and dependency evidence. Reuse enterprise services instead of recreating them. Verify project-side controls and dependency failure behavior; do not extend operational objectives to provider-wide infrastructure.
@@ -236,3 +242,6 @@ All applicable security, privacy, licensing and compliance controls remain manda
 | 0.12 | 2026-12-20 | Recorded RM-08 PCI Requirement 1 mapping progress |
 | 0.13 | 2026-12-20 | Recorded PCI Requirement 2 mapping |
 | 0.14 | 2026-12-20 | Recorded Requirements 3–4 design reconciliation |
+| 0.15 | 2026-12-20 | Recorded Requirement 5 design reconciliation and remaining dependencies |
+| 0.16 | 2026-12-20 | Recorded Requirement 6 reconciliation and publication dependency |
+| 0.17 | 2026-12-20 | Recorded Requirement 7 design reconciliation |

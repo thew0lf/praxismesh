@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-46 |
-| Revision | 0.4 |
+| Revision | 0.7 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Active |
@@ -17,11 +17,12 @@ Keep the current package active until all feasible corrective work is performed 
 | BL-001 | RM-01 / TW-14 | Open: rendered Mermaid, light/dark and accessibility evidence absent | Documentation / assurance | Render diagrams and site with supported tooling, verify actual output and accessibility, record versions and results | Before final architecture acceptance; retest after relevant documentation changes |
 | BL-002 | RM-01 / TW-01–14 | Open: no independent reviewer | Project owner / independent reviewer | Assign qualified reviewer distinct from author; record scope, evidence, corrections and explicit acceptance | Before final architecture acceptance |
 | BL-003 | RM-01 / TW-14 | Open: planned PDF portfolio | Documentation / publication | Generate versioned documents, visually review every page, link artifacts to source revision | Phase 9 publication gate, earlier if needed for independent review |
-| BL-004 | RM-08 / PCI source access | Access obstacle reduced: council's direct PDF endpoint fails, but [readable college-hosted PCI SSC v4.0.1 June 2024 copy](https://www.middlebury.edu/sites/default/files/2025-01/PCI-DSS-v4_0_1.pdf) has 397 pages, with cover and edition confirmed; Requirements 1–4 reviewed and 65 IDs mapped in PM-40; not byte-compared with publisher copy | Security / assurance | Reconcile copy with publisher edition and official change notices; record requirement IDs, conditions, page references and verification procedures; independently check completeness | Now, RM-08 before affected ADR approval |
+| BL-004 | RM-08 / PCI source access | Access obstacle reduced: council's direct PDF endpoint fails, but [readable college-hosted PCI SSC v4.0.1 June 2024 copy](https://www.middlebury.edu/sites/default/files/2025-01/PCI-DSS-v4_0_1.pdf) has 397 pages, with cover and edition confirmed; Requirements 1–7 reviewed and 109 IDs (including historical 6.4.1) mapped in PM-40; not byte-compared with publisher copy | Security / assurance | Reconcile copy with publisher edition and official change notices; record requirement IDs, conditions, page references and verification procedures; independently check completeness | Now, RM-08 before affected ADR approval |
 | BL-005 | RM-08 / SOC 2 source access | Partial access: official AICPA clean download requires free account; [78-page 2022 red-lined AICPA TSC](https://assets.ctfassets.net/rb9cdnjh59cm/2sK6Ih6dzy6t7aU6RQvoeD/d97a2a14609e74a1af1ce9ab0b142b69/92317096_trust_services_criteria_red-lined_version.pdf) readable; clean edition and description criteria still needed | Compliance / assurance | Locate authorized accessible copies; if access requires account, identify specific access requirement; reconcile all criteria, scope and evidence | Now, RM-08 before affected ADR approval |
 | BL-006 | RM-08 / ISO source access | Open: ISO and IEC official edition pages confirmed; full normative text not reviewed | Compliance / assurance | Check authorized institutional access and licensed source options; request only necessary access from owner if unavoidable; reconcile clauses and Annex A/SoA | Now, RM-08 before affected ADR approval |
 | BL-007 | RM-08 / named control ownership | Open: roles proposed, individuals unconfirmed | Project owner | Establish actual scope, named accountable owners, responsibility and independent reviewer assignments | RM-08, before affected ADR approval |
-| BL-008 | RM-08 / individual mapping | In progress: 65 PCI Requirements 1–4 IDs source reviewed and project verification intents recorded; remaining PCI Requirements 5–12/appendices, SOC 2 and ISO unresolved | Compliance / engineering | Reconcile every requirement, separate formal applicability and baseline relevance, design controls, stable specific verification IDs, evidence and scope; record discrepancies and independent review | Now, after relevant source access; before affected ADR approval |
+| BL-008 | RM-08 / individual mapping | In progress: 109 PCI Requirements 1–7 IDs (including historical 6.4.1) source reviewed and project verification intents recorded; remaining PCI Requirements 8–12/appendices, SOC 2 and ISO unresolved | Compliance / engineering | Reconcile every requirement, separate formal applicability and baseline relevance, design controls, stable specific verification IDs, evidence and scope; record discrepancies and independent review | Now, after relevant source access; before affected ADR approval |
+| BL-009 | RM-07 / product release readiness | Open: public repository main unprotected; no rulesets; required managed publication and independent checks not demonstrated | Release / security / project owner | Configure and qualify authorized publication path and host protection, scan outgoing changes independently, obtain required review; no bypass | Before product launch / protected release acceptance; architecture documentation and ongoing engineering work may proceed |
 
 ## Update history
 
@@ -32,6 +33,14 @@ Keep the current package active until all feasible corrective work is performed 
 2026-12-20 follow-up: Requirement 2 (11 IDs) source reviewed and mapped; cumulative 30 IDs, all verification intents unexecuted. Resume at Requirement 3. No blocker closed.
 
 2026-12-20 follow-up: Requirements 3 and 4 mapped (29 and 6 IDs); cumulative 65. Source excerpts reviewed, representative pages visualized; full applicability/procedure reconciliation and independent review remain open. Resume at Requirement 5. No blocker closed.
+
+2026-12-20 follow-up: Requirement 5 mapped (13 IDs); cumulative 78. Runtime malware protection and anti-phishing remain distinct from code scanning. Scope, source completeness, implementation and independent review remain open. Resume at Requirement 6. No blocker closed.
+
+2026-12-20 follow-up: Requirement 6 mapped (19 source IDs including superseded 6.4.1); cumulative 97. Resume Requirement 7. Record BL-009 separately; no prior blocker closed.
+
+2026-12-20 follow-up: Requirement 7 mapped (12 IDs); cumulative 109 including historical 6.4.1. BL-009 remains open; owner clarified that product launch controls do not block current architecture documentation. Resume Requirement 8. No blocker closed.
+
+2026-12-20 follow-up: Owner directed continued GitHub publication and clarified that BL-009 is a product launch/release-readiness dependency, not a gate on current architecture documentation or work toward implementation. Preserve sensitive-data restrictions and existing architecture/technical acceptance gates. Required repository protections, independent publication verification and technical enforcement remain outstanding; no control is represented as implemented and no blocker is closed.
 
 ## Related documentation
 
@@ -45,3 +54,6 @@ Keep the current package active until all feasible corrective work is performed 
 | 0.2 | 2026-12-20 | Recorded first PCI reconciliation batch and alternate AICPA source |
 | 0.3 | 2026-12-20 | Recorded PCI Requirement 2 reconciliation progress |
 | 0.4 | 2026-12-20 | Recorded Requirements 3–4 progress and remaining gates |
+| 0.5 | 2026-12-20 | Recorded Requirement 5 reconciliation progress |
+| 0.6 | 2026-12-20 | Recorded Requirement 6 progress and publication bootstrap blocker |
+| 0.7 | 2026-12-20 | Recorded Requirement 7 progress; retained nine blocker IDs |

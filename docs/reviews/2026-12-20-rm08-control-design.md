@@ -51,6 +51,18 @@ Reviewed the 11 Requirement 2 IDs against the source copy, printed pages 62–73
 
 Reviewed 29 Requirement 3 and 6 Requirement 4 IDs against the PCI SSC copy and source excerpts (printed pages 75–109 and 111–118); representative pages 75 and 112 visually checked. PM-40 records separate applicability and baseline relevance, control mappings, proposed roles and stable verification intents. Cumulative 65 source-reviewed IDs. Payment processing/storage remains excluded from the basic scope; no formal exemption approved. Full source conditions/testing-procedure reconciliation, actual owners, deployment evidence and independent acceptance remain pending. Resume at Requirement 5.
 
+### Requirement 5 follow-up
+
+Reviewed 13 IDs in the college-hosted PCI SSC copy (printed pages 119–133; representative pages 121, 122, 128 and 132 visually checked). PM-40 records project-specific controls, proposed roles, source page references, conditional baseline applicability and 13 verification intents. Cumulative 78 IDs. Structural checks confirmed unique IDs and matching test IDs; no operational tests executed. Full source, formal scope, owners and independent acceptance remain pending. Resume at Requirement 6.
+
+### Requirement 6 follow-up
+
+Reviewed 19 source IDs (18 current and superseded 6.4.1) against printed pages 135–160; representative pages 137, 141, 146, 150, 152–154 visualized. PM-40 records project-specific mappings, proposed roles and unique verification intents. Cumulative 97 IDs including the historical row. No technical tests executed; source completeness, scope, ownership and independent review pending. Resume Requirement 7.
+
+### Requirement 7 follow-up
+
+Reviewed 12 Requirement 7 source IDs against printed pages 162–173; representative pages 162, 167, 168, 170 and 171 visually checked. PM-40 records scoped authorization, human and workload review cadences, proposed roles and unique verification intents. Cumulative 109 IDs including historical 6.4.1. No runtime verification or independent acceptance; actual applicability and named owners remain open. Resume Requirement 8.
+
 ## Blocking dependencies
 
 Obtain authorized source texts (PCI v4.0.1 incl. appendices, AICPA TSC and description criteria, ISO/IEC 27001:2022+Amd1 and licensed control guidance). Reconcile every exact ID and condition, refine control decomposition, record separate formal applicability and baseline relevance, scope and owner; complete tests and evidence planning before affected ADR acceptance. Actual supplier assurance and runtime evidence require selected deployments. Do not declare RM-08 resolved or approve affected ADRs yet. Keep RM-08 active and exhaust feasible reconciliation before switching packages. No new dependencies, paid services or formal attestation approved.
