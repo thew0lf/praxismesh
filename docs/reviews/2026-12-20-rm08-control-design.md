@@ -96,3 +96,7 @@ Examined ten source IDs and conditions from printed pages 335–345; visual chec
 ### Appendix A3 follow-up
 
 Added 20 draft mappings using PCI SSC copy excerpts, printed pages 346–368, with visual checks at 348 and 364. Recorded designation condition and initial B–G disposition. 250 main IDs plus 30 Appendix A IDs (280 total, including three historical main rows). Full PCI identifier, condition, procedure and scope reconciliation is next; no assessment or independent acceptance claimed.
+
+### PCI identifier consistency and selected source follow-up
+
+Verified 250 main IDs match a separate non-authoritative machine-readable index, 280 distinct detailed IDs match their verification IDs, and all detailed control references resolve to PM-45. Revisited selected original-source provisions and corrected seven designs; printed page and PDF index distinction confirmed on A3.2.6. No authoritative completeness or independent acceptance claim. Full source/condition/procedure and applicability work remains tracked. SOC 2 criterion drafting is the next feasible mapping task.

@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.24 |
+| Revision | 0.25 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -238,6 +238,8 @@ Appendix A1/A2 adds 10 source-linked design and verification intents (260 cumula
 
 Appendix A3 adds 20 source-linked design intents (280 cumulative including three historical main rows). Initial B–G disposition recorded. Next: complete PCI source/index and applicability reconciliation, then SOC 2 and ISO 27001. No finding closure.
 
+PCI structural reconciliation: all 250 main IDs match a separate non-authoritative index; all 280 detailed IDs match unique verification IDs and defined control references. Seven selected design corrections applied. Full normative procedure and applicability review remains open in BL-004/007/008; proceed with feasible SOC 2 criteria drafting without claiming PCI acceptance or closing findings.
+
 ## Revision history
 
 | Revision | Date | Change |
@@ -266,3 +268,4 @@ Appendix A3 adds 20 source-linked design intents (280 cumulative including three
 | 0.22 | 2026-12-20 | Recorded Requirement 12 governance and incident-response design mapping |
 | 0.23 | 2026-12-20 | Recorded Appendix A1/A2 multi-tenant and legacy-protocol mappings |
 | 0.24 | 2026-12-20 | Recorded A3 mappings and initial B–G appendix disposition |
+| 0.25 | 2026-12-20 | Recorded PCI identifier consistency and selected source reconciliation; SOC 2 next feasible drafting task |
