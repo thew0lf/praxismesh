@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-40 |
-| Revision | 0.13 |
+| Revision | 0.14 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Initial planning baseline; scope, authoritative verification and implementation pending |
@@ -210,27 +210,27 @@ Initial row-level planning index for requirements 1–12, with proposed shared c
 | 10.7.1 | PM-C10, PM-C12 | [Detailed design and test](#requirement-10-source-reconciliation) | Source reviewed; superseded by 10.7.2; historical reference |
 | 10.7.2 | PM-C03, PM-C04, PM-C05, PM-C08, PM-C09, PM-C10, PM-C12, PM-C14 | [Detailed design and test](#requirement-10-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
 | 10.7.3 | PM-C10, PM-C12, PM-C13 | [Detailed design and test](#requirement-10-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
-| 11.1.1 | PM-C11 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 11.1.2 | PM-C11 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 11.2.1 | PM-C11 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 11.2.2 | PM-C11 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 11.3.1 | PM-C11 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 11.3.1.1 | PM-C11 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 11.3.1.2 | PM-C11 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 11.3.1.3 | PM-C11 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 11.3.2 | PM-C11 | Use qualified ASV where required; retain passing scan and remediation evidence. | Pending scope and source validation |
-| 11.3.2.1 | PM-C11 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 11.4.1 | PM-C11 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 11.4.2 | PM-C11 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 11.4.3 | PM-C11 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 11.4.4 | PM-C11 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 11.4.5 | PM-C11 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 11.4.6 | PM-C11 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 11.4.7 | PM-C11 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 11.5.1 | PM-C11 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 11.5.1.1 | PM-C11 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 11.5.2 | PM-C11 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 11.6.1 | PM-C11 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
+| 11.1.1 | PM-C01, PM-C11 | [Detailed design and test](#requirement-11-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 11.1.2 | PM-C01, PM-C11 | [Detailed design and test](#requirement-11-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 11.2.1 | PM-C03, PM-C04, PM-C11, PM-C12 | [Detailed design and test](#requirement-11-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 11.2.2 | PM-C04, PM-C11 | [Detailed design and test](#requirement-11-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 11.3.1 | PM-C04, PM-C08, PM-C11 | [Detailed design and test](#requirement-11-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 11.3.1.1 | PM-C02, PM-C08, PM-C11 | [Detailed design and test](#requirement-11-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 11.3.1.2 | PM-C05, PM-C07, PM-C08, PM-C11 | [Detailed design and test](#requirement-11-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 11.3.1.3 | PM-C08, PM-C09, PM-C11 | [Detailed design and test](#requirement-11-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 11.3.2 | PM-C02, PM-C08, PM-C11 | [Detailed design and test](#requirement-11-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 11.3.2.1 | PM-C08, PM-C09, PM-C11 | [Detailed design and test](#requirement-11-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 11.4.1 | PM-C02, PM-C03, PM-C09, PM-C11 | [Detailed design and test](#requirement-11-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 11.4.2 | PM-C03, PM-C09, PM-C11 | [Detailed design and test](#requirement-11-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 11.4.3 | PM-C03, PM-C09, PM-C11 | [Detailed design and test](#requirement-11-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 11.4.4 | PM-C08, PM-C11, PM-C12 | [Detailed design and test](#requirement-11-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 11.4.5 | PM-C03, PM-C11 | [Detailed design and test](#requirement-11-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 11.4.6 | PM-C03, PM-C11 | [Detailed design and test](#requirement-11-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 11.4.7 | PM-C02, PM-C03, PM-C11, PM-C16 | [Detailed design and test](#requirement-11-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 11.5.1 | PM-C03, PM-C08, PM-C10, PM-C12 | [Detailed design and test](#requirement-11-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 11.5.1.1 | PM-C03, PM-C08, PM-C10, PM-C12 | [Detailed design and test](#requirement-11-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 11.5.2 | PM-C04, PM-C09, PM-C10, PM-C12 | [Detailed design and test](#requirement-11-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
+| 11.6.1 | PM-C08, PM-C09, PM-C10, PM-C11, PM-C12 | [Detailed design and test](#requirement-11-source-reconciliation) | Draft design; selected source excerpts checked; formal applicability and full reconciliation pending |
 | 12.1.1 | PM-C01 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
 | 12.1.2 | PM-C01 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
 | 12.1.3 | PM-C01 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
@@ -582,6 +582,41 @@ Source: [PCI SSC PCI DSS v4.0.1, June 2024, college-hosted copy](https://www.mid
 - Historical 10.7.1 was replaced by 10.7.2 on 31 March 2025. Current coverage includes automated log review and security-testing tools; integrate PM-47 scanner health, missing coverage, stale results and outage handling. A healthy process alone is not evidence of effective enforcement.
 - Retention must be scoped to required audit evidence; do not indiscriminately retain user content, raw credentials, payment data or unrelated client logs. Use safe synthetic events and authorized isolated tests. No deployment, named accountability, actual control test, formal exemption or independent acceptance is claimed.
 
+## Requirement 11 source reconciliation
+
+Source: [PCI SSC PCI DSS v4.0.1, June 2024, college-hosted copy](https://www.middlebury.edu/sites/default/files/2025-01/PCI-DSS-v4_0_1.pdf), printed pages 261–289. Selected requirement and testing-procedure excerpts reviewed, including authenticated scans, ASV and change-triggered scanning, independent testing, service-provider conditions and payment-page monitoring; printed pages 267, 281 and 287 visually checked. Other source locators and details remain provisional pending full page-by-page reconciliation. These are original design and planned verification intents, not official assessment procedures or executed tests.
+
+| ID / printed page or range (provisional) | Proposed detailed controls | Formal applicability | Engineering baseline / condition | Proposed role | PraxisMesh design | Planned verification and evidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| 11.1.1 / 261–262 | PM-C01-01, PM-C11-01 | Pending | Baseline | Security / platform | Maintain versioned testing procedures and scope records for each deployed profile; communicate changes. | PM-VPCI-11-1-1: Review procedures, acknowledgment and sampled test execution records. |
+| 11.1.2 / 261–262 | PM-C01-01, PM-C11-01 | Pending | Baseline | Security / platform | Assign qualified accountable testing, triage and independent review roles; agents cannot attest to their own work. | PM-VPCI-11-1-2: Compare named assignments, qualifications and sample approval history. |
+| 11.2.1 / 263–264 | PM-C03-01, PM-C04-01, PM-C11-01, PM-C12-01 | Pending | Applicable physical network; quarterly discovery | Security / platform | Identify authorized and unauthorized wireless connections within the managed boundary every three months; route detection alerts to an operator. | PM-VPCI-11-2-1: Review scoped network discovery schedule, results and safe test alert. |
+| 11.2.2 / 265 | PM-C04-01, PM-C11-01 | Pending | Applicable wireless infrastructure | Security / platform | Inventory approved access points, owners and business justification; update on change. | PM-VPCI-11-2-2: Compare authorized inventory to observed network records and review justification. |
+| 11.3.1 / 266–267 | PM-C04-01, PM-C08-01, PM-C11-01 | Pending | Applicable internal scans; quarterly | Security / platform | Qualify current vulnerability scanners and independent personnel; schedule at least quarterly and remediate high-risk and critical findings with rescans. | PM-VPCI-11-3-1: Review full asset coverage, dated scans, qualifications, remediation and rescans. |
+| 11.3.1.1 / 268 | PM-C02-01, PM-C08-01, PM-C11-01 | Pending | Risk-derived remediation for other applicable findings | Security / platform | Set remediation deadlines and retest requirements based on approved targeted risk analysis; link to 6.3.1 and 12.3.1. | PM-VPCI-11-3-1-1: Inspect risk-based deadlines, overdue escalation and retest evidence. |
+| 11.3.1.2 / 269 | PM-C05-01, PM-C07-01, PM-C08-01, PM-C11-01 | Pending | Authenticated internal scanning where supported | Security / platform | Qualify scoped scanner identities and host or network coverage; document systems unable to accept credentials; manage interactive scanner accounts under 8.2.2. | PM-VPCI-11-3-1-2: Verify successful authenticated coverage, credential protection and documented unsupported systems. |
+| 11.3.1.3 / 270 | PM-C08-01, PM-C09-01, PM-C11-01 | Pending | Significant changes | Security / platform | Trigger scoped internal rescans after significant changes; require qualified independent testing and resolution of high-risk and critical findings before change acceptance. | PM-VPCI-11-3-1-3: Trace a test change to required scans, remediation and retest evidence. |
+| 11.3.2 / 271–272 | PM-C02-01, PM-C08-01, PM-C11-01 | Pending | Applicable external PCI scans; ASV quarterly | Security / platform | Maintain external asset scope and obtain passing scans from an approved scanning vendor when required; do not label ordinary CI scanner reports as ASV evidence. | PM-VPCI-11-3-2: Review scoped ASV reports, cadence, passing status and corrective rescans. |
+| 11.3.2.1 / 273 | PM-C08-01, PM-C09-01, PM-C11-01 | Pending | Significant changes; external CVSS 4.0 or higher | Security / platform | Require qualified independent external scanning for affected systems after significant changes and resolve findings at or above the source threshold; rescan as needed. | PM-VPCI-11-3-2-1: Trace approved change, scan scope, resolved findings and retest evidence. |
+| 11.4.1 / 274–276 | PM-C02-01, PM-C03-01, PM-C09-01, PM-C11-01 | Pending | Baseline methodology; formal PCI scope conditional | Independent assurance / security | Define authorized penetration-test methodology covering relevant network and application boundaries, segmentation, threat history, risk triage, and evidence retention; separate tests from routine automated scans. | PM-VPCI-11-4-1: Review methodology, scope, qualified tester and evidence retention configuration; retain formal results and remediation at least 12 months where applicable. |
+| 11.4.2 / 276 | PM-C03-01, PM-C09-01, PM-C11-01 | Pending | Applicable internal testing; annual and significant changes | Independent assurance / security | Schedule independent qualified internal penetration testing on applicable boundaries and after significant changes. | PM-VPCI-11-4-2: Review authorized scope, dated results, independence and corrective action. |
+| 11.4.3 / 277 | PM-C03-01, PM-C09-01, PM-C11-01 | Pending | Applicable external testing; annual and significant changes | Independent assurance / security | Schedule independent qualified external penetration testing of authorized exposed surfaces and after significant changes. | PM-VPCI-11-4-3: Inspect scoped reports, tester qualifications and dated follow-up. |
+| 11.4.4 / 278 | PM-C08-01, PM-C11-01, PM-C12-01 | Pending | Penetration-test findings | Independent assurance / security | Track exploitable weaknesses by risk and verify correction through repeat testing. | PM-VPCI-11-4-4: Sample risk-ranked findings, fixes and repeat-test evidence. |
+| 11.4.5 / 279 | PM-C03-01, PM-C11-01 | Pending | CDE segmentation if used; annual and on changes | Independent assurance / security | Qualify actual isolation controls with independent tests of each applicable segmentation method; retain tenant and environment isolation regression tests as project baseline. | PM-VPCI-11-4-5: Review coverage of boundaries and approved independent isolation results. |
+| 11.4.6 / 280 | PM-C03-01, PM-C11-01 | Pending | Service-provider CDE segmentation; six months and on changes | Independent assurance / security | If formally applicable, schedule more frequent independent segmentation validation; document provider and project responsibility. | PM-VPCI-11-4-6: Inspect applicable six-month and change-triggered results and tester independence. |
+| 11.4.7 / 281–282 | PM-C02-01, PM-C03-01, PM-C11-01, PM-C16-01 | Pending | Multi-tenant service-provider condition | Independent assurance / security | Support authorized customer testing or sufficient scoped comparable evidence; protect other tenants and disclose no unrelated findings. | PM-VPCI-11-4-7: Review customer access or evidence process and scoped test records. |
+| 11.5.1 / 283 | PM-C03-01, PM-C08-01, PM-C10-01, PM-C12-01 | Pending | Applicable network detection | Security / platform | Qualify intrusion monitoring at relevant perimeters and critical points; maintain detection configuration and response routing. | PM-VPCI-11-5-1: Inspect coverage and update state; inject approved benign alert fixture and verify response. |
+| 11.5.1.1 / 284–285 | PM-C03-01, PM-C08-01, PM-C10-01, PM-C12-01 | Pending | Service-provider condition; egress monitoring baseline | Security / platform | Qualify detection and response for suspicious outbound communications; connect to incident procedures and operator competency. | PM-VPCI-11-5-1-1: Use benign synthetic egress events to verify detection, alert and documented response. |
+| 11.5.2 / 286–287 | PM-C04-01, PM-C09-01, PM-C10-01, PM-C12-01 | Pending | Critical file integrity; at least weekly comparisons | Security / platform | Maintain trusted baselines for critical configuration, executable and evidence files; independently alert on unauthorized changes and verify comparisons at least weekly. | PM-VPCI-11-5-2: Alter isolated synthetic file and verify detection, authorized change handling and review schedule. |
+| 11.6.1 / 288–289 | PM-C08-01, PM-C09-01, PM-C10-01, PM-C11-01, PM-C12-01 | Pending | Payment-page condition; no payment feature authorized | Security / platform | If separately authorized, monitor browser-observed payment-page scripts and security-relevant headers for tampering on a weekly or documented risk-derived schedule; preserve general web integrity tests. | PM-VPCI-11-6-1: Use synthetic pages to verify change detection, alert delivery, coverage and schedule. |
+
+### Requirement 11 integration boundaries
+
+- PM-47 technology-aware security and PM-C11-01 qualification must distinguish source scanning, runtime vulnerability scanning, independent penetration testing and any formally required ASV service. No scanner vendor, paid service or external testing engagement is approved by this mapping.
+- Preserve all applicable scope and provider responsibility decisions across Solo, Team, Enterprise and supported hosting profiles. Local wireless discovery and provider testing must remain inside explicitly authorized boundaries. No active scans or penetration tests are executed by this documentation change.
+- Link risk-derived cadence to 12.3.1, significant changes to 6.5.2, vulnerability ranking to 6.3.1, critical-control failure handling to 10.7.2/10.7.3 and incident response to 12.10.1. Assess Appendix A1 if applicable. No payment page or cardholder-data functionality is authorized.
+- Formal scope, complete source verification, actual named roles, qualified tools, observed evidence and independent acceptance remain open. Use isolated synthetic fixtures for qualification; obtain authorization separately for testing actual infrastructure.
+
 ## Additional requirements
 
 Review appendices A1 (multi-tenant service providers), A2 (applicable legacy SSL/early TLS POS POI scenarios), A3 (designated entities), and every applicable nested requirement from the official standard. Record individual applicability and tests before affected ADRs. Do not infer applicability from absence of a payment workflow alone.
@@ -616,3 +651,4 @@ Use [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md) to refine each proposed family lin
 | 0.11 | 2026-12-20 | Added 29 Requirement 8 source-linked designs and verification intents; 138 cumulative IDs including two historical rows |
 | 0.12 | 2026-12-20 | Added 27 Requirement 9 source-linked designs and verification intents; 165 cumulative IDs including two historical rows |
 | 0.13 | 2026-12-20 | Added 27 Requirement 10 source-linked designs and verification intents; 192 cumulative IDs including three historical rows |
+| 0.14 | 2026-12-20 | Added 21 Requirement 11 design and verification intents; 213 cumulative IDs including three historical rows |

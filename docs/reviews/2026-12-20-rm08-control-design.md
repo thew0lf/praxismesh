@@ -80,3 +80,7 @@ Reconciled 27 provisional IDs against selected PCI SSC copy excerpts (printed pa
 ### Requirement 10 follow-up
 
 Reconciled 27 IDs using selected PCI SSC copy excerpts (printed pages 237–258; visual checks at 237, 247 and 257). PM-40 records audit-source coverage, event attribution, integrity, review cadence, scoped retention, clock synchronization and critical-control failure response. 192 cumulative IDs including historical 6.4.1, 8.3.10 and 10.7.1. Formal applicability, named ownership, full procedure reconciliation, actual control tests and independent acceptance remain pending. Resume Requirement 11.
+
+### Requirement 11 follow-up
+
+Added 21 draft mappings against the existing index and selected PCI SSC source excerpts (printed pages 261–289; visual checks at 267, 281 and 287). PM-40 separates authenticated internal scanning, ASV evidence, change-triggered scans, independent testing, network/file integrity monitoring and conditional browser-side payment-page monitoring. 213 cumulative IDs including three historical rows. Full page-by-page reconciliation, formal applicability, named owners, executed tests and independent acceptance remain pending. Resume Requirement 12.
