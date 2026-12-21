@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-42 |
-| Revision | 0.4 |
+| Revision | 0.5 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Initial planning baseline; scope, authoritative verification and implementation pending |
@@ -72,43 +72,43 @@ Assess all 93 references and any necessary additional controls. For each row, ve
 
 | Annex A reference | Proposed control family | Applicability | Inclusion/exclusion rationale | Implementation |
 | --- | --- | --- | --- | --- |
-| A.5.1 | PM-C01 | Pending | Pending risk justification | Not verified |
-| A.5.2 | PM-C01 | Pending | Pending risk justification | Not verified |
-| A.5.3 | PM-C05 | Pending | Pending risk justification | Not verified |
-| A.5.4 | PM-C01 | Pending | Pending risk justification | Not verified |
-| A.5.5 | PM-C02 | Pending | Pending risk justification | Not verified |
-| A.5.6 | PM-C02 | Pending | Pending risk justification | Not verified |
-| A.5.7 | PM-C02 | Pending | Pending risk justification | Not verified |
-| A.5.8 | PM-C09 | Pending | Pending risk justification | Not verified |
-| A.5.9 | PM-C04 | Pending | Pending risk justification | Not verified |
-| A.5.10 | PM-C01 | Pending | Pending risk justification | Not verified |
-| A.5.11 | PM-C14 | Pending | Pending risk justification | Not verified |
-| A.5.12 | PM-C06 | Pending | Pending risk justification | Not verified |
-| A.5.13 | PM-C06 | Pending | Pending risk justification | Not verified |
-| A.5.14 | PM-C16 | Pending | Pending risk justification | Not verified |
-| A.5.15 | PM-C05 | Pending | Pending risk justification | Not verified |
-| A.5.16 | PM-C05 | Pending | Pending risk justification | Not verified |
-| A.5.17 | PM-C07 | Pending | Pending risk justification | Not verified |
-| A.5.18 | PM-C05 | Pending | Pending risk justification | Not verified |
-| A.5.19 | PM-C02 | Pending | Pending risk justification | Not verified |
-| A.5.20 | PM-C02 | Pending | Pending risk justification | Not verified |
-| A.5.21 | PM-C02 | Pending | Pending risk justification | Not verified |
-| A.5.22 | PM-C02 | Pending | Pending risk justification | Not verified |
-| A.5.23 | PM-C02 | Pending | Pending risk justification | Not verified |
-| A.5.24 | PM-C12 | Pending | Pending risk justification | Not verified |
-| A.5.25 | PM-C12 | Pending | Pending risk justification | Not verified |
-| A.5.26 | PM-C12 | Pending | Pending risk justification | Not verified |
-| A.5.27 | PM-C12 | Pending | Pending risk justification | Not verified |
-| A.5.28 | PM-C10 | Pending | Pending risk justification | Not verified |
-| A.5.29 | PM-C13 | Pending | Pending risk justification | Not verified |
-| A.5.30 | PM-C13 | Pending | Pending risk justification | Not verified |
-| A.5.31 | PM-C01 | Pending | Pending risk justification | Not verified |
-| A.5.32 | PM-C09 | Pending | Pending risk justification | Not verified |
-| A.5.33 | PM-C10 | Pending | Pending risk justification | Not verified |
-| A.5.34 | PM-C16 | Pending | Pending risk justification | Not verified |
-| A.5.35 | PM-C11 | Pending | Pending risk justification | Not verified |
-| A.5.36 | PM-C01 | Pending | Pending risk justification | Not verified |
-| A.5.37 | PM-C01 | Pending | Pending risk justification | Not verified |
+| A.5.1 | PM-C01, PM-C02 | Pending | [Draft risk relevance and design](#annex-a-organizational-control-designs); formal rationale pending | Not verified |
+| A.5.2 | PM-C01, PM-C05 | Pending | [Draft risk relevance and design](#annex-a-organizational-control-designs); formal rationale pending | Not verified |
+| A.5.3 | PM-C01, PM-C05, PM-C09, PM-C11 | Pending | [Draft risk relevance and design](#annex-a-organizational-control-designs); formal rationale pending | Not verified |
+| A.5.4 | PM-C01, PM-C02, PM-C10 | Pending | [Draft risk relevance and design](#annex-a-organizational-control-designs); formal rationale pending | Not verified |
+| A.5.5 | PM-C01, PM-C02, PM-C12, PM-C16 | Pending | [Draft risk relevance and design](#annex-a-organizational-control-designs); formal rationale pending | Not verified |
+| A.5.6 | PM-C02, PM-C08 | Pending | [Draft risk relevance and design](#annex-a-organizational-control-designs); formal rationale pending | Not verified |
+| A.5.7 | PM-C02, PM-C08, PM-C10, PM-C15 | Pending | [Draft risk relevance and design](#annex-a-organizational-control-designs); formal rationale pending | Not verified |
+| A.5.8 | PM-C01, PM-C02, PM-C09, PM-C11 | Pending | [Draft risk relevance and design](#annex-a-organizational-control-designs); formal rationale pending | Not verified |
+| A.5.9 | PM-C04, PM-C06, PM-C15 | Pending | [Draft risk relevance and design](#annex-a-organizational-control-designs); formal rationale pending | Not verified |
+| A.5.10 | PM-C01, PM-C05, PM-C06, PM-C15 | Pending | [Draft risk relevance and design](#annex-a-organizational-control-designs); formal rationale pending | Not verified |
+| A.5.11 | PM-C04, PM-C05, PM-C06, PM-C14 | Pending | [Draft risk relevance and design](#annex-a-organizational-control-designs); formal rationale pending | Not verified |
+| A.5.12 | PM-C06, PM-C16 | Pending | [Draft risk relevance and design](#annex-a-organizational-control-designs); formal rationale pending | Not verified |
+| A.5.13 | PM-C06, PM-C10, PM-C15 | Pending | [Draft risk relevance and design](#annex-a-organizational-control-designs); formal rationale pending | Not verified |
+| A.5.14 | PM-C03, PM-C05, PM-C06, PM-C07, PM-C15, PM-C16 | Pending | [Draft risk relevance and design](#annex-a-organizational-control-designs); formal rationale pending | Not verified |
+| A.5.15 | PM-C03, PM-C05, PM-C14 | Pending | [Draft risk relevance and design](#annex-a-organizational-control-designs); formal rationale pending | Not verified |
+| A.5.16 | PM-C05, PM-C10 | Pending | [Draft risk relevance and design](#annex-a-organizational-control-designs); formal rationale pending | Not verified |
+| A.5.17 | PM-C05, PM-C07 | Pending | [Draft risk relevance and design](#annex-a-organizational-control-designs); formal rationale pending | Not verified |
+| A.5.18 | PM-C05, PM-C10, PM-C11 | Pending | [Draft risk relevance and design](#annex-a-organizational-control-designs); formal rationale pending | Not verified |
+| A.5.19 | PM-C02, PM-C06, PM-C07, PM-C16 | Pending | [Draft risk relevance and design](#annex-a-organizational-control-designs); formal rationale pending | Not verified |
+| A.5.20 | PM-C01, PM-C02, PM-C06, PM-C16 | Pending | [Draft risk relevance and design](#annex-a-organizational-control-designs); formal rationale pending | Not verified |
+| A.5.21 | PM-C02, PM-C08, PM-C09 | Pending | [Draft risk relevance and design](#annex-a-organizational-control-designs); formal rationale pending | Not verified |
+| A.5.22 | PM-C02, PM-C10, PM-C12 | Pending | [Draft risk relevance and design](#annex-a-organizational-control-designs); formal rationale pending | Not verified |
+| A.5.23 | PM-C02, PM-C03, PM-C06, PM-C07, PM-C13 | Pending | [Draft risk relevance and design](#annex-a-organizational-control-designs); formal rationale pending | Not verified |
+| A.5.24 | PM-C01, PM-C10, PM-C12, PM-C13 | Pending | [Draft risk relevance and design](#annex-a-organizational-control-designs); formal rationale pending | Not verified |
+| A.5.25 | PM-C10, PM-C12, PM-C16 | Pending | [Draft risk relevance and design](#annex-a-organizational-control-designs); formal rationale pending | Not verified |
+| A.5.26 | PM-C05, PM-C10, PM-C12, PM-C13 | Pending | [Draft risk relevance and design](#annex-a-organizational-control-designs); formal rationale pending | Not verified |
+| A.5.27 | PM-C09, PM-C11, PM-C12 | Pending | [Draft risk relevance and design](#annex-a-organizational-control-designs); formal rationale pending | Not verified |
+| A.5.28 | PM-C06, PM-C07, PM-C10, PM-C12 | Pending | [Draft risk relevance and design](#annex-a-organizational-control-designs); formal rationale pending | Not verified |
+| A.5.29 | PM-C03, PM-C05, PM-C12, PM-C13 | Pending | [Draft risk relevance and design](#annex-a-organizational-control-designs); formal rationale pending | Not verified |
+| A.5.30 | PM-C11, PM-C13, PM-C17 | Pending | [Draft risk relevance and design](#annex-a-organizational-control-designs); formal rationale pending | Not verified |
+| A.5.31 | PM-C01, PM-C02, PM-C16 | Pending | [Draft risk relevance and design](#annex-a-organizational-control-designs); formal rationale pending | Not verified |
+| A.5.32 | PM-C02, PM-C06, PM-C09 | Pending | [Draft risk relevance and design](#annex-a-organizational-control-designs); formal rationale pending | Not verified |
+| A.5.33 | PM-C06, PM-C07, PM-C10, PM-C13 | Pending | [Draft risk relevance and design](#annex-a-organizational-control-designs); formal rationale pending | Not verified |
+| A.5.34 | PM-C05, PM-C06, PM-C15, PM-C16 | Pending | [Draft risk relevance and design](#annex-a-organizational-control-designs); formal rationale pending | Not verified |
+| A.5.35 | PM-C01, PM-C11 | Pending | [Draft risk relevance and design](#annex-a-organizational-control-designs); formal rationale pending | Not verified |
+| A.5.36 | PM-C01, PM-C10, PM-C11, PM-C12 | Pending | [Draft risk relevance and design](#annex-a-organizational-control-designs); formal rationale pending | Not verified |
+| A.5.37 | PM-C01, PM-C09, PM-C10, PM-C12, PM-C13 | Pending | [Draft risk relevance and design](#annex-a-organizational-control-designs); formal rationale pending | Not verified |
 | A.6.1 | PM-C14 | Pending | Pending risk justification | Not verified |
 | A.6.2 | PM-C14 | Pending | Pending risk justification | Not verified |
 | A.6.3 | PM-C02 | Pending | Pending risk justification | Not verified |
@@ -168,6 +168,57 @@ Assess all 93 references and any necessary additional controls. For each row, ve
 
 References: [ISO 27001](https://www.iso.org/standard/27001), [Amendment 1](https://www.iso.org/standard/88435.html), [ISO 27002](https://www.iso.org/standard/75652.html), [PM-39](CONTROL_REGISTER.md).
 
+## Annex A organizational control designs
+
+Source basis: [ISO/IEC 27001 edition listing](https://www.iso.org/standard/27001), publicly indexed [Bureau of Indian Standards adoption PDF](https://www.services.bis.gov.in/tmp/LITD23420436_29122022_1.pdf) (Table A.1 organizational entries, extracted text available), and [Citation ISO control index](https://www.qmsuk.com/iso-standards/iso-27001/iso-27001-controls) (A.5.1–A.5.37). The BIS source page-image retrieval failed; edition provenance, full licensed normative text and relevant ISO/IEC 27002 guidance remain to be qualified. All designs are original project planning, not reproduction of normative text or approved SoA.
+
+| Reference / risk relevance | Proposed detailed controls | Proposed accountability | Original PraxisMesh design | Proposed cadence | Planned verification and evidence |
+| --- | --- | --- | --- | --- | --- |
+| A.5.1 / Policy governance | PM-C01-01, PM-C02-01 | ISMS / accountable owner | Approve and distribute versioned security policies covering human and agent activity; obtain appropriate acknowledgments. | On material change and planned review | PM-VISO-A-5-1: Inspect approved revisions, distribution and acknowledgments. |
+| A.5.2 / Accountability | PM-C01-01, PM-C05-01 | ISMS / accountable owner | Assign human control owners, delegated authorities and reporting paths across all modes and shared service boundaries. | On role or scope change | PM-VISO-A-5-2: Compare responsibility records to actual grants and decisions. |
+| A.5.3 / Conflicting duties | PM-C01-01, PM-C05-01, PM-C09-01, PM-C11-01 | ISMS / accountable owner | Prevent execution agents and change authors from accepting their own protected work; document independent reviewer availability and constraints. | Each protected decision | PM-VISO-A-5-3: Attempt synthetic self-approval and verify denial and escalation. |
+| A.5.4 / Management oversight | PM-C01-01, PM-C02-01, PM-C10-01 | ISMS / accountable owner | Require accountable management to enforce security procedures and review deviations, resources and corrective actions. | Planned review and deviation | PM-VISO-A-5-4: Sample actual management decisions and corrective records. |
+| A.5.5 / Authority contacts | PM-C01-01, PM-C02-01, PM-C12-01, PM-C16-01 | ISMS / accountable owner | Maintain verified relevant regulatory and emergency contacts by actual jurisdiction and service scope; authorize disclosure through designated humans. | On jurisdiction change and planned review | PM-VISO-A-5-5: Check current contact register and tabletop escalation. |
+| A.5.6 / Professional engagement | PM-C02-01, PM-C08-01 | ISMS / accountable owner | Maintain relevant security advisory sources, professional networks and responsible disclosure channels; do not assume membership or subscription. | Planned review | PM-VISO-A-5-6: Inspect source inventory and examples of actionable intelligence. |
+| A.5.7 / Threat intelligence | PM-C02-01, PM-C08-01, PM-C10-01, PM-C15-01 | ISMS / accountable owner | Ingest approved advisories and analyze relevance to assets, dependencies, model/tool boundaries and AI-assisted abuse; prioritize actionable treatments. | Recurring monitoring and material threat discovery | PM-VISO-A-5-7: Replay a synthetic advisory and trace relevance analysis, ownership and remediation. |
+| A.5.8 / Project security | PM-C01-01, PM-C02-01, PM-C09-01, PM-C11-01 | ISMS / accountable owner | Integrate threat modeling, risk treatment, review and test requirements into planning, architecture and delivery; distinguish development and launch gates. | Each governed project or change | PM-VISO-A-5-8: Trace synthetic requirement to risk, control design, verification and acceptance gate. |
+| A.5.9 / Asset ownership | PM-C04-01, PM-C06-01, PM-C15-01 | ISMS / accountable owner | Maintain scoped inventory of code, infrastructure, identities, data, knowledge, models, tools, licenses and accountable owners. | On change and planned reconciliation | PM-VISO-A-5-9: Compare representative actual inventory to deployment and repository evidence. |
+| A.5.10 / Acceptable use | PM-C01-01, PM-C05-01, PM-C06-01, PM-C15-01 | ISMS / accountable owner | Document approved purposes, handling rules and permitted model/tool actions; prevent unauthorized destinations and execution scope. | On onboarding, policy change and governed action | PM-VISO-A-5-10: Test synthetic prohibited use and inspect policy acknowledgments. |
+| A.5.11 / Asset return | PM-C04-01, PM-C05-01, PM-C06-01, PM-C14-01 | ISMS / accountable owner | Recover devices, credentials, information and access on contract or role change; retain authorized records and confirm client asset return. | On departure or assignment change | PM-VISO-A-5-11: Exercise synthetic offboarding and verify custody, revocation and disposition. |
+| A.5.12 / Classification | PM-C06-01, PM-C16-01 | Data / privacy owner | Classify project information by confidentiality, integrity and availability needs and applicable commitments; inherit classification across derivatives. | At intake and material change | PM-VISO-A-5-12: Test synthetic classification and derived-record policy inheritance. |
+| A.5.13 / Labels | PM-C06-01, PM-C10-01, PM-C15-01 | Data / privacy owner | Attach machine-readable classification, ownership and scope to data and artifacts; communicate labels without exposing confidential values. | At creation, import and reclassification | PM-VISO-A-5-13: Inspect labels through retrieval, export and transformed artifacts. |
+| A.5.14 / Secure transfer | PM-C03-01, PM-C05-01, PM-C06-01, PM-C07-01, PM-C15-01, PM-C16-01 | Data / privacy owner | Authorize source, destination, purpose and channel for information exchanges; encrypt where required and prevent restricted material in public Git or unauthorized models. | Each governed transfer | PM-VISO-A-5-14: Test synthetic allowed and prohibited transfers and redacted audit evidence. |
+| A.5.15 / Access governance | PM-C03-01, PM-C05-01, PM-C14-01 | Identity / security | Define risk-based physical and logical access policy, default-deny scope and business-justified approvals. | At policy and grant change | PM-VISO-A-5-15: Review policy and test isolated unauthorized access. |
+| A.5.16 / Identity lifecycle | PM-C05-01, PM-C10-01 | Identity / security | Maintain unique attributable human and workload identities with authorized provisioning, update, expiry and revocation. | Each identity lifecycle event | PM-VISO-A-5-16: Exercise synthetic account provisioning, ownership change and revocation. |
+| A.5.17 / Credential handling | PM-C05-01, PM-C07-01 | Identity / security | Protect authentication information with approved secret stores and secure enrollment/recovery; prevent credential leakage to logs, agents and source. | On issuance, recovery and rotation | PM-VISO-A-5-17: Test synthetic secret redaction, recovery authorization and revoked factor denial. |
+| A.5.18 / Entitlement review | PM-C05-01, PM-C10-01, PM-C11-01 | Identity / security | Authorize, review, modify and revoke effective privileges, including temporary agent grants and provider access. | Each grant change and risk-based review | PM-VISO-A-5-18: Inspect sampled grants and exercise expired or excessive entitlement denial. |
+| A.5.19 / Supplier risk | PM-C02-01, PM-C06-01, PM-C07-01, PM-C16-01 | Supplier / platform owner | Assess actual provider security, data access, criticality, concentration and exit risk before onboarding; include model, tool and hosting services. | Before approval and material change | PM-VISO-A-5-19: Inspect assessments and test rejection of unqualified supplier integration. |
+| A.5.20 / Supplier terms | PM-C01-01, PM-C02-01, PM-C06-01, PM-C16-01 | Supplier / platform owner | Document relevant security, privacy, incident, continuity, subcontracting and evidence responsibilities in applicable agreements. | Before contractual commitment and on change | PM-VISO-A-5-20: Compare actual agreement coverage to responsibility and risk records. |
+| A.5.21 / Supply-chain integrity | PM-C02-01, PM-C08-01, PM-C09-01 | Supplier / platform owner | Track dependency provenance, model artifacts, build inputs and transitive supplier risks; qualify sources, licenses and security evidence. | At acquisition, build and significant change | PM-VISO-A-5-21: Inspect synthetic software bill of materials, provenance and dependency gate results. |
+| A.5.22 / Supplier service review | PM-C02-01, PM-C10-01, PM-C12-01 | Supplier / platform owner | Monitor agreed services, evidence freshness, incidents and material changes; require remediation or authorized exit when gaps arise. | Risk-based review and change notification | PM-VISO-A-5-22: Simulate expired supplier evidence and trace escalation, treatment and reapproval. |
+| A.5.23 / Cloud governance | PM-C02-01, PM-C03-01, PM-C06-01, PM-C07-01, PM-C13-01 | Supplier / platform owner | Define acquisition, operation, change and exit controls with provider-specific shared responsibilities; verify portability and data disposal for actual services. | Before onboarding and at change or exit | PM-VISO-A-5-23: Inspect selected profile responsibilities; exercise isolated backup portability and scoped provider revocation. |
+| A.5.24 / Incident readiness | PM-C01-01, PM-C10-01, PM-C12-01, PM-C13-01 | Security / incident owner | Maintain documented incident roles, contacts, escalation, evidence handling and response exercises; identify actual coverage limitations. | Planned exercise and material change | PM-VISO-A-5-24: Tabletop an isolated incident and verify accountable response and coverage. |
+| A.5.25 / Event triage | PM-C10-01, PM-C12-01, PM-C16-01 | Security / incident owner | Classify events by actual security impact, affected scope and escalation criteria; preserve accountable decisions. | Each qualifying event | PM-VISO-A-5-25: Inject benign synthetic alerts and verify classification and incident routing. |
+| A.5.26 / Incident response | PM-C05-01, PM-C10-01, PM-C12-01, PM-C13-01 | Security / incident owner | Contain, investigate, correct and recover through authorized procedures; assess notification requirements and restrict agent actions. | Each incident | PM-VISO-A-5-26: Tabletop synthetic incident with scoped containment and recovery verification. |
+| A.5.27 / Incident learning | PM-C09-01, PM-C11-01, PM-C12-01 | Security / incident owner | Translate root causes and lessons into control improvements, regression tests and tracked corrective work. | After incident or exercise | PM-VISO-A-5-27: Trace synthetic lessons to corrective changes and retest. |
+| A.5.28 / Evidence custody | PM-C06-01, PM-C07-01, PM-C10-01, PM-C12-01 | Security / incident owner | Collect only authorized relevant evidence, preserve provenance, integrity, chain of custody and access restrictions; assess legal obligations. | Each evidence collection | PM-VISO-A-5-28: Verify synthetic evidence hashes, custody events and unauthorized access denial. |
+| A.5.29 / Disruption security | PM-C03-01, PM-C05-01, PM-C12-01, PM-C13-01 | ISMS / accountable owner | Preserve access, isolation and confidentiality during recovery and degraded operation; require approved exceptions and protected reopening. | During disruption and exercises | PM-VISO-A-5-29: Exercise isolated failover and verify equivalent safeguards or controlled shutdown. |
+| A.5.30 / Continuity readiness | PM-C11-01, PM-C13-01, PM-C17-01 | Continuity / platform | Define recovery objectives from actual impact and commitments; qualify backup, restore and alternative processing capabilities. | Risk-based exercise and material change | PM-VISO-A-5-30: Measure isolated restore and fallback results against approved objectives. |
+| A.5.31 / Obligation register | PM-C01-01, PM-C02-01, PM-C16-01 | ISMS / accountable owner | Identify applicable legal, regulatory and contractual obligations by actual entity, data and jurisdiction; link each to control and review owner. | On material change and planned review | PM-VISO-A-5-31: Trace sampled obligations to decisions, treatment and current source evidence. |
+| A.5.32 / Intellectual property | PM-C02-01, PM-C06-01, PM-C09-01 | Release / licensing | Track code, model, dataset, dependency and asset rights; qualify Apache-2.0 compatibility, distribution terms and third-party notices before use or release. | At acquisition, change and release | PM-VISO-A-5-32: Review synthetic incompatible dependency and missing notice; verify gate rejection. |
+| A.5.33 / Record protection | PM-C06-01, PM-C07-01, PM-C10-01, PM-C13-01 | ISMS / accountable owner | Protect required records against loss, destruction, falsification and unauthorized release; apply purpose-specific retention and restore verification. | At creation and lifecycle review | PM-VISO-A-5-33: Test isolated unauthorized mutation, recovery and authorized disposal. |
+| A.5.34 / Personal information | PM-C05-01, PM-C06-01, PM-C15-01, PM-C16-01 | Data / privacy owner | Identify actual privacy roles, processing purposes and obligations; enforce scoped access, minimization, rights handling and authorized disclosures. | At new processing, transfer and rights request | PM-VISO-A-5-34: Exercise synthetic personal-data intake, correction, deletion and prohibited transfer. |
+| A.5.35 / Independent review | PM-C01-01, PM-C11-01 | Independent assurance | Arrange competent impartial reviews of security design and operation at planned intervals and significant changes; track limitations and findings. | Planned review and significant change | PM-VISO-A-5-35: Inspect reviewer independence and actual report; reject unsupported acceptance claims. |
+| A.5.36 / Policy conformity | PM-C01-01, PM-C10-01, PM-C11-01, PM-C12-01 | ISMS / accountable owner | Review actual adherence to approved policies, rules and standards; track deviations, remediation and retest rather than silently accepting exceptions. | Planned review and deviation | PM-VISO-A-5-36: Sample control execution and trace nonconformity to corrective verification. |
+| A.5.37 / Operating procedures | PM-C01-01, PM-C09-01, PM-C10-01, PM-C12-01, PM-C13-01 | Engineering / operations | Maintain accessible versioned runbooks for build, deployment, incident response, backups, access and operations; link current procedures to actual execution evidence. | On procedure change and scheduled exercise | PM-VISO-A-5-37: Execute representative isolated runbook steps and inspect revision, outcome and gap records. |
+
+### SoA and integration boundaries
+
+- The topic column identifies proposed engineering risk relevance only. Formal inclusion/exclusion, specific risk linkage, named ownership, actual implementation state and evidence remain pending under clause 6.1.3. No control excluded; no control marked implemented. Assess additional project-specific controls beyond Annex A, including model/tool and AI-assisted threats.
+- Preserve baseline safeguards in all operating modes, including Secure Communication by Design, human accountability, provider neutrality, open-source license governance and lifecycle-specific acceptance gates. Actual ISMS scope, legal duties and shared provider responsibilities must be established independently.
+- Use synthetic tests in authorized isolated environments. No live resource operations, contract acceptance, supplier selection, license purchase, examination or certification authorized or claimed.
+- Next: A.6 people and A.7 physical controls, then A.8 technological controls. Retain complete licensed-source reconciliation and SoA approval under BL-006/007/008.
+
 ## Initial control design and assessment status
 
 Use [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md) to refine each proposed family link into specific controls, verification IDs, scope and evidence. The family links are provisional and not exact equivalences. For each individual row record formal applicability and baseline relevance separately, risk/scope rationale, shared responsibility, accountable named owner, specific control design, cadence, test, implementation reference and evidence. Both applicability decisions remain pending until individual assessment. No row is approved, implemented or verified by the catalog. Authoritative text access and completeness reconciliation remain blocking.
@@ -187,3 +238,4 @@ Use [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md) to refine each proposed family lin
 | 0.2 | 2026-12-20 | Clarified acceptance obligations and completed document history |
 | 0.3 | 2026-12-20 | Linked proposed control implementation contracts; individual mapping remains blocked |
 | 0.4 | 2026-12-20 | Added 30 leaf-clause designs for clauses 4–10; authorized previews and amendment checked; full normative text and Annex A drafting pending |
+| 0.5 | 2026-12-20 | Added 37 organizational control designs and verification intents; licensed-source and SoA approval remain pending |

@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.29 |
+| Revision | 0.30 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -248,6 +248,8 @@ SOC 2 additional categories: 28 draft designs added (3 availability, 5 processin
 
 ISO/IEC 27001 clauses 4–10: 30 leaf-clause draft designs and test intents. Authorized previews confirm structure and selected requirements through 6.3; ISO/IAF amendment guidance checked. Clauses 7–10 full text and all lettered requirements remain to be reconciled with licensed sources. Next: Annex A organizational control drafts. No finding closure.
 
+ISO Annex A organizational controls: 37 draft designs and verification intents added (67 ISO designs cumulative). BIS-hosted adoption text and a secondary control index support preliminary reconciliation; PDF visual retrieval failed and full licensed-source qualification remains outstanding. Next: A.6 and A.7. No finding closure.
+
 ## Revision history
 
 | Revision | Date | Change |
@@ -281,3 +283,4 @@ ISO/IEC 27001 clauses 4–10: 30 leaf-clause draft designs and test intents. Aut
 | 0.27 | 2026-12-20 | Recorded SOC 2 CC6–CC9 and completion of common criterion drafting |
 | 0.28 | 2026-12-20 | Recorded SOC 2 additional category drafts; 61 total criterion intents |
 | 0.29 | 2026-12-20 | Recorded ISO ISMS clause draft mapping progress; retained source and acceptance dependencies |
+| 0.30 | 2026-12-20 | Recorded ISO organizational control mapping progress |

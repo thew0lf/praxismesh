@@ -73,7 +73,8 @@ Track [PM-47](docs/TECHNOLOGY_AWARE_SECURITY.md) / [issue #1](https://github.com
 - [x] Draft SOC 2 availability, processing integrity, confidentiality and privacy mappings ([PM-41](docs/SOC2_IMPLEMENTATION_MATRIX.md#additional-trust-services-category-designs)); all 61 provisional criterion IDs mapped
 - [ ] Obtain clean AICPA source and Description Criteria; complete SOC 2 authoritative source/index, engagement scope, guidance, commitments and applicability review (BL-005/007/008)
 - [x] Draft ISO/IEC 27001 clauses 4–10 (30 leaf clauses; [PM-42](docs/ISO27001_IMPLEMENTATION_MATRIX.md#individual-isms-clause-designs)); full licensed text verification pending
-- [ ] Draft ISO Annex A organizational, people, physical and technological controls (93 reference controls); obtain licensed normative text and complete applicability and SoA reconciliation (BL-006/007/008)
+- [x] Draft ISO Annex A organizational control designs (37 references; [PM-42](docs/ISO27001_IMPLEMENTATION_MATRIX.md#annex-a-organizational-control-designs)); formal source and SoA review pending
+- [ ] Draft ISO Annex A people, physical and technological controls (56 remaining references); obtain licensed normative text and complete applicability and SoA reconciliation (BL-006/007/008)
 - [ ] Complete feasible RM-08 reconciliation; resolve or explicitly track external access dependencies before moving to the next package
 - [ ] Execute remaining remediation packages in dependency-aware order without approving affected ADRs while mandatory gaps remain
 - [x] Draft reconciliation of all 140 findings and 18 risks in [PM-37](docs/REMEDIATION_PLAN.md)

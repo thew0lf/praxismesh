@@ -116,3 +116,7 @@ Added 28 draft criteria designs, proposed responsibilities, cadences and verific
 ### ISO/IEC 27001 ISMS clause follow-up
 
 Drafted 30 leaf-clause design and verification intents across clauses 4–10. Checked authorized BSI/SIST previews, including SIST printed page 5 and ISO/IAF amendment guidance; full licensed text for clauses 7–10 and complete lettered requirement reconciliation remain outstanding. Annex A organizational controls next. No formal scope, risk acceptance, audit, implementation evidence or certification asserted. All PCI and SOC 2 dependencies remain tracked.
+
+### ISO Annex A organizational control follow-up
+
+Drafted 37 A.5 designs, proposed roles, cadences and verification intents (67 cumulative ISO designs). Publicly indexed BIS adoption extracted text and Citation ISO index corroborate the control inventory. PDF page-image retrieval failed; full licensed-source and relevant ISO 27002 guidance qualification, formal SoA risk rationale, actual scope and implementation state, named ownership and independent acceptance remain pending. A.6/A.7 next. No finding closed.
