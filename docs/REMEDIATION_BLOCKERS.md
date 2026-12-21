@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-46 |
-| Revision | 0.30 |
+| Revision | 0.31 |
 | Updated | 2026-12-21 |
 | Owner | GGCLTMGT |
 | Status | Active |
@@ -88,6 +88,8 @@ Keep the current package active until all feasible corrective work is performed 
 
 2026-12-21 static audit: structural checks passed; full mapping coverage remains incomplete as recorded under BL-008. BL-001 rendered/accessibility verification, BL-004–006 source access, BL-007 assignments, BL-002 independent review, and BL-009 launch protection remain open. The main branch is reported unprotected; current ruleset endpoint was not accessible in this check. No blocker closed.
 
+2026-12-21 follow-up: reviewed draft requirement assertions against existing narrower controls for all previously unlinked SOC 2 and ISO rows and seven PCI audit-event rows. Added 87 targeted links. Revalidated all 475 unique links against the 464 existing verification rows and their parent families. Coverage: 304/464 rows, 423/1509 parent pairs; 160 rows and 1086 parent pairs remain. These are draft semantic mappings and structural checks, not source or runtime verification. Historical source inspection statements have not been independently reproduced; treat them as provisional, including national adoption references. International ISO/IEC remains the baseline. No new source access, independent acceptance or runtime tests claimed. All nine blockers remain open.
+
 ## Related documentation
 
 [Remediation plan](REMEDIATION_PLAN.md), [Remediation process](REMEDIATION_PROCESS.md), [RM-08 evidence](reviews/2026-12-20-rm08-control-design.md), [RM-01 evidence](reviews/2026-12-20-rm01-documentation-remediation.md).
@@ -126,3 +128,4 @@ Keep the current package active until all feasible corrective work is performed 
 | 0.28 | 2026-12-21 | Recorded continued decomposition and retained source and acceptance dependencies |
 | 0.29 | 2026-12-21 | Recorded full initial family decomposition, not compliance acceptance |
 | 0.30 | 2026-12-21 | Recorded exact remaining coverage gaps and static audit limitations |
+| 0.31 | 2026-12-21 | Updated narrower mapping progress; retained acceptance dependencies |

@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.42 |
+| Revision | 0.43 |
 | Updated | 2026-12-21 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -274,6 +274,8 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 
 2026-12-21: [whole-tree static audit](reviews/2026-12-21-static-control-audit.md) completed on the 94-file checkpoint. All structural ID, assignment and reference checks passed after correcting parser artifacts; 206 entirely unlinked framework rows and 1,168 parent-pair gaps remain. Use the explicit worklist, prioritize applicable basic-package requirements, and add genuinely relevant narrower tests as needed. All nine blockers, independent acceptance and source/actual scope dependencies remain. No finding closed.
 
+2026-12-21 follow-up: reviewed draft requirement assertions against existing narrower controls for all previously unlinked SOC 2 and ISO rows and seven PCI audit-event rows. Added 87 targeted links. Revalidated all 475 unique links against the 464 existing verification rows and their parent families. Coverage: 304/464 rows, 423/1509 parent pairs; 160 rows and 1086 parent pairs remain. These are draft semantic mappings and structural checks, not source or runtime verification. Historical source inspection statements have not been independently reproduced; treat them as provisional, including national adoption references. International ISO/IEC remains the baseline. No new source access, independent acceptance or runtime tests claimed.
+
 ## Revision history
 
 | Revision | Date | Change |
@@ -320,3 +322,4 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 | 0.40 | 2026-12-21 | Recorded owner direction and expanded shared subcontrol designs |
 | 0.41 | 2026-12-21 | Completed initial control family decomposition |
 | 0.42 | 2026-12-21 | Recorded executed static audit and remaining exact mapping gaps |
+| 0.43 | 2026-12-21 | Expanded narrower control crosswalk |
