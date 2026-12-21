@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-14 |
-| Revision | 0.3 |
+| Revision | 0.4 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -39,12 +39,15 @@ Reject components that make a proprietary service or paid subscription mandatory
 | Knowledge | PostgreSQL, pgvector, full-text search, Git, BGE-M3 |
 | Artifacts | S3-compatible interface, SeaweedFS candidate |
 | Identity and policy | Keycloak, OpenBao, OPA, Conftest |
+| Shared decision rules | OPA/Rego and CEL initial comparison; narrow typed reference; DMN/Drools demand-driven |
 | Networking | NetBird, Headscale, optional Tailscale |
 | Events and chat | NATS JetStream, Matrix |
 | Infrastructure | OpenTofu, Ansible, Docker Engine or Podman, Compose |
 | Telemetry | OpenTelemetry, Prometheus, Grafana; optional Loki, Tempo, Langfuse |
 | Quality | Ruff, mypy, pytest, native Go tests, Vitest, Playwright |
 | Delivery and docs | GitHub Actions, Renovate, SBOM, Cosign, SemVer, MkDocs Material |
+
+See [PM-48 preliminary technology evaluation](RULES_ENGINE.md#rul-01-preliminary-technology-evaluation) for candidate scope, source evidence, restricted evaluation contracts and common synthetic corpus. No candidate selected or benchmarked.
 
 ## License governance
 
@@ -78,3 +81,4 @@ Check known vulnerabilities, release provenance, dependency updates, permission 
 | 0.1 | 2026-12-20 | Initial architecture baseline |
 | 0.2 | 2026-12-20 | Technical writing review; clarified requirements, boundaries and verification criteria |
 | 0.3 | 2026-12-20 | Incorporated directive licensing and candidate policy |
+| 0.4 | 2026-12-20 | Linked rules-engine candidate research without selecting dependencies |

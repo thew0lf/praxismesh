@@ -30,7 +30,19 @@ Maintain this record in authorized persistent storage. A missing transcript is a
 
 ## Current verified checkpoint
 
-The prior verified published checkpoint is `9b518b79606d444c045bc3f69869c7ca444f029e` (464 draft compliance IDs, 16 rules verification intents, eleven high-impact PCI requirements refined using thirteen observed pages). This batch adds PM-36 bounded RM-02 preparation: three topology candidates, twelve PM-VTOP qualification intents covering all twelve RM-02 findings, synthetic software/DevOps workloads and a portable capability contract. RM-08 remains primary; continue remaining feasible PCI/SOC 2/ISO source, applicability and decomposition checks; retain external access/ownership and independent acceptance gates. Then advance RM-02 candidate evaluation using PM-36, PM-14 and existing control designs; no ADR accepted or prototype executed. Preserve all 28 requirements, 19 open RM-08 findings, twelve RM-02 findings, PM-R27/28, demand-driven jurisdiction packs and all nine blockers. BL-009 is launch readiness; ongoing engineering proceeds. README attribution footer only. See [plan](REMEDIATION_PLAN.md), [blockers](REMEDIATION_BLOCKERS.md) and [roadmap](../ROADMAP.md).
+The prior verified published checkpoint is `8b69bc2c4fd051d321af4134a3d2e08613d76355` (464 provisional compliance IDs, 16 rules verification intents, 12 topology qualification intents). This batch rechecks the AICPA clean TSC/Description Criteria free-account access and 2027 proposals, prepares nine draft system-description work items, and records PM-48 initial rules-engine candidate comparison and 16 synthetic scenarios (existing verification IDs unchanged). RM-08 remains primary; source reconciliation, actual scope, control decomposition, named owners and independent acceptance remain open. Next: obtain/verify authorized source material when available and proceed with non-conflicting scope and evidence planning plus RM-02/RUL-01 candidate qualification preparation. No engine or topology selected, installed or benchmarked. Preserve all 28 requirements, 19 open RM-08 findings, 12 RM-02 findings, nine blockers, and demand-driven jurisdiction packs. BL-009 gates product launch; ongoing engineering proceeds. README attribution footer only. See [plan](REMEDIATION_PLAN.md), [blockers](REMEDIATION_BLOCKERS.md) and [roadmap](../ROADMAP.md).
+
+## Owner review queue — next available session
+
+Review only the decisions and dependencies below; previously authorized routine engineering does not require repeated approval. Owner review is not a substitute for independent verification or formal assessment.
+
+| Review item | Material decision or dependency | Proposed disposition |
+| --- | --- | --- |
+| Source access (BL-004–006) | Authorized PCI publisher edition/change summary, AICPA clean TSC/Description Criteria, ISO/IEC 27001 and amendment plus relevant 27002 access and permitted use | Supply only legitimately accessible materials or arrange qualified reviewer access; no purchase or credential sharing requested |
+| Actual initial scope (BL-007/008) | Confirm actual organization, deployment, data and obligations before affected ADR approval | Use synthetic local development as the proposed qualification scope; optional OCI separately qualified; no real client/regulated data or production actions assumed |
+| Independent assurance (BL-002/007) | Identify qualified reviewers and actual owner assignments; distinguish author-level checks from independent review | Record review scope, conflicts, evidence and disposition; no closure based on an owner acknowledgment alone |
+| RM-02 topology | Review [three candidate options and 12 planned verification cases](PLATFORM_ENGINEERING.md#rm-02-bounded-topology-qualification-plan) | Compare minimal local first and optional hybrid; no final selection before applicable gates and evidence |
+| RUL-01 | Review [initial shortlist and shared synthetic corpus](RULES_ENGINE.md#rul-01-preliminary-technology-evaluation) | Compare OPA/CEL and narrow reference, defer DMN unless required; no dependency selection yet |
 
 ## Verification
 

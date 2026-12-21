@@ -220,3 +220,7 @@ Actually retrieved the 397-page college-hosted PCI DSS v4.0.1 copy and visually 
 ### High-impact PCI source review
 
 Visually inspected thirteen pages of the college-hosted June 2024 edition: printed 148, 199–201, 247, 250, 266, 268–270, 305, 307 and 321. Refined eleven individual requirement designs with procedure references, narrower locators and specific evidence criteria. See [PM-40](../PCI_DSS_IMPLEMENTATION_MATRIX.md#high-impact-pci-source-review--evidence-and-scope). This is a bounded source review, not full normative or operational verification. All nine blockers and 19 RM-08 findings remain open.
+
+### SOC 2 description preparation and source-access follow-up
+
+Directly opened the AICPA public landing pages for the clean 2017 TSC (2022 revised points of focus) and 2018 Description Criteria (2022 revised guidance); both displayed free-account access. Did not download the underlying PDFs. Directly read the October 28 and November 17, 2026 publisher announcements for the proposed 2027 updates. PM-41 records the exact public links, corrected dates and nine original system-description work items, not a normative DC mapping. PM-48 records a preliminary rules-engine candidate comparison with original project test scenarios, not implementation or benchmark evidence. Owner review queue records material dependencies separately from routine authorized work. All existing findings and blockers remain open.

@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-46 |
-| Revision | 0.25 |
+| Revision | 0.26 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Active |
@@ -78,6 +78,8 @@ Keep the current package active until all feasible corrective work is performed 
 
 2026-12-20 follow-up: 11 selected high-impact PCI rows refined after visually examining 13 pages, documented in PM-40. Source edition identity and remaining per-row source/conditions/procedures, actual applicability and independent acceptance remain pending. No blocker closed.
 
+2026-12-20 follow-up: directly rechecked AICPA clean TSC and Description Criteria publisher access pages; both require free account access. The actual PDFs were not retrieved. PM-41 adds nine original system-description work items and corrects TSC proposal announcement date to October 28, 2026, with Description Criteria proposal November 17, 2026. These proposals remain unadopted. All source, scope, ownership and acceptance dependencies remain open. No blocker closed.
+
 ## Related documentation
 
 [Remediation plan](REMEDIATION_PLAN.md), [Remediation process](REMEDIATION_PROCESS.md), [RM-08 evidence](reviews/2026-12-20-rm08-control-design.md), [RM-01 evidence](reviews/2026-12-20-rm01-documentation-remediation.md).
@@ -111,3 +113,4 @@ Keep the current package active until all feasible corrective work is performed 
 | 0.23 | 2026-12-20 | Reconciled blocker status with all draft inventories and rechecked publisher access |
 | 0.24 | 2026-12-20 | Recorded bounded PCI source validation and timing/exception contract |
 | 0.25 | 2026-12-20 | Recorded high-impact source and evidence review |
+| 0.26 | 2026-12-20 | Rechecked SOC 2 source acquisition requirements and recorded description preparation |

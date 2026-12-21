@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.37 |
+| Revision | 0.38 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -264,6 +264,8 @@ PCI high-impact source pass: 11 requirement rows refined using 13 actually inspe
 
 Non-conflicting RM-02 preparation: [PM-36](PLATFORM_ENGINEERING.md#rm-02-bounded-topology-qualification-plan) records three candidate topologies, twelve planned qualification IDs mapped to all twelve RM-02 findings, synthetic software/DevOps workloads and a provider capability contract. RM-08 remains primary and all source, scope, owner and independent acceptance dependencies are retained. No topology/technology selection, prototype execution, resource provisioning or finding closure.
 
+SOC 2 source follow-up: rechecked clean TSC and Description Criteria account requirements, corrected exposure-draft announcement dates, and prepared nine system-description work items (PM-41). Non-conflicting RUL-01 preparation: PM-48 compares OPA, CEL, DMN and a narrow typed reference, with 16 common synthetic scenarios tied to existing verification IDs. Exact source/conditions, implementation selection, measurements and independent acceptance remain pending. Owner review queue in session continuity; no change to RM-08 primary sequence.
+
 ## Revision history
 
 | Revision | Date | Change |
@@ -305,3 +307,4 @@ Non-conflicting RM-02 preparation: [PM-36](PLATFORM_ENGINEERING.md#rm-02-bounded
 | 0.35 | 2026-12-20 | Recorded PCI timing/assessment source pass and reusable rules contract |
 | 0.36 | 2026-12-20 | Refined PCI high-impact evidence requirements and locators |
 | 0.37 | 2026-12-20 | Prepared bounded RM-02 topology and portability qualification without changing primary remediation sequence |
+| 0.38 | 2026-12-20 | Prepared SOC 2 description work, rules candidate comparison and owner review queue |

@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-41 |
-| Revision | 0.7 |
+| Revision | 0.8 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Initial planning baseline; scope, authoritative verification and implementation pending |
@@ -184,6 +184,26 @@ Source: [AICPA 2017 TSC with revised 2022 points of focus, red-lined edition](ht
 - Apply confidentiality and privacy safeguards across all modes and providers, including model prompts, embeddings, task history, logs, caches, backups and exports. Separate evidence retention from raw sensitive content. Qualify controls using synthetic data; no real personal-data disclosure, deletion or provider operation performed.
 - No new mandatory vendor, paid service, formal examination scope, legal determination, actual named owner, operational verification or attestation is approved or claimed. Proposed intervals are engineering design intents. Retain clean-source, Description Criteria, service commitments, subservice inclusion/carve-out and complementary controls under BL-005/007/008.
 
+## Description criteria and system boundary preparation
+
+Publisher pages were rechecked on 2026-12-20. The [2017 TSC with 2022 revised points of focus](https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022) and [2018 Description Criteria with 2022 revised guidance](https://www.aicpa-cima.com/resources/download/get-description-criteria-for-your-organizations-soc-2-r-report) both show free-account access. Full clean text was not downloaded in this pass. AICPA's [October 28, 2026 TSC exposure draft announcement](https://www.aicpa-cima.com/news/article/aicpa-proposes-update-of-soc-2-r-trust-services-criteria-to-enhance-the-relevance-usability-and-value-of-cpas-reports) and [November 17, 2026 description criteria exposure draft announcement](https://www.aicpa-cima.com/news/article/aicpa-seeks-feedback-on-proposed-updates-to-soc-2-r-description-criteria) identify January 15, 2027 as the comment deadline. Proposed criteria are not adopted requirements. The TSC proposal describes possible applicability to engagements beginning on or after December 31, 2027 if approved, with early adoption permitted; track the final publication and transition separately. This corrects earlier imprecise dating of the TSC announcement. No adoption or early-adoption decision.
+
+Prepare one versioned system-description record per actual assessment scope. The following original work items are grounded in project needs and informed by the publisher's summary of the nine description areas; they are not a claim of exact DC1–DC9 mapping, completeness, or normative wording.
+
+| Work item | Proposed project record | Required review evidence |
+| --- | --- | --- |
+| SD-01 | Actual delivered service and intended users; distinguish local tool, hosted service and customer-operated deployment | Owner-approved service boundary and real deployment facts |
+| SD-02 | Actual commitments and system requirements; separate engineering targets from contractual commitments | Approved commitments, applicable requirements and measured evidence |
+| SD-03 | System components, data flows, operating locations and human/workload responsibilities | Inventory, versioned trust boundaries, actual architecture and dependency evidence |
+| SD-04 | Engagement criteria and applicability, with linked common and selected additional criteria | Approved scope and authorized source reconciliation |
+| SD-05 | Controls expected from users/customers and how responsibility is communicated | Applicable agreements and actual complementary user controls |
+| SD-06 | Provider/subservice allocation, inclusion or carve-out decision and complementary controls | Actual contracts, service-specific assurance and accountable responsibility |
+| SD-07 | Non-applicability rationale where appropriate | Source-supported scope rationale and qualified review; unknown is not exclusion |
+| SD-08 | Material system changes during actual assessment period | Change population, impact decisions, version history and completeness evidence |
+| SD-09 | Material incidents during actual assessment period | Scoped incident population, assessment, disclosure decision and verified follow-up |
+
+All nine work items remain draft. No service organization, service contract, examination period, engagement category selection, auditor, incident absence or operating effectiveness is assumed. The 61 TSC drafts retain their verification IDs; obtain authorized clean sources and reconcile exact description criteria and point-of-focus applicability before affected acceptance. Use PM-39/45 for scoped ownership, evidence and risk; PM-48 can express effective-dated framework packs but cannot decide legal or examination applicability by itself.
+
 ## Initial control design and assessment status
 
 Use [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md) to refine each proposed family link into specific controls, verification IDs, scope and evidence. The family links are provisional and not exact equivalences. For each individual row record formal applicability and baseline relevance separately, risk/scope rationale, shared responsibility, accountable named owner, specific control design, cadence, test, implementation reference and evidence. Both applicability decisions remain pending until individual assessment. No row is approved, implemented or verified by the catalog. Authoritative text access and completeness reconciliation remain blocking.
@@ -206,3 +226,4 @@ Use [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md) to refine each proposed family lin
 | 0.5 | 2026-12-20 | Added 17 CC1–CC5 criterion designs and planned verification; clean edition and examination scope remain pending |
 | 0.6 | 2026-12-20 | Added 16 CC6–CC9 designs; all 33 common criteria draft-mapped; additional categories and clean source pending |
 | 0.7 | 2026-12-20 | Added 28 additional category designs; all 61 provisional criterion IDs draft-mapped; source and scope verification remain open |
+| 0.8 | 2026-12-20 | Rechecked publisher source access and exposure draft dates; prepared nine system-description work items |

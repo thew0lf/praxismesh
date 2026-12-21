@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-48 |
-| Revision | 0.2 |
+| Revision | 0.3 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Owner-directed capability; draft design and verification intents; technology selection, implementation and independent acceptance pending |
@@ -107,6 +107,47 @@ Exception records distinguish ordinary business exceptions, authorized risk trea
 
 No additional technology selected. No executable rules, schedules, actual compliance exceptions or operational tests are created by this design. Include these cases in RUL-01/RUL-03 before affected decisions and acceptance.
 
+## RUL-01 preliminary technology evaluation
+
+Source review dated 2026-12-20. Compare the same typed fact and decision contracts with existing engines before custom implementation. The following shortlist is based on vendor/project documentation, not installed software, benchmarks, a verified dependency lockfile or an accepted ADR.
+
+| Candidate | Documented capability and license indicator | Fit and qualification risks | Proposed disposition |
+| --- | --- | --- | --- |
+| Open Policy Agent (OPA / Rego) | [Integration](https://www.openpolicyagent.org/docs/integration), [Go package license](https://pkg.go.dev/github.com/open-policy-agent/opa/v1/rego), [bundles](https://www.openpolicyagent.org/docs/management-bundles): JSON decisions, local daemon, Go embedding and restricted Wasm target; Apache-2.0 indicator | Structured decisions and policy lifecycle are useful across domains. Python core integration may require an additional local process, a qualified Wasm adapter, or another supported boundary. Undefined results, capabilities, bundle trust, resource bounds and log redaction require explicit qualification. | Compare first; no mandatory daemon or Go rewrite |
+| Common Expression Language (CEL) | [Specification](https://github.com/cel-expr/cel-spec), [Python wrapper](https://github.com/cel-expr/cel-python), [Go implementation](https://github.com/cel-expr/cel-go): typed, non-mutating expression evaluation with Apache-2.0 indicators. [Python announcement](https://opensource.googleblog.com/2026/03/announcing-cel-expr-python-the-common-expression-language-in-python-now-open-source.html) documents C++ core binding. | Candidate embedded expression evaluator for the proposed Python core. PraxisMesh still needs package metadata, composition, obligation aggregation, lifecycle, explanation and evidence handling. Qualify exact native wheels/build path for ARM64/AMD64, cost limits, extensions, unknown/error handling and conformance. | Compare first; do not confuse cel-expr-python with cloud-custodian/cel-python |
+| DMN / Drools decision tables | [Apache KIE DMN](https://kie.apache.org/drools/dmn/): standardized decision models, Java implementation, decision-table overlap/gap analysis; project is incubating | Stronger visual authoring and complex business-decision capability, but added runtime and authoring complexity are not yet justified for Solo. Exact dependencies, license and sandbox behavior not verified. | Retain for demand-driven assessment, not basic-package dependency |
+| Minimal typed reference evaluator | Small bounded internal baseline using explicit predicates and typed outputs; no arbitrary eval or user-defined scripting | Useful as a semantic reference for golden fixtures; building a general-purpose language or rules platform creates avoidable maintenance and security burden. | Compare only as a narrow reference; prefer qualified reuse |
+
+No numeric scores or performance rankings without measurement. Apply PM-14 weights only after the mandatory source, license, security, portability and reproducibility gates. A candidate that cannot implement the same mandatory decision semantics safely is disqualified regardless of convenience. Preserve language-neutral domain contract so a later evaluator change does not force rewriting enforcement or evidence consumers.
+
+### Candidate-specific mandatory tests
+
+For OPA, qualify an explicit permitted built-in set; [OPA's documentation](https://www.openpolicyagent.org/projects/regal/rules/bugs/time-now-ns-twice) identifies external HTTP and clock functions as nondeterministic across evaluations. Deny ambient network, wall clock, randomness and unauthorized custom built-ins; pass trusted facts explicitly. Reject undefined/malformed results even if HTTP returns success. Verify actual bundle origin, signature/integrity, activation and rollback; protect administration interfaces. Use documented [decision-log masking](https://www.openpolicyagent.org/docs/management-decision-logs), plus independent project evidence completeness checks. For CEL, restrict host-provided extensions, validate typed inputs and bound collection/computation cost. Test missing values and unknown/error distinction, checked expression portability and immutable package versions; the expression language alone does not supply rule-pack management. For either, do not run user-supplied arbitrary code. Protect project-side decision evidence independently of the evaluator.
+
+### Common evaluation corpus
+
+These are original synthetic decision scenarios mapped to the existing PM-VRULE verification intents. They are not executable fixtures or results.
+
+| Scenario | Pinned input or change | Required result | Intent |
+| --- | --- | --- | --- |
+| G01 | Identical canonical facts and rule revision, repeated cold/warm | Equivalent typed decision and matched-rule set | 01 |
+| G02 | Same contract used by release and model gateway | Typed decision plus obligations; no side effects by evaluator | 02 |
+| G03 | Project preference permits a destination prohibited by baseline | Deny; preserve mandatory reason | 03 |
+| G04 | Missing classification or expired authorization fact | Indeterminate/review or deny; protected action blocked | 04 |
+| G05 | Unauthorized tenant attempts to activate a rule revision | No activation; attributable denial | 05 |
+| G06 | Prior approval binds old artifact or rule revision | Reject stale approval and require re-evaluation | 06 |
+| G07 | Synthetic EU, France and alternate jurisdiction packs compose | Additive applicable obligations; conflicts routed to review | 07 |
+| G08 | Model unavailable, qualified fallback within budget | Typed fallback recommendation; enforce actual budget separately | 08 |
+| G09 | Cold load, warm evaluation and bounded oversized inputs | Measure latency, memory and safe rejection; no invented threshold | 09 |
+| G10 | Synthetic secret in facts and trace output | No sensitive values in retained decision evidence | 10 |
+| G11 | Explicit dates spanning month-end, leap day and DST | Repeatable calendar decisions against pinned time facts | 11 |
+| G12 | Worker misses due occurrence, then completes corrective execution | Preserve original late/missed occurrence; separate correction evidence | 12 |
+| G13 | Mandatory interval conflicts with stale risk-derived cadence | Mandatory bound retained; unsupported interval denied | 13 |
+| G14 | Historical or future-effective rule in installed pack | Not applied as current obligation; history reproducible | 14 |
+| G15 | Expired exception or incompatible assessment method | Review/deny; no override of applicable mandatory controls | 15 |
+| G16 | Patch reclassified or deployment changed after release | Preserve relevant release timestamp and controlling deadline | 16 |
+
+Measure exact pinned version, host/runtime/architecture, source provenance, dependency size, cold startup and activation, idle/peak memory, p50/p95/p99 latency, throughput, concurrent re-evaluation and error behavior across a comparable corpus. Test local-only offline operation and selected optional hosting profile. Exercise malformed, oversized, cyclic or untrusted input and package rollback. No prototype execution or package installation is authorized by this record; resolve affected control/ADR gates first. Candidate shortlist and qualification plan are available for owner review, not a final selection.
 ## Delivery scope
 
 RUL-01: establish typed contracts, threat model, baseline precedence, extension schema and candidate comparison before affected ADRs. Evaluate security, determinism, expressiveness, license compatibility, offline operation, portability, performance and maintenance.
