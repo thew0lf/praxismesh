@@ -61,7 +61,8 @@ Track [PM-47](docs/TECHNOLOGY_AWARE_SECURITY.md) / [issue #1](https://github.com
 - [x] Reconcile PCI Requirement 7 IDs and draft verification intents ([PM-40](docs/PCI_DSS_IMPLEMENTATION_MATRIX.md#requirement-7-source-reconciliation)); formal scope and independent review pending
 - [x] Reconcile PCI Requirement 8 IDs and draft verification intents ([PM-40](docs/PCI_DSS_IMPLEMENTATION_MATRIX.md#requirement-8-source-reconciliation)); 8.3.10 historical; formal scope and independent review pending
 - [x] Reconcile PCI Requirement 9 IDs and draft verification intents ([PM-40](docs/PCI_DSS_IMPLEMENTATION_MATRIX.md#requirement-9-source-reconciliation)); physical responsibility, formal scope and independent review pending
-- [ ] Reconcile PCI Requirements 10–12 and Appendix A; obtain clean AICPA and authorized ISO references; complete individual mapping
+- [x] Reconcile PCI Requirement 10 IDs and draft verification intents ([PM-40](docs/PCI_DSS_IMPLEMENTATION_MATRIX.md#requirement-10-source-reconciliation)); 10.7.1 historical; formal scope and independent review pending
+- [ ] Reconcile PCI Requirements 11–12 and Appendix A; obtain clean AICPA and authorized ISO references; complete individual mapping
 - [ ] Complete feasible RM-08 reconciliation; resolve or explicitly track external access dependencies before moving to the next package
 - [ ] Execute remaining remediation packages in dependency-aware order without approving affected ADRs while mandatory gaps remain
 - [x] Draft reconciliation of all 140 findings and 18 risks in [PM-37](docs/REMEDIATION_PLAN.md)

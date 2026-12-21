@@ -7,7 +7,7 @@
 
 # PraxisMesh
 
-### An Open Engineering Intelligence Project by GGCLTMGT
+### An Open Engineering Intelligence Project
 
 **Multiple models. Shared knowledge. Unified engineering.**
 

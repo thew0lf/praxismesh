@@ -76,3 +76,7 @@ Reconciled 29 IDs in the PCI SSC copy (printed pages 176–209; selected excerpt
 ### Requirement 9 follow-up
 
 Reconciled 27 provisional IDs against selected PCI SSC copy excerpts (printed pages 211–235; visual checks at 214, 221 and 230). PM-40 records physical access, visitor, custody, disposal, backup and conditional payment-terminal controls, proposed roles and verification intents. 165 cumulative IDs including two historical rows. Formal applicability, named ownership, full procedure reconciliation, observed controls and independent acceptance remain pending. Resume Requirement 10.
+
+### Requirement 10 follow-up
+
+Reconciled 27 IDs using selected PCI SSC copy excerpts (printed pages 237–258; visual checks at 237, 247 and 257). PM-40 records audit-source coverage, event attribution, integrity, review cadence, scoped retention, clock synchronization and critical-control failure response. 192 cumulative IDs including historical 6.4.1, 8.3.10 and 10.7.1. Formal applicability, named ownership, full procedure reconciliation, actual control tests and independent acceptance remain pending. Resume Requirement 11.

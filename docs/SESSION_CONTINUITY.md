@@ -30,7 +30,7 @@ Maintain this record in authorized persistent storage. A missing transcript is a
 
 ## Current verified checkpoint
 
-The prior verified published checkpoint is `08bc104204ba7fd38e7d833cb2c4c2fd485672bd` (Requirements 1–8, 138 IDs). This batch adds Requirement 9 (27 IDs), for 165 source-linked IDs including historical 6.4.1 and 8.3.10. Resume Requirement 10 after verifying actual repository head. BL-009 remains a product launch/release-readiness dependency; current architecture documentation and ongoing engineering proceed. PM-R27 and all nine blocker IDs remain tracked. See the [plan](REMEDIATION_PLAN.md), [blockers](REMEDIATION_BLOCKERS.md) and [roadmap](../ROADMAP.md); refresh these rather than treating historical checkpoints as current.
+The prior verified published checkpoint is `40f5b7b5356c816bdc318993a6c02e79cf1dc3ca` (Requirements 1–9, 165 IDs). This batch adds Requirement 10 (27 IDs), for 192 source-linked IDs including historical 6.4.1, 8.3.10 and 10.7.1. Owner requested GGCLTMGT attribution in README footer only; retained project subtitle without attribution and preserved copyright footer. Resume Requirement 11 after verifying actual repository head. BL-009 remains a product launch/release-readiness dependency; current architecture documentation and ongoing engineering proceed. PM-R27 and all nine blocker IDs remain tracked. See the [plan](REMEDIATION_PLAN.md), [blockers](REMEDIATION_BLOCKERS.md) and [roadmap](../ROADMAP.md); refresh these rather than treating historical checkpoints as current.
 
 ## Verification
 

@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-40 |
-| Revision | 0.12 |
+| Revision | 0.13 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Initial planning baseline; scope, authoritative verification and implementation pending |
@@ -183,33 +183,33 @@ Initial row-level planning index for requirements 1–12, with proposed shared c
 | 9.5.1.2 | PM-C04, PM-C12, PM-C14 | [Detailed design and test](#requirement-9-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
 | 9.5.1.2.1 | PM-C02, PM-C10, PM-C14 | [Detailed design and test](#requirement-9-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
 | 9.5.1.3 | PM-C02, PM-C12, PM-C14 | [Detailed design and test](#requirement-9-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
-| 10.1.1 | PM-C10 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 10.1.2 | PM-C10 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 10.2.1 | PM-C10 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 10.2.1.1 | PM-C10 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 10.2.1.2 | PM-C10 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 10.2.1.3 | PM-C10 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 10.2.1.4 | PM-C10 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 10.2.1.5 | PM-C10 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 10.2.1.6 | PM-C10 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 10.2.1.7 | PM-C10 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 10.2.2 | PM-C10 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 10.3.1 | PM-C10 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 10.3.2 | PM-C10 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 10.3.3 | PM-C10 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 10.3.4 | PM-C10 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 10.4.1 | PM-C10 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 10.4.1.1 | PM-C10 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 10.4.2 | PM-C10 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 10.4.2.1 | PM-C10 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 10.4.3 | PM-C10 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 10.5.1 | PM-C10 | Set scoped log retention and access per authoritative requirement; test availability. | Pending scope and source validation |
-| 10.6.1 | PM-C10 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 10.6.2 | PM-C10 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 10.6.3 | PM-C10 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 10.7.1 | PM-C12 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 10.7.2 | PM-C12 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 10.7.3 | PM-C12 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
+| 10.1.1 | PM-C01, PM-C10, PM-C12 | [Detailed design and test](#requirement-10-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 10.1.2 | PM-C01, PM-C10, PM-C12 | [Detailed design and test](#requirement-10-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 10.2.1 | PM-C04, PM-C10, PM-C15 | [Detailed design and test](#requirement-10-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 10.2.1.1 | PM-C05, PM-C06, PM-C10 | [Detailed design and test](#requirement-10-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 10.2.1.2 | PM-C05, PM-C10, PM-C15 | [Detailed design and test](#requirement-10-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 10.2.1.3 | PM-C05, PM-C10 | [Detailed design and test](#requirement-10-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 10.2.1.4 | PM-C05, PM-C10, PM-C12 | [Detailed design and test](#requirement-10-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 10.2.1.5 | PM-C05, PM-C07, PM-C10 | [Detailed design and test](#requirement-10-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 10.2.1.6 | PM-C04, PM-C10, PM-C12 | [Detailed design and test](#requirement-10-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 10.2.1.7 | PM-C04, PM-C09, PM-C10 | [Detailed design and test](#requirement-10-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 10.2.2 | PM-C05, PM-C10, PM-C15 | [Detailed design and test](#requirement-10-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 10.3.1 | PM-C05, PM-C06, PM-C10 | [Detailed design and test](#requirement-10-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 10.3.2 | PM-C03, PM-C05, PM-C07, PM-C10 | [Detailed design and test](#requirement-10-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 10.3.3 | PM-C03, PM-C07, PM-C10, PM-C13 | [Detailed design and test](#requirement-10-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 10.3.4 | PM-C04, PM-C10, PM-C12 | [Detailed design and test](#requirement-10-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 10.4.1 | PM-C08, PM-C10, PM-C12 | [Detailed design and test](#requirement-10-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 10.4.1.1 | PM-C10, PM-C12, PM-C15 | [Detailed design and test](#requirement-10-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 10.4.2 | PM-C02, PM-C10 | [Detailed design and test](#requirement-10-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 10.4.2.1 | PM-C02, PM-C10, PM-C12 | [Detailed design and test](#requirement-10-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 10.4.3 | PM-C10, PM-C12, PM-C15 | [Detailed design and test](#requirement-10-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 10.5.1 | PM-C06, PM-C07, PM-C10, PM-C13 | [Detailed design and test](#requirement-10-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 10.6.1 | PM-C04, PM-C08, PM-C10 | [Detailed design and test](#requirement-10-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 10.6.2 | PM-C03, PM-C04, PM-C10 | [Detailed design and test](#requirement-10-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 10.6.3 | PM-C05, PM-C10, PM-C12 | [Detailed design and test](#requirement-10-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 10.7.1 | PM-C10, PM-C12 | [Detailed design and test](#requirement-10-source-reconciliation) | Source reviewed; superseded by 10.7.2; historical reference |
+| 10.7.2 | PM-C03, PM-C04, PM-C05, PM-C08, PM-C09, PM-C10, PM-C12, PM-C14 | [Detailed design and test](#requirement-10-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 10.7.3 | PM-C10, PM-C12, PM-C13 | [Detailed design and test](#requirement-10-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
 | 11.1.1 | PM-C11 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
 | 11.1.2 | PM-C11 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
 | 11.2.1 | PM-C11 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
@@ -541,6 +541,47 @@ Source: [PCI SSC PCI DSS v4.0.1, June 2024, college-hosted copy](https://www.mid
 - Account-data media and payment terminals are excluded from ordinary engineering and the basic package. Retain conditional IDs for formal scope assessment and separately authorized changes. 9.5.1 applies to card-present physical interaction; assess source exclusions for manual-only PAN entry and qualifying mobile merchant COTS devices if scope changes. 9.5.1.2.1 is current where applicable.
 - Link 9.5.1.2.1 to 12.3.1, offboarding to Requirement 8, media lifecycle to 3.2.1 and backup recovery to PM-C13-01. Use qualified current media sanitization guidance and isolated synthetic fixtures. Named owners, observed controls and independent acceptance remain pending.
 
+## Requirement 10 source reconciliation
+
+Source: [PCI SSC PCI DSS v4.0.1, June 2024, college-hosted copy](https://www.middlebury.edu/sites/default/files/2025-01/PCI-DSS-v4_0_1.pdf), printed pages 237–258. Selected requirements and defined-approach procedure excerpts reviewed; printed pages 237, 247 and 257 visually checked. These are original PraxisMesh design and planned verification intents, not official assessment procedures or executed evidence. Publisher-copy identity, full procedure reconciliation, formal applicability, named ownership and independent acceptance remain open.
+
+| ID / printed page | Proposed detailed controls | Formal applicability | Engineering baseline / condition | Proposed role | PraxisMesh design | Planned verification and evidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| 10.1.1 / 237 | PM-C01-01, PM-C10-01, PM-C12-01 | Pending | Baseline | Security / assurance | Version logging, review, retention and control-failure procedures; communicate changes. | PM-VPCI-10-1-1: Inspect approved procedures, operator acknowledgment and sampled operational records. |
+| 10.1.2 / 238 | PM-C01-01, PM-C10-01, PM-C12-01 | Pending | Baseline | Security / assurance | Assign accountable roles for ingestion, review, alert triage, retention, time synchronization and recovery. | PM-VPCI-10-1-2: Compare role assignments to observed review and response activities. |
+| 10.2.1 / 239 | PM-C04-01, PM-C10-01, PM-C15-01 | Pending | Baseline | Security / assurance | Inventory audit sources across API, CLI, agents, tools, runners, data stores, identity and infrastructure; monitor delivery and coverage. | PM-VPCI-10-2-1: Compare source inventory to actual enabled configurations and synthetic end-to-end events; missing sources fail readiness. |
+| 10.2.1.1 / 239 | PM-C05-01, PM-C06-01, PM-C10-01 | Pending | Account-data access condition; restricted project access baseline | Security / assurance | Record attributable scoped access to sensitive project records without including contents; real payment data excluded from ordinary workflows. | PM-VPCI-10-2-1-1: Use synthetic restricted records to verify access events, scope and redaction. |
+| 10.2.1.2 / 240 | PM-C05-01, PM-C10-01, PM-C15-01 | Pending | Privileged activity | Security / assurance | Record each privileged human or workload action, delegation, approval and outcome, including authorized emergency access. | PM-VPCI-10-2-1-2: Exercise administrative actions and reconcile identity, intent, approval and effect. |
+| 10.2.1.3 / 240 | PM-C05-01, PM-C10-01 | Pending | Audit access | Security / assurance | Audit searches, reads, exports and administrative access to audit evidence, including access through provider integrations. | PM-VPCI-10-2-1-3: Exercise authorized log access and denied cross-project queries; inspect attributable records. |
+| 10.2.1.4 / 240–241 | PM-C05-01, PM-C10-01, PM-C12-01 | Pending | Baseline | Security / assurance | Capture failed authentication and authorization decisions at actual enforcement boundaries with redacted context. | PM-VPCI-10-2-1-4: Test invalid login, expired token and scope denial; confirm events and correlation. |
+| 10.2.1.5 / 242 | PM-C05-01, PM-C07-01, PM-C10-01 | Pending | Identity lifecycle | Security / assurance | Capture account creation, factor and privilege changes, and administrative account lifecycle events without recording secret values. | PM-VPCI-10-2-1-5: Exercise grant, reset, elevation and revocation; verify all events and redaction. |
+| 10.2.1.6 / 242 | PM-C04-01, PM-C10-01, PM-C12-01 | Pending | Logging lifecycle | Security / assurance | Monitor audit-source initialization and start, stop or pause events independently of the affected source. | PM-VPCI-10-2-1-6: Stop an isolated test source and verify independent alert, state change and recovery event. |
+| 10.2.1.7 / 243 | PM-C04-01, PM-C09-01, PM-C10-01 | Pending | System object lifecycle | Security / assurance | Capture creation and deletion of governed system resources, configuration objects and execution environments. | PM-VPCI-10-2-1-7: Provision and remove synthetic objects; reconcile actual state, actor and events. |
+| 10.2.2 / 243 | PM-C05-01, PM-C10-01, PM-C15-01 | Pending | Baseline | Security / assurance | Use typed event envelopes with stable actor, event category, UTC timestamp, result, origin and affected resource identifiers; add project scope, policy revision and operation correlation. | PM-VPCI-10-2-2: Validate event schema for all categories; detect missing attribution, time or resource fields without leaking payloads. |
+| 10.3.1 / 244 | PM-C05-01, PM-C06-01, PM-C10-01 | Pending | Least privilege | Security / assurance | Restrict audit reads to business need and project/tenant scope; separate reviewers from ordinary agents. | PM-VPCI-10-3-1: Attempt cross-scope read and export; verify approved reviewer access and audit trail. |
+| 10.3.2 / 245 | PM-C03-01, PM-C05-01, PM-C07-01, PM-C10-01 | Pending | Integrity | Security / assurance | Use append-only logical records, separately scoped storage writers, restricted administration and integrity anchors outside ordinary writer authority. | PM-VPCI-10-3-2: Attempt unauthorized mutation and deletion at actual storage boundary; verify denial. |
+| 10.3.3 / 245 | PM-C03-01, PM-C07-01, PM-C10-01, PM-C13-01 | Pending | Resilient collection | Security / assurance | Promptly copy source logs including public-facing endpoints to protected central or equivalent difficult-to-modify storage; monitor delivery gaps and backlog. | PM-VPCI-10-3-3: Interrupt an isolated source and recover buffered events; verify protected copies, latency and completeness. |
+| 10.3.4 / 246 | PM-C04-01, PM-C10-01, PM-C12-01 | Pending | Integrity monitoring | Security / assurance | Detect modification or deletion of existing records using independent integrity checks; distinguish legitimate append and rotation. | PM-VPCI-10-3-4: Tamper with synthetic historical records; verify alert; ordinary appends do not trigger false tamper alarms. |
+| 10.4.1 / 247 | PM-C08-01, PM-C10-01, PM-C12-01 | Pending | Daily review of applicable critical and security event sources | Security / assurance | Classify critical services, security functions and any applicable account-data systems; schedule daily review and record accountable triage. | PM-VPCI-10-4-1: Inspect complete source coverage and daily review results, including missed-review escalation. |
+| 10.4.1.1 / 248 | PM-C10-01, PM-C12-01, PM-C15-01 | Pending | Automated review | Security / assurance | Use qualified deterministic parsing, correlation and anomaly alerts; optional AI assists triage but cannot replace evidence or suppress required findings. | PM-VPCI-10-4-1-1: Seed benign synthetic anomalous events; verify automated detection, alert delivery and review records. |
+| 10.4.2 / 249 | PM-C02-01, PM-C10-01 | Pending | Other applicable components | Security / assurance | Schedule periodic review for remaining in-scope source inventory, with clear classification and accountable review. | PM-VPCI-10-4-2: Compare inventory partition to schedules and completed review evidence. |
+| 10.4.2.1 / 250 | PM-C02-01, PM-C10-01, PM-C12-01 | Pending | Risk-derived frequency; link 12.3.1 | Security / assurance | Use targeted risk analysis to justify other-source cadence; track late and missing reviews. | PM-VPCI-10-4-2-1: Inspect risk analysis and schedule; simulate overdue review and confirm escalation. |
+| 10.4.3 / 251 | PM-C10-01, PM-C12-01, PM-C15-01 | Pending | Baseline | Security / assurance | Route anomalies into accountable incident or exception workflows with priority, investigation, corrective action and retest. | PM-VPCI-10-4-3: Inject harmless anomalies; trace triage, disposition and closure evidence. |
+| 10.5.1 / 252 | PM-C06-01, PM-C07-01, PM-C10-01, PM-C13-01 | Pending | Applicable PCI audit retention; separate from ordinary telemetry | Security / assurance | Design scoped audit history for 12 months with recent three months immediately analyzable where applicable; separate raw prompts, personal data and ordinary telemetry from required evidence; apply controlled expiry and holds. | PM-VPCI-10-5-1: Inspect lifecycle configuration and authorized synthetic aged records; exercise recent retrieval, older archive restore and retention evidence. |
+| 10.6.1 / 253 | PM-C04-01, PM-C08-01, PM-C10-01 | Pending | Baseline | Platform / operations | Use supported, maintained clock synchronization across hosts and services; monitor drift and vulnerability status. | PM-VPCI-10-6-1: Inspect time configuration, version and synchronization state; exercise isolated drift detection. |
+| 10.6.2 / 254 | PM-C03-01, PM-C04-01, PM-C10-01 | Pending | Applicable time-source topology | Platform / operations | Use approved UTC-traceable sources and designated internal time distribution; restrict external sources and peer approved central servers where multiple are used; assess managed provider equivalents. | PM-VPCI-10-6-2: Inspect actual source configuration, provider evidence and time consistency; reject unauthorized time-source changes. |
+| 10.6.3 / 255 | PM-C05-01, PM-C10-01, PM-C12-01 | Pending | Time integrity | Platform / operations | Restrict time settings to authorized operators and monitor changes to critical systems. | PM-VPCI-10-6-3: Attempt unauthorized time change and verify authorized change is recorded and reviewed. |
+| 10.7.1 / 256 | PM-C10-01, PM-C12-01 | Historical | Historical; replaced by 10.7.2 | Security / operations | Preserve former service-provider-specific control-failure requirement for historical traceability; current coverage is 10.7.2. | PM-VPCI-10-7-1: Historical mapping check only; qualify current control under 10.7.2. |
+| 10.7.2 / 257 | PM-C03-01, PM-C04-01, PM-C05-01, PM-C08-01, PM-C09-01, PM-C10-01, PM-C12-01, PM-C14-01 | Pending | Current critical-control monitoring | Security / operations | Inventory network protections, intrusion detection, integrity checks, malware defenses, physical and logical safeguards, audit delivery, segmentation where used, log-review services and automated security tools where used. Monitor effectiveness and liveness; fail closed for affected protected operations when required control health is lost. | PM-VPCI-10-7-2: Inject safe isolated failures for each applicable control class, including silent scanner and log-review failure; verify prompt alert, affected-operation gate and accountable response. |
+| 10.7.3 / 258 | PM-C10-01, PM-C12-01, PM-C13-01 | Pending | Current failure response | Security / operations | Restore security functions, record failure interval and cause, investigate exposure during outage, determine additional action, prevent recurrence and verify resumed monitoring before protected operations resume. | PM-VPCI-10-7-3: Exercise an isolated control outage and recovery; reconcile start/end, impact, corrective action, retest and monitoring restoration. |
+
+### Requirement 10 integration boundaries
+
+- Preserve PM-C10-01 and PM-C12-01, and distinguish protected audit evidence from ordinary application logs, model transcripts and prompt content. Reuse qualified local or existing hosted log collection, monitoring and time services across Solo, Team and Enterprise; no new mandatory vendor or enterprise monitoring product selected.
+- Apply daily critical-source review and risk-derived other-source review separately; 10.4.1.1 and 10.4.2.1 are current where applicable. Link targeted risk analysis to 12.3.1, malware retention to 5.3.4, authentication events to Requirement 8 and time-service patching to 6.3.1 and 6.3.3.
+- Historical 10.7.1 was replaced by 10.7.2 on 31 March 2025. Current coverage includes automated log review and security-testing tools; integrate PM-47 scanner health, missing coverage, stale results and outage handling. A healthy process alone is not evidence of effective enforcement.
+- Retention must be scoped to required audit evidence; do not indiscriminately retain user content, raw credentials, payment data or unrelated client logs. Use safe synthetic events and authorized isolated tests. No deployment, named accountability, actual control test, formal exemption or independent acceptance is claimed.
+
 ## Additional requirements
 
 Review appendices A1 (multi-tenant service providers), A2 (applicable legacy SSL/early TLS POS POI scenarios), A3 (designated entities), and every applicable nested requirement from the official standard. Record individual applicability and tests before affected ADRs. Do not infer applicability from absence of a payment workflow alone.
@@ -574,3 +615,4 @@ Use [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md) to refine each proposed family lin
 | 0.10 | 2026-12-20 | Added 12 Requirement 7 source-linked designs and verification intents; 109 cumulative IDs |
 | 0.11 | 2026-12-20 | Added 29 Requirement 8 source-linked designs and verification intents; 138 cumulative IDs including two historical rows |
 | 0.12 | 2026-12-20 | Added 27 Requirement 9 source-linked designs and verification intents; 165 cumulative IDs including two historical rows |
+| 0.13 | 2026-12-20 | Added 27 Requirement 10 source-linked designs and verification intents; 192 cumulative IDs including three historical rows |
