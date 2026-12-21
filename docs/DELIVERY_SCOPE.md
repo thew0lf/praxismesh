@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-27 |
-| Revision | 0.7 |
+| Revision | 0.8 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved delivery policy |
@@ -38,6 +38,10 @@ The basic package, including Solo, must support multiple existing Git repositori
 ## Technology-aware security
 
 Track [PM-47](TECHNOLOGY_AWARE_SECURITY.md) / PM-R27. Qualify required scanners for supported basic-package workflows, independently of AI availability. Reuse existing scanners and CI; no mandatory vendor, broad initial catalog or new scanning service. Additional adapters are incremental, but applicable controls cannot be deferred.
+
+## Shared rules capability
+
+Track [PM-48](RULES_ENGINE.md) / PM-R28. Qualify the smallest shared deterministic evaluator and required basic-package domain integrations; no separate mandatory rules service or jurisdiction catalog. Reuse current scheduler and domain enforcement boundaries. Jurisdiction packs follow demonstrated need and actual applicability. [PM-36 topology qualification](PLATFORM_ENGINEERING.md#rm-02-bounded-topology-qualification-plan) records candidate options and planned verification, not a selected implementation.
 
 ## Incremental extensions
 
@@ -102,3 +106,4 @@ Default to backlog or rejection for optional work without demonstrated current n
 | 0.5 | 2026-12-20 | Reinforced project-only operational scope |
 | 0.6 | 2026-12-20 | Recorded foundational multi-repository scope and staged modernization |
 | 0.7 | 2026-12-20 | Tracked technology-aware security and staged scanner coverage |
+| 0.8 | 2026-12-20 | Linked minimal rules capability and bounded topology qualification |

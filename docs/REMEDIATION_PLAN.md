@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.36 |
+| Revision | 0.37 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -262,6 +262,8 @@ PCI source follow-up: actual visual checks of printed pages 25–26, 152 and 369
 
 PCI high-impact source pass: 11 requirement rows refined using 13 actually inspected page images, with specific procedure locators and additional evidence qualification. Retain other PCI source/condition work and SOC 2/ISO dependencies; prepare bounded RM-02 topology options without accepting affected ADRs. No finding closed.
 
+Non-conflicting RM-02 preparation: [PM-36](PLATFORM_ENGINEERING.md#rm-02-bounded-topology-qualification-plan) records three candidate topologies, twelve planned qualification IDs mapped to all twelve RM-02 findings, synthetic software/DevOps workloads and a provider capability contract. RM-08 remains primary and all source, scope, owner and independent acceptance dependencies are retained. No topology/technology selection, prototype execution, resource provisioning or finding closure.
+
 ## Revision history
 
 | Revision | Date | Change |
@@ -302,3 +304,4 @@ PCI high-impact source pass: 11 requirement rows refined using 13 actually inspe
 | 0.34 | 2026-12-20 | Consolidated framework mapping consistency, evidence crosswalk and finding-level gaps |
 | 0.35 | 2026-12-20 | Recorded PCI timing/assessment source pass and reusable rules contract |
 | 0.36 | 2026-12-20 | Refined PCI high-impact evidence requirements and locators |
+| 0.37 | 2026-12-20 | Prepared bounded RM-02 topology and portability qualification without changing primary remediation sequence |
