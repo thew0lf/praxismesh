@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-46 |
-| Revision | 0.16 |
+| Revision | 0.17 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Active |
@@ -60,6 +60,8 @@ Keep the current package active until all feasible corrective work is performed 
 
 2026-12-20 follow-up: SOC 2 CC1–CC5 draft-mapped (17 of 61 provisional criteria). Red-lined AICPA source supports selected heading and guidance checks; clean edition, full point-of-focus assessment, Description Criteria, named roles, service commitments, engagement scope and independent acceptance remain outstanding. Continue CC6–CC9. PCI obligations remain open. No blocker closed.
 
+2026-12-20 follow-up: SOC 2 CC6–CC9 adds 16 draft mappings (33 of 61 provisional criteria). Reviewed all 16 criterion statements and selected guidance in AICPA red-lined source; clean edition and full guidance applicability, Description Criteria, scope, ownership and independent acceptance remain open. Continue additional category criteria. PCI reconciliation obligations remain open. No blocker closed.
+
 ## Related documentation
 
 [Remediation plan](REMEDIATION_PLAN.md), [Remediation process](REMEDIATION_PROCESS.md), [RM-08 evidence](reviews/2026-12-20-rm08-control-design.md), [RM-01 evidence](reviews/2026-12-20-rm01-documentation-remediation.md).
@@ -84,3 +86,4 @@ Keep the current package active until all feasible corrective work is performed 
 | 0.14 | 2026-12-20 | Recorded A3 mapping progress and remaining source reconciliation |
 | 0.15 | 2026-12-20 | Recorded PCI structural reconciliation and retained all normative/ownership dependencies |
 | 0.16 | 2026-12-20 | Recorded first SOC 2 criterion mapping batch; retained BL-005/007/008 |
+| 0.17 | 2026-12-20 | Recorded SOC 2 common criterion drafting progress |

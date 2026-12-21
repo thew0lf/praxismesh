@@ -104,3 +104,7 @@ Verified 250 main IDs match a separate non-authoritative machine-readable index,
 ### SOC 2 CC1–CC5 follow-up
 
 Drafted 17 common criterion-specific controls, proposed responsibilities, cadences and planned tests from the AICPA 2017 TSC with revised 2022 points of focus, red-lined reference, printed pages 15–34. No actual examination scope or named owner asserted. Clean edition, full guidance relevance, Description Criteria, service commitments, subservice treatment and independent acceptance remain open. Resume CC6–CC9. Preserve all PCI reconciliation obligations.
+
+### SOC 2 CC6–CC9 follow-up
+
+Added 16 project-specific draft controls, proposed accountable roles, cadences and verification intents against AICPA red-lined reference pages 35–50; inspected criterion statements and representative screenshots at printed pages 35 and 46. All 33 common criterion designs now drafted (of 61 provisional criteria). Remaining category criteria, clean source, full guidance relevance, system description, actual commitments, formal scope and independent acceptance remain open. No operational testing claimed.
