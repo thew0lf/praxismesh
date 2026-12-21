@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-40 |
-| Revision | 0.16 |
+| Revision | 0.17 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Initial planning baseline; scope, authoritative verification and implementation pending |
@@ -689,8 +689,45 @@ Source: [PCI DSS v4.0.1 June 2024](https://www.middlebury.edu/sites/default/file
 
 - A1 formal applicability depends on actual PCI multi-tenant service-provider scope and allocated responsibility, not a Solo/Team/Enterprise label. Tenant isolation, secure support access, audit and incident support remain project safeguards. Apply the same principles to shared models, retrieval, runners, integrations and provider boundaries. Link RM-03, RM-04, RM-06, RM-09 and Requirements 8, 10, 11 and 12. Provider evidence does not replace project-side tests.
 - A2 is restricted to applicable existing card-present terminal scenarios; its requirements cannot use the customized approach. No payment-terminal feature or legacy protocol exception is authorized for PraxisMesh. Preserve strong transport by default.
-- A3 is a separate designated-entity supplemental validation regime triggered by applicable payment-brand or acquirer designation (or applicable external standard reference). No designation is assumed; individual A3 mapping remains the next task. Review other relevant appendices and reconcile all source conditions before affected acceptance gates.
+- A3 is a separate designated-entity supplemental validation regime triggered by applicable payment-brand or acquirer designation (or applicable external standard reference). No designation is assumed; individual A3 mapping follows below. Review other relevant appendices and reconcile all source conditions before affected acceptance gates.
 - Proposed accountable roles: identity/platform and security/assurance for A1; platform/security and applicable merchant/provider owner for A2. Named ownership, actual scope, qualified controls, executed tests and independent acceptance remain outstanding.
+
+### Appendix A3 source reconciliation
+
+Source: [PCI DSS v4.0.1 June 2024](https://www.middlebury.edu/sites/default/files/2025-01/PCI-DSS-v4_0_1.pdf), printed pages 346–368 (PDF indices 349–371). Reviewed the designation rule and individual requirement text/excerpts across the five A3 sections; visually inspected printed pages 348 and 364. Twenty individual IDs are mapped below. This is project-specific planning, not a designation, assessment, or executed test.
+
+| ID / printed page | Proposed controls | Formal applicability | Proposed responsibility | PraxisMesh design | Planned verification |
+| --- | --- | --- | --- | --- | --- |
+| A3.1.1 / 348 | PM-C01-01, PM-C02-01 | Pending designation and scope | Governance | Assign executive accountability for the applicable assurance program; charter it and schedule annual management reporting. | PM-VPCI-A3-1-1: Inspect accountable appointment, charter and dated review records. |
+| A3.1.2 / 349 | PM-C01-01, PM-C02-01, PM-C11-01 | Pending designation and scope | Governance | Maintain recurring control verification calendar, annual assessment plan and strategic change-impact workflow. | PM-VPCI-A3-1-2: Trace scheduled activities, assessment preparation and a synthetic strategic decision to evidence. |
+| A3.1.3 / 350 | PM-C01-01, PM-C05-01, PM-C11-01 | Pending designation and scope | Governance | Assign human owners for recurring checks, assessments and impact decisions; distinguish agents from accountable approvers. | PM-VPCI-A3-1-3: Review role matrix and sampled ownership and approval records. |
+| A3.1.4 / 351 | PM-C02-01 | Pending designation and scope | Assurance | Schedule current role-specific security training annually for designated assurance personnel. | PM-VPCI-A3-1-4: Compare role inventory against dated completion and competency records. |
+| A3.2.1 / 352–353 | PM-C01-01, PM-C03-01, PM-C04-01, PM-C06-01 | Pending designation and scope | Scope | If designated, revalidate scope quarterly and after significant change; reconcile data flows, stores, dependencies, exclusions and discovered restricted data. | PM-VPCI-A3-2-1: Sample scope revisions, topology, discovery results and disposition; test an isolated scope-change scenario. |
+| A3.2.2 / 354 | PM-C01-01, PM-C03-01, PM-C09-01 | Pending designation and scope | Change governance | Require documented control-impact assessment and accountable sign-off for applicable system and network changes. | PM-VPCI-A3-2-2: Reject an affected change with missing scope assessment; inspect approved change record. |
+| A3.2.2.1 / 355 | PM-C04-01, PM-C09-01, PM-C11-01 | Pending designation and scope | Change verification | At change completion verify relevant controls on affected resources and update evidence and inventory. | PM-VPCI-A3-2-2-1: Trace synthetic change through control retests and updated documents. |
+| A3.2.3 / 356 | PM-C01-01, PM-C02-01 | Pending designation and scope | Organization | Review changes in organizational structure for scope, ownership and control effects. | PM-VPCI-A3-2-3: Exercise a simulated ownership reassignment and verify resulting review. |
+| A3.2.4 / 357 | PM-C03-01, PM-C11-01 | Pending designation and scope | Segmentation | If designated and segmentation used, schedule qualified independent boundary tests every six months and after modifications. | PM-VPCI-A3-2-4: Inspect boundary coverage, dated reports and retests; no active infrastructure test performed here. |
+| A3.2.5 / 358 | PM-C04-01, PM-C06-01, PM-C11-01 | Pending designation and scope | Data discovery | If applicable, schedule quarterly and change-triggered discovery across authorized stores and scope boundaries; integrate project sensitive-data inventory. | PM-VPCI-A3-2-5: Use approved synthetic markers and inspect coverage across storage and file types. |
+| A3.2.5.1 / 359 | PM-C06-01, PM-C11-01 | Pending designation and scope | Discovery qualification | Qualify detection against supported system and file types and reassess effectiveness annually. | PM-VPCI-A3-2-5-1: Run isolated fixture suite for supported formats and review dated results. |
+| A3.2.5.2 / 360 | PM-C06-01, PM-C12-01 | Pending designation and scope | Discovery response | Route unexpected restricted-data findings to containment, source investigation, assessment of associated sensitive authentication data and approved disposition. | PM-VPCI-A3-2-5-2: Tabletop synthetic discovery and verify case history and corrective retest. |
+| A3.2.6 / 361 | PM-C03-01, PM-C06-01, PM-C10-01, PM-C12-01 | Pending designation and scope | Outbound data protection | Design policy enforcement for authorized export channels, model gateways, Git publication and file transfers; detect and deny prohibited sensitive-data transfer and produce redacted alerts. | PM-VPCI-A3-2-6: Exercise synthetic blocked export, inspect actual policy boundary and alert routing. |
+| A3.2.6.1 / 362 | PM-C06-01, PM-C10-01, PM-C12-01 | Pending designation and scope | Outbound response | Assign prompt investigation and correction of attempted prohibited data transfer. | PM-VPCI-A3-2-6-1: Trace a synthetic blocked transfer to accountable investigation and regression evidence. |
+| A3.3.1 / 363–364 | PM-C04-01, PM-C08-01, PM-C09-01, PM-C10-01, PM-C12-01 | Pending designation and scope | Control health | Monitor effectiveness and liveness of applicable network, malware, integrity, access, audit, segmentation and automated review safeguards. | PM-VPCI-A3-3-1: Inject isolated control failures and verify alert, operational gate and triage. |
+| A3.3.1.1 / 364 | PM-C10-01, PM-C12-01, PM-C13-01 | Pending designation and scope | Control recovery | Record outage period, root cause, exposure review, restoration, prevention and resumed monitoring. | PM-VPCI-A3-3-1-1: Exercise a simulated outage; inspect timeline and restoration evidence. |
+| A3.3.2 / 365 | PM-C02-01, PM-C04-01, PM-C08-01 | Pending designation and scope | Technology | Review technology suitability annually and track remediation or replacement. | PM-VPCI-A3-3-2: Compare supported technology inventory with dated review and migration plan. |
+| A3.3.3 / 366 | PM-C01-01, PM-C10-01, PM-C11-01 | Pending designation and scope | Recurring assurance | If designated, review completion of recurring controls quarterly, collect evidence and obtain accountable sign-off; retain review records for at least a year. | PM-VPCI-A3-3-3: Inspect dated reviews, complete activity population, evidence and sign-off. |
+| A3.4.1 / 367 | PM-C05-01, PM-C10-01 | Pending designation and scope | Access review | Review applicable human access at least semiannually; preserve stricter project cadence where established. | PM-VPCI-A3-4-1: Sample effective grants and corrective action against authorized job functions. |
+| A3.5.1 / 368 | PM-C08-01, PM-C10-01, PM-C12-01 | Pending designation and scope | Detection and response | Correlate authorized cross-system events promptly and route anomalies to accountable responders. | PM-VPCI-A3-5-1: Inject synthetic anomalous events and verify timely alert delivery and case handling. |
+
+A3 applies when a payment brand or acquirer directs supplemental validation; another PCI standard may reference it. No designation is established. Retain these controls as conditional assessment mappings and assess baseline engineering relevance separately. A3 does not permit the customized approach. The 2025 transition for automated review controls has passed. Link scope to 12.5, outbound protection to PM-25 and PM-C06-01, health to 10.7.2/10.7.3, and incident response to 12.10. No actual account data, unapproved infrastructure scans, or restricted evidence introduced.
+
+### Other appendix disposition
+
+- B/C (printed 369–371): compensating-control treatment is conditional on documented legitimate constraints and validated effectiveness. Maintain a distinct exception record, risk analysis, evidence and assessor decision if ever applicable. No compensating control or retroactive waiver approved.
+- D (printed 372–373): any proposed customized PCI approach requires eligible requirement, approved risk assessment and control matrix, effective testing, ongoing evidence and independent assessor procedures. No customized approach approved. Ordinary project-specific design is not an assessment-method election.
+- E: use the applicable PCI SSC template references if a customized approach is explicitly authorized; reconcile exact template versions before such a decision.
+- F: apply the software-security guidance as relevant to selected software and responsibility boundaries; reconcile details with Requirement 6 and the secure engineering design. G: retain terminology alignment with the standard; no separate numbered test requirements inferred from glossary entries.
+- Full appendix B–G detail, complete main and A1/A2/A3 identifier/source reconciliation, formal applicability, named ownership, evidence and independent acceptance remain outstanding. Do not infer completeness from the mapped count alone.
 
 ## Initial control design and assessment status
 
@@ -723,3 +760,4 @@ Use [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md) to refine each proposed family lin
 | 0.14 | 2026-12-20 | Added 21 Requirement 11 design and verification intents; 213 cumulative IDs including three historical rows |
 | 0.15 | 2026-12-20 | Added 37 Requirement 12 draft mappings; 250 cumulative IDs including three historical rows |
 | 0.16 | 2026-12-20 | Added 10 Appendix A1/A2 draft mappings; 250 main IDs plus 10 appendix IDs; A3 pending |
+| 0.17 | 2026-12-20 | Added 20 A3 draft mappings; 280 total IDs; initial B–G disposition recorded |

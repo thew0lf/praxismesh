@@ -92,3 +92,7 @@ Added 37 draft mappings against the existing index and selected PCI SSC source e
 ### Appendix A1/A2 follow-up
 
 Examined ten source IDs and conditions from printed pages 335–345; visual checks at 336 and 344. Drafted tenant/provider boundary, isolated data and resources, independent separation testing, scoped audit/incident support and conditional legacy terminal protocols. 250 main IDs plus 10 appendix IDs (260 total). A3 individual mapping next. No formal scope approval, named owners, executed tests or independent acceptance.
+
+### Appendix A3 follow-up
+
+Added 20 draft mappings using PCI SSC copy excerpts, printed pages 346–368, with visual checks at 348 and 364. Recorded designation condition and initial B–G disposition. 250 main IDs plus 30 Appendix A IDs (280 total, including three historical main rows). Full PCI identifier, condition, procedure and scope reconciliation is next; no assessment or independent acceptance claimed.

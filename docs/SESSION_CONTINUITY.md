@@ -30,7 +30,7 @@ Maintain this record in authorized persistent storage. A missing transcript is a
 
 ## Current verified checkpoint
 
-The prior verified published checkpoint is `3d1f6e2b46db548fc288bf3b999f0b762faf2b26` (Requirements 1–12, 250 main IDs). This batch adds 10 Appendix A1/A2 draft mappings for 260 total IDs including three historical main rows. Resume Appendix A3 after refreshing actual repository head. Full source reconciliation, formal applicability, named owners and independent acceptance remain outstanding. README attribution stays in footer only. BL-009 remains a launch-readiness dependency; architecture documentation and ongoing engineering proceed. PM-R27 and all nine blocker IDs remain tracked. See the [plan](REMEDIATION_PLAN.md), [blockers](REMEDIATION_BLOCKERS.md) and [roadmap](../ROADMAP.md).
+The prior verified published checkpoint is `787e954292dae1b8f0690ca0bc5b233a31b7395d` (260 IDs). This batch adds 20 A3 draft mappings for 280 total IDs including three historical main rows; initial B–G disposition recorded. Next: complete PCI source/index and applicability reconciliation, then SOC 2 and ISO 27001, without treating the draft count as completeness. Actual designation, formal applicability, named owners and independent acceptance remain outstanding. README attribution stays in footer only. BL-009 remains a launch-readiness dependency; architecture documentation and ongoing engineering proceed. PM-R27 and all nine blocker IDs remain tracked. See the [plan](REMEDIATION_PLAN.md), [blockers](REMEDIATION_BLOCKERS.md) and [roadmap](../ROADMAP.md).
 
 ## Verification
 
