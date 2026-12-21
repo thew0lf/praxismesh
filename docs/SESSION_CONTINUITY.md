@@ -30,7 +30,7 @@ Maintain this record in authorized persistent storage. A missing transcript is a
 
 ## Current verified checkpoint
 
-The original published baseline is `86d159efbc55fc2970e2c057b8465c285349764d` (Requirements 1–4, 65 IDs). This integration batch adds Requirements 5–7 (44 IDs), for 109 source-linked IDs including historical 6.4.1. Resume at Requirement 8 after verifying the repository head. BL-009 remains open as a product launch/release-readiness dependency, not a gate on ordinary architecture documentation or ongoing engineering work. Continue to protect restricted information and retain all applicable acceptance gates. PM-R27 remains separately tracked; all nine blocker IDs are retained. Always refresh the actual repository and latest handoff rather than relying on this historical checkpoint. See [plan](REMEDIATION_PLAN.md), [blockers](REMEDIATION_BLOCKERS.md) and [roadmap](../ROADMAP.md).
+The prior verified published checkpoint is `fdf57e1f715f51dded7fa61373c5dea3448aff24` (Requirements 1–7, 109 IDs). This batch adds Requirement 8 (29 IDs), for 138 source-linked IDs including historical 6.4.1 and 8.3.10. Resume Requirement 9 after verifying actual repository head. BL-009 remains a product launch/release-readiness dependency; current architecture documentation and ongoing engineering proceed. PM-R27 and all nine blocker IDs remain tracked. See the [plan](REMEDIATION_PLAN.md), [blockers](REMEDIATION_BLOCKERS.md) and [roadmap](../ROADMAP.md); refresh these rather than treating historical checkpoints as current.
 
 ## Verification
 

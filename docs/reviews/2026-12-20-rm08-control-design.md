@@ -68,3 +68,7 @@ Reviewed 12 Requirement 7 source IDs against printed pages 162–173; representa
 Obtain authorized source texts (PCI v4.0.1 incl. appendices, AICPA TSC and description criteria, ISO/IEC 27001:2022+Amd1 and licensed control guidance). Reconcile every exact ID and condition, refine control decomposition, record separate formal applicability and baseline relevance, scope and owner; complete tests and evidence planning before affected ADR acceptance. Actual supplier assurance and runtime evidence require selected deployments. Do not declare RM-08 resolved or approve affected ADRs yet. Keep RM-08 active and exhaust feasible reconciliation before switching packages. No new dependencies, paid services or formal attestation approved.
 
 [Remediation plan](../REMEDIATION_PLAN.md) · [Findings](../FINDINGS_REGISTER.md) · [Shared controls](../CONTROL_REGISTER.md).
+
+### Requirement 8 follow-up
+
+Reconciled 29 IDs in the PCI SSC copy (printed pages 176–209; selected excerpts and visual checks at 190, 200 and 206). PM-40 records project-specific identity lifecycle, credential handling, MFA, workload accounts, proposed roles and test intents. 138 cumulative IDs, including historical 6.4.1 and 8.3.10. Structural verification only; no runtime tests, formal applicability decisions, named owners or independent acceptance. Resume Requirement 9.

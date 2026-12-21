@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-40 |
-| Revision | 0.10 |
+| Revision | 0.11 |
 | Updated | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Initial planning baseline; scope, authoritative verification and implementation pending |
@@ -127,35 +127,35 @@ Initial row-level planning index for requirements 1–12, with proposed shared c
 | 7.3.1 | PM-C03, PM-C04, PM-C05 | [Detailed design and test](#requirement-7-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
 | 7.3.2 | PM-C05, PM-C15 | [Detailed design and test](#requirement-7-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
 | 7.3.3 | PM-C03, PM-C05, PM-C15 | [Detailed design and test](#requirement-7-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
-| 8.1.1 | PM-C05 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 8.1.2 | PM-C05 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 8.2.1 | PM-C05 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 8.2.2 | PM-C05 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 8.2.3 | PM-C05 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 8.2.4 | PM-C05 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 8.2.5 | PM-C05 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 8.2.6 | PM-C05 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 8.2.7 | PM-C05 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 8.2.8 | PM-C05 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 8.3.1 | PM-C05 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 8.3.2 | PM-C05 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 8.3.3 | PM-C05 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 8.3.4 | PM-C05 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 8.3.5 | PM-C05 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 8.3.6 | PM-C05 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 8.3.7 | PM-C05 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 8.3.8 | PM-C05 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 8.3.9 | PM-C05 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 8.3.10 | PM-C05 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 8.3.10.1 | PM-C05 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 8.3.11 | PM-C05 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 8.4.1 | PM-C05 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 8.4.2 | PM-C05 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 8.4.3 | PM-C05 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 8.5.1 | PM-C05 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 8.6.1 | PM-C05 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 8.6.2 | PM-C05 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
-| 8.6.3 | PM-C05 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
+| 8.1.1 | PM-C01, PM-C05 | [Detailed design and test](#requirement-8-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 8.1.2 | PM-C01, PM-C05, PM-C10 | [Detailed design and test](#requirement-8-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 8.2.1 | PM-C05, PM-C10 | [Detailed design and test](#requirement-8-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 8.2.2 | PM-C05, PM-C10, PM-C12 | [Detailed design and test](#requirement-8-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 8.2.3 | PM-C03, PM-C05, PM-C07 | [Detailed design and test](#requirement-8-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 8.2.4 | PM-C05, PM-C10, PM-C15 | [Detailed design and test](#requirement-8-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 8.2.5 | PM-C05, PM-C07, PM-C12 | [Detailed design and test](#requirement-8-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 8.2.6 | PM-C05, PM-C10 | [Detailed design and test](#requirement-8-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 8.2.7 | PM-C05, PM-C10, PM-C12 | [Detailed design and test](#requirement-8-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 8.2.8 | PM-C05, PM-C15 | [Detailed design and test](#requirement-8-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 8.3.1 | PM-C05, PM-C07 | [Detailed design and test](#requirement-8-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 8.3.2 | PM-C05, PM-C07 | [Detailed design and test](#requirement-8-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 8.3.3 | PM-C05, PM-C10, PM-C12 | [Detailed design and test](#requirement-8-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 8.3.4 | PM-C05, PM-C10, PM-C12 | [Detailed design and test](#requirement-8-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 8.3.5 | PM-C05, PM-C07 | [Detailed design and test](#requirement-8-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 8.3.6 | PM-C05, PM-C07 | [Detailed design and test](#requirement-8-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 8.3.7 | PM-C05, PM-C07 | [Detailed design and test](#requirement-8-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 8.3.8 | PM-C02, PM-C05, PM-C12 | [Detailed design and test](#requirement-8-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 8.3.9 | PM-C05, PM-C10, PM-C12 | [Detailed design and test](#requirement-8-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 8.3.10 | PM-C02, PM-C05 | [Detailed design and test](#requirement-8-source-reconciliation) | Source reviewed; superseded by 8.3.10.1; historical reference |
+| 8.3.10.1 | PM-C05, PM-C10, PM-C12 | [Detailed design and test](#requirement-8-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 8.3.11 | PM-C05, PM-C07 | [Detailed design and test](#requirement-8-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 8.4.1 | PM-C03, PM-C05, PM-C07 | [Detailed design and test](#requirement-8-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 8.4.2 | PM-C03, PM-C05, PM-C07 | [Detailed design and test](#requirement-8-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 8.4.3 | PM-C03, PM-C05, PM-C07 | [Detailed design and test](#requirement-8-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 8.5.1 | PM-C05, PM-C07, PM-C10, PM-C12 | [Detailed design and test](#requirement-8-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 8.6.1 | PM-C05, PM-C10, PM-C12, PM-C15 | [Detailed design and test](#requirement-8-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 8.6.2 | PM-C05, PM-C07, PM-C09 | [Detailed design and test](#requirement-8-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
+| 8.6.3 | PM-C02, PM-C05, PM-C07, PM-C12 | [Detailed design and test](#requirement-8-source-reconciliation) | Source reviewed; formal applicability pending; design proposed |
 | 9.1.1 | PM-C14 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
 | 9.1.2 | PM-C14 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
 | 9.2.1 | PM-C14 | Refine individual implementation, cadence and test against authoritative text. | Pending scope and source validation |
@@ -458,6 +458,48 @@ Source: [PCI SSC PCI DSS v4.0.1, June 2024, college-hosted copy](https://www.mid
 - 7.2.4, 7.2.5 and 7.2.5.1 are current requirements, not future optional controls. No named individual assignments or runtime tests have been established.
 
 
+## Requirement 8 source reconciliation
+
+Source: [PCI SSC PCI DSS v4.0.1, June 2024, college-hosted copy](https://www.middlebury.edu/sites/default/files/2025-01/PCI-DSS-v4_0_1.pdf), printed pages 176–209 (zero-based PDF pages 179–212). Reviewed selected requirement and defined-approach procedure excerpts; representative printed pages 190, 200 and 206 visually checked. These are original PraxisMesh design and test intents, not official assessment procedures or executed evidence. Full source conditions, publisher-copy identity, formal scope, named ownership and independent acceptance remain open.
+
+| ID / printed page | Proposed detailed controls | Formal applicability | Engineering baseline / condition | Proposed role | PraxisMesh design | Planned verification and evidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| 8.1.1 / 176 | PM-C01-01, PM-C05-01 | Pending | Baseline | Identity / assurance | Maintain versioned authentication procedures covering every supported access channel and communicate changes. | PM-VPCI-8-1-1: Review procedure history, operator acknowledgment and sampled login/recovery workflows. |
+| 8.1.2 / 177 | PM-C01-01, PM-C05-01, PM-C10-01 | Pending | Baseline | Maintainer / identity | Assign accountable identity administration, recovery, approval and monitoring roles; separate agent actions from human accountability. | PM-VPCI-8-1-2: Reconcile role assignments to operator interviews and sampled actions. |
+| 8.2.1 / 178 | PM-C05-01, PM-C10-01 | Pending | Baseline | Identity | Bind every human to a unique stable principal across CLI, UI, integrations and provider access. | PM-VPCI-8-2-1: Compare identity inventory with audit attribution; reject anonymous protected operations. |
+| 8.2.2 / 179 | PM-C05-01, PM-C10-01, PM-C12-01 | Pending | Exceptional shared access only | Security / operator | Prohibit shared interactive credentials by default; use individually authenticated brokered emergency access with documented purpose, management approval, expiry and attributable audit. | PM-VPCI-8-2-2: Test denied shared access, authorized time-bound exception, expiry and individual attribution. |
+| 8.2.3 / 180–181 | PM-C03-01, PM-C05-01, PM-C07-01 | Pending | Service-provider remote customer premises condition; per-client isolation baseline | Identity / platform | Use distinct scoped credentials for each authorized customer environment; no cross-client credential reuse. | PM-VPCI-8-2-3: Test wrong-customer credential denial and inspect scoped integration inventory. |
+| 8.2.4 / 182 | PM-C05-01, PM-C10-01, PM-C15-01 | Pending | Baseline | Identity | Bind creation, modification and deletion of identities and factors to authorized exact-scope lifecycle records. | PM-VPCI-8-2-4: Reject unapproved change and excess privileges; sample creation, change and removal. |
+| 8.2.5 / 182 | PM-C05-01, PM-C07-01, PM-C12-01 | Pending | Baseline | Identity / operations | Revoke access immediately on termination; invalidate sessions and tokens, deactivate or recover factors, remove grants. | PM-VPCI-8-2-5: Simulate offboarding and verify access denial across federated and local paths. |
+| 8.2.6 / 183 | PM-C05-01, PM-C10-01 | Pending | Baseline; inactive human accounts disabled within 90 days | Identity | Track last activity, disable dormant accounts and require authorized reactivation. | PM-VPCI-8-2-6: Age synthetic accounts across the threshold and verify disabled login and audit. |
+| 8.2.7 / 183–184 | PM-C05-01, PM-C10-01, PM-C12-01 | Pending | Third-party remote access condition | Platform / security | Enable vendor access only for approved maintenance windows; monitor anomalies and automatically revoke after expiry. | PM-VPCI-8-2-7: Test outside-window denial, anomalous activity alert and expiry. |
+| 8.2.8 / 185 | PM-C05-01, PM-C15-01 | Pending | Interactive idle timeout at most 15 minutes | Software / identity | Enforce server-side interactive session reauthentication after inactivity; background jobs use separate scoped workload identities. | PM-VPCI-8-2-8: Exercise idle and active sessions, reauthentication and independent job continuation. |
+| 8.3.1 / 186 | PM-C05-01, PM-C07-01 | Pending | Baseline; MFA obligations assessed separately | Identity | Qualify supported authentication factors through a trusted identity provider or approved local mechanism; deny unauthenticated access. | PM-VPCI-8-3-1: Inventory login routes and exercise positive and negative authentication for each type. |
+| 8.3.2 / 187 | PM-C05-01, PM-C07-01 | Pending | Baseline | Security / platform | Use qualified TLS, password hashing and protected credential stores; exclude raw factors from logs, prompts and source. | PM-VPCI-8-3-2: Inspect storage and transport configuration with synthetic credentials; test redaction. |
+| 8.3.3 / 188 | PM-C05-01, PM-C10-01, PM-C12-01 | Pending | Baseline | Identity / security | Require verified identity before changing or recovering factors; use secure recovery and notify the account owner. | PM-VPCI-8-3-3: Test impostor reset denial, approved recovery, old-factor revocation and audit. |
+| 8.3.4 / 189 | PM-C05-01, PM-C10-01, PM-C12-01 | Pending | Human login; lockout no later than 10 failures, 30 minutes or verified identity | Identity | Apply account-based attempt tracking across distributed login routes, safe recovery and abuse monitoring. | PM-VPCI-8-3-4: Test threshold, concurrent failures, expiry and identity-verified unlock. |
+| 8.3.5 / 189 | PM-C05-01, PM-C07-01 | Pending | Password-based human authentication condition | Identity | If temporary passwords are supported, generate unique single-use initial/reset credentials and force replacement before normal access. | PM-VPCI-8-3-5: Test two accounts, first-use change, replay denial and expiry. |
+| 8.3.6 / 190 | PM-C05-01, PM-C07-01 | Pending | Password-based human authentication; PCI floor 12 alphanumeric characters; legacy 8 only if incapable | Identity | Require at least 12 characters including letters and digits in supported password paths; reject weak or compromised choices, prefer longer passphrases; document any legacy dependency for explicit assessment. | PM-VPCI-8-3-6: Test boundary lengths and character classes, inspect provider policy and deny unsupported weak configurations. |
+| 8.3.7 / 191 | PM-C05-01, PM-C07-01 | Pending | Password-based human authentication; last four prohibited | Identity | Enforce password history via protected identity service without plaintext retention. | PM-VPCI-8-3-7: Attempt reuse of each previous four values on an isolated test identity. |
+| 8.3.8 / 192 | PM-C02-01, PM-C05-01, PM-C12-01 | Pending | Baseline | Security / operator | Provide role-appropriate guidance for protecting factors, avoiding reuse, reporting suspected compromise and recovering access. | PM-VPCI-8-3-8: Inspect delivered guidance and operator acknowledgment; exercise reporting flow. |
+| 8.3.9 / 193–194 | PM-C05-01, PM-C10-01, PM-C12-01 | Pending | Password-only access condition; 90-day rotation or dynamic account risk decision | Identity / security | Prefer MFA; if applicable password-only path exists, qualify risk-based real-time enforcement or rotation within the required period. | PM-VPCI-8-3-9: Test stale-password denial or dynamic-risk enforcement; inventory all single-factor paths. |
+| 8.3.10 / 195 | PM-C02-01, PM-C05-01 | Historical | Historical; superseded by 8.3.10.1 | Security / operator | Retain prior customer guidance obligation for traceability; do not treat guidance alone as current control. | PM-VPCI-8-3-10: Historical traceability check only; assess current 8.3.10.1 separately. |
+| 8.3.10.1 / 196 | PM-C05-01, PM-C10-01, PM-C12-01 | Pending | Service-provider customer password-only access condition | Identity / security | Prefer MFA for customer access; where applicable single-factor access remains, qualify 90-day rotation or dynamic account-risk access enforcement. | PM-VPCI-8-3-10-1: Inspect customer authentication paths, risk or rotation settings, and denied access scenarios. |
+| 8.3.11 / 197 | PM-C05-01, PM-C07-01 | Pending | Individually assigned authentication factors | Identity | Bind tokens, certificates and authenticators to individual identities; protect enrollment and revocation. | PM-VPCI-8-3-11: Test wrong-user factor denial, lost-factor revocation and individually attributable audit. |
+| 8.4.1 / 198 | PM-C03-01, PM-C05-01, PM-C07-01 | Pending | Non-console CDE administrative access condition; privileged MFA baseline | Identity / platform | Require MFA for privileged human access, including remote administrative tools; verify actual identity-provider and resource-side enforcement. | PM-VPCI-8-4-1: Test administrative entry points for single-factor and direct-route denial. |
+| 8.4.2 / 199–201 | PM-C03-01, PM-C05-01, PM-C07-01 | Pending | Non-console CDE access condition; assess source exceptions separately | Identity / platform | Require MFA for relevant human protected access, favor phishing-resistant mechanisms; separate automated workload identity and document any formal exception without weakening applicable controls. | PM-VPCI-8-4-2: Map entry routes and test enforcement; verify distinct remote and CDE challenges where applicable. |
+| 8.4.3 / 202–203 | PM-C03-01, PM-C05-01, PM-C07-01 | Pending | External remote access with CDE impact condition | Identity / platform | Require MFA at external remote access boundaries for relevant users and vendors; do not substitute remote MFA for required CDE-entry MFA. | PM-VPCI-8-4-3: Test remote access with missing factor and distinct protected entry enforcement. |
+| 8.5.1 / 204–205 | PM-C05-01, PM-C07-01, PM-C10-01, PM-C12-01 | Pending | MFA systems | Security / identity | Require independent factor types and successful verification before granting access; reject replay; tightly govern any documented management-authorized temporary exception. | PM-VPCI-8-5-1: Test replay, partial factor success, administrator bypass denial and approved exception expiry. |
+| 8.6.1 / 206 | PM-C05-01, PM-C10-01, PM-C12-01, PM-C15-01 | Pending | Interactive-capable service accounts condition | Platform / identity | Disable interactive service login by default; exceptional access requires individual authentication, documented purpose, management approval, time limit and attributable audit. | PM-VPCI-8-6-1: Test interactive denial, controlled emergency access, expiry and event attribution. |
+| 8.6.2 / 207 | PM-C05-01, PM-C07-01, PM-C09-01 | Pending | Interactive-capable workload passwords condition; no hardcoded secrets baseline | Platform / release | Use scoped runtime identity or protected secret references; scan scripts, configuration and source without exposing secret values. | PM-VPCI-8-6-2: Test synthetic hardcoded credential rejection and inspect actual secret retrieval boundaries. |
+| 8.6.3 / 208–209 | PM-C02-01, PM-C05-01, PM-C07-01, PM-C12-01 | Pending | Workload password condition; targeted risk analysis 12.3.1 | Platform / security | Prefer short-lived workload credentials; for passwords, set risk-based complexity and rotation schedule, rotate on compromise and monitor expiry. | PM-VPCI-8-6-3: Review targeted risk analysis and exercise rotation, revoked credential denial and missed rotation alert. |
+
+### Requirement 8 integration boundaries
+
+- Preserve RM-03 identity and tenant isolation, RM-04 execution boundaries, RM-05 protected approval and PM-C07 secret lifecycle. Authentication and authorization are separate; enforce both at actual boundaries across Solo, Team and Enterprise. Existing qualified identity services may be reused; no provider or dependency selected here.
+- 8.3.10 is retained for traceability only after its replacement by 8.3.10.1. 8.4.2 has specific source exceptions, including qualifying phishing-resistant-only user authentication; assess formal applicability separately and do not assume that this waives 8.4.1 or 8.4.3. Keep separate required MFA events at external and CDE entry where applicable. Assess actual deployment, not a blanket scope exemption.
+- Link workload review and password lifecycle to 7.2.5.1 and 12.3.1; link authentication evidence to Requirement 10. Use synthetic identities and scoped isolated tests, never real secrets or unrelated customer data. No actual named owners, selected tools, deployed enforcement or executed control tests are claimed.
+
 ## Additional requirements
 
 Review appendices A1 (multi-tenant service providers), A2 (applicable legacy SSL/early TLS POS POI scenarios), A3 (designated entities), and every applicable nested requirement from the official standard. Record individual applicability and tests before affected ADRs. Do not infer applicability from absence of a payment workflow alone.
@@ -489,3 +531,4 @@ Use [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md) to refine each proposed family lin
 | 0.8 | 2026-12-20 | Reconciled 13 Requirement 5 IDs; 78 cumulative source-reviewed mapping intents |
 | 0.9 | 2026-12-20 | Reconciled 19 Requirement 6 source IDs including superseded 6.4.1; 97 cumulative IDs |
 | 0.10 | 2026-12-20 | Added 12 Requirement 7 source-linked designs and verification intents; 109 cumulative IDs |
+| 0.11 | 2026-12-20 | Added 29 Requirement 8 source-linked designs and verification intents; 138 cumulative IDs including two historical rows |
