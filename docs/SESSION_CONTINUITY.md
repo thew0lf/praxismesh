@@ -44,6 +44,8 @@ The prior verified published checkpoint is `a3ef560b02204bb7763248072776c322cbc4
 
 2026-12-22 progress on baseline `d5de608`, proposed and unreviewed: PM-C02 risk, supplier and competence pair reconciliation in PM-45 (6 pairs linked to existing subcontrols, 4 to new PM-C02-07, 57 unresolved with reasons and three open questions). Structural validation: zero errors; 88 subcontrols, 929 links, 866/1509 parent pairs; 643 remain. Next: independent semantic review of the PM-C05, PM-C03, PM-C15, PM-C06, PM-C09 and PM-C02 batches, then serialized integration of the remaining family reviews with a structural rerun after each.
 
+2026-12-22 progress on baseline `f5b3e19`, proposed and unreviewed: PM-C11 assurance and testing pair reconciliation in PM-45 (18 pairs linked to existing subcontrols, 10 to new PM-C11-06, 27 unresolved with reasons and five open questions). Structural validation: zero errors; 89 subcontrols, 961 links, 894/1509 parent pairs; 615 remain. Next: independent semantic review of the PM-C05, PM-C03, PM-C15, PM-C06, PM-C09, PM-C02 and PM-C11 batches, then serialized integration of the remaining family reviews with a structural rerun after each.
+
 ## Owner review queue — next available session
 
 2026-12-21: all five items marked reviewed by the owner in the conversation UI. The owner subsequently approved the detailed control-design direction and authorized continuation; no final affected ADR approval, source access, named ownership or independent acceptance inferred. Retain these outstanding material dependencies; previously authorized routine engineering does not require repeated approval. Owner review is not a substitute for independent verification or formal assessment.

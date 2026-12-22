@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.51 |
+| Revision | 0.52 |
 | Updated | 2026-12-22 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -292,6 +292,8 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 
 2026-12-22, proposed and unreviewed: reconciled all 67 uncovered PM-C02 risk, supplier and competence pairs in [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#risk-supplier-and-competence-family-semantic-reconciliation): 6 linked to existing subcontrols, 4 linked to new PM-C02-07, 57 unresolved with reasons. Zero structural errors; 88 subcontrols, 929 links, 866/1509 covered parent pairs; 643 remain. All 19 RM-08 findings and nine blockers remain open; independent semantic review pending.
 
+2026-12-22, proposed and unreviewed: reconciled all 55 uncovered PM-C11 assurance and testing pairs in [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#assurance-and-testing-family-semantic-reconciliation): 18 linked to existing subcontrols, 10 linked to new PM-C11-06, 27 unresolved with reasons. Zero structural errors; 89 subcontrols, 961 links, 894/1509 covered parent pairs; 615 remain. All 19 RM-08 findings and nine blockers remain open; independent semantic review pending.
+
 ## Revision history
 
 | Revision | Date | Change |
@@ -347,3 +349,4 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 | 0.49 | 2026-12-22 | Recorded proposed data protection and lifecycle family pair reconciliation |
 | 0.50 | 2026-12-22 | Recorded proposed software change and release family pair reconciliation |
 | 0.51 | 2026-12-22 | Recorded proposed risk, supplier and competence family pair reconciliation |
+| 0.52 | 2026-12-22 | Recorded proposed assurance and testing family pair reconciliation |

@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-45 |
-| Revision | 0.19 |
+| Revision | 0.20 |
 | Updated | 2026-12-22 |
 | Owner | GGCLTMGT |
 | Status | Proposed project control designs under approved RM-08; normative mapping, owners, qualification and verification pending |
@@ -799,6 +799,90 @@ Each row records the disposition of one previously uncovered PM-C02 parent pair.
 
 Open questions for independent review: (1) PM-C02-06 is already linked to ISO A.6.1 screening and PM-C05-08 states that eligibility decisions remain with PM-C02-06, yet the PM-V02-06 test exercises only training prerequisites; decide whether to extend that test or revise those references before linking PCI 12.7.1. (2) SOC 2 CC6.4 is linked to PM-C02-04 for hosting-provider responsibility allocation while ISO A.7.5 and A.7.11 remain unresolved as site and utility risk; confirm this distinction. (3) Many unresolved pairs carry a PM-C02-01 parent reference on rows whose assertions are policy, leadership or accountability; decide whether those parent references are erroneous rather than design gaps. Any parent correction requires a recorded matrix change with history.
 
+## Assurance and testing family semantic reconciliation
+
+2026-12-22, proposed and unreviewed. Reconciled each of the 55 PM-C11 parent pairs that lacked a narrower link at baseline `f5b3e19` against the draft requirement assertion, source condition and planned verification of the framework row, and the assertion and test of each existing PM-C11 subcontrol. One narrower design addresses a gap that no existing PM-C11 subcontrol tests: a versioned testing procedure and assessment calendar whose expected occurrences, scope population and tester independence are reconciled against actual dated results. Existing PM-C11 tests cover planning, reviewer conflicts, execution fidelity and retest, but none detects a missed, overdue or partially scoped periodic assessment. Many uncovered PM-C11 pairs are governance, competence, recovery, privacy and identity rows whose assertions match other families; these remain unresolved rather than linked to an ill-fitting test. A link records draft engineering traceability only; it does not activate a conditional or historical requirement, decide applicability or claim normative equivalence. All tests are unexecuted. Existing rows, identifiers and earlier crosswalk rows are unchanged.
+
+| Subcontrol | Proposed owner role | Trigger | Implementation contract | Verification ID and pass condition | Required evidence |
+| --- | --- | --- | --- | --- | --- |
+| PM-C11-06 — Assessment programme schedule and population | Independent assurance / security | At testing procedure or scope change, each scheduled or change-triggered assessment due date and planned assurance review | Version testing procedures and an assessment calendar for each applicable recurring and event-triggered security assessment, such as internal and external vulnerability scans, penetration and segmentation tests, wireless discovery and recurring control-completion reviews. For each, record the source-defined or approved interval, triggering event, required scope population including assets, boundaries and each segmentation method, current procedure revision and the assigned tester whose qualification and independence are recorded under PM-C11-03. Reconcile actual dated results against expected occurrences and scope. A missed, overdue or partially scoped occurrence, a result produced under a superseded procedure revision, or a result from a tester without recorded qualification or independence does not count as performed; it remains open and escalates to the accountable owner. Late completion is recorded separately and does not replace the missed occurrence. Conditional source conditions remain unchanged until applicability is decided, and a schedule never authorizes live testing without separate authorization. Flexible intervals remain PM-C02-03, change significance PM-C09-06, segmentation route testing PM-C03-05 and scan conduct PM-C08-05. | PM-V11-06: A synthetic calendar containing an overdue six-month segmentation test, a segmentation method absent from executed scope, a quarterly scan executed under a superseded procedure revision, a result from a tester without recorded independence and a missing quarterly recurring control review flags each occurrence as not performed and escalates it; a complete, on-time population under the current procedure by a qualified independent tester passes; late completion is recorded without replacing the missed occurrence. | Testing procedure revision, assessment calendar, expected and actual occurrence population, scope coverage, tester assignment and escalation records |
+
+### Assurance and testing reconciliation crosswalk
+
+These rows supplement the earlier PM-C11 crosswalk rows; earlier links are retained.
+
+| Subcontrol | Existing framework verification intents |
+| --- | --- |
+| PM-C11-02 | PM-VPCI-6-2-1, PM-VPCI-6-2-4, PM-VPCI-6-5-2, PM-VPCI-A3-2-2-1, PM-VSOC-CC5-1, PM-VISO-A-8-25 |
+| PM-C11-03 | PM-VPCI-11-1-2, PM-VPCI-11-3-1-3, PM-VISO-A-5-3 |
+| PM-C11-04 | PM-VPCI-6-5-1, PM-VSOC-CC8-1, PM-VISO-8-3, PM-VISO-A-8-28 |
+| PM-C11-05 | PM-VPCI-11-3-1-1, PM-VPCI-11-3-1-3, PM-VPCI-11-3-2, PM-VPCI-11-3-2-1, PM-VPCI-A1-1-4, PM-VPCI-A3-2-4, PM-VSOC-CC7-1, PM-VISO-A-5-27, PM-VISO-A-8-8 |
+| PM-C11-06 | PM-VPCI-11-1-1, PM-VPCI-11-2-1, PM-VPCI-11-3-1, PM-VPCI-11-3-2, PM-VPCI-11-4-5, PM-VPCI-11-4-6, PM-VPCI-A1-1-4, PM-VPCI-A3-2-4, PM-VPCI-A3-3-3, PM-VSOC-CC5-3 |
+
+### Assurance and testing pair dispositions
+
+Each row records the disposition of one previously uncovered PM-C11 parent pair. A pair is recorded as a new subcontrol disposition when any of its links is to PM-C11-06. Conditional and historical source conditions in PM-40, PM-41 and PM-42 are unchanged.
+
+| Framework intent | Disposition | Narrower control | Rationale |
+| --- | --- | --- | --- |
+| PM-VPCI-6-2-1 | Linked | PM-C11-02 | Threat review to test derivation portion: an identified threat without a negative case leaves qualification incomplete; lifecycle trace remains PM-C09-02 |
+| PM-VPCI-6-2-3 | Unresolved | — | Review gate is PM-C09-02; no PM-C11 test exercises review detection of a seeded defect, and revision binding alone is too narrow (see open question) |
+| PM-VPCI-6-2-4 | Linked | PM-C11-02 | Missing negative fixture for an applicable attack category leaves qualification incomplete; typed input contracts and release validation remain PM-C15-02 and PM-C15-06 |
+| PM-VPCI-6-4-3 | Unresolved | — | Payment-page script condition not enabled; no PM-C11 test of script inventory or integrity |
+| PM-VPCI-6-5-1 | Linked | PM-C11-04 | Security test evidence bound to the exact tested artifact; a changed deployed artifact invalidates it; approval and recovery remain PM-C09 and PM-C15 |
+| PM-VPCI-6-5-2 | Linked | PM-C11-02 | Significant change triggers mapping of applicable controls to scoped validation; missing boundary leaves qualification incomplete; diagrams remain PM-C01-02 |
+| PM-VPCI-11-1-1 | New subcontrol | PM-C11-06 | Testing procedure revision bound to sampled executions; superseded revision does not count as performed; communication record is part of PM-C11-06 evidence |
+| PM-VPCI-11-1-2 | Linked | PM-C11-03 | Testing and review role assignment with recorded competence and independence; conflicted reviewer cannot close; accountable owner assignment remains PM-C01-04 (see open question) |
+| PM-VPCI-11-2-1 | New subcontrol | PM-C11-06 | Quarterly wireless discovery occurrence and managed-boundary scope reconciled; detection alerting remains PM-C03-02; physical-network condition retained |
+| PM-VPCI-11-2-2 | Unresolved | — | Authorized access point inventory is PM-C04-02; no PM-C11 test |
+| PM-VPCI-11-3-1 | New subcontrol | PM-C11-06 | Rolling three-month interval, full asset scope and qualified independent personnel reconciled per occurrence; scan conduct and rescans remain PM-C08-05 |
+| PM-VPCI-11-3-1-1 | Linked | PM-C11-05 | Retest portion: failed retest prevents closure; risk-derived deadlines remain PM-C02-03 and PM-C08-04 |
+| PM-VPCI-11-3-1-2 | Unresolved | — | Effective credentialed coverage is tested by PM-C08-05; the generic skipped-case distinction in PM-C11-04 would duplicate it |
+| PM-VPCI-11-3-1-3 | Linked | PM-C11-03, PM-C11-05 | Tester independence and high or critical closure only after passing rescan; change trigger remains PM-C09-06 |
+| PM-VPCI-11-3-2 | New subcontrol | PM-C11-05, PM-C11-06 | Quarterly external scan cadence and scope reconciled; corrective rescan before closure; approved scanning vendor qualification remains PM-C08-05 |
+| PM-VPCI-11-3-2-1 | Linked | PM-C11-05 | Findings at the source threshold close only after passing retest; change trigger remains PM-C09-06 |
+| PM-VPCI-11-4-5 | New subcontrol | PM-C11-06 | Annual and change-triggered coverage of each segmentation method by an independent tester; route testing remains PM-C03-05; segmentation condition retained |
+| PM-VPCI-11-4-6 | New subcontrol | PM-C11-06 | Six-month and change-triggered segmentation occurrences with tester independence; service-provider condition retained |
+| PM-VPCI-11-4-7 | Unresolved | — | Multi-tenant service-provider condition not enabled; no PM-C11 test of customer testing support |
+| PM-VPCI-A1-1-4 | New subcontrol | PM-C11-05, PM-C11-06 | Six-month independent tenant separation test with boundary coverage; remediation closes only after retest; multi-tenant condition retained |
+| PM-VPCI-A2-1-3 | Unresolved | — | POI condition not enabled; secure protocol path is PM-C07-02; no PM-C11 test |
+| PM-VPCI-A3-1-3 | Unresolved | — | Role matrix and accountable approvers are PM-C01-04; PM-C11-03 tests reviewer conflicts, not the compliance role matrix |
+| PM-VPCI-A3-2-2-1 | Linked | PM-C11-02 | Change completion maps affected resources to required control checks; missing boundary leaves qualification incomplete; retest gate remains PM-C09-06; designated-entity condition retained |
+| PM-VPCI-A3-2-4 | New subcontrol | PM-C11-05, PM-C11-06 | Six-month and post-modification boundary tests with coverage and retest; route testing remains PM-C03-05; designated-entity condition retained |
+| PM-VPCI-A3-2-5 | Unresolved | — | Discovery marker coverage is PM-C06-02 and detector qualification is 3.2.5.1 under PM-C11-04; no PM-C11 test of discovery scope |
+| PM-VPCI-A3-3-3 | New subcontrol | PM-C11-06 | Quarterly recurring control-completion review population and sign-off reconciled; missing review stays open; designated-entity condition retained |
+| PM-VSOC-CC1-4 | Unresolved | — | Role competence and coverage gaps are PM-C02-06; PM-C11-03 qualifies reviewers, but the row test exercises training and reassignment |
+| PM-VSOC-CC5-1 | Linked | PM-C11-02 | Selected risk without a planned negative verification leaves qualification incomplete; control selection remains PM-C02-02 and role segregation PM-C05-05 |
+| PM-VSOC-CC5-3 | New subcontrol | PM-C11-06 | Stale testing procedure and missed assessment detected; development procedures remain PM-C09-07 and evidence procedures PM-C10-08 |
+| PM-VSOC-CC7-1 | Linked | PM-C11-05 | Retest portion: drift and advisory findings close only after passing retest; detection remains PM-C04-04 and PM-C08-02 |
+| PM-VSOC-CC7-5 | Unresolved | — | Recovery measurement and corrective actions are PM-C12-05 and PM-C13-05; no PM-C11 recovery assertion |
+| PM-VSOC-CC8-1 | Linked | PM-C11-04 | Change test evidence bound to the exact artifact; changed artifact invalidates it; approval and rollback remain PM-C09 and PM-C15 |
+| PM-VSOC-A1-3 | Unresolved | — | Restore exercise and deficiency retest are PM-C13-03 and PM-C13-05; generic PM-C11-05 retest adds no recovery assertion |
+| PM-VSOC-PI1-4 | Unresolved | — | Output validation and delivery are PM-C15-04 and PM-C15-05; no PM-C11 test |
+| PM-VSOC-P7-1 | Unresolved | — | Data quality and correction are PM-C06-03 and PM-C16-04; no PM-C11 test |
+| PM-VSOC-P8-1 | Unresolved | — | Complaint handling is PM-C16-05; row test exercises no retest |
+| PM-VISO-4-4 | Unresolved | — | Process interface mapping; no PM-C11 assertion |
+| PM-VISO-5-1 | Unresolved | — | Leadership and resource decisions are PM-C01-05; no PM-C11 assertion |
+| PM-VISO-6-1-1 | Unresolved | — | Risk and opportunity planning is PM-C01 and PM-C02-02; no PM-C11 test |
+| PM-VISO-6-1-3 | Unresolved | — | Statement of applicability and treatment approval are PM-C01-03 and PM-C02-02; PM-C11-02 does not test Annex A comparison |
+| PM-VISO-7-2 | Unresolved | — | Role competence is PM-C02-06; PM-C11-03 test covers reviewer conflicts, not competence gaps |
+| PM-VISO-8-1 | Unresolved | — | Operational change and supplier action are PM-C09-02 and PM-C02-05; no PM-C11 test |
+| PM-VISO-8-3 | Linked | PM-C11-04 | Treatment verification recorded as executed pass, fail or not run; design publication alone is not a passing result; residual-risk disposition remains PM-C02-02 |
+| PM-VISO-9-1 | Unresolved | — | Performance measures are PM-C17-04 and PM-C10-06; PM-C11-06 covers assessment occurrences, not ISMS measurement |
+| PM-VISO-9-3-2 | Unresolved | — | Management review inputs are PM-C01-05; no PM-C11 test of review packet completeness |
+| PM-VISO-10-1 | Unresolved | — | Improvement backlog and outcome review are PM-C01-05; PM-C11-05 tests finding closure, not improvement assessment |
+| PM-VISO-A-5-3 | Linked | PM-C11-03 | Conflicted reviewer cannot accept or close own work; change self-approval remains PM-C09-02 and escalation PM-C01-04 |
+| PM-VISO-A-5-18 | Unresolved | — | Entitlement review is PM-C05-06; no PM-C11 test |
+| PM-VISO-A-5-27 | Linked | PM-C11-05 | Corrective work from incident lessons closes only after passing retest; lesson capture remains PM-C12-05 |
+| PM-VISO-A-5-30 | Unresolved | — | Recovery objectives and restore measurement are PM-C13; no PM-C11 test |
+| PM-VISO-A-8-2 | Unresolved | — | Elevation and emergency access are PM-C05-05; no PM-C11 test |
+| PM-VISO-A-8-8 | Linked | PM-C11-05 | Correction closes only after passing retest; ownership, deadlines and gate remain PM-C08 and PM-C09-06 |
+| PM-VISO-A-8-25 | Linked | PM-C11-02 | Threat assessment to required test derivation; missing negative case leaves qualification incomplete; delivery gate remains PM-C09-02 |
+| PM-VISO-A-8-28 | Linked | PM-C11-04 | Seeded vulnerable fixture must record a failure distinct from a skipped case; scanner detection remains PM-C08-02 and review PM-C09-02 |
+| PM-VISO-A-8-32 | Unresolved | — | Row test exercises approval, rule revision, rollback and emergency reconciliation under PM-C09; no test evidence binding exercised |
+
+Open questions for independent review: (1) Confirm the PM-C11-06 boundary against PM-C02-03 cadence derivation, PM-C09-06 change triggers, PM-C10-06 log review schedules, PM-C03-05 segmentation route testing and PM-C08-05 scan conduct. (2) PM-V11-03 tests only that a conflicted reviewer cannot close a finding; decide whether to extend it to assignment-time qualification before relying on the PCI 11.1.2 link. (3) No subcontrol tests that manual code review detects a seeded defect (PCI 6.2.3); decide whether PM-C09-02 or PM-C11 should own that assertion. (4) Generic retest links to PM-C11-05 (PCI 11.3.1.1, SOC 2 CC7.1, ISO A.5.27 and A.8.8) are limited to security finding closure, while recovery deficiency retest (SOC 2 A1.3) is left with PM-C13; confirm this distinction. (5) Several unresolved pairs carry a PM-C11-01 parent reference on governance, privacy, identity and recovery rows; decide whether those parent references are erroneous rather than design gaps. Any parent correction requires a recorded matrix change with history.
+
 ## Evidence record and lifecycle
 
 Persist a versioned control assessment record and immutable evidence references: framework/version/requirement, formal applicability and rationale, baseline relevance and risk rationale, scope, control design/revision, actual accountable owner, responsibility split, ADR and implementation reference, verification ID and criteria, trigger/cadence, expected event population, observed timestamp and actor, result (pass/fail/missing/not run), artifact digest, evidence classification/location/retention, reviewer, corrective action, exception authority and expiry. Do not infer success from absent evidence. Store confidential evidence in authorized project systems, not public Git. Use existing CI artifacts and operational records; retain integrity and independently verify completeness. Only an authorized independent reviewer and accountable human can close a finding; an AI-generated recommendation alone cannot.
@@ -846,6 +930,8 @@ The [2026-12-21 static audit](reviews/2026-12-21-static-control-audit.md) verifi
 
 2026-12-22, proposed and unreviewed: reconciled all 67 previously uncovered PM-C02 parent pairs ([risk, supplier and competence family semantic reconciliation](#risk-supplier-and-competence-family-semantic-reconciliation)). 6 pairs linked to existing PM-C02 subcontrols (7 links), 4 pairs linked to one new subcontrol PM-C02-07 (4 links), and 57 pairs left unresolved with recorded reasons; most unresolved pairs are policy, leadership and accountability rows whose assertions match PM-C01 subcontrols. Structural validation reports zero errors; 88 subcontrols, 929 links, 866/1509 covered parent pairs; 643 remain, of which 57 are PM-C02. Independent semantic review is required before any link is relied on.
 
+2026-12-22, proposed and unreviewed: reconciled all 55 previously uncovered PM-C11 parent pairs ([assurance and testing family semantic reconciliation](#assurance-and-testing-family-semantic-reconciliation)). 18 pairs linked to existing PM-C11 subcontrols (19 links), 10 pairs linked to one new subcontrol PM-C11-06 (13 links, including 3 to existing PM-C11-05), and 27 pairs left unresolved with recorded reasons; most unresolved pairs are governance, competence, recovery, privacy and identity rows whose assertions match other families. Structural validation reports zero errors; 89 subcontrols, 961 links, 894/1509 covered parent pairs; 615 remain, of which 27 are PM-C11. Independent semantic review is required before any link is relied on.
+
 ## Acceptance criteria
 
 - [ ] Reconcile exact requirement IDs, conditions and verification procedures from authorized text; add omitted IDs and remove erroneous entries with history.
@@ -880,3 +966,4 @@ The [2026-12-21 static audit](reviews/2026-12-21-static-control-audit.md) verifi
 | 0.17 | 2026-12-22 | Proposed data protection and lifecycle family pair reconciliation and three narrower PM-C06 subcontrols; unresolved pairs recorded |
 | 0.18 | 2026-12-22 | Proposed software change and release family pair reconciliation and two narrower PM-C09 subcontrols; unresolved pairs recorded |
 | 0.19 | 2026-12-22 | Proposed risk, supplier and competence family pair reconciliation and one narrower PM-C02 subcontrol; unresolved pairs and open questions recorded |
+| 0.20 | 2026-12-22 | Proposed assurance and testing family pair reconciliation and one narrower PM-C11 subcontrol; unresolved pairs and open questions recorded |
