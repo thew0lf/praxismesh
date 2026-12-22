@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-45 |
-| Revision | 0.18 |
+| Revision | 0.19 |
 | Updated | 2026-12-22 |
 | Owner | GGCLTMGT |
 | Status | Proposed project control designs under approved RM-08; normative mapping, owners, qualification and verification pending |
@@ -704,6 +704,101 @@ Each row records the disposition of one previously uncovered PM-C09 parent pair.
 | PM-VISO-A-8-28 | Linked | PM-C09-02 | Identical review and test gate for human and AI changes; scanner detection of vulnerable fixtures remains PM-C08-02 |
 | PM-VISO-A-8-29 | New subcontrol | PM-C09-06 | Acceptance blocked until the triggered security test set passes for the exact revision; test planning remains PM-C11-02 |
 
+## Risk, supplier and competence family semantic reconciliation
+
+2026-12-22, proposed and unreviewed. Reconciled each of the 67 PM-C02 parent pairs that lacked a narrower link at baseline `d5de608` against the draft requirement assertion, source condition and planned verification of the framework row, and the assertion and test of each existing PM-C02 subcontrol. One narrower design addresses a gap that no existing PM-C02 subcontrol tests: dated review of technology support, cryptographic deprecation and the threat basis of risk-based technology decisions, with migration plans. Many uncovered PM-C02 pairs are policy, leadership, management review and accountability rows whose assertions match PM-C01 subcontrols rather than risk, supplier or competence controls; these remain unresolved rather than linked to an ill-fitting test. A link records draft engineering traceability only; it does not activate a conditional or historical requirement, decide applicability or claim normative equivalence. All tests are unexecuted. Existing rows, identifiers and earlier crosswalk rows are unchanged.
+
+| Subcontrol | Proposed owner role | Trigger | Implementation contract | Verification ID and pass condition | Required evidence |
+| --- | --- | --- | --- | --- | --- |
+| PM-C02-07 — Technology lifecycle and threat-basis reevaluation | Risk / platform owner | At planned technology review, vendor support or deprecation notice, advisory affecting a risk-based technology decision and material change | For each inventoried technology class, including cryptographic suites and protocols, record vendor support status and end date, deprecation or weakness notices and the threat basis of any risk-based technology decision, such as treating a system type as not requiring malware protection. Require a dated review, an approved migration or replacement plan for unsupported or deprecated items and reevaluation of a risk-based decision when its threat basis changes. Unsupported or deprecated items without an approved plan or authorized treatment are flagged and block affected acceptance where an obligation requires it; a mandatory requirement cannot be risk-accepted. Inventory remains PM-C04-02, key lifecycle PM-C07-05, vulnerability remediation PM-C08 and targeted review cadence PM-C02-03. | PM-V02-07: A synthetic component past its vendor support date and a deprecated cryptographic suite, each without an approved migration plan, are flagged and block affected acceptance; a malware protection exclusion whose recorded threat basis is contradicted by a new synthetic advisory, or whose review has expired, is reopened and cannot pass; a currently reviewed item with an approved plan passes. | Technology and cryptographic review record, support and deprecation sources, migration plans, reevaluated exclusion decisions and gate results |
+
+### Risk, supplier and competence reconciliation crosswalk
+
+These rows supplement the earlier PM-C02 crosswalk rows; earlier links are retained.
+
+| Subcontrol | Existing framework verification intents |
+| --- | --- |
+| PM-C02-03 | PM-VPCI-8-6-3, PM-VPCI-11-3-1-1 |
+| PM-C02-04 | PM-VSOC-CC6-4, PM-VSOC-P6-4, PM-VSOC-P6-5 |
+| PM-C02-05 | PM-VSOC-P6-4, PM-VISO-8-1 |
+| PM-C02-07 | PM-VPCI-5-2-3, PM-VPCI-12-3-3, PM-VPCI-12-3-4, PM-VPCI-A3-3-2 |
+
+### Risk, supplier and competence pair dispositions
+
+Each row records the disposition of one previously uncovered PM-C02 parent pair. A pair is recorded as a new subcontrol disposition when any of its links is to PM-C02-07. Conditional and historical source conditions in PM-40, PM-41 and PM-42 are unchanged.
+
+| Framework intent | Disposition | Narrower control | Rationale |
+| --- | --- | --- | --- |
+| PM-VPCI-5-2-3 | New subcontrol | PM-C02-07 | Exclusion from malware protection reopened when its threat basis changes or review expires; review frequency remains 5.2.3.1 under PM-C02-03 |
+| PM-VPCI-5-4-1 | Unresolved | — | Technical anti-phishing detection is PM-C08-03; row excludes training, and no PM-C02 test exercises it |
+| PM-VPCI-6-3-1 | Unresolved | — | Vulnerability risk ranking is PM-C08-02 and PM-C08-04; PM-C02-02 tests risk register ranking, not advisory triage |
+| PM-VPCI-6-3-3 | Unresolved | — | Patch deadline enforcement is PM-C08-04 and PM-C09-06; no PM-C02 assertion |
+| PM-VPCI-8-6-3 | Linked | PM-C02-03 | Rotation frequency taken from a targeted analysis; stale or absent analysis rejected; rotation mechanics remain PM-C07; workload password condition retained |
+| PM-VPCI-9-1-2 | Unresolved | — | Physical security role assignment is PM-C01-04 and PM-C14; no PM-C02 assertion |
+| PM-VPCI-10-4-2 | Unresolved | — | Log review execution is PM-C10-06; its targeted analysis cadence is 10.4.2.1, already linked to PM-C02-03 |
+| PM-VPCI-11-3-1-1 | Linked | PM-C02-03 | Remediation interval taken from a targeted analysis; stale analysis or interval beyond limit rejected; escalation and retest remain PM-C08 |
+| PM-VPCI-11-3-2 | Unresolved | — | External approved-vendor scan conduct is PM-C08-05; PM-C02-04 does not test scanning vendor qualification |
+| PM-VPCI-11-4-1 | Unresolved | — | Penetration test methodology is PM-C11; no PM-C02 assertion |
+| PM-VPCI-11-4-7 | Unresolved | — | Multi-tenant service-provider condition not enabled; no PM-C02 test of customer testing support |
+| PM-VPCI-12-1-1 | Unresolved | — | Policy distribution and acknowledgement are PM-C01-05; no PM-C02 assertion |
+| PM-VPCI-12-1-2 | Unresolved | — | Policy review is PM-C01-05; no PM-C02 assertion |
+| PM-VPCI-12-1-3 | Unresolved | — | Role responsibility acknowledgement is PM-C01-04; PM-C02-06 tests training prerequisites, not responsibility acknowledgement |
+| PM-VPCI-12-1-4 | Unresolved | — | Executive accountability is PM-C01-04; no PM-C02 assertion |
+| PM-VPCI-12-3-3 | New subcontrol | PM-C02-07 | Dated cryptographic suite review with deprecation monitoring and migration plan; inventory and rotation remain PM-C07-05 |
+| PM-VPCI-12-3-4 | New subcontrol | PM-C02-07 | Vendor support review and replacement plan for unsupported technology; component inventory remains PM-C04-02 and scanner coverage PM-C08-02 |
+| PM-VPCI-12-4-1 | Unresolved | — | Service-provider executive responsibility is PM-C01-05 and PM-C10-08; condition not enabled |
+| PM-VPCI-12-4-2 | Unresolved | — | Independent quarterly operational checks are PM-C01-06 and PM-C10-03; service-provider condition retained |
+| PM-VPCI-12-4-2-1 | Unresolved | — | Review findings and sign-off are PM-C01-06 and PM-C10-03; service-provider condition retained |
+| PM-VPCI-12-7-1 | Unresolved | — | PM-C02-06 test exercises training prerequisites, not screening completion; grant enforcement is PM-C05-08 (see open question) |
+| PM-VPCI-12-9-1 | Unresolved | — | Responsibility acknowledgement to the project's own customers; PM-C02-04 allocates responsibility with suppliers, not customers |
+| PM-VPCI-12-9-2 | Unresolved | — | Customer evidence requests are PM-C01-03; PM-C02-04 does not test outbound disclosure of responsibility |
+| PM-VPCI-A2-1-1 | Unresolved | — | Legacy POI condition not enabled; endpoint protocol policy is PM-C07-02 |
+| PM-VPCI-A3-1-1 | Unresolved | — | Executive accountability and charter are PM-C01-05; designated-entity condition retained |
+| PM-VPCI-A3-1-2 | Unresolved | — | Compliance calendar and strategic change workflow are traced under PM-C11-02; PM-C02-02 does not test the strategic decision trace |
+| PM-VPCI-A3-2-3 | Unresolved | — | Organizational change review is PM-C01-02; no PM-C02 test |
+| PM-VPCI-A3-3-2 | New subcontrol | PM-C02-07 | Annual technology suitability review with tracked replacement; designated-entity condition retained |
+| PM-VSOC-CC1-1 | Unresolved | — | Conduct acknowledgement and concern handling; PM-C02-06 tests training prerequisites only |
+| PM-VSOC-CC1-5 | Unresolved | — | Accountability and pressure-to-bypass denial are PM-C01-04 and PM-C10-08; no PM-C02 assertion |
+| PM-VSOC-CC2-3 | Unresolved | — | External communication of commitments is PM-C12-04; PM-C02-04 does not test customer-facing exchanges |
+| PM-VSOC-CC3-1 | Unresolved | — | Objectives and risk tolerance are PM-C01-03 and PM-C17-04; PM-C02-02 test does not trace objectives |
+| PM-VSOC-CC6-4 | Linked | PM-C02-04 | Missing hosting-provider physical responsibility allocation rejected; local custody remains PM-C14-02 (see open question) |
+| PM-VSOC-CC9-1 | Unresolved | — | Disruption scenario and fallback are PM-C13-04 and PM-C17-04; PM-C02-02 tests ranking consistency, not continuity treatment |
+| PM-VSOC-A1-2 | Unresolved | — | Environmental and backup dependencies are PM-C13 and PM-C14; no PM-C02 test |
+| PM-VSOC-P3-1 | Unresolved | — | Collection minimization and source reliability are PM-C06-02 and PM-C16-02; no PM-C02 test |
+| PM-VSOC-P6-1 | Unresolved | — | Per-disclosure purpose and consent gate is PM-C16-03; PM-C02-04 qualifies suppliers but does not test individual disclosures |
+| PM-VSOC-P6-4 | Linked | PM-C02-04, PM-C02-05 | Third-party privacy terms and subprocessors qualified before use; expired evidence reopens qualification |
+| PM-VSOC-P6-5 | Linked | PM-C02-04 | Supplier incident notification obligation required at qualification; receipt and routing remain PM-C16-05 and PM-C12 |
+| PM-VISO-4-1 | Unresolved | — | Context register is PM-C01-02; no PM-C02 test |
+| PM-VISO-4-2 | Unresolved | — | Interested-party requirements are PM-C01-03 and PM-C16-02; no PM-C02 test |
+| PM-VISO-4-4 | Unresolved | — | Process interface mapping; no PM-C02 assertion |
+| PM-VISO-5-1 | Unresolved | — | Leadership and resource decisions are PM-C01-05; no PM-C02 assertion |
+| PM-VISO-5-2 | Unresolved | — | Policy approval and communication are PM-C01-05; no PM-C02 assertion |
+| PM-VISO-6-2 | Unresolved | — | Objectives register is PM-C17-04 and PM-C10-06; no PM-C02 test |
+| PM-VISO-6-3 | Unresolved | — | Planned ISMS change is PM-C09-02; PM-C02-02 does not test change planning |
+| PM-VISO-7-1 | Unresolved | — | Resource allocation is PM-C17-04; no PM-C02 test |
+| PM-VISO-7-4 | Unresolved | — | Communication planning is PM-C12-04 and PM-C10-08; no PM-C02 assertion |
+| PM-VISO-8-1 | Linked | PM-C02-05 | Unexpected change to an externally provided service reopens qualification; internal change control remains PM-C09-02 |
+| PM-VISO-9-2-2 | Unresolved | — | Audit programme is PM-C01-06 and PM-C11-02; no PM-C02 test |
+| PM-VISO-9-3-1 | Unresolved | — | Management review scheduling is PM-C01-05; no PM-C02 assertion |
+| PM-VISO-9-3-2 | Unresolved | — | Risk treatment status is one review input; PM-C02-02 does not test review packet completeness |
+| PM-VISO-9-3-3 | Unresolved | — | Management review decisions are PM-C01-05; no PM-C02 assertion |
+| PM-VISO-10-2 | Unresolved | — | Corrective action is PM-C01-06 and PM-C11-05; no PM-C02 test |
+| PM-VISO-A-5-1 | Unresolved | — | Policy approval and acknowledgement are PM-C01-05; no PM-C02 assertion |
+| PM-VISO-A-5-4 | Unresolved | — | Management enforcement is PM-C01-05; no PM-C02 assertion |
+| PM-VISO-A-5-5 | Unresolved | — | Authority contacts are PM-C12-04; no PM-C02 test |
+| PM-VISO-A-5-6 | Unresolved | — | Advisory source inventory is PM-C08; no PM-C02 test |
+| PM-VISO-A-5-7 | Unresolved | — | Advisory relevance analysis is PM-C08-02 and PM-C10-06; PM-C02-07 reopens only recorded technology decisions, not general intelligence analysis |
+| PM-VISO-A-5-31 | Unresolved | — | Obligation register is PM-C01-03; no PM-C02 test |
+| PM-VISO-A-5-32 | Unresolved | — | Licensing and notices are PM-C09-03; supplier qualification does not test rights |
+| PM-VISO-A-6-4 | Unresolved | — | Personnel referral stays with authorized humans and access-risk response is PM-C05-06; PM-C02-06 makes no disciplinary assertion |
+| PM-VISO-A-7-5 | Unresolved | — | Site hazard assessment is PM-C14-05; PM-C02-02 does not test site risk |
+| PM-VISO-A-7-11 | Unresolved | — | Utility dependency is PM-C14-05 and PM-C17-05; no PM-C02 test |
+| PM-VISO-A-8-25 | Unresolved | — | Secure delivery lifecycle is PM-C09-02; PM-C02-02 does not test change-level threat assessment |
+| PM-VISO-A-8-26 | Unresolved | — | No PM-C02 test of security requirement derivation; existing open question on PM-C09-02 remains |
+| PM-VISO-A-8-27 | Unresolved | — | Architecture and failure semantics are PM-C01, PM-C03 and PM-C15-04; no PM-C02 test |
+
+Open questions for independent review: (1) PM-C02-06 is already linked to ISO A.6.1 screening and PM-C05-08 states that eligibility decisions remain with PM-C02-06, yet the PM-V02-06 test exercises only training prerequisites; decide whether to extend that test or revise those references before linking PCI 12.7.1. (2) SOC 2 CC6.4 is linked to PM-C02-04 for hosting-provider responsibility allocation while ISO A.7.5 and A.7.11 remain unresolved as site and utility risk; confirm this distinction. (3) Many unresolved pairs carry a PM-C02-01 parent reference on rows whose assertions are policy, leadership or accountability; decide whether those parent references are erroneous rather than design gaps. Any parent correction requires a recorded matrix change with history.
+
 ## Evidence record and lifecycle
 
 Persist a versioned control assessment record and immutable evidence references: framework/version/requirement, formal applicability and rationale, baseline relevance and risk rationale, scope, control design/revision, actual accountable owner, responsibility split, ADR and implementation reference, verification ID and criteria, trigger/cadence, expected event population, observed timestamp and actor, result (pass/fail/missing/not run), artifact digest, evidence classification/location/retention, reviewer, corrective action, exception authority and expiry. Do not infer success from absent evidence. Store confidential evidence in authorized project systems, not public Git. Use existing CI artifacts and operational records; retain integrity and independently verify completeness. Only an authorized independent reviewer and accountable human can close a finding; an AI-generated recommendation alone cannot.
@@ -749,6 +844,8 @@ The [2026-12-21 static audit](reviews/2026-12-21-static-control-audit.md) verifi
 
 2026-12-22, proposed and unreviewed: reconciled all 49 previously uncovered PM-C09 parent pairs ([software change and release family semantic reconciliation](#software-change-and-release-family-semantic-reconciliation)). 10 pairs linked to existing PM-C09 subcontrols (11 links), 14 pairs linked to two new subcontrols PM-C09-06 and PM-C09-07 (14 links), and 25 pairs left unresolved with recorded reasons. Structural validation reports zero errors; 87 subcontrols, 918 links, 856/1509 covered parent pairs; 653 remain, of which 25 are PM-C09. Independent semantic review is required before any link is relied on.
 
+2026-12-22, proposed and unreviewed: reconciled all 67 previously uncovered PM-C02 parent pairs ([risk, supplier and competence family semantic reconciliation](#risk-supplier-and-competence-family-semantic-reconciliation)). 6 pairs linked to existing PM-C02 subcontrols (7 links), 4 pairs linked to one new subcontrol PM-C02-07 (4 links), and 57 pairs left unresolved with recorded reasons; most unresolved pairs are policy, leadership and accountability rows whose assertions match PM-C01 subcontrols. Structural validation reports zero errors; 88 subcontrols, 929 links, 866/1509 covered parent pairs; 643 remain, of which 57 are PM-C02. Independent semantic review is required before any link is relied on.
+
 ## Acceptance criteria
 
 - [ ] Reconcile exact requirement IDs, conditions and verification procedures from authorized text; add omitted IDs and remove erroneous entries with history.
@@ -782,3 +879,4 @@ The [2026-12-21 static audit](reviews/2026-12-21-static-control-audit.md) verifi
 | 0.16 | 2026-12-22 | Proposed governed workflow family pair reconciliation and two narrower PM-C15 subcontrols; unresolved pairs recorded |
 | 0.17 | 2026-12-22 | Proposed data protection and lifecycle family pair reconciliation and three narrower PM-C06 subcontrols; unresolved pairs recorded |
 | 0.18 | 2026-12-22 | Proposed software change and release family pair reconciliation and two narrower PM-C09 subcontrols; unresolved pairs recorded |
+| 0.19 | 2026-12-22 | Proposed risk, supplier and competence family pair reconciliation and one narrower PM-C02 subcontrol; unresolved pairs and open questions recorded |

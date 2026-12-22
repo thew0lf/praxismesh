@@ -288,3 +288,7 @@ Added [tools/check-control-crosswalk.mjs](../../tools/check-control-crosswalk.mj
 ## Software change and release family reconciliation follow-up
 
 2026-12-22, proposed and unreviewed, baseline `01e591d`: all 49 uncovered PM-C09 pairs were dispositioned in [PM-45](../CONTROL_IMPLEMENTATION_DESIGN.md#software-change-and-release-family-semantic-reconciliation). 10 pairs linked to existing PM-C09 subcontrols, 14 to new PM-C09-06 and PM-C09-07, and 25 left unresolved with reasons. Rerun structural results: zero errors; 87 subcontrols, 918 unique links, 856/1509 parent pairs linked, 653 open. PM-C09 now has 51 of 76 parent pairs linked; 25 remain. Earlier family counts in this record are historical. This is a draft semantic mapping, not normative, runtime or independent verification.
+
+## Risk, supplier and competence family reconciliation follow-up
+
+2026-12-22, proposed and unreviewed, baseline `d5de608`: all 67 uncovered PM-C02 pairs were dispositioned in [PM-45](../CONTROL_IMPLEMENTATION_DESIGN.md#risk-supplier-and-competence-family-semantic-reconciliation). 6 pairs linked to existing PM-C02 subcontrols, 4 to new PM-C02-07, and 57 left unresolved with reasons. Rerun structural results: zero errors; 88 subcontrols, 929 unique links, 866/1509 parent pairs linked, 643 open. PM-C02 now has 60 of 117 parent pairs linked; 57 remain. Earlier family counts in this record are historical. This is a draft semantic mapping, not normative, runtime or independent verification.
