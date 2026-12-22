@@ -304,3 +304,7 @@ Added [tools/check-control-crosswalk.mjs](../../tools/check-control-crosswalk.mj
 ## Scope, governance and accountability family reconciliation follow-up
 
 2026-12-22, proposed and unreviewed, baseline `7913308`: all 34 uncovered PM-C01 pairs were dispositioned in [PM-45](../CONTROL_IMPLEMENTATION_DESIGN.md#scope-governance-and-accountability-family-semantic-reconciliation). 7 pairs linked to existing PM-C01 subcontrols, 4 to new PM-C01-07, and 23 left unresolved with reasons. Rerun structural results: zero errors; 91 subcontrols, 979 unique links, 912/1509 parent pairs linked, 597 open. PM-C01 now has 86 of 109 parent pairs linked; 23 remain. Earlier family counts in this record are historical. This is a draft semantic mapping, not normative, runtime or independent verification.
+
+## Backup and recovery family reconciliation follow-up
+
+2026-12-22, proposed and unreviewed, baseline `ec85b77`: all 27 uncovered PM-C13 pairs were dispositioned in [PM-45](../CONTROL_IMPLEMENTATION_DESIGN.md#backup-and-recovery-family-semantic-reconciliation). 8 pairs linked to existing PM-C13 subcontrols, 5 to new PM-C13-06, and 14 left unresolved with reasons. Rerun structural results: zero errors; 92 subcontrols, 993 unique links, 925/1509 parent pairs linked, 584 open. PM-C13 now has 31 of 45 parent pairs linked; 14 remain. Earlier family counts in this record are historical. This is a draft semantic mapping, not normative, runtime or independent verification.

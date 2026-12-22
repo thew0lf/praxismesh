@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.54 |
+| Revision | 0.55 |
 | Updated | 2026-12-22 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -298,6 +298,8 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 
 2026-12-22, proposed and unreviewed: reconciled all 34 uncovered PM-C01 scope, governance and accountability pairs in [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#scope-governance-and-accountability-family-semantic-reconciliation): 7 linked to existing subcontrols, 4 linked to new PM-C01-07, 23 unresolved with reasons. Zero structural errors; 91 subcontrols, 979 links, 912/1509 covered parent pairs; 597 remain. All 19 RM-08 findings and nine blockers remain open; independent semantic review pending.
 
+2026-12-22, proposed and unreviewed: reconciled all 27 uncovered PM-C13 backup and recovery pairs in [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#backup-and-recovery-family-semantic-reconciliation): 8 linked to existing subcontrols, 5 linked to new PM-C13-06, 14 unresolved with reasons. Zero structural errors; 92 subcontrols, 993 links, 925/1509 covered parent pairs; 584 remain. All 19 RM-08 findings and nine blockers remain open; independent semantic review pending.
+
 ## Revision history
 
 | Revision | Date | Change |
@@ -356,3 +358,4 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 | 0.52 | 2026-12-22 | Recorded proposed assurance and testing family pair reconciliation |
 | 0.53 | 2026-12-22 | Recorded proposed privacy and personal data family pair reconciliation |
 | 0.54 | 2026-12-22 | Recorded proposed scope, governance and accountability family pair reconciliation |
+| 0.55 | 2026-12-22 | Recorded proposed backup and recovery family pair reconciliation |

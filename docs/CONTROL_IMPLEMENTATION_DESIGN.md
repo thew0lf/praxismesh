@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-45 |
-| Revision | 0.22 |
+| Revision | 0.23 |
 | Updated | 2026-12-22 |
 | Owner | GGCLTMGT |
 | Status | Proposed project control designs under approved RM-08; normative mapping, owners, qualification and verification pending |
@@ -995,6 +995,61 @@ Each row records the disposition of one previously uncovered PM-C01 parent pair.
 
 Open questions for independent review: (1) PM-C01-04 is linked to PCI 12.1.3 role acknowledgement in the initial crosswalk, but PM-V01-04 does not exercise acknowledgement; decide whether to extend that test or rely on PM-C05-08, before linking PCI 3.7.8. (2) Earlier dispositions refer ISO A.8.27 secure architecture to PM-C01, yet no PM-C01 subcontrol tests ADR or threat model inspection; decide whether a PM-C01 or PM-C15 assertion should own it. (3) The ISO A.5.36 link relies on PM-C01-06 corrective tracking; decide whether policy adherence sampling by managers needs its own fixture, since PM-C01-06 targets independent review. (4) Confirm the PM-C01-07 boundary against PM-C01-05, PM-C02-02, PM-C10-06 and PM-C17-04, and whether ISO 7.4 communication planning should be added to it. (5) Many unresolved pairs carry a PM-C01-01 parent reference on rows whose assertions and tests contain no scope, applicability, accountability or governance element (for example PCI 3.6.1.1 and 5.2.1, SOC 2 PI1.1 and P1.1, ISO A.8.25 and A.8.32); decide whether those parent references are erroneous rather than design gaps. Any parent correction requires a recorded matrix change with history.
 
+## Backup and recovery family semantic reconciliation
+
+2026-12-22, proposed and unreviewed. Reconciled each of the 27 PM-C13 parent pairs that lacked a narrower link at baseline `ec85b77` against the draft requirement assertion, source condition and planned verification of the framework row, and the assertion and test of each existing PM-C13 subcontrol. One narrower design addresses a gap that no existing PM-C13 subcontrol tests: individual backup copies need recorded custody, authorized retrieval, a failure domain separate from primary state, periodic storage location review, a key dependency that blocks premature key destruction and a retention end with hold handling. PM-C13-02 states that the independent copy and key custody are protected, but its test exercises only backup completion and manifest validity; PM-C13-03 exercises restore, not access to stored copies or their expiry. Most uncovered PM-C13 pairs are incident plan, responder, alert routing, competence, documentation and equipment rows whose assertions match other families; these remain unresolved rather than linked to an ill-fitting test. A link records draft engineering traceability only; it does not activate a conditional requirement, decide applicability or claim normative equivalence. All tests are unexecuted. Existing rows, identifiers and earlier crosswalk rows are unchanged.
+
+| Subcontrol | Proposed owner role | Trigger | Implementation contract | Verification ID and pass condition | Required evidence |
+| --- | --- | --- | --- | --- | --- |
+| PM-C13-06 — Backup copy custody, retention and storage review | Platform / recovery | At backup copy creation and retrieval, storage location or key change, retention expiry or hold, and planned storage location review | For each backup copy, including offline or removable copies, record storage location and failure domain, custodian, authorized retrievers, encryption key version, retention end and any hold. Keep at least one recoverable copy outside the failure domain of the primary state where approved recovery objectives require it. Authorize and record every retrieval and deny retrieval by an unassigned principal. Review the security of each backup storage location at the approved interval and on location or provider change; an overdue or failed review escalates to the accountable owner, and the location receives no new copies until disposition. Do not retire or destroy a key version while a retained copy depends on it unless an authorized disposition of that copy is recorded. Dispose of an expired copy at its retention end unless an authorized hold applies; a conflict between a hold, data retention and a recovery need escalates for decision and is never resolved automatically. Encryption and key rotation remain PM-C07-04 and PM-C07-05, general media custody PM-C14-04, data retention and deletion PM-C06-04, and interval derivation PM-C02-03. | PM-V13-06: Retrieval of a synthetic backup copy by an unassigned principal is denied and an authorized retrieval is recorded; a copy set with no copy outside the primary failure domain is flagged; an overdue storage location review escalates and blocks new copies to that location; destruction of a key version still referenced by a retained copy is blocked; an expired copy is disposed of while a held copy is retained; a hold that conflicts with a retention end escalates without automatic deletion or extension. | Backup copy register, custody and retrieval records, location review and escalation, key dependency and copy disposition records |
+
+### Backup and recovery reconciliation crosswalk
+
+These rows supplement the earlier PM-C13 crosswalk rows; earlier links are retained.
+
+| Subcontrol | Existing framework verification intents |
+| --- | --- |
+| PM-C13-03 | PM-VPCI-3-2-1, PM-VISO-A-5-23, PM-VISO-A-5-33 |
+| PM-C13-04 | PM-VISO-A-7-5, PM-VISO-A-7-11 |
+| PM-C13-05 | PM-VPCI-10-7-3, PM-VPCI-A3-3-1-1, PM-VSOC-CC7-4, PM-VISO-A-5-26 |
+| PM-C13-06 | PM-VPCI-3-7-5, PM-VPCI-9-4-1-1, PM-VPCI-9-4-1-2, PM-VSOC-P4-2, PM-VISO-A-7-5 |
+
+### Backup and recovery pair dispositions
+
+Each row records the disposition of one previously uncovered PM-C13 parent pair. A pair is recorded as a new subcontrol disposition when any of its links is to PM-C13-06. Conditional and historical source conditions in PM-40, PM-41 and PM-42 are unchanged.
+
+| Framework intent | Disposition | Narrower control | Rationale |
+| --- | --- | --- | --- |
+| PM-VPCI-3-2-1 | Linked | PM-C13-03 | Restore reconciliation portion: an older backup cannot resurrect deleted synthetic restricted data; store inventory and quarterly disposal remain PM-C06-04 and PM-C10-05 |
+| PM-VPCI-3-5-1-2 | Unresolved | — | Unreadability of a copied backup without an authorized key is PM-C07-04; PM-V13-02 tests backup completion, not unauthorized decryption (see open question) |
+| PM-VPCI-3-7-5 | New subcontrol | PM-C13-06 | Retired decrypt-only key retained only while a retained backup depends on it, then destroyed after copy disposition; rotation and compromise response remain PM-C07-05 |
+| PM-VPCI-6-5-1 | Unresolved | — | Secure recovery from a failed production change is PM-C09-05; no PM-C13 test exercises change rollback (see open question) |
+| PM-VPCI-9-4-1-1 | New subcontrol | PM-C13-06 | Offline backup copy custody, authorized retrieval and key version; encryption remains PM-C07-04 and media custody PM-C14-04; offline backup media condition retained |
+| PM-VPCI-9-4-1-2 | New subcontrol | PM-C13-06 | Dated backup storage location review; overdue review escalates and blocks new copies; offline backup facilities condition retained |
+| PM-VPCI-10-7-3 | Linked | PM-C13-05 | Protected operations stay closed until restored security function and resumed monitoring evidence are verified; outage timeline and cause remain PM-C10-07 and PM-C12-05 |
+| PM-VPCI-12-10-2 | Unresolved | — | Incident plan review, exercise and revision are PM-C12-05 and PM-C10-03; no PM-C13 test of plan revision |
+| PM-VPCI-12-10-3 | Unresolved | — | Response availability and out-of-hours escalation are PM-C12-02 and PM-C10-07; no PM-C13 test |
+| PM-VPCI-12-10-4 | Unresolved | — | Responder training is PM-C02-06 and PM-C12-04; no PM-C13 test |
+| PM-VPCI-12-10-4-1 | Unresolved | — | Refresher interval analysis is PM-C02-03 and PM-C10-03; no PM-C13 test |
+| PM-VPCI-12-10-5 | Unresolved | — | Alert source routing is PM-C10-06 and PM-C12-02; no PM-C13 test |
+| PM-VPCI-12-10-6 | Unresolved | — | Plan update from lessons learned is PM-C12-05 and PM-C10-08; PM-V13-05 tests reopening, not procedure revision |
+| PM-VPCI-12-10-7 | Unresolved | — | Quarantine, source investigation and removal are PM-C12-03 and PM-C10-05; residual backup copies are recorded by PM-C06-04; no PM-C13 test |
+| PM-VPCI-A3-3-1-1 | Linked | PM-C13-05 | Restoration verified before reopening; outage timeline and resumed monitoring remain PM-C10-07 and PM-C12-05; designated-entity condition retained |
+| PM-VSOC-CC1-4 | Unresolved | — | Role continuity coverage and reassignment are personnel competence under PM-C02-06; PM-C13 tests address technical recovery, not succession |
+| PM-VSOC-CC7-4 | Linked | PM-C13-05 | Recovery coordination portion: restored state with stale authorization cannot reopen after credential revocation; containment and notification decisions remain PM-C12-03 and PM-C12-04 (see open question) |
+| PM-VSOC-P4-2 | New subcontrol | PM-C13-06 | Backup copy expiry and hold handling aligned with purpose-based retention; record retention rules remain PM-C06-04; category selection condition retained |
+| PM-VISO-7-5-3 | Unresolved | — | Document access, revision and retention are PM-C10-05 and PM-C10-08; the row test exercises unauthorized edits and obsolete revisions, not document recovery |
+| PM-VISO-A-5-23 | Linked | PM-C13-03 | Backup portability portion: restore into an approved isolated target with compatibility verification; provider exit and revocation remain PM-C02-04 and PM-C02-05 (see open question) |
+| PM-VISO-A-5-24 | Unresolved | — | Incident roles, contacts and coverage exercise are PM-C12 and PM-C10-08; no PM-C13 test |
+| PM-VISO-A-5-26 | Linked | PM-C13-05 | Recovery verification portion: reopening requires verified security, identity and evidence integrity; containment and investigation remain PM-C12-03 |
+| PM-VISO-A-5-33 | Linked | PM-C13-03 | Record recovery portion: required records restored from protected backup while disposed records are not resurrected; integrity remains PM-C10-04 and disposal PM-C06-04 |
+| PM-VISO-A-7-5 | New subcontrol | PM-C13-04, PM-C13-06 | Simulated site loss recovers through qualified fallback, and a copy outside the primary failure domain is required; site risk record and provider responsibility remain PM-C14-05 |
+| PM-VISO-A-7-8 | Unresolved | — | Equipment placement and environmental limits are PM-C14-05 and PM-C04; no PM-C13 test |
+| PM-VISO-A-7-11 | Linked | PM-C13-04 | Simulated utility or connectivity loss preserves safeguards and authorized recovery; site utility assessment remains PM-C14-05 and resource health PM-C17-05 |
+| PM-VISO-A-7-13 | Unresolved | — | Maintenance authorization, custody and post-maintenance verification are PM-C14-05 and PM-C04-04; no PM-C13 test |
+
+Open questions for independent review: (1) Confirm the PM-C13-06 boundary against PM-C07-04 and PM-C07-05 for key retention, PM-C14-04 for media custody and PM-C06-04 for retention and holds, and decide whether backup copy expiry belongs in PM-C13 or PM-C06. (2) PM-V13-03 restores into an approved isolated target but does not require that target to sit outside the source provider; decide whether ISO A.5.23 portability needs a provider-independent restore fixture before the link is relied on. (3) The SOC 2 CC7.4 link to PM-C13-05 is limited to recovery after credential revocation; the row stays disputed for its notification-duty element under PM-C12-04 and PM-C16; confirm that the recovery portion may be relied on separately. (4) PCI 3.5.1.2 and 6.5.1 are left with PM-C07-04 and PM-C09-05; decide whether PM-V13-02 should also test that a copied backup is unreadable without an authorized key, and whether a failed-change recovery belongs in PM-C13. (5) Several unresolved pairs carry a PM-C13-01 parent reference on rows whose assertions and tests contain no backup or recovery element (PCI 12.10.2 to 12.10.7, SOC 2 CC1.4, ISO 7.5.3, A.5.24, A.7.8 and A.7.13); decide whether those parent references are erroneous rather than design gaps. Any parent correction requires a recorded matrix change with history.
+
 ## Evidence record and lifecycle
 
 Persist a versioned control assessment record and immutable evidence references: framework/version/requirement, formal applicability and rationale, baseline relevance and risk rationale, scope, control design/revision, actual accountable owner, responsibility split, ADR and implementation reference, verification ID and criteria, trigger/cadence, expected event population, observed timestamp and actor, result (pass/fail/missing/not run), artifact digest, evidence classification/location/retention, reviewer, corrective action, exception authority and expiry. Do not infer success from absent evidence. Store confidential evidence in authorized project systems, not public Git. Use existing CI artifacts and operational records; retain integrity and independently verify completeness. Only an authorized independent reviewer and accountable human can close a finding; an AI-generated recommendation alone cannot.
@@ -1048,6 +1103,8 @@ The [2026-12-21 static audit](reviews/2026-12-21-static-control-audit.md) verifi
 
 2026-12-22, proposed and unreviewed: reconciled all 34 previously uncovered PM-C01 parent pairs ([scope, governance and accountability family semantic reconciliation](#scope-governance-and-accountability-family-semantic-reconciliation)). 7 pairs linked to existing PM-C01 subcontrols (7 links), 4 pairs linked to one new subcontrol PM-C01-07 (4 links), and 23 pairs left unresolved with recorded reasons; most unresolved pairs are cryptography, anti-malware, development, change, supplier, privacy, competence, incident, procedure and architecture rows whose assertions match other families. Structural validation reports zero errors; 91 subcontrols, 979 links, 912/1509 covered parent pairs; 597 remain, of which 23 are PM-C01. Independent semantic review is required before any link is relied on.
 
+2026-12-22, proposed and unreviewed: reconciled all 27 previously uncovered PM-C13 parent pairs ([backup and recovery family semantic reconciliation](#backup-and-recovery-family-semantic-reconciliation)). 8 pairs linked to existing PM-C13 subcontrols (8 links), 5 pairs linked to one new subcontrol PM-C13-06 (6 links, including 1 to existing PM-C13-04), and 14 pairs left unresolved with recorded reasons; most unresolved pairs are incident plan, responder, alert routing, competence, documentation and equipment rows whose assertions match other families. Structural validation reports zero errors; 92 subcontrols, 993 links, 925/1509 covered parent pairs; 584 remain, of which 14 are PM-C13. Independent semantic review is required before any link is relied on.
+
 ## Acceptance criteria
 
 - [ ] Reconcile exact requirement IDs, conditions and verification procedures from authorized text; add omitted IDs and remove erroneous entries with history.
@@ -1085,3 +1142,4 @@ The [2026-12-21 static audit](reviews/2026-12-21-static-control-audit.md) verifi
 | 0.20 | 2026-12-22 | Proposed assurance and testing family pair reconciliation and one narrower PM-C11 subcontrol; unresolved pairs and open questions recorded |
 | 0.21 | 2026-12-22 | Proposed privacy and personal data family pair reconciliation and one narrower PM-C16 subcontrol; unresolved pairs and open questions recorded |
 | 0.22 | 2026-12-22 | Proposed scope, governance and accountability family pair reconciliation and one narrower PM-C01 subcontrol; unresolved pairs and open questions recorded |
+| 0.23 | 2026-12-22 | Proposed backup and recovery family pair reconciliation and one narrower PM-C13 subcontrol; unresolved pairs and open questions recorded |
