@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-46 |
-| Revision | 0.33 |
+| Revision | 0.34 |
 | Updated | 2026-12-22 |
 | Owner | GGCLTMGT |
 | Status | Active |
@@ -21,7 +21,7 @@ Keep the current package active until all feasible corrective work is performed 
 | BL-005 | RM-08 / SOC 2 source access | Partial access: official AICPA clean download requires free account; [78-page 2022 red-lined AICPA TSC](https://assets.ctfassets.net/rb9cdnjh59cm/2sK6Ih6dzy6t7aU6RQvoeD/d97a2a14609e74a1af1ce9ab0b142b69/92317096_trust_services_criteria_red-lined_version.pdf) readable; clean edition and description criteria still needed | Compliance / assurance | Locate authorized accessible copies; if access requires account, identify specific access requirement; reconcile all criteria, scope and evidence | Now, RM-08 before affected ADR approval |
 | BL-006 | RM-08 / ISO source access | Open: ISO and IEC official edition pages confirmed; full normative text not reviewed | Compliance / assurance | Check authorized institutional access and licensed source options; request only necessary access from owner if unavoidable; reconcile clauses and Annex A/SoA | Now, RM-08 before affected ADR approval |
 | BL-007 | RM-08 / named control ownership | Open: roles proposed, individuals unconfirmed | Project owner | Establish actual scope, named accountable owners, responsibility and independent reviewer assignments | RM-08, before affected ADR approval |
-| BL-008 | RM-08 / individual mapping | In progress: 464 provisional designs, 17 parent bundles, 78 subcontrols and 822 valid narrower links; every row has at least one narrower link; 740 of 1,509 parent pairs remain unlinked (37 PM-C05 pairs unresolved with recorded reasons); links are draft and independently unreviewed; [exact worklist](reviews/2026-12-21-static-control-audit.md) | Compliance / engineering | Complete source and condition reconciliation, semantic subcontrol links, formal applicability and baseline relevance, risk, specific tests, cadence, actual evidence and independent review | Now, before affected ADR approval |
+| BL-008 | RM-08 / individual mapping | In progress: 464 provisional designs, 17 parent bundles, 82 subcontrols and 851 valid narrower links; every row has at least one narrower link; 713 of 1,509 parent pairs remain unlinked (37 PM-C05 and 28 PM-C03 pairs unresolved with recorded reasons); links are draft and independently unreviewed; [exact worklist](reviews/2026-12-21-static-control-audit.md) | Compliance / engineering | Complete source and condition reconciliation, semantic subcontrol links, formal applicability and baseline relevance, risk, specific tests, cadence, actual evidence and independent review | Now, before affected ADR approval |
 | BL-009 | RM-07 / product release readiness | Open: public repository main unprotected; no rulesets; required managed publication and independent checks not demonstrated | Release / security / project owner | Configure and qualify authorized publication path and host protection, scan outgoing changes independently, obtain required review; no bypass | Before product launch / protected release acceptance; architecture documentation and ongoing engineering work may proceed |
 
 ## Update history
@@ -94,6 +94,8 @@ Keep the current package active until all feasible corrective work is performed 
 
 2026-12-22, proposed and unreviewed: PM-C05 identity pair reconciliation added 61 links and three subcontrols (PM-C05-07 to PM-C05-09); 37 PM-C05 pairs remain unresolved with reasons. BL-008 counts updated from structural validation with zero errors. No source access, applicability decision or independent acceptance. All nine blockers remain open.
 
+2026-12-22, proposed and unreviewed: PM-C03 network and execution boundary pair reconciliation added 29 links and four subcontrols (PM-C03-06 to PM-C03-09); 28 PM-C03 pairs remain unresolved with reasons. BL-008 counts updated from structural validation with zero errors: 82 subcontrols, 851 links, 796/1509 parent pairs linked, 713 remain. No source access, applicability decision or independent acceptance. All nine blockers remain open.
+
 ## Related documentation
 
 [Remediation plan](REMEDIATION_PLAN.md), [Remediation process](REMEDIATION_PROCESS.md), [RM-08 evidence](reviews/2026-12-20-rm08-control-design.md), [RM-01 evidence](reviews/2026-12-20-rm01-documentation-remediation.md).
@@ -135,3 +137,4 @@ Keep the current package active until all feasible corrective work is performed 
 | 0.31 | 2026-12-21 | Updated narrower mapping progress; retained acceptance dependencies |
 | 0.32 | 2026-12-21 | Updated initial mapping coverage and remaining dependencies |
 | 0.33 | 2026-12-22 | Updated BL-008 counts after proposed identity pair reconciliation |
+| 0.34 | 2026-12-22 | Updated BL-008 counts after proposed network and execution boundary pair reconciliation |

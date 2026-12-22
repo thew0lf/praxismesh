@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-45 |
-| Revision | 0.14 |
+| Revision | 0.15 |
 | Updated | 2026-12-22 |
 | Owner | GGCLTMGT |
 | Status | Proposed project control designs under approved RM-08; normative mapping, owners, qualification and verification pending |
@@ -369,6 +369,94 @@ Each row records the disposition of one previously uncovered PM-C05 parent pair.
 | PM-VISO-A-8-31 | New subcontrol | PM-C05-09 | Environment-isolated credentials and deployment authority |
 | PM-VISO-A-8-34 | Linked | PM-C05-05 | Assessor access scoped, authorized and time-limited; excessive scope denied |
 
+## Network and execution boundary family semantic reconciliation
+
+2026-12-22, proposed and unreviewed. Reconciled each of the 55 PM-C03 parent pairs that lacked a narrower link at baseline `80f211b` against the draft requirement assertion, source condition and planned verification of the framework row, and the assertion and test of each existing PM-C03 subcontrol. Four narrower designs address gaps that no existing PM-C03 subcontrol tests: network procedure accountability, network change authorization, environment network separation, and network monitoring with fail-closed enforcement health. Pairs without a genuine fit remain unresolved with a stated reason. A link records draft engineering traceability only; it does not activate a conditional or historical requirement, decide applicability or claim normative equivalence. All tests are unexecuted. Existing rows, identifiers and earlier crosswalk rows are unchanged.
+
+| Subcontrol | Proposed owner role | Trigger | Implementation contract | Verification ID and pass condition | Required evidence |
+| --- | --- | --- | --- | --- | --- |
+| PM-C03-06 — Network procedure and accountable operation | Platform / governance | At network procedure, rule-set or operator assignment change | Version network security procedures and runbooks for each managed boundary and link them to the enforcing rule revision. Assign accountable human operators for network change, review and incident duties; record acknowledgement of assigned duties and of material procedure changes. Agents may execute bounded network tasks but cannot hold accountable network roles. | PM-V03-06: A synthetic network operation under an obsolete procedure revision, by an unassigned principal or agent, or against a boundary absent from the current procedure is denied or flagged; the deployed rule revision matches the procedure reference; assignments reconcile to effective network administration permissions. | Procedure and runbook revision, boundary reference, operator assignments and acknowledgements, permission reconciliation |
+| PM-C03-07 — Network change authorization and reconciliation | Platform / release | Every network rule, route or segmentation change | Accept network and segmentation changes only through an approved change record that states boundary and control impact; deny direct changes outside that path where the platform supports it. Reconcile each effective rule change with its approved record and digest; route unmatched changes to PM-C03-05 change response. Change review itself remains PM-C09-02. | PM-V03-07: A synthetic network rule change without an approved record, or without a control-impact assessment, is denied; an out-of-band change in an isolated fixture is detected as unmatched; an approved change applies and correlates to its record. | Change record and impact assessment, approval, effective rule difference and reconciliation result |
+| PM-C03-08 — Environment network separation | Platform / security | At environment provisioning, promotion-path change and route change | Place development, test and production execution and state in separate network zones; pre-production zones hold no route to production data stores or deployment endpoints except through the approved promotion path. Revalidate zone membership and routes when environments or promotion paths change. Identity separation remains PM-C05-09. | PM-V03-08: From a synthetic pre-production workload, connections to a production state fixture and deployment endpoint are denied; the approved promotion path succeeds; an added cross-environment route is detected. | Environment zone map, effective routes, promotion path and cross-environment connection results |
+| PM-C03-09 — Network monitoring and enforcement health | Security / platform | Continuously at mediation and detection points, and on enforcement-health alert | Monitor ingress and egress mediation points for denied, anomalous and suspicious outbound connections and for loss of enforcement or detection capability. Route alerts to PM-C12-02 triage. When required mediation policy or enforcement is unavailable, deny new affected execution rather than permit unmediated traffic; reopen only after protections are verified. | PM-V03-09: In an isolated fixture, a benign synthetic connection to an unauthorized destination raises an alert routed to triage; a simulated mediation-policy outage and a stopped detector each produce a health alert and deny new affected execution; restored enforcement permits authorized work. | Monitoring coverage, alert and triage records, health state, fail-closed decision and recovery evidence |
+
+### Network and execution boundary reconciliation crosswalk
+
+These rows supplement the earlier PM-C03 crosswalk rows; earlier links are retained.
+
+| Subcontrol | Existing framework verification intents |
+| --- | --- |
+| PM-C03-02 | PM-VPCI-1-2-1, PM-VPCI-8-4-2, PM-VPCI-12-5-2-1, PM-VPCI-A3-2-1, PM-VISO-4-3 |
+| PM-C03-03 | PM-VPCI-7-3-1, PM-VPCI-8-4-1, PM-VPCI-8-4-2, PM-VPCI-10-6-2, PM-VSOC-CC6-1, PM-VISO-A-5-14, PM-VISO-A-5-15, PM-VISO-A-8-12 |
+| PM-C03-04 | PM-VPCI-6-2-4, PM-VPCI-7-2-1, PM-VPCI-7-2-5, PM-VSOC-CC6-1 |
+| PM-C03-05 | PM-VPCI-11-4-1 |
+| PM-C03-06 | PM-VPCI-1-1-1, PM-VPCI-1-1-2 |
+| PM-C03-07 | PM-VPCI-1-2-2, PM-VPCI-A3-2-2 |
+| PM-C03-08 | PM-VPCI-6-5-3, PM-VISO-A-8-31 |
+| PM-C03-09 | PM-VPCI-7-3-3, PM-VPCI-10-7-2, PM-VPCI-11-5-1, PM-VPCI-11-5-1-1, PM-VISO-A-5-29 |
+
+### Network and execution boundary pair dispositions
+
+Each row records the disposition of one previously uncovered PM-C03 parent pair. Conditional and historical source conditions in PM-40, PM-41 and PM-42 are unchanged.
+
+| Framework intent | Disposition | Narrower control | Rationale |
+| --- | --- | --- | --- |
+| PM-VPCI-1-1-1 | New subcontrol | PM-C03-06 | Versioned network runbook matched to deployed rules and acknowledged; no existing PM-C03 procedure test |
+| PM-VPCI-1-1-2 | New subcontrol | PM-C03-06 | Assigned network duties and acknowledgement reconciled to actual permissions |
+| PM-VPCI-1-2-1 | Linked | PM-C03-02 | Desired and actual route comparison detects an unauthorized rule as drift |
+| PM-VPCI-1-2-2 | New subcontrol | PM-C03-07 | Unapproved network change denied and effective change correlated to approval; PM-C03-02 detects exposure, not authorization |
+| PM-VPCI-1-4-5 | Unresolved | — | Topology disclosure protection is tested by PM-C06-03 and PM-C10-05; no PM-C03 test exercises access to topology records |
+| PM-VPCI-1-5-1 | Unresolved | — | Device-posture admission not asserted by any PM-C03 subcontrol; dual-connected condition retained |
+| PM-VPCI-2-2-4 | Unresolved | — | Service and listener minimization is PM-C04-03; PM-C03 tests address routes, not enabled component functions |
+| PM-VPCI-3-4-2 | Unresolved | — | Remote-session copy and export restriction is sensitivity-based (PM-C05-03, PM-C06-03); PM-C03-03 does not test session transfer |
+| PM-VPCI-4-2-1 | Unresolved | — | Transport trust is PM-C07-02 and canary blocking PM-C06-03; no PM-C03 assertion on channel security |
+| PM-VPCI-6-2-4 | Linked | PM-C03-04 | PM-C03 portion is the AI/tool trust-boundary baseline; out-of-scope read and control-plane connection tests fit; defect classes remain PM-C09/PM-C11 |
+| PM-VPCI-6-5-3 | New subcontrol | PM-C03-08 | Separate pre-production and production routes; existing route tests do not exercise environment zones |
+| PM-VPCI-6-5-5 | Unresolved | — | Content classification at ingress is PM-C06-02; PM-C03-03 mediates destinations, not content |
+| PM-VPCI-7-2-1 | Linked | PM-C03-04 | Agent workflow minimum capabilities and cross-workspace denial; role matrix remains PM-C05-03 |
+| PM-VPCI-7-2-5 | Linked | PM-C03-04 | No broad host identity, socket or mount; denied unrelated process and resource operations match |
+| PM-VPCI-7-3-1 | Linked | PM-C03-03 | Direct-route bypass of an enforcement point matches origin and alternate-path denial; authorization decision remains PM-C05-03 |
+| PM-VPCI-7-3-3 | New subcontrol | PM-C03-09 | Fail closed on mediation-policy outage; no existing narrower test, only parent PM-V03-01 |
+| PM-VPCI-8-2-3 | Unresolved | — | Per-customer credential scoping is PM-C05-02 and PM-C07; no PM-C03 test; service-provider condition retained |
+| PM-VPCI-8-4-1 | Linked | PM-C03-03 | Direct-route denial to administrative entry points matches alternate-path denial; factor enforcement remains PM-C05-04 |
+| PM-VPCI-8-4-2 | Linked | PM-C03-02, PM-C03-03 | Entry-route mapping including alternate routes and their denial; CDE condition and factor enforcement unchanged |
+| PM-VPCI-8-4-3 | Unresolved | — | Row test is factor enforcement at the remote boundary; route assertions already traced through 8.4.1 and 8.4.2 |
+| PM-VPCI-9-2-1 | Unresolved | — | Physical facility entry is PM-C14-02; PM-C03 tests are logical |
+| PM-VPCI-9-2-3 | Unresolved | — | Physical protection of network equipment is PM-C14-02; PM-C03 tests are logical |
+| PM-VPCI-10-3-2 | Unresolved | — | Log integrity and writer separation are PM-C10-04 and PM-C05-05; no PM-C03 assertion |
+| PM-VPCI-10-3-3 | Unresolved | — | Log delivery to protected storage is PM-C10-03 and PM-C13-02; no PM-C03 delivery-path test |
+| PM-VPCI-10-6-2 | Linked | PM-C03-03 | Restricting reachable external time sources is destination authorization; time configuration remains PM-C10-07 |
+| PM-VPCI-10-7-2 | New subcontrol | PM-C03-09 | Network protection and segmentation health failure alerts and gates affected operations; PM-C03-05 is periodic, not liveness |
+| PM-VPCI-11-4-1 | Linked | PM-C03-05 | Methodology coverage of network boundaries and segmentation matches authorized scope with expected allowed and denied paths |
+| PM-VPCI-11-4-2 | Unresolved | — | Internal penetration testing is PM-C11-02 and PM-C11-04; PM-C03-05 tests segmentation and would conflate 11.4.5 |
+| PM-VPCI-11-4-3 | Unresolved | — | External penetration testing is PM-C11-02 and PM-C11-04; no PM-C03 test of exposed-surface exploitation |
+| PM-VPCI-11-5-1 | New subcontrol | PM-C03-09 | Network intrusion detection at mediation points with benign alert fixture; no existing PM-C03 detection test |
+| PM-VPCI-11-5-1-1 | New subcontrol | PM-C03-09 | Suspicious outbound connection detection and alert routing; service-provider condition retained |
+| PM-VPCI-12-5-1 | Unresolved | — | Component inventory is PM-C04-02 and PM-C01-02; PM-C03-02 inventories zones and routes, not components |
+| PM-VPCI-12-5-2-1 | Linked | PM-C03-02 | Boundary revalidation evidence for each scope confirmation, as for 12.5.2; service-provider condition retained; cadence remains PM-C02-03 |
+| PM-VPCI-12-5-3 | Unresolved | — | Organizational restructuring analysis and executive communication; no network assertion |
+| PM-VPCI-A1-2-1 | Unresolved | — | Tenant audit delivery and retrieval are PM-C10 and PM-C05-03; no PM-C03 test |
+| PM-VPCI-A3-2-1 | Linked | PM-C03-02 | Topology and route revalidation within scope revision; designated-entity condition retained; cadence remains PM-C02-03 |
+| PM-VPCI-A3-2-2 | New subcontrol | PM-C03-07 | Network change denied without control-impact assessment; designated-entity condition retained |
+| PM-VSOC-CC1-3 | Unresolved | — | Organizational authority and reporting; no network or execution boundary assertion beyond PM-C05-07 |
+| PM-VSOC-CC3-2 | Unresolved | — | Risk assessment is PM-C02-02; PM-C03-02 supplies trust zones but does not test risk identification |
+| PM-VSOC-CC6-1 | Linked | PM-C03-03, PM-C03-04 | Network segmentation and execution boundary default deny; unauthorized access and crossover tests fit |
+| PM-VSOC-CC9-2 | Unresolved | — | Supplier assessment and exit; no PM-C03 test exercises provider revocation |
+| PM-VISO-4-3 | Linked | PM-C03-02 | Service interfaces and flows in scope reconciled against actual routes |
+| PM-VISO-6-1-2 | Unresolved | — | Risk criteria and assessment are PM-C02-02; no PM-C03 assertion |
+| PM-VISO-A-5-14 | Linked | PM-C03-03 | Destination and channel authorization with allowed and prohibited transfer tests |
+| PM-VISO-A-5-15 | Linked | PM-C03-03 | Network portion of default-deny access policy with isolated unauthorized access test |
+| PM-VISO-A-5-23 | Unresolved | — | Cloud acquisition, portability and exit are PM-C02-04 and PM-C13; no PM-C03 test |
+| PM-VISO-A-5-29 | New subcontrol | PM-C03-09 | Degraded enforcement causes controlled stop rather than unmediated operation |
+| PM-VISO-A-6-7 | Unresolved | — | Remote work device and session controls are PM-C14-03 and PM-C05-04; no PM-C03 remote-path test |
+| PM-VISO-A-7-1 | Unresolved | — | Physical perimeter is PM-C14-02; PM-C03 tests are logical |
+| PM-VISO-A-7-12 | Unresolved | — | Cabling is PM-C14-05; network admission of a physically connected device is not tested by PM-C03-02 or PM-C03-03 |
+| PM-VISO-A-8-12 | Linked | PM-C03-03 | Blocked egress portion of leakage prevention; content inspection remains PM-C06-03 |
+| PM-VISO-A-8-14 | Unresolved | — | Redundancy and failure domains are PM-C13-04 and PM-C17-03; no PM-C03 redundancy assertion |
+| PM-VISO-A-8-21 | Unresolved | — | Network service responsibilities and provider qualification are PM-C02-04 and PM-C13-04; no PM-C03 test |
+| PM-VISO-A-8-26 | Unresolved | — | Requirements derivation; no enforcement assertion to test |
+| PM-VISO-A-8-31 | New subcontrol | PM-C03-08 | Cross-environment route denial and protected promotion path |
+
 ## Evidence record and lifecycle
 
 Persist a versioned control assessment record and immutable evidence references: framework/version/requirement, formal applicability and rationale, baseline relevance and risk rationale, scope, control design/revision, actual accountable owner, responsibility split, ADR and implementation reference, verification ID and criteria, trigger/cadence, expected event population, observed timestamp and actor, result (pass/fail/missing/not run), artifact digest, evidence classification/location/retention, reviewer, corrective action, exception authority and expiry. Do not infer success from absent evidence. Store confidential evidence in authorized project systems, not public Git. Use existing CI artifacts and operational records; retain integrity and independently verify completeness. Only an authorized independent reviewer and accountable human can close a finding; an AI-generated recommendation alone cannot.
@@ -406,6 +494,8 @@ The [2026-12-21 static audit](reviews/2026-12-21-static-control-audit.md) verifi
 
 2026-12-22, proposed and unreviewed: reconciled all 97 previously uncovered PM-C05 parent pairs ([identity family semantic reconciliation](#identity-family-semantic-reconciliation)). 46 pairs linked to existing PM-C05 subcontrols (47 links), 14 pairs linked to three new subcontrols PM-C05-07 to PM-C05-09, and 37 pairs left unresolved with recorded reasons. Structural validation reports zero errors; 78 subcontrols, 822 links, 769/1509 covered parent pairs; 740 remain, of which 37 are PM-C05. Independent semantic review is required before any link is relied on.
 
+2026-12-22, proposed and unreviewed: reconciled all 55 previously uncovered PM-C03 parent pairs at baseline `80f211b` ([network and execution boundary family semantic reconciliation](#network-and-execution-boundary-family-semantic-reconciliation)). 16 pairs linked to existing PM-C03 subcontrols (18 links), 11 pairs linked to four new subcontrols PM-C03-06 to PM-C03-09, and 28 pairs left unresolved with recorded reasons. Structural validation reports zero errors; 82 subcontrols, 851 links, 796/1509 covered parent pairs; 713 remain, of which 28 are PM-C03. Independent semantic review is required before any link is relied on.
+
 ## Acceptance criteria
 
 - [ ] Reconcile exact requirement IDs, conditions and verification procedures from authorized text; add omitted IDs and remove erroneous entries with history.
@@ -435,3 +525,4 @@ The [2026-12-21 static audit](reviews/2026-12-21-static-control-audit.md) verifi
 | 0.12 | 2026-12-21 | Completed initial narrower links for all framework draft rows; retained remaining pair-level gaps |
 | 0.13 | 2026-12-21 | Reconciled audit family and added procedure evidence control |
 | 0.14 | 2026-12-22 | Proposed identity family pair reconciliation and three narrower identity subcontrols; unresolved pairs recorded |
+| 0.15 | 2026-12-22 | Proposed network and execution boundary family pair reconciliation and four narrower PM-C03 subcontrols; unresolved pairs recorded |
