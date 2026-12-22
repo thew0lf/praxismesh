@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-45 |
-| Revision | 0.21 |
+| Revision | 0.22 |
 | Updated | 2026-12-22 |
 | Owner | GGCLTMGT |
 | Status | Proposed project control designs under approved RM-08; normative mapping, owners, qualification and verification pending |
@@ -932,6 +932,69 @@ Each row records the disposition of one previously uncovered PM-C16 parent pair.
 
 Open questions for independent review: (1) PM-V16-05 does not exercise a notification-duty decision; decide whether to extend it before linking SOC 2 CC7.4, or leave privacy notification wholly under PM-C12-04. (2) PM-V16-02 tests out-of-purpose use but not obligation traceability or authorization of exceptional real test data; decide whether to extend it before linking ISO A.5.31 and A.8.33, or keep those with PM-C01-03 and PM-C06-02. (3) No subcontrol tests re-identification risk of masked or pseudonymized outputs (ISO A.8.11); decide whether PM-C06-03 or PM-C16 should own that assertion. (4) Confirm the PM-C16-06 boundary against PM-C14-02, PM-C10-05 and PM-C06-04, and decide whether offsite media containing personal data (PCI 9.4.4) should also require a PM-C16-03 transfer assessment with a media-specific test. (5) Several unresolved pairs carry a PM-C16-01 parent reference on rows whose assertions and tests contain no privacy element (PCI 5.4.1 and 11.4.7, SOC 2 CC3.2, ISO 6.1.2); decide whether those parent references are erroneous rather than design gaps. Any parent correction requires a recorded matrix change with history.
 
+## Scope, governance and accountability family semantic reconciliation
+
+2026-12-22, proposed and unreviewed. Reconciled each of the 34 PM-C01 parent pairs that lacked a narrower link at baseline `7913308` against the draft requirement assertion, source condition and planned verification of the framework row, and the assertion and test of each existing PM-C01 subcontrol. One narrower design addresses a gap that no existing PM-C01 subcontrol tests: security objectives, planning actions, resource needs and planned management system changes need an owner, measure, due date and outcome evaluation that can be reconciled. PM-C01-05 records objectives, resource decisions and corrective actions, but its test exercises an expired policy, missing management input and open corrective action, not an unmeasured objective, an unresourced action or a planned change closed without verification. PM-C17-04 measures technical capacity, not human or financial resources for management system duties. Most uncovered PM-C01 pairs are cryptography, anti-malware, secure development, change, supplier, privacy, competence, incident, procedure and architecture rows whose assertions match other families; these remain unresolved rather than linked to an ill-fitting test. A link records draft engineering traceability only; it does not activate a conditional requirement, decide applicability or claim normative equivalence. All tests are unexecuted. Existing rows, identifiers and earlier crosswalk rows are unchanged.
+
+| Subcontrol | Proposed owner role | Trigger | Implementation contract | Verification ID and pass condition | Required evidence |
+| --- | --- | --- | --- | --- | --- |
+| PM-C01-07 — Security objectives, planning actions and resources | Owner / governance | At objective, plan or management system change, each planning item due date and planned management review | For each planning item, namely a security objective, an action arising from context, risk or opportunity planning, and a planned change to management system policy, scope or processes, record the source context or risk reference, a measure where practicable, accountable owner, required human, technical and financial resources, due date, affected documents and evaluation method. Reconcile resource needs against assigned capacity and applicable obligations; an unassigned or unavailable resource escalates to the accountable owner and is never assumed, including staffing or paid services. At the due date, evaluate the outcome; an unmet objective or ineffective action requires a recorded corrective decision. A planned change cannot be marked complete until its impact review, affected document revisions and verification are recorded. Risk treatment remains PM-C02-02, management review PM-C01-05, scope reopening PM-C01-02, performance measures PM-C10-06 and technical capacity PM-C17-04. | PM-V01-07: A synthetic objective without measure or owner is flagged; a context item without a traceable decision or action is flagged; an action whose required resource has no assigned capacity escalates without assumed staffing; an objective unmet at its due date without a corrective decision stays open; a scope change marked complete without impact review, updated documents or verification is rejected; a complete, evaluated plan passes. | Planning register, objective measures, resource reconciliation and escalation, outcome evaluation, change plan and verification records |
+
+### Scope, governance and accountability reconciliation crosswalk
+
+These rows supplement the earlier PM-C01 crosswalk rows; earlier links are retained.
+
+| Subcontrol | Existing framework verification intents |
+| --- | --- |
+| PM-C01-02 | PM-VPCI-1-2-3, PM-VPCI-6-5-2, PM-VPCI-A3-2-2 |
+| PM-C01-04 | PM-VSOC-CC5-1, PM-VISO-A-5-3 |
+| PM-C01-05 | PM-VPCI-12-2-1 |
+| PM-C01-06 | PM-VISO-A-5-36 |
+| PM-C01-07 | PM-VISO-6-1-1, PM-VISO-6-2, PM-VISO-6-3, PM-VISO-7-1 |
+
+### Scope, governance and accountability pair dispositions
+
+Each row records the disposition of one previously uncovered PM-C01 parent pair. A pair is recorded as a new subcontrol disposition when any of its links is to PM-C01-07. Conditional and historical source conditions in PM-40, PM-41 and PM-42 are unchanged.
+
+| Framework intent | Disposition | Narrower control | Rationale |
+| --- | --- | --- | --- |
+| PM-VPCI-1-2-3 | Linked | PM-C01-02 | Scope boundary portion: flows, external dependencies and unknown influence cannot establish exclusion; comparison with actual routes remains PM-C03 |
+| PM-VPCI-3-6-1-1 | Unresolved | — | Cryptographic inventory and environment key separation are PM-C07; no PM-C01 test; service-provider condition retained |
+| PM-VPCI-3-7-8 | Unresolved | — | Acknowledgement-gated custodial grant is PM-C05-08; PM-V01-04 does not exercise duty acknowledgement (see open question) |
+| PM-VPCI-5-2-1 | Unresolved | — | Protection coverage reconciliation is PM-C04 and PM-C08; no PM-C01 test of the 5.2.3 evaluation |
+| PM-VPCI-6-2-1 | Unresolved | — | Lifecycle trace and threat review are PM-C09, PM-C11-02 and PM-C15-06; no PM-C01 test |
+| PM-VPCI-6-5-2 | Linked | PM-C01-02 | Significant change reopens scope and affected determinations before acceptance; control checks and scoped validation remain PM-C11-02 |
+| PM-VPCI-9-5-1 | Unresolved | — | Card-present POI condition not enabled; no PM-C01 test beyond the general applicability decision |
+| PM-VPCI-12-2-1 | Linked | PM-C01-05 | Acceptable use policy approval and revision portion; approved technology inventory and denial of unauthorized additions remain PM-C04 |
+| PM-VPCI-A3-1-2 | Unresolved | — | Recurring verification calendar is PM-C11-06; PM-V01-02 and PM-V01-05 do not exercise impact analysis of a strategic decision; designated-entity condition retained |
+| PM-VPCI-A3-2-2 | Linked | PM-C01-02 | Scope impact determination for system and network changes; missing assessment does not establish exclusion; network change sign-off remains PM-C03-06; designated-entity condition retained |
+| PM-VSOC-CC1-4 | Unresolved | — | Role competence and coverage gaps are PM-C02-06; no PM-C01 test |
+| PM-VSOC-CC2-3 | Unresolved | — | External communication is PM-C12-04 and concern intake PM-C16-05; PM-V01-02 and PM-V01-03 do not exercise communication of boundaries or commitments |
+| PM-VSOC-CC5-1 | Linked | PM-C01-04 | Documented responsibility allocation and rejection of self-approval for incompatible roles; control derivation remains PM-C02-02 and change roles PM-C09-02 |
+| PM-VSOC-CC8-1 | Unresolved | — | Change trace, test binding and rollback are PM-C09, PM-C11-04 and PM-C15; no PM-C01 test |
+| PM-VSOC-CC9-2 | Unresolved | — | Supplier assessment and exit are PM-C02-04 and PM-C02-05; no PM-C01 test |
+| PM-VSOC-PI1-1 | Unresolved | — | Processing requirements and schemas are PM-C15; no PM-C01 test |
+| PM-VSOC-P1-1 | Unresolved | — | Privacy notice versions are PM-C16; no PM-C01 test |
+| PM-VSOC-P8-1 | Unresolved | — | Complaint handling is PM-C16-05; PM-V01-06 tests closure of independent review, not complaint population or overdue cases |
+| PM-VISO-6-1-1 | New subcontrol | PM-C01-07 | Context items traced to planned actions with owner, resources and outcome evaluation; risk treatment remains PM-C02-02 |
+| PM-VISO-6-2 | New subcontrol | PM-C01-07 | Objective measure, owner, due date and corrective decision on an unmet objective; technical capacity measures remain PM-C17-04 |
+| PM-VISO-6-3 | New subcontrol | PM-C01-07 | Planned policy or scope change closed only after impact review, document revisions and verification; scope reopening remains PM-C01-02 |
+| PM-VISO-7-1 | New subcontrol | PM-C01-07 | Resource needs reconciled against capacity and obligations; gaps escalate without assumed staffing or paid services |
+| PM-VISO-7-4 | Unresolved | — | Communication planning is PM-C12-04 and PM-C10-08; PM-V01-05 does not exercise audience, timing or authorized communicator |
+| PM-VISO-A-5-3 | Linked | PM-C01-04 | Self-approval rejected and missing accountable owner escalated; change and reviewer conflicts remain PM-C09-02 and PM-C11-03 |
+| PM-VISO-A-5-5 | Unresolved | — | Authority contact register is PM-C12-04; no PM-C01 test |
+| PM-VISO-A-5-8 | Unresolved | — | Requirement-to-gate trace is PM-C02-02, PM-C09 and PM-C11-02; no PM-C01 test |
+| PM-VISO-A-5-20 | Unresolved | — | Agreement coverage is PM-C02-04 and PM-C16-03; no PM-C01 test |
+| PM-VISO-A-5-24 | Unresolved | — | Incident roles and exercise are PM-C12 and PM-C10-08; PM-V01-04 does not exercise incident coverage |
+| PM-VISO-A-5-36 | Linked | PM-C01-06 | Nonconformity remains open until corrective disposition and passing retest; sampling of policy adherence is not separately tested (see open question) |
+| PM-VISO-A-5-37 | Unresolved | — | Versioned operating procedures are PM-C09-07 and PM-C10-08; PM-C01-05 versions policy, not runbooks |
+| PM-VISO-A-6-6 | Unresolved | — | Confidentiality terms are PM-C02-04; no PM-C01 test |
+| PM-VISO-A-8-25 | Unresolved | — | Delivery lifecycle is PM-C09 and PM-C11-02; no PM-C01 test |
+| PM-VISO-A-8-27 | Unresolved | — | No PM-C01 test inspects ADR or threat model, although earlier dispositions refer this row to PM-C01 (see open question) |
+| PM-VISO-A-8-32 | Unresolved | — | Change approval, rollback and emergency reconciliation are PM-C09; no PM-C01 test |
+
+Open questions for independent review: (1) PM-C01-04 is linked to PCI 12.1.3 role acknowledgement in the initial crosswalk, but PM-V01-04 does not exercise acknowledgement; decide whether to extend that test or rely on PM-C05-08, before linking PCI 3.7.8. (2) Earlier dispositions refer ISO A.8.27 secure architecture to PM-C01, yet no PM-C01 subcontrol tests ADR or threat model inspection; decide whether a PM-C01 or PM-C15 assertion should own it. (3) The ISO A.5.36 link relies on PM-C01-06 corrective tracking; decide whether policy adherence sampling by managers needs its own fixture, since PM-C01-06 targets independent review. (4) Confirm the PM-C01-07 boundary against PM-C01-05, PM-C02-02, PM-C10-06 and PM-C17-04, and whether ISO 7.4 communication planning should be added to it. (5) Many unresolved pairs carry a PM-C01-01 parent reference on rows whose assertions and tests contain no scope, applicability, accountability or governance element (for example PCI 3.6.1.1 and 5.2.1, SOC 2 PI1.1 and P1.1, ISO A.8.25 and A.8.32); decide whether those parent references are erroneous rather than design gaps. Any parent correction requires a recorded matrix change with history.
+
 ## Evidence record and lifecycle
 
 Persist a versioned control assessment record and immutable evidence references: framework/version/requirement, formal applicability and rationale, baseline relevance and risk rationale, scope, control design/revision, actual accountable owner, responsibility split, ADR and implementation reference, verification ID and criteria, trigger/cadence, expected event population, observed timestamp and actor, result (pass/fail/missing/not run), artifact digest, evidence classification/location/retention, reviewer, corrective action, exception authority and expiry. Do not infer success from absent evidence. Store confidential evidence in authorized project systems, not public Git. Use existing CI artifacts and operational records; retain integrity and independently verify completeness. Only an authorized independent reviewer and accountable human can close a finding; an AI-generated recommendation alone cannot.
@@ -983,6 +1046,8 @@ The [2026-12-21 static audit](reviews/2026-12-21-static-control-audit.md) verifi
 
 2026-12-22, proposed and unreviewed: reconciled all 22 previously uncovered PM-C16 parent pairs ([privacy and personal data family semantic reconciliation](#privacy-and-personal-data-family-semantic-reconciliation)). 4 pairs linked to existing PM-C16 subcontrols (4 links), 3 pairs linked to one new subcontrol PM-C16-06 (3 links), and 15 pairs left unresolved with recorded reasons; most unresolved pairs are risk, communication, supplier, personnel, classification and masking rows whose assertions match other families. Structural validation reports zero errors; 90 subcontrols, 968 links, 901/1509 covered parent pairs; 608 remain, of which 15 are PM-C16. Independent semantic review is required before any link is relied on.
 
+2026-12-22, proposed and unreviewed: reconciled all 34 previously uncovered PM-C01 parent pairs ([scope, governance and accountability family semantic reconciliation](#scope-governance-and-accountability-family-semantic-reconciliation)). 7 pairs linked to existing PM-C01 subcontrols (7 links), 4 pairs linked to one new subcontrol PM-C01-07 (4 links), and 23 pairs left unresolved with recorded reasons; most unresolved pairs are cryptography, anti-malware, development, change, supplier, privacy, competence, incident, procedure and architecture rows whose assertions match other families. Structural validation reports zero errors; 91 subcontrols, 979 links, 912/1509 covered parent pairs; 597 remain, of which 23 are PM-C01. Independent semantic review is required before any link is relied on.
+
 ## Acceptance criteria
 
 - [ ] Reconcile exact requirement IDs, conditions and verification procedures from authorized text; add omitted IDs and remove erroneous entries with history.
@@ -1019,3 +1084,4 @@ The [2026-12-21 static audit](reviews/2026-12-21-static-control-audit.md) verifi
 | 0.19 | 2026-12-22 | Proposed risk, supplier and competence family pair reconciliation and one narrower PM-C02 subcontrol; unresolved pairs and open questions recorded |
 | 0.20 | 2026-12-22 | Proposed assurance and testing family pair reconciliation and one narrower PM-C11 subcontrol; unresolved pairs and open questions recorded |
 | 0.21 | 2026-12-22 | Proposed privacy and personal data family pair reconciliation and one narrower PM-C16 subcontrol; unresolved pairs and open questions recorded |
+| 0.22 | 2026-12-22 | Proposed scope, governance and accountability family pair reconciliation and one narrower PM-C01 subcontrol; unresolved pairs and open questions recorded |
