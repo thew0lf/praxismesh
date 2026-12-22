@@ -3,8 +3,8 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-45 |
-| Revision | 0.13 |
-| Updated | 2026-12-21 |
+| Revision | 0.14 |
+| Updated | 2026-12-22 |
 | Owner | GGCLTMGT |
 | Status | Proposed project control designs under approved RM-08; normative mapping, owners, qualification and verification pending |
 
@@ -240,6 +240,135 @@ Owner approved continuation and requested all feasible checks on 2026-12-21. The
 
 All 158 new links were checked against the corresponding parent links in the 464 existing framework designs. They supplement the previous 230 links. Coverage of all 17 families does not imply every framework row has complete subcontrol coverage, normative verification or implemented controls. Preserve actual applicability, independently verified evidence, ownership, launch-gate distinction and independent acceptance. No software dependency, resource provisioning or external provider access approved. Reuse PM-47 technology-aware scans and PM-48 rules with domain enforcement.
 
+## Identity family semantic reconciliation
+
+2026-12-22, proposed and unreviewed. Reconciled each of the 97 PM-C05 parent pairs that lacked a narrower link at baseline `8b78e88` against the draft requirement assertion, source condition and planned verification of the framework row, and the assertion and test of each existing PM-C05 subcontrol. Three narrower designs address gaps that no existing PM-C05 subcontrol tests: identity procedure accountability, grant prerequisites at the identity boundary, and environment-bound identities. Pairs without a genuine fit remain unresolved with a stated reason. A link records draft engineering traceability only; it does not activate a conditional or historical requirement, decide applicability or claim normative equivalence. All tests are unexecuted. Existing rows, identifiers and earlier crosswalk rows are unchanged.
+
+| Subcontrol | Proposed owner role | Trigger | Implementation contract | Verification ID and pass condition | Required evidence |
+| --- | --- | --- | --- | --- | --- |
+| PM-C05-07 — Identity procedure and accountable administration | Identity / governance | At procedure, access-channel or administrator assignment change | Version identity, access and authentication procedures for each supported access channel and link them to the enforcing configuration. Bind grant, approval, revocation, recovery and access-review operations to currently assigned accountable human administrators; agents may execute bounded tasks but cannot hold or appoint approver roles. Record communication of material procedure changes to affected administrators. | PM-V05-07: A synthetic identity-administration action by an unassigned principal or agent, under an obsolete procedure revision, or through an access channel absent from the current procedure is denied or flagged; accountable assignments reconcile to effective administration permissions. | Procedure revision and channel inventory, administrator assignments, permission reconciliation and denial evidence |
+| PM-C05-08 — Access grant prerequisites | Identity / personnel authority | Before protected or custodial grant and on prerequisite expiry | Where an applicable obligation or approved role criterion requires it, gate protected and custodial grants on a recorded eligibility decision and duty acknowledgement. Store only a minimal prerequisite assertion and reference; screening and personnel records remain in authorized organizational systems. The eligibility decision remains with PM-C02-06; this control enforces it at the grant boundary. No automated employment or eligibility decision. | PM-V05-08: A synthetic protected or custodial grant lacking a required acknowledgement or eligibility assertion is denied; satisfied prerequisites permit the grant; an expired prerequisite triggers review; no personnel data appears in evidence. | Role criteria, minimal prerequisite assertion, grant decision and review record |
+| PM-C05-09 — Environment-bound identities | Identity / platform | At environment provisioning, promotion and identity change | Bind each human and workload principal and credential to an explicit environment scope; pre-production identities hold no grant to production data or deployment authority. Maintain a runtime identity inventory per environment and exclude test accounts and test credentials from production before promotion. | PM-V05-09: A synthetic pre-production identity cannot read production fixture data or deploy; a test-account marker in a production identity inventory or build blocks promotion; the approved promotion identity succeeds. | Environment identity inventory, scoped grants, promotion gate and denial results |
+
+### Identity reconciliation crosswalk
+
+These rows supplement the earlier PM-C05 crosswalk rows; earlier links are retained.
+
+| Subcontrol | Existing framework verification intents |
+| --- | --- |
+| PM-C05-02 | PM-VPCI-2-2-2, PM-VPCI-8-2-3, PM-VPCI-8-6-3, PM-VPCI-10-2-2 |
+| PM-C05-03 | PM-VPCI-3-4-2, PM-VPCI-6-2-4, PM-VPCI-7-2-6, PM-VPCI-10-3-1, PM-VPCI-A1-1-1, PM-VPCI-A1-1-2, PM-VPCI-A1-1-3, PM-VPCI-A1-2-1, PM-VSOC-CC6-7, PM-VSOC-PI1-2, PM-VSOC-PI1-4, PM-VSOC-C1-1, PM-VSOC-P5-1, PM-VISO-7-5-3, PM-VISO-A-5-14, PM-VISO-A-8-22, PM-VISO-A-8-27 |
+| PM-C05-04 | PM-VPCI-2-2-7, PM-VSOC-CC6-6, PM-VISO-A-5-17, PM-VISO-A-6-7, PM-VISO-A-7-7 |
+| PM-C05-05 | PM-VPCI-3-5-1-3, PM-VPCI-3-6-1, PM-VPCI-5-3-5, PM-VPCI-6-1-2, PM-VPCI-6-2-3-1, PM-VPCI-10-3-2, PM-VPCI-10-6-3, PM-VPCI-11-3-1-2, PM-VPCI-A1-1-1, PM-VSOC-CC3-3, PM-VSOC-CC6-8, PM-VISO-A-8-18, PM-VISO-A-8-34 |
+| PM-C05-06 | PM-VPCI-2-3-2, PM-VPCI-3-6-1-3, PM-VPCI-7-2-5-1, PM-VSOC-CC7-4, PM-VISO-A-5-26, PM-VISO-A-5-29, PM-VISO-A-6-4, PM-VISO-A-7-9 |
+| PM-C05-07 | PM-VPCI-7-1-1, PM-VPCI-7-1-2, PM-VPCI-8-1-1, PM-VPCI-8-1-2, PM-VPCI-A3-1-3, PM-VSOC-CC1-3, PM-VISO-5-3, PM-VISO-A-5-2 |
+| PM-C05-08 | PM-VPCI-3-7-8, PM-VISO-A-6-1, PM-VISO-A-6-2 |
+| PM-C05-09 | PM-VPCI-6-5-3, PM-VPCI-6-5-6, PM-VISO-A-8-31 |
+
+### Identity pair dispositions
+
+Each row records the disposition of one previously uncovered PM-C05 parent pair. Conditional and historical source conditions in PM-40, PM-41 and PM-42 are unchanged.
+
+| Framework intent | Disposition | Narrower control | Rationale |
+| --- | --- | --- | --- |
+| PM-VPCI-2-2-2 | Linked | PM-C05-02 | Bootstrap and default accounts are principals; lifecycle test rejects improperly assigned identities |
+| PM-VPCI-2-2-6 | Unresolved | — | Generic component security parameters; row states no identity-specific setting to test |
+| PM-VPCI-2-2-7 | Linked | PM-C05-04 | Authenticated administrative entry points; per-entry-point bypass test fits; transport remains PM-C07-02 |
+| PM-VPCI-2-3-2 | Linked | PM-C05-06 | Credential revocation on key-holder departure; condition (relevant shared wireless key) retained |
+| PM-VPCI-3-4-1 | Unresolved | — | Role-based display is out of basic scope; no unmasking authorization design to test |
+| PM-VPCI-3-4-2 | Linked | PM-C05-03 | Export and transfer actions require explicit scoped authorization; destination and classification remain PM-C06-03 |
+| PM-VPCI-3-5-1-3 | Linked | PM-C05-05 | Separate decryption authority from ordinary login matches separated backup and administrative permissions; condition retained |
+| PM-VPCI-3-6-1 | Linked | PM-C05-05 | Custodian access is a separated privileged permission; unauthorized-use denial matches |
+| PM-VPCI-3-6-1-2 | Unresolved | — | Protected key storage form is cryptographic custody under PM-C07; no PM-C05 assertion tests storage |
+| PM-VPCI-3-6-1-3 | Linked | PM-C05-06 | Grant-to-custodian reconciliation and revoked custodian denial match entitlement reconciliation |
+| PM-VPCI-3-7-2 | Unresolved | — | Recipient authorization is tested by PM-C07-03 audience checks; PM-C05-03 test does not exercise key distribution |
+| PM-VPCI-3-7-6 | Unresolved | — | Manual cleartext operations not enabled; PM-C05-05 does not test dual control or split knowledge |
+| PM-VPCI-3-7-7 | Unresolved | — | Key substitution authorization is action-bound approval and key lifecycle; no PM-C05 test covers it |
+| PM-VPCI-3-7-8 | New subcontrol | PM-C05-08 | Custodial grant must be gated on recorded duty acknowledgement; no existing PM-C05 test |
+| PM-VPCI-5-3-5 | Linked | PM-C05-05 | Scoped, expiring, authorized maintenance elevation; unauthorized disable denied |
+| PM-VPCI-6-1-2 | Linked | PM-C05-05 | Agent delegation separated from approval authority; self-approval prohibition fits |
+| PM-VPCI-6-2-3-1 | Linked | PM-C05-05 | Non-author review and no self-approval; manual-review condition retained |
+| PM-VPCI-6-2-4 | Linked | PM-C05-03 | Server-side authorization and access-bypass negative cases match scoped authorization tests |
+| PM-VPCI-6-5-1 | Unresolved | — | Change approval binding is PM-C09-02 and PM-C15-04; separation is already traced through 6.5.4 |
+| PM-VPCI-6-5-3 | New subcontrol | PM-C05-09 | Environment-scoped identities not asserted by existing grants or elevation tests |
+| PM-VPCI-6-5-6 | New subcontrol | PM-C05-09 | Production identity inventory excluding test accounts needs an environment identity test |
+| PM-VPCI-7-1-1 | New subcontrol | PM-C05-07 | Versioned access procedures linked to enforcing configuration; no existing PM-C05 test |
+| PM-VPCI-7-1-2 | New subcontrol | PM-C05-07 | Named accountability for grant, revocation and review reconciled to actual permissions |
+| PM-VPCI-7-2-5-1 | Linked | PM-C05-06 | Workload identity population reconciled and excess corrected; cadence remains PM-C02-03 |
+| PM-VPCI-7-2-6 | Linked | PM-C05-03 | Direct-query denial and service-level filtering match data-boundary tests; condition retained |
+| PM-VPCI-8-1-1 | New subcontrol | PM-C05-07 | Authentication procedures for every supported access channel; uncovered channel test |
+| PM-VPCI-8-1-2 | New subcontrol | PM-C05-07 | Accountable identity administration and recovery roles; agents cannot hold approver roles |
+| PM-VPCI-8-2-3 | Linked | PM-C05-02 | Distinct per-customer credentials; wrong-audience rejection matches; service-provider condition retained |
+| PM-VPCI-8-3-2 | Unresolved | — | Factor storage and transport protection is cryptographic; no PM-C05 test inspects factor storage |
+| PM-VPCI-8-3-8 | Unresolved | — | User guidance on factor protection; no identity enforcement assertion |
+| PM-VPCI-8-3-10 | Unresolved | — | Historical row; a current control link would misrepresent its status |
+| PM-VPCI-8-6-2 | Unresolved | — | Hardcoded credential prevention is secret handling; no PM-C05 test scans for embedded credentials |
+| PM-VPCI-8-6-3 | Linked | PM-C05-02 | Workload credential expiry and revoked credential denial; workload password condition retained |
+| PM-VPCI-10-2-1-1 | Unresolved | — | Event recording of sensitive access is PM-C10-02; no PM-C05 assertion; account-data condition separate |
+| PM-VPCI-10-2-1-3 | Unresolved | — | Requirement is auditing audit access; scoped denial already traced through 10.3.1 |
+| PM-VPCI-10-2-2 | Linked | PM-C05-02 | Stable actor identifiers; attribution surviving offboarding matches |
+| PM-VPCI-10-3-1 | Linked | PM-C05-03 | Cross-scope audit read and export denied; audit records treated as scoped resources |
+| PM-VPCI-10-3-2 | Linked | PM-C05-05 | Separately scoped writers and restricted administration; unauthorized mutation denied |
+| PM-VPCI-10-6-3 | Linked | PM-C05-05 | Time settings restricted to separately permitted operators; unauthorized change denied |
+| PM-VPCI-10-7-2 | Unresolved | — | Control-health liveness monitoring; no PM-C05 test of access-control health failure |
+| PM-VPCI-11-3-1-2 | Linked | PM-C05-05 | Interactive scanner accounts managed as exceptional privileged access, consistent with 8.2.2 |
+| PM-VPCI-12-2-1 | Unresolved | — | Approval to enable end-user technology; no identity enforcement assertion |
+| PM-VPCI-12-6-1 | Unresolved | — | Awareness programme; no identity enforcement assertion |
+| PM-VPCI-12-6-2 | Unresolved | — | Awareness programme review; no identity enforcement assertion |
+| PM-VPCI-12-6-3 | Unresolved | — | Training and acknowledgement not stated as an access prerequisite; candidate for PM-C05-08 only if decided |
+| PM-VPCI-12-6-3-1 | Unresolved | — | Awareness content; no identity enforcement assertion |
+| PM-VPCI-12-6-3-2 | Unresolved | — | Awareness content; no identity enforcement assertion |
+| PM-VPCI-A1-1-1 | Linked | PM-C05-03, PM-C05-05 | Bidirectional tenant denial and scoped, expiring provider support access; multi-tenant condition retained |
+| PM-VPCI-A1-1-2 | Linked | PM-C05-03 | Two-tenant retrieval, search and export denial matches directly |
+| PM-VPCI-A1-1-3 | Linked | PM-C05-03 | Tenant-scoped background resources and credentials; cross-tenant allocation denied |
+| PM-VPCI-A1-2-1 | Linked | PM-C05-03 | Tenant-scoped audit retrieval; other tenant records denied |
+| PM-VPCI-A3-1-3 | New subcontrol | PM-C05-07 | Human approvers distinguished from agents in assigned roles; designated-entity condition retained |
+| PM-VSOC-CC1-3 | New subcontrol | PM-C05-07 | Approved role assignments traced to actual permissions |
+| PM-VSOC-CC2-2 | Unresolved | — | General internal communication; identity procedure communication is within PM-C05-07 only for identity scope |
+| PM-VSOC-CC3-3 | Linked | PM-C05-05 | Privilege abuse and self-approval scenarios match |
+| PM-VSOC-CC5-2 | Unresolved | — | Broad technology control selection; one narrower link would overstate identity coverage |
+| PM-VSOC-CC6-4 | Unresolved | — | Physical access and asset return; PM-C05-06 test does not cover physical credentials (see open question) |
+| PM-VSOC-CC6-6 | Linked | PM-C05-04 | Remote authentication at each external entry point; bypass test fits |
+| PM-VSOC-CC6-7 | Linked | PM-C05-03 | Unauthorized export denial by scope; destination enforcement remains PM-C03-03 and PM-C06-03 |
+| PM-VSOC-CC6-8 | Linked | PM-C05-05 | Restricted installation permissions separated from ordinary permissions |
+| PM-VSOC-CC7-4 | Linked | PM-C05-06 | Scoped credential revocation during incident response |
+| PM-VSOC-PI1-2 | Linked | PM-C05-03 | Cross-project input rejection by resolved scope |
+| PM-VSOC-PI1-4 | Linked | PM-C05-03 | Wrong-recipient delivery denied by scoped authorization |
+| PM-VSOC-C1-1 | Linked | PM-C05-03 | Scoped access to confidential content across retrieval and storage |
+| PM-VSOC-P2-1 | Unresolved | — | Consent and choice; no identity enforcement assertion |
+| PM-VSOC-P3-2 | Unresolved | — | Explicit consent at collection; no identity enforcement assertion |
+| PM-VSOC-P4-1 | Unresolved | — | Purpose limitation is PM-C15-03 and PM-C16; PM-C05-03 resolves scope, not purpose |
+| PM-VSOC-P5-1 | Linked | PM-C05-03 | Cross-tenant request denial; data-subject identity verification remains PM-C16-04 |
+| PM-VSOC-P6-1 | Unresolved | — | Disclosure gating on purpose and consent; no identity enforcement assertion |
+| PM-VISO-5-3 | New subcontrol | PM-C05-07 | Assigned authority reflected in permissions; prohibited self-approval |
+| PM-VISO-7-5-3 | Linked | PM-C05-03 | Unauthorized document edit and protected retrieval denied by scoped grants |
+| PM-VISO-A-5-2 | New subcontrol | PM-C05-07 | Responsibility records compared with actual grants and decisions |
+| PM-VISO-A-5-10 | Unresolved | — | Acceptable-use policy; execution scope enforcement is PM-C15-03 |
+| PM-VISO-A-5-14 | Linked | PM-C05-03 | Transfer authorization by scope; channel and destination remain PM-C06/PM-C07 |
+| PM-VISO-A-5-17 | Linked | PM-C05-04 | Recovery authorization and revoked factor denial |
+| PM-VISO-A-5-26 | Linked | PM-C05-06 | Containment through scoped revocation of agent and human grants |
+| PM-VISO-A-5-29 | Linked | PM-C05-06 | Recovery must not resurrect revoked access |
+| PM-VISO-A-5-34 | Unresolved | — | Row test exercises privacy lifecycle, not scoped access; fit depends on adding an access case |
+| PM-VISO-A-6-1 | New subcontrol | PM-C05-08 | Grant denied when required eligibility assertion absent; decision stays with PM-C02-06 |
+| PM-VISO-A-6-2 | New subcontrol | PM-C05-08 | Protected access withheld until acknowledgement recorded |
+| PM-VISO-A-6-4 | Linked | PM-C05-06 | Access-risk response is authorized revocation; no automated disciplinary decision |
+| PM-VISO-A-6-7 | Linked | PM-C05-04 | Remote access authentication and expired identity denial |
+| PM-VISO-A-7-2 | Unresolved | — | Physical entry credentials; PM-C05 tests are logical (see open question) |
+| PM-VISO-A-7-7 | Linked | PM-C05-04 | Session lock and reauthentication, consistent with PCI 9.2.4 |
+| PM-VISO-A-7-9 | Linked | PM-C05-06 | Credential revocation after suspected device loss |
+| PM-VISO-A-8-1 | Unresolved | — | Device-posture conditioned authentication not asserted in PM-C05-04 |
+| PM-VISO-A-8-12 | Unresolved | — | Content inspection and egress prevention; no distinct identity assertion |
+| PM-VISO-A-8-15 | Unresolved | — | Event collection and integrity; identity-event capture already traced through PCI 10.2.1.4 |
+| PM-VISO-A-8-18 | Linked | PM-C05-05 | Scoped explicit authorization for privileged utilities; no general elevation |
+| PM-VISO-A-8-20 | Unresolved | — | Network path control; endpoint authentication is PM-C07-02 |
+| PM-VISO-A-8-22 | Linked | PM-C05-03 | Cross-tenant denial portion of isolation boundaries |
+| PM-VISO-A-8-23 | Unresolved | — | Destination filtering; no identity enforcement assertion |
+| PM-VISO-A-8-24 | Unresolved | — | Cryptographic policy; key access separation traced only where explicit (PCI 3.5.1.3) |
+| PM-VISO-A-8-26 | Unresolved | — | Requirements derivation; no enforcement assertion to test |
+| PM-VISO-A-8-27 | Linked | PM-C05-03 | Least privilege and unauthorized resource access test |
+| PM-VISO-A-8-31 | New subcontrol | PM-C05-09 | Environment-isolated credentials and deployment authority |
+| PM-VISO-A-8-34 | Linked | PM-C05-05 | Assessor access scoped, authorized and time-limited; excessive scope denied |
+
 ## Evidence record and lifecycle
 
 Persist a versioned control assessment record and immutable evidence references: framework/version/requirement, formal applicability and rationale, baseline relevance and risk rationale, scope, control design/revision, actual accountable owner, responsibility split, ADR and implementation reference, verification ID and criteria, trigger/cadence, expected event population, observed timestamp and actor, result (pass/fail/missing/not run), artifact digest, evidence classification/location/retention, reviewer, corrective action, exception authority and expiry. Do not infer success from absent evidence. Store confidential evidence in authorized project systems, not public Git. Use existing CI artifacts and operational records; retain integrity and independently verify completeness. Only an authorized independent reviewer and accountable human can close a finding; an AI-generated recommendation alone cannot.
@@ -275,6 +404,8 @@ The [2026-12-21 static audit](reviews/2026-12-21-static-control-audit.md) verifi
 
 2026-12-21: reconciled all 125 remaining audit-family parent pairs against existing draft requirement assertions. Added PM-C10-08 for procedure/accountability evidence governance where existing event-specific controls were insufficient. All 168 PM-C10 pairs now have initial narrower coverage; 75 subcontrols, 761 links, 709/1509 covered parent pairs; 800 remain. This is a draft design reconciliation and structural validation, not full normative review, actual applicability or executed controls.
 
+2026-12-22, proposed and unreviewed: reconciled all 97 previously uncovered PM-C05 parent pairs ([identity family semantic reconciliation](#identity-family-semantic-reconciliation)). 46 pairs linked to existing PM-C05 subcontrols (47 links), 14 pairs linked to three new subcontrols PM-C05-07 to PM-C05-09, and 37 pairs left unresolved with recorded reasons. Structural validation reports zero errors; 78 subcontrols, 822 links, 769/1509 covered parent pairs; 740 remain, of which 37 are PM-C05. Independent semantic review is required before any link is relied on.
+
 ## Acceptance criteria
 
 - [ ] Reconcile exact requirement IDs, conditions and verification procedures from authorized text; add omitted IDs and remove erroneous entries with history.
@@ -303,3 +434,4 @@ The [2026-12-21 static audit](reviews/2026-12-21-static-control-audit.md) verifi
 | 0.11 | 2026-12-21 | Expanded narrower crosswalk and rechecked structural coverage |
 | 0.12 | 2026-12-21 | Completed initial narrower links for all framework draft rows; retained remaining pair-level gaps |
 | 0.13 | 2026-12-21 | Reconciled audit family and added procedure evidence control |
+| 0.14 | 2026-12-22 | Proposed identity family pair reconciliation and three narrower identity subcontrols; unresolved pairs recorded |

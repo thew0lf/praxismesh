@@ -3,8 +3,8 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.45 |
-| Updated | 2026-12-21 |
+| Revision | 0.46 |
+| Updated | 2026-12-22 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
 | Reviewed baseline | `4be0c7771656eab8b2e1ada28457f3b68ba783f8` |
@@ -280,6 +280,8 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 
 2026-12-21: reconciled all 125 remaining audit-family parent pairs against existing draft requirement assertions. Added PM-C10-08 for procedure/accountability evidence governance where existing event-specific controls were insufficient. All 168 PM-C10 pairs now have initial narrower coverage; 75 subcontrols, 761 links, 709/1509 covered parent pairs; 800 remain. This is a draft design reconciliation and structural validation, not full normative review, actual applicability or executed controls.
 
+2026-12-22, proposed and unreviewed: reconciled all 97 uncovered PM-C05 identity pairs in [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#identity-family-semantic-reconciliation): 46 linked to existing subcontrols, 14 linked to new PM-C05-07 to PM-C05-09, 37 unresolved with reasons. Zero structural errors; 78 subcontrols, 822 links, 769/1509 covered parent pairs; 740 remain. All 19 RM-08 findings and nine blockers remain open; independent semantic review pending.
+
 ## Revision history
 
 | Revision | Date | Change |
@@ -329,3 +331,4 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 | 0.43 | 2026-12-21 | Expanded narrower control crosswalk |
 | 0.44 | 2026-12-21 | Completed initial framework row coverage; retained pair-level reconciliation |
 | 0.45 | 2026-12-21 | Reconciled audit-family narrower design links |
+| 0.46 | 2026-12-22 | Recorded proposed identity family pair reconciliation |
