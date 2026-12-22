@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-45 |
-| Revision | 0.16 |
+| Revision | 0.17 |
 | Updated | 2026-12-22 |
 | Owner | GGCLTMGT |
 | Status | Proposed project control designs under approved RM-08; normative mapping, owners, qualification and verification pending |
@@ -515,6 +515,117 @@ Each row records the disposition of one previously uncovered PM-C15 parent pair.
 | PM-VISO-A-8-11 | Unresolved | — | Masking and unmasking authorization are data treatment under PM-C06; PM-C15-03 denies rather than masks |
 | PM-VISO-A-8-16 | New subcontrol | PM-C15-07 | Model and tool activity monitored, alerts routed to accountable triage and silent producer detected |
 
+## Data protection and lifecycle family semantic reconciliation
+
+2026-12-22, proposed and unreviewed. Reconciled each of the 80 PM-C06 parent pairs that lacked a narrower link at baseline `9063950` against the draft requirement assertion, source condition and planned verification of the framework row, and the assertion and test of each existing PM-C06 subcontrol. Three narrower designs address gaps that no existing PM-C06 subcontrol tests: an inventory of classified data locations and flows reconciled against observed state, discovery of restricted data already at rest, and propagation of source corrections and restrictions to derivatives. Pairs without a genuine fit remain unresolved with a stated reason. A link records draft engineering traceability only; it does not activate a conditional or historical requirement, decide applicability or claim normative equivalence. All tests are unexecuted. Existing rows, identifiers and earlier crosswalk rows are unchanged.
+
+| Subcontrol | Proposed owner role | Trigger | Implementation contract | Verification ID and pass condition | Required evidence |
+| --- | --- | --- | --- | --- | --- |
+| PM-C06-06 — Data location and flow inventory | Privacy / knowledge | At store, integration, destination or classification change and at scope review | Maintain a versioned inventory of each store and derivative holding classified project data, including sources, databases, indexes, embeddings, caches, logs, artifacts, backups and provider copies, and of each authorized flow and destination, with classification, accountable owner and purpose reference. Reconcile observed stores, flows and destinations against the inventory; an unknown location or destination is a discrepancy, not an exclusion. Record that no real payment account data store is authorized in the basic scope. Component inventory remains PM-C04-02 and scope decisions remain PM-C01-02. | PM-V06-06: Trace a synthetic classified canary through authorized paths and compare the result with the inventory; an uninventoried store, derivative or destination is flagged and opens review; a store classified for real payment account data in the basic scope is flagged; a complete matching trace passes. | Versioned data inventory and flow map, canary trace, discrepancy and review records |
+| PM-C06-07 — Restricted-data discovery at rest | Privacy / security | At the approved cadence, after significant change and on detector change | Scan authorized project stores and derivatives, including repositories and their history, indexes, logs, artifacts and backups, for restricted-data markers using qualified existing scanners. Qualify detector coverage for each supported store and file type; report unsupported coverage as a gap, not a clean result. Route an unexpected finding to quarantine and accountable investigation; containment and incident handling remain PM-C12-03 and cadence remains PM-C02-03. No scanning of live production or client data without separate authorization. | PM-V06-07: Seed approved synthetic restricted markers across each supported store and file type in an isolated fixture; each marker is detected and quarantined with an open case; an unsupported format is reported as a coverage gap; a clean fixture produces no finding. | Scanner and detector versions, coverage matrix, findings, quarantine and case references |
+| PM-C06-08 — Derivative propagation of source changes | Knowledge / privacy | On source correction, reclassification, restriction or withdrawn processing authority | Propagate source corrections, classification or restriction changes and withdrawn processing authority to dependent indexes, embeddings, caches, summaries and pending exports before their next use; block or rebuild a derivative that cannot be updated. Record propagation status and any recipient that may require notice; notice decisions remain PM-C16-04 and deletion remains PM-C06-04. | PM-V06-08: Correct and then restrict a synthetic source record; subsequent retrieval, search and export return only the corrected and restricted state from every derivative; an unrefreshable cache entry is blocked rather than served stale; propagation status is recorded. | Change event, derivative dependency map, propagation and block results |
+
+### Data protection reconciliation crosswalk
+
+These rows supplement the earlier PM-C06 crosswalk rows; earlier links are retained.
+
+| Subcontrol | Existing framework verification intents |
+| --- | --- |
+| PM-C06-02 | PM-VPCI-3-3-3, PM-VPCI-3-5-1, PM-VPCI-6-5-5, PM-VISO-A-5-34 |
+| PM-C06-03 | PM-VPCI-4-2-1, PM-VPCI-10-2-1-1, PM-VPCI-10-3-1, PM-VPCI-A1-1-2, PM-VSOC-CC6-1, PM-VISO-A-5-14, PM-VISO-A-6-6, PM-VISO-A-8-3, PM-VISO-A-8-4, PM-VISO-A-8-15 |
+| PM-C06-04 | PM-VPCI-10-5-1, PM-VSOC-CC6-5, PM-VISO-A-5-33, PM-VISO-A-5-34, PM-VISO-A-7-14 |
+| PM-C06-05 | PM-VSOC-PI1-5 |
+| PM-C06-06 | PM-VPCI-1-2-4, PM-VPCI-1-4-4, PM-VPCI-12-5-2, PM-VPCI-A3-2-1, PM-VSOC-CC2-1, PM-VSOC-CC6-1, PM-VISO-A-5-9 |
+| PM-C06-07 | PM-VPCI-3-5-1, PM-VPCI-12-5-2, PM-VPCI-A3-2-1, PM-VPCI-A3-2-5-1, PM-VPCI-A3-2-5-2 |
+| PM-C06-08 | PM-VSOC-P2-1, PM-VSOC-P5-2, PM-VISO-A-5-34 |
+
+### Data protection pair dispositions
+
+Each row records the disposition of one previously uncovered PM-C06 parent pair. A pair is recorded as a new subcontrol disposition when any of its links is to PM-C06-06, PM-C06-07 or PM-C06-08. Conditional and historical source conditions in PM-40, PM-41 and PM-42 are unchanged.
+
+| Framework intent | Disposition | Narrower control | Rationale |
+| --- | --- | --- | --- |
+| PM-VPCI-1-2-4 | New subcontrol | PM-C06-06 | Classified canary traced against the documented flow map; no existing PM-C06 test compares flows to an inventory; account-data condition retained |
+| PM-VPCI-1-4-4 | New subcontrol | PM-C06-06 | Inventory confirms no authorized real payment-data store in basic scope; non-public store path remains PM-C03-03 |
+| PM-VPCI-3-1-1 | Unresolved | — | Policy revision and acknowledgement; no PM-C06 test of data-policy governance beyond PM-C01-05 |
+| PM-VPCI-3-1-2 | Unresolved | — | Custodian assignment and acceptance is PM-C01-04; PM-C06-02 resolves data ownership at intake, not role acceptance |
+| PM-VPCI-3-3-3 | Linked | PM-C06-02 | Synthetic issuer-data ingestion rejected before indexing; issuer-only condition and pending formal applicability retained |
+| PM-VPCI-3-5-1 | New subcontrol | PM-C06-02, PM-C06-07 | Synthetic PAN rejected at intake; absence of recoverable fixtures across database, Git, index, backups and logs needs an at-rest discovery test; encryption remains PM-C07-04 |
+| PM-VPCI-3-5-1-2 | Unresolved | — | Disk and backup encryption with key separation is PM-C07-04; no PM-C06 test exercises storage-layer protection |
+| PM-VPCI-4-1-1 | Unresolved | — | Transport policy and governed route inventory; network route reconciliation is not a PM-C06-06 data-flow test (see open question) |
+| PM-VPCI-4-2-1 | Linked | PM-C06-03 | Classified canary blocked before outbound transfer matches prohibited export denial; transport validation remains PM-C07-02 |
+| PM-VPCI-6-4-3 | Unresolved | — | Browser script inventory and integrity; no PM-C06 assertion; payment-page condition not enabled |
+| PM-VPCI-6-5-5 | Linked | PM-C06-02 | Inert markers denied at ingress and synthetic dataset lineage match intake classification; incident evidence remains PM-C12 |
+| PM-VPCI-6-5-6 | Unresolved | — | Test-dataset exclusion is a promotion gate under PM-C09 and PM-C05-09; no PM-C06 test inspects build artifacts |
+| PM-VPCI-7-2-1 | Unresolved | — | Role and resource authorization matrix is PM-C05-03; PM-C06-03 tests data boundaries, not a role matrix |
+| PM-VPCI-9-4-1 | Unresolved | — | Physical media custody and encryption are PM-C14-04 and PM-C07-04; no PM-C06 media test |
+| PM-VPCI-9-4-2 | Unresolved | — | Media classification is asserted by PM-C14-04; PM-C06-02 classifies records at intake, not media |
+| PM-VPCI-9-4-3 | Unresolved | — | Offsite media transfer custody is PM-C14-04; no PM-C06 assertion |
+| PM-VPCI-9-4-5 | Unresolved | — | Media inventory is PM-C04-02 and PM-C14-04; PM-C06-06 inventories data stores and flows, not media objects |
+| PM-VPCI-9-4-6 | Unresolved | — | Hard-copy staging and destruction are physical custody under PM-C14-04 |
+| PM-VPCI-10-2-1-1 | Linked | PM-C06-03 | Access events carry scope without restricted contents; redaction test matches; event recording remains PM-C10-02; account-data condition retained |
+| PM-VPCI-10-3-1 | Linked | PM-C06-03 | Audit logs are a scoped derived store; cross-scope read and export denial matches; reviewer roles remain PM-C05 |
+| PM-VPCI-10-5-1 | Linked | PM-C06-04 | Controlled expiry and holds for audit records; retention duration and archive restore remain PM-C10-05 and PM-C13 |
+| PM-VPCI-12-5-1 | Unresolved | — | System-component inventory is PM-C04-02; PM-C06-06 records data locations, not components |
+| PM-VPCI-12-5-2 | New subcontrol | PM-C06-06, PM-C06-07 | Data flows, storage locations including backups and discovery evidence feed scope confirmation; scope decision remains PM-C01-02 |
+| PM-VPCI-12-5-2-1 | Unresolved | — | Service-provider cadence condition only; cadence is PM-C02-03 and scope review PM-C01-02 |
+| PM-VPCI-12-5-3 | Unresolved | — | Organizational restructuring review; no data protection assertion |
+| PM-VPCI-12-8-1 | Unresolved | — | Service provider inventory is PM-C02-04; row test compares the service list, not data flows |
+| PM-VPCI-12-8-2 | Unresolved | — | Written provider agreements; no PM-C06 assertion |
+| PM-VPCI-12-8-3 | Unresolved | — | Supplier due diligence is PM-C02-04; no PM-C06 test |
+| PM-VPCI-12-8-4 | Unresolved | — | Provider compliance status monitoring is PM-C02-05; no PM-C06 test |
+| PM-VPCI-12-8-5 | Unresolved | — | Responsibility allocation is PM-C02-04; no PM-C06 test |
+| PM-VPCI-A1-1-2 | Linked | PM-C06-03 | Two-tenant retrieval, vector search, cache and export denial for original and derived records; multi-tenant condition retained |
+| PM-VPCI-A1-2-2 | Unresolved | — | Forensic evidence collection and custody are PM-C12-03 and PM-C10-04; no PM-C06 test |
+| PM-VPCI-A3-2-1 | New subcontrol | PM-C06-06, PM-C06-07 | Data flows, stores and discovered restricted data reconciled at scope revalidation; designated-entity condition retained |
+| PM-VPCI-A3-2-5-1 | New subcontrol | PM-C06-07 | Detector qualified per supported store and file type; designated-entity condition retained |
+| PM-VPCI-A3-2-5-2 | New subcontrol | PM-C06-07 | Unexpected finding quarantined and routed to investigation; containment remains PM-C12-03; designated-entity condition retained |
+| PM-VPCI-A3-2-6-1 | Unresolved | — | Investigation of an attempted transfer is PM-C12; PM-C06-03 tests the denial, not the response |
+| PM-VSOC-CC2-1 | New subcontrol | PM-C06-06 | Classified data and flow inventory reconciled against observed locations; derived-summary labelling remains PM-C15-08 |
+| PM-VSOC-CC2-3 | Unresolved | — | External communication of boundaries and commitments; no PM-C06 assertion |
+| PM-VSOC-CC3-2 | Unresolved | — | Risk assessment process is PM-C02-02; no PM-C06 enforcement assertion |
+| PM-VSOC-CC6-1 | New subcontrol | PM-C06-03, PM-C06-06 | Classified asset inventory and retrieval and storage boundary portions; identity portions remain PM-C05 |
+| PM-VSOC-CC6-5 | Linked | PM-C06-04 | Hold protection, authorized disposal and provider disposal evidence; media sanitization remains PM-C14-04 |
+| PM-VSOC-CC7-3 | Unresolved | — | Event triage is PM-C12-02; no PM-C06 test supplies affected classification to triage (see open question) |
+| PM-VSOC-CC9-2 | Unresolved | — | Supplier assessment; no PM-C06 assertion |
+| PM-VSOC-PI1-2 | Unresolved | — | Schema, replay and completeness validation are PM-C15-02; PM-C06-02 tests classification, not input validity |
+| PM-VSOC-PI1-4 | Unresolved | — | Output validation is PM-C15-06 and recipient scope PM-C05-03; row test does not vary classification |
+| PM-VSOC-PI1-5 | Linked | PM-C06-05 | Restore without reviving deleted content matches; write reconciliation remains PM-C15-05 |
+| PM-VSOC-P1-1 | Unresolved | — | Privacy notice content is PM-C16-02; no PM-C06 test |
+| PM-VSOC-P2-1 | New subcontrol | PM-C06-08 | Withdrawn choice propagated as a restriction to derivatives; consent capture remains PM-C16-02 |
+| PM-VSOC-P5-1 | Unresolved | — | Requester verification and response are PM-C16-04; no PM-C06 assertion |
+| PM-VSOC-P5-2 | New subcontrol | PM-C06-08 | Correction propagation to indexes and caches; no existing PM-C06 test; recipient notice remains PM-C16-04 |
+| PM-VSOC-P6-1 | Unresolved | — | Purpose, consent and recipient gating is PM-C16-03; row test varies destination, not classification |
+| PM-VSOC-P6-2 | Unresolved | — | Disclosure register is PM-C10-02 and PM-C16-03; no PM-C06 test |
+| PM-VSOC-P6-3 | Unresolved | — | Unauthorized disclosure case handling is PM-C12 and PM-C16-05 |
+| PM-VSOC-P6-4 | Unresolved | — | Third-party privacy commitments are PM-C02 and PM-C16-03 |
+| PM-VISO-4-3 | Unresolved | — | ISMS scope determination is PM-C01-02; data inventory informs but does not test it |
+| PM-VISO-6-1-2 | Unresolved | — | Risk assessment process is PM-C02-02; no PM-C06 enforcement assertion |
+| PM-VISO-7-5-3 | Unresolved | — | Document access and revision are PM-C05-03 and PM-C10-05; row test reviews retention rather than exercising holds or disposal |
+| PM-VISO-A-5-9 | New subcontrol | PM-C06-06 | Data and knowledge inventory with owners compared with actual stores; components remain PM-C04-02 |
+| PM-VISO-A-5-11 | Unresolved | — | Asset and access return are PM-C05-06 and PM-C14; no PM-C06 test of information return |
+| PM-VISO-A-5-14 | Linked | PM-C06-03 | Restricted material denied to public Git and unauthorized models with redacted audit; channel remains PM-C07-02 |
+| PM-VISO-A-5-19 | Unresolved | — | Supplier risk assessment is PM-C02-04; no PM-C06 test |
+| PM-VISO-A-5-20 | Unresolved | — | Supplier agreement terms are PM-C02-04; no PM-C06 test |
+| PM-VISO-A-5-23 | Unresolved | — | Cloud exit and portability; PM-C06-04 records provider deletion but the row test does not exercise disposal |
+| PM-VISO-A-5-28 | Unresolved | — | Evidence custody is PM-C10-04 and PM-C12-03; no PM-C06 test |
+| PM-VISO-A-5-32 | Unresolved | — | Dataset and asset rights are licensing under PM-C09-03; no PM-C06 test |
+| PM-VISO-A-5-33 | Linked | PM-C06-04 | Purpose-specific retention and authorized disposal; integrity and recovery remain PM-C10-04 and PM-C13 |
+| PM-VISO-A-5-34 | New subcontrol | PM-C06-02, PM-C06-04, PM-C06-08 | Personal-data intake, deletion and correction propagation portions; prohibited transfer remains PM-C15-03 and privacy roles PM-C16 |
+| PM-VISO-A-6-5 | Unresolved | — | Offboarding revocation and asset return are PM-C05-06 and PM-C14-03 |
+| PM-VISO-A-6-6 | Linked | PM-C06-03 | Restricted sharing denied without authorization; agreement assessment remains PM-C02-04 and PM-C16-03 |
+| PM-VISO-A-7-6 | Unresolved | — | Secure-area procedures are physical under PM-C14-02 |
+| PM-VISO-A-7-7 | Unresolved | — | Screen lock and physical handling are PM-C05-04 and PM-C14 |
+| PM-VISO-A-7-10 | Unresolved | — | Media custody, transfer and disposition are PM-C14-04; no PM-C06 media test |
+| PM-VISO-A-7-14 | Linked | PM-C06-04 | Hold protection and disposal reconciliation; media sanitization remains PM-C14-04 |
+| PM-VISO-A-8-3 | Linked | PM-C06-03 | Cross-tenant retrieval and vector search denial for original and derived records |
+| PM-VISO-A-8-4 | Linked | PM-C06-03 | Restricted-data publication denial portion; repository grants and protected promotion remain PM-C05 and PM-C09 |
+| PM-VISO-A-8-15 | Linked | PM-C06-03 | Redaction of restricted values in event records; collection and integrity remain PM-C10 |
+| PM-VISO-A-8-24 | Unresolved | — | Cryptographic policy and key lifecycle are PM-C07 |
+| PM-VISO-A-8-26 | Unresolved | — | Requirements derivation; no enforcement assertion to test |
+| PM-VISO-A-8-30 | Unresolved | — | Contracted development governance is PM-C02-04 and PM-C09-02; no PM-C06 test of client material handling |
+| PM-VISO-A-8-31 | Unresolved | — | No PM-C06 assertion excludes production data classes from non-production stores (see open question) |
+
 ## Evidence record and lifecycle
 
 Persist a versioned control assessment record and immutable evidence references: framework/version/requirement, formal applicability and rationale, baseline relevance and risk rationale, scope, control design/revision, actual accountable owner, responsibility split, ADR and implementation reference, verification ID and criteria, trigger/cadence, expected event population, observed timestamp and actor, result (pass/fail/missing/not run), artifact digest, evidence classification/location/retention, reviewer, corrective action, exception authority and expiry. Do not infer success from absent evidence. Store confidential evidence in authorized project systems, not public Git. Use existing CI artifacts and operational records; retain integrity and independently verify completeness. Only an authorized independent reviewer and accountable human can close a finding; an AI-generated recommendation alone cannot.
@@ -556,6 +667,8 @@ The [2026-12-21 static audit](reviews/2026-12-21-static-control-audit.md) verifi
 
 2026-12-22, proposed and unreviewed: reconciled all 33 previously uncovered PM-C15 parent pairs ([governed workflow family semantic reconciliation](#governed-workflow-family-semantic-reconciliation)). 8 pairs linked to existing PM-C15 subcontrols (10 links), 6 pairs linked to two new subcontrols PM-C15-07 and PM-C15-08, and 19 pairs left unresolved with recorded reasons. Structural validation reports zero errors; 82 subcontrols, 858 links, 803/1509 covered parent pairs; 706 remain, of which 19 are PM-C15. Independent semantic review is required before any link is relied on.
 
+2026-12-22, proposed and unreviewed: reconciled all 80 previously uncovered PM-C06 parent pairs ([data protection and lifecycle family semantic reconciliation](#data-protection-and-lifecycle-family-semantic-reconciliation)). 16 pairs linked to existing PM-C06 subcontrols (16 links), 13 pairs linked to three new subcontrols PM-C06-06 to PM-C06-08 (19 links, including 5 to existing subcontrols), and 51 pairs left unresolved with recorded reasons. Structural validation reports zero errors; 85 subcontrols, 893 links, 832/1509 covered parent pairs; 677 remain, of which 51 are PM-C06. Independent semantic review is required before any link is relied on.
+
 ## Acceptance criteria
 
 - [ ] Reconcile exact requirement IDs, conditions and verification procedures from authorized text; add omitted IDs and remove erroneous entries with history.
@@ -587,3 +700,4 @@ The [2026-12-21 static audit](reviews/2026-12-21-static-control-audit.md) verifi
 | 0.14 | 2026-12-22 | Proposed identity family pair reconciliation and three narrower identity subcontrols; unresolved pairs recorded |
 | 0.15 | 2026-12-22 | Proposed network and execution boundary family pair reconciliation and two narrower PM-C03 subcontrols; unresolved pairs recorded |
 | 0.16 | 2026-12-22 | Proposed governed workflow family pair reconciliation and two narrower PM-C15 subcontrols; unresolved pairs recorded |
+| 0.17 | 2026-12-22 | Proposed data protection and lifecycle family pair reconciliation and three narrower PM-C06 subcontrols; unresolved pairs recorded |

@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.48 |
+| Revision | 0.49 |
 | Updated | 2026-12-22 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -286,6 +286,8 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 
 2026-12-22, proposed and unreviewed: reconciled all 33 uncovered PM-C15 governed workflow pairs in [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#governed-workflow-family-semantic-reconciliation): 8 linked to existing subcontrols, 6 linked to new PM-C15-07 and PM-C15-08, 19 unresolved with reasons. Zero structural errors; 82 subcontrols, 858 links, 803/1509 covered parent pairs; 706 remain. All 19 RM-08 findings and nine blockers remain open; independent semantic review pending.
 
+2026-12-22, proposed and unreviewed: reconciled all 80 uncovered PM-C06 data protection and lifecycle pairs in [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#data-protection-and-lifecycle-family-semantic-reconciliation): 16 linked to existing subcontrols, 13 linked to new PM-C06-06 to PM-C06-08, 51 unresolved with reasons. Zero structural errors; 85 subcontrols, 893 links, 832/1509 covered parent pairs; 677 remain. All 19 RM-08 findings and nine blockers remain open; independent semantic review pending.
+
 ## Revision history
 
 | Revision | Date | Change |
@@ -338,3 +340,4 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 | 0.46 | 2026-12-22 | Recorded proposed identity family pair reconciliation |
 | 0.47 | 2026-12-22 | Recorded proposed network and execution boundary family pair reconciliation |
 | 0.48 | 2026-12-22 | Recorded proposed governed workflow family pair reconciliation |
+| 0.49 | 2026-12-22 | Recorded proposed data protection and lifecycle family pair reconciliation |
