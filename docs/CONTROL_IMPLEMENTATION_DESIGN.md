@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-45 |
-| Revision | 0.17 |
+| Revision | 0.18 |
 | Updated | 2026-12-22 |
 | Owner | GGCLTMGT |
 | Status | Proposed project control designs under approved RM-08; normative mapping, owners, qualification and verification pending |
@@ -626,6 +626,84 @@ Each row records the disposition of one previously uncovered PM-C06 parent pair.
 | PM-VISO-A-8-30 | Unresolved | — | Contracted development governance is PM-C02-04 and PM-C09-02; no PM-C06 test of client material handling |
 | PM-VISO-A-8-31 | Unresolved | — | No PM-C06 assertion excludes production data classes from non-production stores (see open question) |
 
+## Software change and release family semantic reconciliation
+
+2026-12-22, proposed and unreviewed. Reconciled each of the 49 PM-C09 parent pairs that lacked a narrower link at baseline `01e591d` against the draft requirement assertion, source condition and planned verification of the framework row, and the assertion and test of each existing PM-C09 subcontrol. Two narrower designs address gaps that no existing PM-C09 subcontrol tests: a security verification gate whose required checks are derived from the significance of each change, and versioned secure development procedures with accountable roles reconciled to actual change records. Pairs without a genuine fit remain unresolved with a stated reason. A link records draft engineering traceability only; it does not activate a conditional or historical requirement, decide applicability or claim normative equivalence. All tests are unexecuted. Existing rows, identifiers and earlier crosswalk rows are unchanged.
+
+| Subcontrol | Proposed owner role | Trigger | Implementation contract | Verification ID and pass condition | Required evidence |
+| --- | --- | --- | --- | --- | --- |
+| PM-C09-06 — Change-triggered security verification gate | Release / assurance | Each governed change before protected acceptance or promotion and on trigger rule change | Classify the significance of each change from its changed components, boundaries, dependencies and configuration using versioned deterministic trigger rules evaluated through PM-48. Derive the required verification set for the exact revision, which may include configuration validation against the approved baseline, vulnerability scans, control retests on affected resources, an impact assessment record and penetration test referral. Block protected acceptance or promotion until each required result is bound to the exact revision and passes, or carries an authorized disposition where the applicable obligation permits one. A missing, stale, timed-out or empty result counts as not passed and raises a control-health signal. Record triggered obligations even when another family performs them; scan conduct, test execution and assessment content remain PM-C08, PM-C11 and PM-C02. | PM-V09-06: In an isolated fixture, a synthetic change that adds an exposed component triggers configuration validation, scans and control retests; promotion stays blocked while a required result is missing, refers to the prior revision, reports an unresolved finding above the applicable threshold or comes from a scanner that exited without output, and the empty result raises a health signal; a documentation-only change triggers only its defined checks; complete passing results for the exact revision allow promotion and the trigger decision is recorded. | Trigger rule revision, change classification, required verification set, revision-bound results, gate decisions and health signals |
+| PM-C09-07 — Secure development procedure and accountable roles | Software / governance | At procedure, pipeline or role assignment change | Version secure development, build, release and deployment procedures and link each to the enforcing pipeline configuration and the applicable control obligations. Assign accountable humans for design, review, vulnerability triage, build and release; agents may execute bounded steps but cannot hold or appoint approval roles. Record the procedure revision, executing role and approver on each change and release record, and record communication of material procedure changes to the assigned roles. Policy governance remains PM-C01-05 and evidence procedure governance remains PM-C10-08. | PM-V09-07: A synthetic change or release executed under a superseded procedure revision, through a pipeline step absent from the current procedure, or with an unassigned or agent-held approver role is denied or flagged; sampled change records reconcile to current role assignments and procedure revisions; communication of a material procedure change is recorded for each assigned role. | Procedure revisions, pipeline-to-procedure mapping, role assignments, change record reconciliation and communication records |
+
+### Software change and release reconciliation crosswalk
+
+These rows supplement the earlier PM-C09 crosswalk rows; earlier links are retained.
+
+| Subcontrol | Existing framework verification intents |
+| --- | --- |
+| PM-C09-02 | PM-VPCI-1-2-8, PM-VPCI-6-2-3-1, PM-VPCI-6-5-4, PM-VSOC-CC3-3, PM-VSOC-CC5-1, PM-VISO-A-5-3, PM-VISO-A-8-26, PM-VISO-A-8-28 |
+| PM-C09-03 | PM-VISO-A-8-19 |
+| PM-C09-04 | PM-VPCI-8-6-2 |
+| PM-C09-05 | PM-VISO-A-8-19 |
+| PM-C09-06 | PM-VPCI-2-2-1, PM-VPCI-6-3-3, PM-VPCI-10-7-2, PM-VPCI-11-3-1-3, PM-VPCI-11-3-2-1, PM-VPCI-A3-2-2-1, PM-VPCI-A3-3-1, PM-VSOC-CC3-4, PM-VISO-A-8-8, PM-VISO-A-8-29 |
+| PM-C09-07 | PM-VPCI-6-1-1, PM-VPCI-6-1-2, PM-VSOC-CC5-3, PM-VISO-A-5-37 |
+
+### Software change and release pair dispositions
+
+Each row records the disposition of one previously uncovered PM-C09 parent pair. A pair is recorded as a new subcontrol disposition when any of its links is to PM-C09-06 or PM-C09-07. Conditional and historical source conditions in PM-40, PM-41 and PM-42 are unchanged.
+
+| Framework intent | Disposition | Narrower control | Rationale |
+| --- | --- | --- | --- |
+| PM-VPCI-1-2-8 | Linked | PM-C09-02 | Unapproved edit to protected configuration source fails protected acceptance; drift detection remains PM-C04-04 and PM-C04-05 |
+| PM-VPCI-2-2-1 | New subcontrol | PM-C09-06 | Configuration validation result required before promotion of a new deployment; hardening profiles remain PM-C04-03 |
+| PM-VPCI-3-7-7 | Unresolved | — | Key substitution is a runtime key lifecycle operation under PM-C07; PM-C09-02 governs source changes, not provider key actions |
+| PM-VPCI-6-1-1 | New subcontrol | PM-C09-07 | Versioned development and release procedures linked to pipeline and change records; no existing PM-C09 test |
+| PM-VPCI-6-1-2 | New subcontrol | PM-C09-07 | Accountable design, review, triage, build and release roles reconciled to sampled actions; delegation separation also PM-C05-05 |
+| PM-VPCI-6-2-2 | Unresolved | — | Developer competence and training are PM-C02-06; no PM-C09 assertion |
+| PM-VPCI-6-2-3-1 | Linked | PM-C09-02 | Self-review and approval of a different revision fail protected acceptance; reviewer qualification remains PM-C11-03; manual-review condition retained |
+| PM-VPCI-6-3-3 | New subcontrol | PM-C09-06 | Candidate carrying an unresolved finding above the applicable threshold is blocked; deadlines and escalation remain PM-C08-04 |
+| PM-VPCI-6-4-1 | Unresolved | — | Historical superseded row; current web protection is 6.4.2 and retest is PM-C11-05; no link to a retired alternative |
+| PM-VPCI-6-5-4 | Linked | PM-C09-02 | Self-approved promotion fails protected acceptance; wrong-environment promotion is asserted by PM-C09-04 but not exercised by its test (see open question) |
+| PM-VPCI-7-1-1 | Unresolved | — | Access procedures are PM-C05-07; no PM-C09 assertion |
+| PM-VPCI-8-6-2 | Linked | PM-C09-04 | Synthetic credential in source and intermediate history rejected; runtime secret retrieval remains PM-C07; workload password condition retained |
+| PM-VPCI-10-2-1-7 | Unresolved | — | System object event capture is PM-C10 and object inventory PM-C04; no PM-C09 test |
+| PM-VPCI-10-7-2 | New subcontrol | PM-C09-06 | Silent failure of a release pipeline security check blocks promotion and raises a health signal; alerting and response remain PM-C10-06 and PM-C12-02 |
+| PM-VPCI-11-3-1-3 | New subcontrol | PM-C09-06 | Significant change triggers required internal scan and blocks until passing rescan; scan conduct and tester independence remain PM-C08-05 and PM-C11 |
+| PM-VPCI-11-3-2-1 | New subcontrol | PM-C09-06 | Significant change triggers required external scan and blocks until findings at the source threshold are resolved; scan conduct remains PM-C08-05 |
+| PM-VPCI-11-4-1 | Unresolved | — | Penetration test methodology is PM-C11; no PM-C09 assertion |
+| PM-VPCI-11-4-2 | Unresolved | — | PM-C09-06 refers significant changes for testing, but the row test reviews scope, results and independence under PM-C11 |
+| PM-VPCI-11-4-3 | Unresolved | — | PM-C09-06 refers significant changes for testing, but the row test reviews reports and tester qualification under PM-C11 |
+| PM-VPCI-11-5-2 | Unresolved | — | Deployed file integrity comparison is not tested by PM-C09-04, which verifies artifact digest only at promotion |
+| PM-VPCI-11-6-1 | Unresolved | — | Payment-page script monitoring; condition not enabled and no PM-C09 assertion |
+| PM-VPCI-A2-1-2 | Unresolved | — | Legacy POI condition not enabled; no PM-C09 test of legacy change restrictions |
+| PM-VPCI-A3-2-2-1 | New subcontrol | PM-C09-06 | Control retests on affected resources required at change completion; inventory update remains PM-C04; designated-entity condition retained |
+| PM-VPCI-A3-3-1 | New subcontrol | PM-C09-06 | Automated code review and scanner health portion; other control classes remain with their families; designated-entity condition retained |
+| PM-VSOC-CC3-3 | Linked | PM-C09-02 | Change self-approval scenario fails protected acceptance; fraud risk assessment remains PM-C02 |
+| PM-VSOC-CC3-4 | New subcontrol | PM-C09-06 | Change gate rejects a significant change without the required impact assessment record; assessment content remains PM-C02-02 |
+| PM-VSOC-CC5-1 | Linked | PM-C09-02 | Incompatible change approval roles rejected; control derivation from risk remains PM-C02-02 |
+| PM-VSOC-CC5-2 | Unresolved | — | Broad technology control selection; one narrower link would overstate software delivery coverage |
+| PM-VSOC-CC5-3 | New subcontrol | PM-C09-07 | Stale development procedure revision detected on change records; execution population remains PM-C10-08 |
+| PM-VSOC-CC7-1 | Unresolved | — | Drift and advisory monitoring are PM-C04-04 and PM-C08; row test has no change or release gate |
+| PM-VSOC-PI1-1 | Unresolved | — | Quality criteria and schemas are PM-C15-02 and PM-C15-06; PM-C09-02 binds requirements but tests no rejection of undefined criteria |
+| PM-VSOC-PI1-2 | Unresolved | — | Input validation and replay handling are PM-C15-02; no PM-C09 assertion |
+| PM-VSOC-PI1-3 | Unresolved | — | Processing state, idempotency and reconciliation are PM-C15; no PM-C09 assertion |
+| PM-VISO-4-4 | Unresolved | — | Process interface mapping; no PM-C09 enforcement assertion |
+| PM-VISO-7-5-2 | Unresolved | — | Document identity and accepted status metadata; PM-C09-02 explicitly lets ordinary documentation proceed and tests no metadata |
+| PM-VISO-7-5-3 | Unresolved | — | Unauthorized edit is PM-C05-03; no PM-C09 test exercises obsolete document revision use |
+| PM-VISO-10-1 | Unresolved | — | Improvement backlog and outcome review are PM-C01-05 and PM-C11-05; no PM-C09 test |
+| PM-VISO-A-5-3 | Linked | PM-C09-02 | Change author cannot accept own protected work; escalation remains PM-C01-04 |
+| PM-VISO-A-5-27 | Unresolved | — | Lessons to corrective work are PM-C12-05 and PM-C11-05; no PM-C09 test links a change to an incident lesson |
+| PM-VISO-A-5-37 | New subcontrol | PM-C09-07 | Build and deployment procedure revisions linked to execution records; other runbooks remain PM-C12 and PM-C13 |
+| PM-VISO-A-8-7 | Unresolved | — | Malicious content detection and quarantine are PM-C08-03; PM-C09-03 integrity checks do not detect malware |
+| PM-VISO-A-8-8 | New subcontrol | PM-C09-06 | Gate portion: scanner failure or unresolved finding blocks acceptance; ownership and deadlines remain PM-C08 |
+| PM-VISO-A-8-9 | Unresolved | — | Row test exercises drift detection under PM-C04-04; approved-change portion is not tested by the row |
+| PM-VISO-A-8-18 | Unresolved | — | Privileged utility authorization is PM-C05-05; no PM-C09 test of utility execution |
+| PM-VISO-A-8-19 | Linked | PM-C09-03, PM-C09-05 | Unapproved package rejected by pinned qualified inputs and provenance; verified rollback through approved recovery path |
+| PM-VISO-A-8-26 | Linked | PM-C09-02 | Change bound to requirements fails acceptance when a linked test is missing; criteria and threat derivation remain PM-C02 and PM-C11-02 (see open question) |
+| PM-VISO-A-8-27 | Unresolved | — | Architecture and failure semantics are PM-C01, PM-C03 and PM-C15-04; PM-C09-02 does not test ADR or threat model inspection |
+| PM-VISO-A-8-28 | Linked | PM-C09-02 | Identical review and test gate for human and AI changes; scanner detection of vulnerable fixtures remains PM-C08-02 |
+| PM-VISO-A-8-29 | New subcontrol | PM-C09-06 | Acceptance blocked until the triggered security test set passes for the exact revision; test planning remains PM-C11-02 |
+
 ## Evidence record and lifecycle
 
 Persist a versioned control assessment record and immutable evidence references: framework/version/requirement, formal applicability and rationale, baseline relevance and risk rationale, scope, control design/revision, actual accountable owner, responsibility split, ADR and implementation reference, verification ID and criteria, trigger/cadence, expected event population, observed timestamp and actor, result (pass/fail/missing/not run), artifact digest, evidence classification/location/retention, reviewer, corrective action, exception authority and expiry. Do not infer success from absent evidence. Store confidential evidence in authorized project systems, not public Git. Use existing CI artifacts and operational records; retain integrity and independently verify completeness. Only an authorized independent reviewer and accountable human can close a finding; an AI-generated recommendation alone cannot.
@@ -669,6 +747,8 @@ The [2026-12-21 static audit](reviews/2026-12-21-static-control-audit.md) verifi
 
 2026-12-22, proposed and unreviewed: reconciled all 80 previously uncovered PM-C06 parent pairs ([data protection and lifecycle family semantic reconciliation](#data-protection-and-lifecycle-family-semantic-reconciliation)). 16 pairs linked to existing PM-C06 subcontrols (16 links), 13 pairs linked to three new subcontrols PM-C06-06 to PM-C06-08 (19 links, including 5 to existing subcontrols), and 51 pairs left unresolved with recorded reasons. Structural validation reports zero errors; 85 subcontrols, 893 links, 832/1509 covered parent pairs; 677 remain, of which 51 are PM-C06. Independent semantic review is required before any link is relied on.
 
+2026-12-22, proposed and unreviewed: reconciled all 49 previously uncovered PM-C09 parent pairs ([software change and release family semantic reconciliation](#software-change-and-release-family-semantic-reconciliation)). 10 pairs linked to existing PM-C09 subcontrols (11 links), 14 pairs linked to two new subcontrols PM-C09-06 and PM-C09-07 (14 links), and 25 pairs left unresolved with recorded reasons. Structural validation reports zero errors; 87 subcontrols, 918 links, 856/1509 covered parent pairs; 653 remain, of which 25 are PM-C09. Independent semantic review is required before any link is relied on.
+
 ## Acceptance criteria
 
 - [ ] Reconcile exact requirement IDs, conditions and verification procedures from authorized text; add omitted IDs and remove erroneous entries with history.
@@ -701,3 +781,4 @@ The [2026-12-21 static audit](reviews/2026-12-21-static-control-audit.md) verifi
 | 0.15 | 2026-12-22 | Proposed network and execution boundary family pair reconciliation and two narrower PM-C03 subcontrols; unresolved pairs recorded |
 | 0.16 | 2026-12-22 | Proposed governed workflow family pair reconciliation and two narrower PM-C15 subcontrols; unresolved pairs recorded |
 | 0.17 | 2026-12-22 | Proposed data protection and lifecycle family pair reconciliation and three narrower PM-C06 subcontrols; unresolved pairs recorded |
+| 0.18 | 2026-12-22 | Proposed software change and release family pair reconciliation and two narrower PM-C09 subcontrols; unresolved pairs recorded |
