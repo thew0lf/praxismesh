@@ -296,3 +296,7 @@ Added [tools/check-control-crosswalk.mjs](../../tools/check-control-crosswalk.mj
 ## Assurance and testing family reconciliation follow-up
 
 2026-12-22, proposed and unreviewed, baseline `f5b3e19`: all 55 uncovered PM-C11 pairs were dispositioned in [PM-45](../CONTROL_IMPLEMENTATION_DESIGN.md#assurance-and-testing-family-semantic-reconciliation). 18 pairs linked to existing PM-C11 subcontrols, 10 to new PM-C11-06, and 27 left unresolved with reasons. Rerun structural results: zero errors; 89 subcontrols, 961 unique links, 894/1509 parent pairs linked, 615 open. PM-C11 now has 52 of 79 parent pairs linked; 27 remain. Earlier family counts in this record are historical. This is a draft semantic mapping, not normative, runtime or independent verification.
+
+## Privacy and personal data family reconciliation follow-up
+
+2026-12-22, proposed and unreviewed, baseline `bebe13f`: all 22 uncovered PM-C16 pairs were dispositioned in [PM-45](../CONTROL_IMPLEMENTATION_DESIGN.md#privacy-and-personal-data-family-semantic-reconciliation). 4 pairs linked to existing PM-C16 subcontrols, 3 to new PM-C16-06, and 15 left unresolved with reasons. Rerun structural results: zero errors; 90 subcontrols, 968 unique links, 901/1509 parent pairs linked, 608 open. PM-C16 now has 36 of 51 parent pairs linked; 15 remain. Earlier family counts in this record are historical. This is a draft semantic mapping, not normative, runtime or independent verification.
