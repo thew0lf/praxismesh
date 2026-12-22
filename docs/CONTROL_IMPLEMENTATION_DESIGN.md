@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-45 |
-| Revision | 0.20 |
+| Revision | 0.21 |
 | Updated | 2026-12-22 |
 | Owner | GGCLTMGT |
 | Status | Proposed project control designs under approved RM-08; normative mapping, owners, qualification and verification pending |
@@ -883,6 +883,56 @@ Each row records the disposition of one previously uncovered PM-C11 parent pair.
 
 Open questions for independent review: (1) Confirm the PM-C11-06 boundary against PM-C02-03 cadence derivation, PM-C09-06 change triggers, PM-C10-06 log review schedules, PM-C03-05 segmentation route testing and PM-C08-05 scan conduct. (2) PM-V11-03 tests only that a conflicted reviewer cannot close a finding; decide whether to extend it to assignment-time qualification before relying on the PCI 11.1.2 link. (3) No subcontrol tests that manual code review detects a seeded defect (PCI 6.2.3); decide whether PM-C09-02 or PM-C11 should own that assertion. (4) Generic retest links to PM-C11-05 (PCI 11.3.1.1, SOC 2 CC7.1, ISO A.5.27 and A.8.8) are limited to security finding closure, while recovery deficiency retest (SOC 2 A1.3) is left with PM-C13; confirm this distinction. (5) Several unresolved pairs carry a PM-C11-01 parent reference on governance, privacy, identity and recovery rows; decide whether those parent references are erroneous rather than design gaps. Any parent correction requires a recorded matrix change with history.
 
+## Privacy family semantic reconciliation
+
+2026-12-22, proposed and unreviewed. Reconciled each of the 22 PM-C16 parent pairs that lacked a narrower link at baseline `bebe13f` against the draft requirement assertion, source condition and planned verification of the framework row, and the assertion and test of each existing PM-C16 subcontrol. One narrower design addresses a gap that no existing subcontrol tests: proportionality of personal data captured by security monitoring and visitor record sources, including a retention period bounded by applicable law. PM-C10-05 covers evidence access, redaction, holds and authorized retention, and PM-C14-02 covers physical boundaries and provider evidence, but neither tests rejection of extraneous fields, monitoring of unrelated private areas or escalation when a security retention minimum conflicts with a legal limit. Many uncovered PM-C16 pairs are risk, communication, classification, personnel and supplier rows whose assertions match other families or contain no privacy-specific condition; these remain unresolved rather than linked to an ill-fitting test. A link records draft engineering traceability only; it does not activate a conditional or historical requirement, decide applicability or claim normative equivalence. All tests are unexecuted. Existing rows, identifiers and earlier crosswalk rows are unchanged.
+
+| Subcontrol | Proposed owner role | Trigger | Implementation contract | Verification ID and pass condition | Required evidence |
+| --- | --- | --- | --- | --- | --- |
+| PM-C16-06 — Personal data in security monitoring records | Privacy / security owner | Before enabling or changing a security monitoring, physical entry, visitor or intrusion detection record source that captures personal information, and at retention expiry | For each such source, record the security purpose, approved monitored population and locations, minimum required fields, authorized readers and a retention period that meets the applicable security minimum without exceeding an applicable legal limit. When a security minimum and a legal limit conflict, or applicability is unknown, escalate to the accountable privacy owner instead of selecting either value automatically. Reject capture of fields, populations or locations outside the approved record, such as unrelated household areas. Conditional physical and facility source conditions remain unchanged until applicability is decided. Evidence access, redaction and holds remain PM-C10-05; physical boundary and provider evidence remain PM-C14-02. | PM-V16-06: A synthetic visitor-record configuration with an extraneous personal field, a monitoring source whose coverage includes an unrelated private area, a retention setting beyond the recorded legal limit and a source whose security minimum conflicts with its legal limit are each rejected or escalated; an approved minimal configuration within its recorded retention bounds passes, and expired records become eligible for authorized disposal unless held. | Monitoring source record, field and population approval, retention basis, conflict escalation and rejection evidence |
+
+### Privacy reconciliation crosswalk
+
+These rows supplement the earlier PM-C16 crosswalk rows; earlier links are retained.
+
+| Subcontrol | Existing framework verification intents |
+| --- | --- |
+| PM-C16-02 | PM-VISO-A-8-33 |
+| PM-C16-03 | PM-VISO-A-5-20, PM-VISO-A-8-12 |
+| PM-C16-05 | PM-VSOC-CC2-3, PM-VSOC-CC7-3, PM-VSOC-CC7-4 |
+| PM-C16-06 | PM-VPCI-9-2-1-1, PM-VPCI-9-3-4, PM-VISO-A-7-4 |
+
+### Privacy pair dispositions
+
+Each row records the disposition of one previously uncovered PM-C16 parent pair. A pair is recorded as a new subcontrol disposition when any of its links is to PM-C16-06. Conditional and historical source conditions in PM-40, PM-41 and PM-42 are unchanged.
+
+| Framework intent | Disposition | Narrower control | Rationale |
+| --- | --- | --- | --- |
+| PM-VPCI-5-4-1 | Unresolved | — | Anti-phishing detection is PM-C08-03; the row's restriction on inspecting unrelated private inboxes is not exercised by the row test, and no PM-C16 test covers message inspection (see open question) |
+| PM-VPCI-9-2-1-1 | New subcontrol | PM-C16-06 | Entrance monitoring retention bounded by applicable law and exclusion of unrelated household areas; evidence access and holds remain PM-C10-05 and provider evidence PM-C14-02; sensitive-area condition retained |
+| PM-VPCI-9-3-4 | New subcontrol | PM-C16-06 | Visitor record minimum fields, restricted readers and lawful retention; record attribution remains PM-C10-02 |
+| PM-VPCI-9-4-4 | Unresolved | — | Per-media approval bound to recipient and custody is PM-C14-04 and PM-C05-03; PM-C16-03 tests broker-mediated transfer, not physical media custody |
+| PM-VPCI-11-4-7 | Unresolved | — | Multi-tenant service-provider condition not enabled; no PM-C16 test of withholding other tenants' findings |
+| PM-VSOC-CC2-3 | Linked | PM-C16-05 | Inbound concern intake through a confidential channel stays open until documented disposition; published commitments and external notices remain PM-C12-04 |
+| PM-VSOC-CC3-2 | Unresolved | — | Risk records, treatment and residual-risk approval are PM-C02-02; no PM-C16 privacy impact assessment test (see open question) |
+| PM-VSOC-CC7-3 | Linked | PM-C16-05 | Privacy impact portion: a synthetic disclosure triggers scoped assessment of affected personal data; general triage and severity remain PM-C12-02 |
+| PM-VSOC-CC7-4 | Linked | PM-C16-05 | Applicable privacy notice-duty assessment and correction of processing within response; containment remains PM-C12-03, revocation PM-C05-06 and notice authorization PM-C12-04 |
+| PM-VSOC-P4-2 | Unresolved | — | Purpose-based retention, expiry and hold execution are PM-C06-04; PM-C16-02 records purpose but its test does not exercise retention periods |
+| PM-VISO-6-1-2 | Unresolved | — | Repeatable risk criteria and ranking are PM-C02-02; no PM-C16 privacy impact assessment test (see open question) |
+| PM-VISO-7-4 | Unresolved | — | Communication planning is PM-C12-04 and PM-C01; the row contains no privacy-specific assertion |
+| PM-VISO-A-5-5 | Unresolved | — | Authority contact register is PM-C12-04; PM-V16-05 does not test contact currency by jurisdiction |
+| PM-VISO-A-5-12 | Unresolved | — | Classification and derivative inheritance are PM-C06-02 and PM-C06-03; PM-C16-02 records personal data categories but has no classification test |
+| PM-VISO-A-5-20 | Linked | PM-C16-03 | Privacy, transfer and recipient terms assessed before transfer; unqualified provider blocked; general supplier agreement coverage remains PM-C02-04 |
+| PM-VISO-A-5-31 | Unresolved | — | Obligation register is PM-C01-03; PM-C16-02 records privacy obligations per processing activity, but its test does not trace obligations to treatment and current source; no exhaustive jurisdiction mapping under RM-08 |
+| PM-VISO-A-6-2 | Unresolved | — | Engagement terms and acknowledgment before access are PM-C02-06 and PM-C05-08; no privacy-specific assertion or PM-C16 test |
+| PM-VISO-A-6-4 | Unresolved | — | Personnel violation referral and disposition are accountable human decisions under PM-C01-04 with access response under PM-C05-06; PM-C16-05 handles privacy complaints, not disciplinary routing |
+| PM-VISO-A-7-4 | New subcontrol | PM-C16-06 | Monitoring coverage excludes unrelated private areas and retention stays within the recorded legal limit; alarm routing remains PM-C10-06 and provider evidence PM-C14-02; facility condition retained |
+| PM-VISO-A-8-11 | Unresolved | — | Masking and unmasking denial are PM-C06-03; no PM-C16 test of masking or re-identification risk |
+| PM-VISO-A-8-12 | Linked | PM-C16-03 | Approved destination and purpose enforced at the broker for personal data transfers; content inspection remains PM-C06-03, network egress PM-C03-03 and model endpoints PM-C15-03 |
+| PM-VISO-A-8-33 | Linked | PM-C16-02 | Exceptional use of real personal data for testing is a use outside the recorded purpose and is denied or reviewed; marker detection remains PM-C06-02 and execution fidelity PM-C11-04 |
+
+Open questions for independent review: (1) Confirm the PM-C16-06 boundary against PM-C10-05 evidence access, redaction and retention, PM-C10-06 alert routing and PM-C14-02 physical boundaries, and decide whether the security-minimum and legal-limit conflict escalation should be a PM-48 rule. (2) PCI 5.4.1 restricts inspection of unrelated private inboxes; decide whether that restriction needs its own assertion and fixture or whether the PM-C16-01 parent reference records only a scoping caution. (3) SOC 2 CC3.2 and ISO 6.1.2 carry PM-C16-01 parent references; decide whether privacy impact assessment requires a PM-C16 subcontrol or belongs as an impact dimension in PM-C02-02. (4) The PM-C16-05 links for SOC 2 CC2.3, CC7.3 and CC7.4 rely on PM-V16-05 exercising both a disclosure and a complaint fixture; PM-V16-05 does not explicitly test notice-deadline assessment, so confirm the links before relying on them. (5) Several unresolved pairs, such as ISO 7.4, A.6.2 and PCI 11.4.7, carry a PM-C16-01 parent reference on rows without a privacy-specific condition; decide whether those references are erroneous rather than design gaps. Any parent correction requires a recorded matrix change with history.
+
 ## Evidence record and lifecycle
 
 Persist a versioned control assessment record and immutable evidence references: framework/version/requirement, formal applicability and rationale, baseline relevance and risk rationale, scope, control design/revision, actual accountable owner, responsibility split, ADR and implementation reference, verification ID and criteria, trigger/cadence, expected event population, observed timestamp and actor, result (pass/fail/missing/not run), artifact digest, evidence classification/location/retention, reviewer, corrective action, exception authority and expiry. Do not infer success from absent evidence. Store confidential evidence in authorized project systems, not public Git. Use existing CI artifacts and operational records; retain integrity and independently verify completeness. Only an authorized independent reviewer and accountable human can close a finding; an AI-generated recommendation alone cannot.
@@ -932,6 +982,8 @@ The [2026-12-21 static audit](reviews/2026-12-21-static-control-audit.md) verifi
 
 2026-12-22, proposed and unreviewed: reconciled all 55 previously uncovered PM-C11 parent pairs ([assurance and testing family semantic reconciliation](#assurance-and-testing-family-semantic-reconciliation)). 18 pairs linked to existing PM-C11 subcontrols (19 links), 10 pairs linked to one new subcontrol PM-C11-06 (13 links, including 3 to existing PM-C11-05), and 27 pairs left unresolved with recorded reasons; most unresolved pairs are governance, competence, recovery, privacy and identity rows whose assertions match other families. Structural validation reports zero errors; 89 subcontrols, 961 links, 894/1509 covered parent pairs; 615 remain, of which 27 are PM-C11. Independent semantic review is required before any link is relied on.
 
+2026-12-22, proposed and unreviewed: reconciled all 22 previously uncovered PM-C16 parent pairs ([privacy family semantic reconciliation](#privacy-family-semantic-reconciliation)). 6 pairs linked to existing PM-C16 subcontrols (6 links), 3 pairs linked to one new subcontrol PM-C16-06 (3 links), and 13 pairs left unresolved with recorded reasons; most unresolved pairs are risk, communication, classification, personnel and supplier rows whose assertions match other families or contain no privacy-specific condition. Structural validation reports zero errors; 90 subcontrols, 970 links, 903/1509 covered parent pairs; 606 remain, of which 13 are PM-C16. Independent semantic review is required before any link is relied on.
+
 ## Acceptance criteria
 
 - [ ] Reconcile exact requirement IDs, conditions and verification procedures from authorized text; add omitted IDs and remove erroneous entries with history.
@@ -967,3 +1019,4 @@ The [2026-12-21 static audit](reviews/2026-12-21-static-control-audit.md) verifi
 | 0.18 | 2026-12-22 | Proposed software change and release family pair reconciliation and two narrower PM-C09 subcontrols; unresolved pairs recorded |
 | 0.19 | 2026-12-22 | Proposed risk, supplier and competence family pair reconciliation and one narrower PM-C02 subcontrol; unresolved pairs and open questions recorded |
 | 0.20 | 2026-12-22 | Proposed assurance and testing family pair reconciliation and one narrower PM-C11 subcontrol; unresolved pairs and open questions recorded |
+| 0.21 | 2026-12-22 | Proposed privacy family pair reconciliation and one narrower PM-C16 subcontrol; unresolved pairs and open questions recorded |
