@@ -284,3 +284,7 @@ Added [tools/check-control-crosswalk.mjs](../../tools/check-control-crosswalk.mj
 ## Data protection and lifecycle family reconciliation follow-up
 
 2026-12-22, proposed and unreviewed, baseline `9063950`: all 80 uncovered PM-C06 pairs were dispositioned in [PM-45](../CONTROL_IMPLEMENTATION_DESIGN.md#data-protection-and-lifecycle-family-semantic-reconciliation). 16 pairs linked to existing PM-C06 subcontrols, 13 to new PM-C06-06 to PM-C06-08, and 51 left unresolved with reasons. Rerun structural results: zero errors; 85 subcontrols, 893 unique links, 832/1509 parent pairs linked, 677 open. PM-C06 now has 62 of 113 parent pairs linked; 51 remain. Earlier family counts in this record are historical. This is a draft semantic mapping, not normative, runtime or independent verification.
+
+## Software change and release family reconciliation follow-up
+
+2026-12-22, proposed and unreviewed, baseline `01e591d`: all 49 uncovered PM-C09 pairs were dispositioned in [PM-45](../CONTROL_IMPLEMENTATION_DESIGN.md#software-change-and-release-family-semantic-reconciliation). 12 pairs linked to existing PM-C09 subcontrols, 15 to new PM-C09-06 to PM-C09-08, and 22 left unresolved with reasons. Rerun structural results: zero errors; 88 subcontrols, 922 unique links, 859/1509 parent pairs linked, 650 open. PM-C09 now has 54 of 76 parent pairs linked; 22 remain. Earlier family counts in this record are historical. This is a draft semantic mapping, not normative, runtime or independent verification.
