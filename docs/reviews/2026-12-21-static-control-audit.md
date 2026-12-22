@@ -276,3 +276,7 @@ Added [tools/check-control-crosswalk.mjs](../../tools/check-control-crosswalk.mj
 ## Network and execution boundary family reconciliation follow-up
 
 2026-12-22, proposed and unreviewed, baseline `80f211b`: all 55 uncovered PM-C03 pairs were dispositioned in [PM-45](../CONTROL_IMPLEMENTATION_DESIGN.md#network-and-execution-boundary-family-semantic-reconciliation). 12 pairs linked to existing PM-C03 subcontrols, 8 to new PM-C03-06 and PM-C03-07, and 35 left unresolved with reasons. Rerun structural results: zero errors; 80 subcontrols, 842 unique links, 789/1509 parent pairs linked, 720 open. PM-C03 now has 57 of 92 parent pairs linked; 35 remain. Earlier family counts in this record are historical. This is a draft semantic mapping, not normative, runtime or independent verification.
+
+## Governed workflow family reconciliation follow-up
+
+2026-12-22, proposed and unreviewed, baseline `25d6959`: all 33 uncovered PM-C15 pairs were dispositioned in [PM-45](../CONTROL_IMPLEMENTATION_DESIGN.md#governed-workflow-family-semantic-reconciliation). 8 pairs linked to existing PM-C15 subcontrols, 6 to new PM-C15-07 and PM-C15-08, and 19 left unresolved with reasons. Rerun structural results: zero errors; 82 subcontrols, 858 unique links, 803/1509 parent pairs linked, 706 open. PM-C15 now has 38 of 57 parent pairs linked; 19 remain. Earlier family counts in this record are historical. This is a draft semantic mapping, not normative, runtime or independent verification.

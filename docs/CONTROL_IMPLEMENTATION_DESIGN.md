@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-45 |
-| Revision | 0.15 |
+| Revision | 0.16 |
 | Updated | 2026-12-22 |
 | Owner | GGCLTMGT |
 | Status | Proposed project control designs under approved RM-08; normative mapping, owners, qualification and verification pending |
@@ -453,6 +453,68 @@ Each row records the disposition of one previously uncovered PM-C03 parent pair.
 | PM-VISO-A-8-26 | Unresolved | — | Requirements derivation; no enforcement assertion to test |
 | PM-VISO-A-8-31 | Linked | PM-C03-05 | Cross-environment path denial verified by segmentation; credentials remain PM-C05-09 |
 
+## Governed workflow family semantic reconciliation
+
+2026-12-22, proposed and unreviewed. Reconciled each of the 33 PM-C15 parent pairs that lacked a narrower link at baseline `25d6959` against the draft requirement assertion, source condition and planned verification of the framework row, and the assertion and test of each existing PM-C15 subcontrol. Two narrower designs address gaps that no existing PM-C15 subcontrol tests: anomaly signals from agent, model and tool activity, and provenance and labelling of model-derived content. Pairs without a genuine fit remain unresolved with a stated reason. A link records draft engineering traceability only; it does not activate a conditional or historical requirement, decide applicability or claim normative equivalence. All tests are unexecuted. Existing rows, identifiers and earlier crosswalk rows are unchanged.
+
+| Subcontrol | Proposed owner role | Trigger | Implementation contract | Verification ID and pass condition | Required evidence |
+| --- | --- | --- | --- | --- | --- |
+| PM-C15-07 — Agent activity anomaly signals | Security / AI | During task execution and on signal producer, detection rule or policy change | Emit structured signals for denied or quarantined model and tool invocations, attempted scope expansion, injected-instruction detections, unexpected destinations and repeated failed effects; correlate them with task, actor and scope and route them to the accountable triage role through qualified existing detection. Deterministic rules decide alerting; model-assisted triage may annotate but cannot suppress, downgrade or close a required signal. A silent signal producer is not healthy. | PM-V15-07: In an isolated fixture, a burst of denied tool calls and an out-of-scope destination attempt raise a correlated alert to the assigned triage role; a model-generated recommendation to dismiss a seeded required signal leaves it open; stopping the signal producer raises a health alert. | Signal contract, detection rule revision, alert and triage records, producer health evidence |
+| PM-C15-08 — Model-derived content provenance and labelling | Software / AI | Each persisted model or tool output and on input revision or classification change | Label each persisted model- or tool-derived artifact as derived, with model and version, input revisions and the most restrictive input classification. Derived content cannot be stored or presented as an original observation, verified personal fact or control evidence unless separately validated; inferred values carry an explicit inferred marker. Mark derived content stale when a material input revision is superseded. | PM-V15-08: A synthetic summary stored without a derivation label is rejected; a derived summary offered as control evidence is refused; output from a restricted-labelled input carries that label through export; an inferred attribute is marked inferred; superseding an input marks dependent derived content stale. | Derivation label schema, label propagation results, evidence refusal and staleness records |
+
+### Governed workflow reconciliation crosswalk
+
+These rows supplement the earlier PM-C15 crosswalk rows; earlier links are retained.
+
+| Subcontrol | Existing framework verification intents |
+| --- | --- |
+| PM-C15-03 | PM-VSOC-CC6-1, PM-VISO-A-5-34 |
+| PM-C15-04 | PM-VPCI-7-2-3, PM-VPCI-8-2-4, PM-VPCI-10-2-1-2, PM-VSOC-CC3-3, PM-VSOC-CC6-3 |
+| PM-C15-05 | PM-VPCI-10-2-1-2 |
+| PM-C15-06 | PM-VPCI-6-2-1, PM-VSOC-CC3-3 |
+| PM-C15-07 | PM-VPCI-10-4-1-1, PM-VSOC-CC7-2, PM-VISO-A-8-16 |
+| PM-C15-08 | PM-VSOC-CC2-1, PM-VSOC-P7-1, PM-VISO-A-5-13 |
+
+### Governed workflow pair dispositions
+
+Each row records the disposition of one previously uncovered PM-C15 parent pair. Conditional and historical source conditions in PM-40, PM-41 and PM-42 are unchanged.
+
+| Framework intent | Disposition | Narrower control | Rationale |
+| --- | --- | --- | --- |
+| PM-VPCI-6-2-1 | Linked | PM-C15-06 | Agent-produced change accepted only with passing tests, requirements check and independent review; threat review remains PM-C09 and PM-C01 |
+| PM-VPCI-7-2-1 | Unresolved | — | Role and resource matrix comparison is PM-C05-03; PM-C15-03 enforces invocation capability but tests no matrix |
+| PM-VPCI-7-2-3 | Linked | PM-C15-04 | Access grant as protected effect: approval bound to target and validity; expired and self-approval rejected |
+| PM-VPCI-7-3-2 | Unresolved | — | Role-to-permission and workload identity enforcement is PM-C05-03; no PM-C15 test of role assignments |
+| PM-VPCI-7-3-3 | Unresolved | — | Grant-level default deny and policy outage; no PM-C15 test exercises authorization policy unavailability (see open question) |
+| PM-VPCI-8-2-4 | Linked | PM-C15-04 | Identity lifecycle change as protected effect; approval binding to exact target and parameters rejects mismatched change |
+| PM-VPCI-8-2-8 | Unresolved | — | Interactive session timeout is PM-C05-04; workload identity separation is PM-C05-02 |
+| PM-VPCI-8-6-1 | Unresolved | — | Interactive service login and emergency access are PM-C05-02 and PM-C05-05; no PM-C15 assertion |
+| PM-VPCI-10-2-1-2 | Linked | PM-C15-04, PM-C15-05 | Approval, operation intent and effect reconciled for privileged actions; event recording remains PM-C10-02 |
+| PM-VPCI-10-4-1-1 | New subcontrol | PM-C15-07 | Deterministic alerting on agent activity anomalies; model-assisted triage cannot suppress required signals |
+| PM-VPCI-10-4-3 | Unresolved | — | Exception disposition, corrective action and closure are PM-C12; PM-C15-07 tests detection and routing only |
+| PM-VPCI-A1-1-2 | Unresolved | — | Cross-tenant data non-return for retrieval and tools is tested by PM-C05-03 and PM-C03-04; PM-C15-02 scope test does not verify it |
+| PM-VSOC-CC1-3 | Unresolved | — | Responsibility and delegation structure is PM-C01-04; no PM-C15 test of reporting lines |
+| PM-VSOC-CC2-1 | New subcontrol | PM-C15-08 | Model-derived summaries distinguished from original observations and marked stale on superseded input; population reconciliation remains PM-C10-03 |
+| PM-VSOC-CC3-2 | Unresolved | — | Risk assessment process is PM-C02-02; model and tool trust boundaries inform but do not test it |
+| PM-VSOC-CC3-3 | Linked | PM-C15-04, PM-C15-06 | Agent self-approval rejected and model success claim with failing test refused; fraud risk assessment remains PM-C02 |
+| PM-VSOC-CC3-4 | Unresolved | — | Change risk assessment is PM-C02-02; PM-C15-03 denies an unqualified endpoint but does not test assessment linkage (see open question) |
+| PM-VSOC-CC6-1 | Linked | PM-C15-03 | Model and tool invocation boundary portion: disallowed destination and restricted data denied; identity portions remain PM-C05 |
+| PM-VSOC-CC6-3 | Linked | PM-C15-04 | Executing agent cannot approve its own protected action; grant review remains PM-C05 |
+| PM-VSOC-CC7-2 | New subcontrol | PM-C15-07 | Agent and tool anomalies correlated with task scope; signal producer outage detected |
+| PM-VSOC-P3-1 | Unresolved | — | Purpose and field allowlists at collection are PM-C16 and PM-C06; no PM-C15 test of AI enrichment minimization |
+| PM-VSOC-P5-2 | Unresolved | — | Correction propagation to indexes, caches and recipients is PM-C06 and PM-C16 lifecycle; no PM-C15 test |
+| PM-VSOC-P7-1 | New subcontrol | PM-C15-08 | Inferred values labelled and provenance retained; stale and conflicting source detection remains PM-C06 |
+| PM-VISO-6-1-2 | Unresolved | — | Risk assessment process is PM-C02-02; no PM-C15 enforcement assertion |
+| PM-VISO-8-2 | Unresolved | — | Risk reassessment on change is PM-C02-02; no PM-C15 test links model change to reassessment |
+| PM-VISO-A-5-7 | Unresolved | — | Threat advisory intake and analysis are PM-C08 and PM-C02; no PM-C15 test consumes advisories |
+| PM-VISO-A-5-9 | Unresolved | — | Asset and owner inventory including models and tools is PM-C04-02; PM-C15-03 records versions per invocation only |
+| PM-VISO-A-5-13 | New subcontrol | PM-C15-08 | Classification label propagated from inputs to model-derived artifacts and through export |
+| PM-VISO-A-5-34 | Linked | PM-C15-03 | Prohibited transfer of restricted data to a model endpoint denied; privacy roles and rights handling remain PM-C16 |
+| PM-VISO-A-6-3 | Unresolved | — | Human competence is PM-C02-06; no PM-C15 assertion on human training |
+| PM-VISO-A-8-3 | Unresolved | — | Server-side tenant and resource authorization tested by PM-C05-03; PM-C15-03 test does not exercise cross-tenant access |
+| PM-VISO-A-8-11 | Unresolved | — | Masking and unmasking authorization are data treatment under PM-C06; PM-C15-03 denies rather than masks |
+| PM-VISO-A-8-16 | New subcontrol | PM-C15-07 | Model and tool activity monitored, alerts routed to accountable triage and silent producer detected |
+
 ## Evidence record and lifecycle
 
 Persist a versioned control assessment record and immutable evidence references: framework/version/requirement, formal applicability and rationale, baseline relevance and risk rationale, scope, control design/revision, actual accountable owner, responsibility split, ADR and implementation reference, verification ID and criteria, trigger/cadence, expected event population, observed timestamp and actor, result (pass/fail/missing/not run), artifact digest, evidence classification/location/retention, reviewer, corrective action, exception authority and expiry. Do not infer success from absent evidence. Store confidential evidence in authorized project systems, not public Git. Use existing CI artifacts and operational records; retain integrity and independently verify completeness. Only an authorized independent reviewer and accountable human can close a finding; an AI-generated recommendation alone cannot.
@@ -492,6 +554,8 @@ The [2026-12-21 static audit](reviews/2026-12-21-static-control-audit.md) verifi
 
 2026-12-22, proposed and unreviewed: reconciled all 55 previously uncovered PM-C03 parent pairs ([network and execution boundary family semantic reconciliation](#network-and-execution-boundary-family-semantic-reconciliation)). 12 pairs linked to existing PM-C03 subcontrols, 8 pairs linked to two new subcontrols PM-C03-06 and PM-C03-07, and 35 pairs left unresolved with recorded reasons. Structural validation reports zero errors; 80 subcontrols, 842 links, 789/1509 covered parent pairs; 720 remain, of which 35 are PM-C03. Independent semantic review is required before any link is relied on.
 
+2026-12-22, proposed and unreviewed: reconciled all 33 previously uncovered PM-C15 parent pairs ([governed workflow family semantic reconciliation](#governed-workflow-family-semantic-reconciliation)). 8 pairs linked to existing PM-C15 subcontrols (10 links), 6 pairs linked to two new subcontrols PM-C15-07 and PM-C15-08, and 19 pairs left unresolved with recorded reasons. Structural validation reports zero errors; 82 subcontrols, 858 links, 803/1509 covered parent pairs; 706 remain, of which 19 are PM-C15. Independent semantic review is required before any link is relied on.
+
 ## Acceptance criteria
 
 - [ ] Reconcile exact requirement IDs, conditions and verification procedures from authorized text; add omitted IDs and remove erroneous entries with history.
@@ -522,3 +586,4 @@ The [2026-12-21 static audit](reviews/2026-12-21-static-control-audit.md) verifi
 | 0.13 | 2026-12-21 | Reconciled audit family and added procedure evidence control |
 | 0.14 | 2026-12-22 | Proposed identity family pair reconciliation and three narrower identity subcontrols; unresolved pairs recorded |
 | 0.15 | 2026-12-22 | Proposed network and execution boundary family pair reconciliation and two narrower PM-C03 subcontrols; unresolved pairs recorded |
+| 0.16 | 2026-12-22 | Proposed governed workflow family pair reconciliation and two narrower PM-C15 subcontrols; unresolved pairs recorded |
