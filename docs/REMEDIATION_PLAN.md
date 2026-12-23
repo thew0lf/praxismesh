@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.58 |
+| Revision | 0.59 |
 | Updated | 2026-12-23 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -306,6 +306,8 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 
 2026-12-23, proposed and unreviewed: reconciled all 72 uncovered PM-C07 cryptography and key lifecycle pairs in [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#cryptography-and-key-lifecycle-family-semantic-reconciliation): 3 linked to existing subcontrols, 12 linked to new PM-C07-06 to PM-C07-08, 57 unresolved with reasons. Zero structural errors; 98 subcontrols, 1040 links, 969/1509 covered parent pairs; 540 remain. All 19 RM-08 findings and nine blockers remain open; independent semantic review pending.
 
+2026-12-23, proposed and unreviewed: reconciled all 39 uncovered PM-C08 threat exposure and malware pairs in [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#threat-exposure-and-malware-family-semantic-reconciliation): 1 linked to existing subcontrols, 11 linked to new PM-C08-06 and PM-C08-07, 27 unresolved with reasons. Zero structural errors; 100 subcontrols, 1053 links, 981/1509 covered parent pairs; 528 remain. All 19 RM-08 findings and nine blockers remain open; independent semantic review pending.
+
 ## Revision history
 
 | Revision | Date | Change |
@@ -368,3 +370,4 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 | 0.56 | 2026-12-23 | Recorded proposed physical, device and media family pair reconciliation |
 | 0.57 | 2026-12-23 | Recorded proposed configuration and component inventory family pair reconciliation |
 | 0.58 | 2026-12-23 | Recorded proposed cryptography and key lifecycle family pair reconciliation |
+| 0.59 | 2026-12-23 | Recorded proposed threat exposure and malware family pair reconciliation |

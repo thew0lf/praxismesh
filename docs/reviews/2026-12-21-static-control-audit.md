@@ -320,3 +320,7 @@ Added [tools/check-control-crosswalk.mjs](../../tools/check-control-crosswalk.mj
 ## Cryptography and key lifecycle family reconciliation follow-up
 
 2026-12-23, proposed and unreviewed, baseline `a73fa77`: all 72 uncovered PM-C07 pairs were dispositioned in [PM-45](../CONTROL_IMPLEMENTATION_DESIGN.md#cryptography-and-key-lifecycle-family-semantic-reconciliation). 3 pairs linked to existing PM-C07 subcontrols, 12 to new PM-C07-06 to PM-C07-08, and 57 left unresolved with reasons. Rerun structural results: zero errors; 98 subcontrols, 1040 unique links, 969/1509 parent pairs linked, 540 open. PM-C07 now has 52 of 109 parent pairs linked; 57 remain. Earlier family counts in this record are historical. This is a draft semantic mapping, not normative, runtime or independent verification.
+
+## Threat exposure and malware family reconciliation follow-up
+
+2026-12-23, proposed and unreviewed, baseline `fa673ed`: all 39 uncovered PM-C08 pairs were dispositioned in [PM-45](../CONTROL_IMPLEMENTATION_DESIGN.md#threat-exposure-and-malware-family-semantic-reconciliation). 1 pair linked to existing PM-C08 subcontrols, 11 to new PM-C08-06 and PM-C08-07, and 27 left unresolved with reasons. Rerun structural results: zero errors; 100 subcontrols, 1053 unique links, 981/1509 parent pairs linked, 528 open. PM-C08 now has 39 of 66 parent pairs linked; 27 remain. Earlier family counts in this record are historical. This is a draft semantic mapping, not normative, runtime or independent verification.
