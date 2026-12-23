@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-45 |
-| Revision | 0.24 |
+| Revision | 0.25 |
 | Updated | 2026-12-23 |
 | Owner | GGCLTMGT |
 | Status | Proposed project control designs under approved RM-08; normative mapping, owners, qualification and verification pending |
@@ -1112,6 +1112,86 @@ Each row records the disposition of one previously uncovered PM-C14 parent pair.
 
 Open questions for independent review: (1) Confirm that endpoint admission posture belongs in PM-C14-07 rather than PM-C05 or PM-C04, given the earlier identity disposition that PM-C05-04 does not assert posture-conditioned access, and confirm its boundary against PM-C04-03, PM-C08-03 and PM-C07-04. (2) PM-C14-06 applies only where the project controls a facility or sensitive area; the proposed synthetic local profile may have none. Decide whether a recorded absence plus PM-C14-02 provider evidence is acceptable reliance for PCI 9.3.1 to 9.3.4 and ISO A.5.15 once actual scope is confirmed under BL-007 and BL-008. (3) PM-V14-04 does not exercise a missing media inventory entry, a dated periodic reconciliation or an approval bound to a specific recipient; decide whether to extend that test with recorded history or rely on PM-C04-02, PM-C04-04 and PM-C05-03, before the PCI 9.4.4 link is relied on and before linking PCI 9.4.5 and 9.4.5.1. (4) The PCI 9.4.1.2 and SOC 2 A1.2 links to PM-C14-02 rely on scoped provider evidence; decide whether evidence freshness under PM-C02-05 must also be shown for an annual location review. (5) Several unresolved pairs carry a PM-C14-01 parent reference on rows whose assertions and tests contain no physical, device or media element (PCI 1.3.3, 2.3.1, 2.3.2 and 4.2.1.2 wireless rows, 9.1.1 and 10.7.2), and ISO A.5.11 information return has no test; decide whether those parent references are erroneous, or whether access point placement, procedure communication and physical safeguard health need a PM-C14 assertion. Any parent correction requires a recorded matrix change with history.
 
+## Configuration and component inventory family semantic reconciliation
+
+2026-12-23, proposed and unreviewed. Reconciled each of the 52 PM-C04 parent pairs that lacked a narrower link at baseline `2766c69` against the draft requirement assertion, source condition and planned verification of the framework row, and the assertion and test of each existing PM-C04 subcontrol. One narrower design addresses a gap that no existing subcontrol tests: using the component inventory as the authoritative population against which each required safeguard's actual enrolled population is reconciled. PM-C04-02 tests that an unregistered component or stale version produces a discrepancy, but not that a registered component lacks a safeguard required for its role; PM-C08-02 tests scanner capability for discovered component types, not reconciliation across safeguards; PM-C10-03 reconciles expected events, not enabled audit sources. Several framework rows ask for exactly this comparison (protection, audit source, enforcement point and scan coverage against assets). Most uncovered PM-C04 pairs are scope, risk, physical, time, logging health, conditional and capacity rows whose assertions match other families or whose conditions are not enabled; these remain unresolved rather than linked to an ill-fitting test. A link records draft engineering traceability only; it does not activate a conditional requirement, decide applicability or claim normative equivalence. All tests are unexecuted. Existing rows, identifiers and earlier crosswalk rows are unchanged.
+
+| Subcontrol | Proposed owner role | Trigger | Implementation contract | Verification ID and pass condition | Required evidence |
+| --- | --- | --- | --- | --- | --- |
+| PM-C04-06 — Inventory-based safeguard coverage reconciliation | Platform / security | On component registration, change or retirement, on safeguard enrollment change and at planned reconciliation | Use the PM-C04-02 inventory as the authoritative component population. For each component class, record the safeguards required for its role, such as malware protection, vulnerability scanning, audit source and authorization enforcement point, with the control that owns each safeguard. Reconcile the inventory against the actual enrolled or observed population of each safeguard. An applicable component missing from a safeguard population without a current, approved and scoped evaluation or exception is a coverage gap that blocks affected readiness. A component reported by a safeguard but absent from the inventory is a discrepancy. An evaluation or exception whose basis has changed or whose review date has lapsed is not current. Coverage reconciliation does not show that a safeguard is configured correctly or operating; detection, configuration, freshness and liveness remain with the owning controls: malware protection PM-C08-03, scanner capability and feed freshness PM-C08-02, audit event content and completeness PM-C10-02 and PM-C10-03, authorization enforcement PM-C05-03, device admission PM-C14-07 and control health PM-C10-07. Reuse existing inventory and safeguard records; no new inventory or GRC platform is mandated. | PM-V04-06: Using synthetic inventory and safeguard enrollment records, a registered runner without required malware protection and without an evaluation is flagged and blocks readiness; a component with a lapsed not-at-risk evaluation is flagged; an API component with no registered authorization enforcement point and a data store with no enabled audit source are each flagged; a host reported by a scanner but absent from the inventory raises a discrepancy; a fully covered component and a component with a current approved evaluation pass, and each reconciliation result is recorded. | Component-class safeguard requirements, safeguard enrollment populations, reconciliation results, evaluation and exception records |
+
+### Configuration and component inventory reconciliation crosswalk
+
+These rows supplement the earlier PM-C04 crosswalk rows; earlier links are retained.
+
+| Subcontrol | Existing framework verification intents |
+| --- | --- |
+| PM-C04-02 | PM-VPCI-6-3-1, PM-VPCI-6-3-3, PM-VISO-A-8-8 |
+| PM-C04-03 | PM-VPCI-1-2-5, PM-VPCI-2-1-1 |
+| PM-C04-04 | PM-VISO-A-7-13, PM-VISO-A-8-20 |
+| PM-C04-06 | PM-VPCI-5-2-1, PM-VPCI-5-2-3, PM-VPCI-7-3-1, PM-VPCI-10-2-1, PM-VPCI-11-3-1, PM-VSOC-CC6-1 |
+
+### Configuration and component inventory pair dispositions
+
+Each row records the disposition of one previously uncovered PM-C04 parent pair. A pair is recorded as a new subcontrol disposition when any of its links is to PM-C04-06. Conditional and historical source conditions in PM-40, PM-41 and PM-42 are unchanged.
+
+| Framework intent | Disposition | Narrower control | Rationale |
+| --- | --- | --- | --- |
+| PM-VPCI-1-2-5 | Linked | PM-C04-03 | Exposed-service portion: an unintended exposed service fails qualification against the baseline; approved port, protocol and purpose inventory remains PM-C03-02 |
+| PM-VPCI-1-2-7 | Unresolved | — | Six-monthly rule review and overdue escalation are PM-C03 and PM-C10-03; no PM-C04 test of a dated rule review |
+| PM-VPCI-2-1-1 | Linked | PM-C04-03 | Application portion: versioned baseline applied and validated against effective settings; policy revision, review and communication remain PM-C01-05 |
+| PM-VPCI-2-1-2 | Unresolved | — | Accountable configuration roles are PM-C01-04; no PM-C04 test of an unowned baseline |
+| PM-VPCI-2-2-3 | Unresolved | — | Isolation of differing trust levels is PM-C03-04; PM-V04-03 tests privileged images and exposed services, not co-location by trust level (see open question) |
+| PM-VPCI-4-2-1-1 | Unresolved | — | Certificate and key inventory and expiry are PM-C07-02 and PM-C07-05; PM-V04-02 exercises components, not trust material |
+| PM-VPCI-5-2-1 | New subcontrol | PM-C04-06 | Registered component lacking required malware protection and evaluation blocks readiness; detection and protection remain PM-C08-03 |
+| PM-VPCI-5-2-3 | New subcontrol | PM-C04-06 | Evaluations matched to uncovered components and lapsed evaluation not current; emerging-threat review remains PM-C08 and PM-C02-03 |
+| PM-VPCI-5-3-1 | Unresolved | — | Detection update currency and stale-update gate are PM-C08-03 and PM-C10-06; no PM-C04 test |
+| PM-VPCI-5-3-3 | Unresolved | — | Removable media mount denial is PM-C03-04 and media scanning PM-C08-03; PM-V04-03 does not exercise a removable mount |
+| PM-VPCI-6-3-1 | Linked | PM-C04-02 | Affected-version tracing portion: inventory resolves each component to its actual version; advisory intake, ranking and remediation remain PM-C08-02, PM-C08-04 and PM-C10-06 |
+| PM-VPCI-6-3-3 | Linked | PM-C04-02 | Installed-version portion: observed versions reconciled with inventory; release dates, deadlines and escalation remain PM-C08-04 (see open question) |
+| PM-VPCI-6-4-2 | Unresolved | — | Web protection layer, bypass and alert triage are PM-C03-03 and PM-C10-06; no PM-C04 test; public-facing web application condition retained |
+| PM-VPCI-6-4-3 | Unresolved | — | Payment page script inventory and integrity; condition not enabled; no PM-C04 test of rendered script integrity |
+| PM-VPCI-6-5-6 | Unresolved | — | Test account and dataset removal before promotion is PM-C09-04; PM-V04-03 exercises default credentials, not test accounts |
+| PM-VPCI-7-3-1 | New subcontrol | PM-C04-06 | Component without a registered authorization enforcement point flagged; route and bypass testing remain PM-C05-03 |
+| PM-VPCI-9-2-2 | Unresolved | — | Physical port admission is PM-C03-03; no PM-C04 test; public facility port condition retained |
+| PM-VPCI-9-2-3 | Unresolved | — | Physical protection of network equipment is PM-C14-02; no PM-C04 test; project-controlled equipment condition retained |
+| PM-VPCI-10-2-1 | New subcontrol | PM-C04-06 | Data store or component without an enabled audit source flagged against inventory; event content and completeness remain PM-C10-02, PM-C10-03 and PM-C15-05 |
+| PM-VPCI-10-2-1-6 | Unresolved | — | Audit source start, stop and pause detection is PM-C10-03 and PM-C10-06; no PM-C04 test |
+| PM-VPCI-10-3-4 | Unresolved | — | Audit record integrity monitoring is PM-C10-04; PM-V04-04 detects configuration drift, not record tampering |
+| PM-VPCI-10-6-2 | Unresolved | — | Time source configuration is a configuration item, but no PM-C04 test exercises an unauthorized time-source change; time consistency remains PM-C10-07 (see open question) |
+| PM-VPCI-10-7-2 | Unresolved | — | Critical control liveness is PM-C10-07 and PM-C12-02; PM-V04-06 tests coverage, not operation |
+| PM-VPCI-11-2-1 | Unresolved | — | Quarterly wireless discovery is PM-C03-02; authorized access point inventory is already PM-C04-02 under 11.2.2; physical network condition retained |
+| PM-VPCI-11-3-1 | New subcontrol | PM-C04-06 | Asset coverage portion: host reported by scanner but absent from inventory, or registered asset absent from scan population, flagged; scanner qualification, cadence and rescans remain PM-C08-02 and PM-C08-05 |
+| PM-VPCI-12-5-2 | Unresolved | — | Scope confirmation is PM-C01-02; component inventory input is PM-C04-02 under 12.5.1; no PM-C04 test of scope confirmation |
+| PM-VPCI-12-5-2-1 | Unresolved | — | Service provider scope cadence is PM-C01-02 and PM-C02-03; condition not confirmed; no PM-C04 test |
+| PM-VPCI-12-5-3 | Unresolved | — | Organizational restructuring review is PM-C01-02; service provider condition retained; no PM-C04 test |
+| PM-VPCI-A1-1-3 | Unresolved | — | Tenant resource allocation is PM-C03-04 and PM-C17-02; PM-V04-05 rejects a wrong environment, not cross-tenant allocation |
+| PM-VPCI-A2-1-1 | Unresolved | — | Protocol policy is PM-C07-02; legacy point-of-interaction condition not enabled; no PM-C04 test |
+| PM-VPCI-A3-2-1 | Unresolved | — | Designated-entity scope revalidation is PM-C01-02; designation condition retained; no PM-C04 test |
+| PM-VPCI-A3-2-5 | Unresolved | — | Data discovery is PM-C06-02; designation condition retained; no PM-C04 test |
+| PM-VPCI-A3-3-1 | Unresolved | — | Control health monitoring is PM-C10-07 and PM-C12-02; designation condition retained; PM-V04-06 tests coverage, not liveness |
+| PM-VSOC-CC3-2 | Unresolved | — | Risk records linked to assets are PM-C02-02; no PM-C04 test of risk asset coverage |
+| PM-VSOC-CC3-4 | Unresolved | — | Change risk assessment is PM-C02-02; no PM-C04 test |
+| PM-VSOC-CC6-1 | New subcontrol | PM-C04-06 | Inventory compared with effective enforcement points; authorization, tenant and credential tests remain PM-C05-03 and PM-C07-03; asset classification remains PM-C06 |
+| PM-VSOC-A1-1 | Unresolved | — | Capacity tracking and forecasting are PM-C17-02 to PM-C17-04; no PM-C04 test; category selection condition retained |
+| PM-VSOC-PI1-1 | Unresolved | — | Requirement and schema versioning are PM-C15-02 and PM-C09-02; no PM-C04 test; category selection condition retained |
+| PM-VSOC-C1-1 | Unresolved | — | Confidential classification and protection are PM-C06-03, PM-C07-04 and PM-C15-03; no PM-C04 test; category selection condition retained |
+| PM-VISO-4-3 | Unresolved | — | ISMS scope reconciliation is PM-C01-02; component inventory input is PM-C04-02; no PM-C04 test of scope |
+| PM-VISO-8-2 | Unresolved | — | Risk reassessment on change is PM-C02-02; no PM-C04 test |
+| PM-VISO-A-5-11 | Unresolved | — | Asset return is PM-C05-06 and PM-C14-03; PM-V04-02 does not exercise an unreturned asset; information return gap retained |
+| PM-VISO-A-7-1 | Unresolved | — | Physical location boundaries are PM-C14-02; PM-C04-02 records component identity, not physical location |
+| PM-VISO-A-7-3 | Unresolved | — | Secure storage and workspace arrangements are PM-C14-02 and PM-C14-03; no PM-C04 test |
+| PM-VISO-A-7-8 | Unresolved | — | Equipment placement and environmental limits are PM-C14-05; no PM-C04 test |
+| PM-VISO-A-7-12 | Unresolved | — | Cabling protection is PM-C14-05 and unauthorized connection PM-C03-03; no PM-C04 test |
+| PM-VISO-A-7-13 | Linked | PM-C04-04 | Post-maintenance verification portion: effective settings compared with approved revision without overwriting the authorized maintenance change; authorization and custody remain PM-C14-05 |
+| PM-VISO-A-7-14 | Unresolved | — | Retirement sanitization and inventory reconciliation are PM-C14-04; PM-V04-02 does not exercise component retirement (see open question) |
+| PM-VISO-A-8-7 | Unresolved | — | Malicious artifact detection and quarantine are PM-C08-03; PM-V04-03 does not exercise download or execution restriction |
+| PM-VISO-A-8-8 | Linked | PM-C04-02 | Component discovery portion: unregistered component produces a discrepancy; advisories, deadlines and retest remain PM-C08-02, PM-C08-04 and PM-C11-05 |
+| PM-VISO-A-8-17 | Unresolved | — | Reliable time and skew handling are PM-C10-07; no PM-C04 test of time configuration (see open question) |
+| PM-VISO-A-8-20 | Linked | PM-C04-04 | Policy drift portion named in the row test: effective network policy drift detected and corrected; ingress and egress denial remain PM-C03-02 and PM-C03-03 |
+
+Open questions for independent review: (1) Confirm the PM-C04-06 boundary against PM-C08-02 scanner coverage, PM-C10-03 expected population and PM-C14-07 device admission, and decide whether one cross-safeguard reconciliation should own population comparison or each family should test coverage of its own safeguard. (2) The PCI 6.3.1 and 6.3.3 and ISO A.8.8 links rely on PM-V04-02 resolving actual installed versions; decide whether that is sufficient or whether PM-V04-02 needs an explicit advisory-match fixture before the links are relied on. (3) Time source configuration (PCI 10.6.2, ISO A.8.17) could be added as a drift fixture to PM-V04-04; decide whether to extend that test with recorded history or leave these pairs with PM-C10-07. (4) PCI 2.2.3 trust-level co-location and ISO A.7.14 retirement inventory reconciliation have no PM-C04 test; decide whether PM-V04-03 and PM-V04-02 should gain those fixtures or whether PM-C03-04 and PM-C14-04 are the correct sole owners. (5) Several unresolved pairs carry a PM-C04-01 parent reference on rows whose assertions and tests contain no configuration or inventory element (SOC 2 CC3.4, A1.1, PI1.1, C1.1, ISO 8.2, A.7.3, A.7.8, A.7.12, PCI 10.3.4 and 12.5.3); decide whether those parent references are erroneous rather than design gaps. Any parent correction requires a recorded matrix change with history.
+
 ## Evidence record and lifecycle
 
 Persist a versioned control assessment record and immutable evidence references: framework/version/requirement, formal applicability and rationale, baseline relevance and risk rationale, scope, control design/revision, actual accountable owner, responsibility split, ADR and implementation reference, verification ID and criteria, trigger/cadence, expected event population, observed timestamp and actor, result (pass/fail/missing/not run), artifact digest, evidence classification/location/retention, reviewer, corrective action, exception authority and expiry. Do not infer success from absent evidence. Store confidential evidence in authorized project systems, not public Git. Use existing CI artifacts and operational records; retain integrity and independently verify completeness. Only an authorized independent reviewer and accountable human can close a finding; an AI-generated recommendation alone cannot.
@@ -1169,6 +1249,8 @@ The [2026-12-21 static audit](reviews/2026-12-21-static-control-audit.md) verifi
 
 2026-12-23, proposed and unreviewed: reconciled all 31 previously uncovered PM-C14 parent pairs ([physical, device and media family semantic reconciliation](#physical-device-and-media-family-semantic-reconciliation)). 8 pairs linked to existing PM-C14 subcontrols (9 links), 8 pairs linked to two new subcontrols PM-C14-06 and PM-C14-07 (8 links), and 15 pairs left unresolved with recorded reasons; most unresolved pairs are wireless, conditional point-of-interaction, procedure, console lock, media inventory and control health rows whose assertions match other families or whose conditions are not enabled. Structural validation reports zero errors; 94 subcontrols, 1010 links, 941/1509 covered parent pairs; 568 remain, of which 15 are PM-C14. Independent semantic review is required before any link is relied on.
 
+2026-12-23, proposed and unreviewed: reconciled all 52 previously uncovered PM-C04 parent pairs ([configuration and component inventory family semantic reconciliation](#configuration-and-component-inventory-family-semantic-reconciliation)). 7 pairs linked to existing PM-C04 subcontrols (7 links), 6 pairs linked to one new subcontrol PM-C04-06 (6 links), and 39 pairs left unresolved with recorded reasons; most unresolved pairs are scope, risk, physical, time, logging health, conditional and capacity rows whose assertions match other families or whose conditions are not enabled. Structural validation reports zero errors; 95 subcontrols, 1023 links, 954/1509 covered parent pairs; 555 remain, of which 39 are PM-C04. Independent semantic review is required before any link is relied on.
+
 ## Acceptance criteria
 
 - [ ] Reconcile exact requirement IDs, conditions and verification procedures from authorized text; add omitted IDs and remove erroneous entries with history.
@@ -1208,3 +1290,4 @@ The [2026-12-21 static audit](reviews/2026-12-21-static-control-audit.md) verifi
 | 0.22 | 2026-12-22 | Proposed scope, governance and accountability family pair reconciliation and one narrower PM-C01 subcontrol; unresolved pairs and open questions recorded |
 | 0.23 | 2026-12-22 | Proposed backup and recovery family pair reconciliation and one narrower PM-C13 subcontrol; unresolved pairs and open questions recorded |
 | 0.24 | 2026-12-23 | Proposed physical, device and media family pair reconciliation and two narrower PM-C14 subcontrols; unresolved pairs and open questions recorded |
+| 0.25 | 2026-12-23 | Proposed configuration and component inventory family pair reconciliation and one narrower PM-C04 subcontrol; unresolved pairs and open questions recorded |
