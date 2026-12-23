@@ -316,3 +316,7 @@ Added [tools/check-control-crosswalk.mjs](../../tools/check-control-crosswalk.mj
 ## Configuration and component inventory family reconciliation follow-up
 
 2026-12-23, proposed and unreviewed, baseline `2766c69`: all 52 uncovered PM-C04 pairs were dispositioned in [PM-45](../CONTROL_IMPLEMENTATION_DESIGN.md#configuration-and-component-inventory-family-semantic-reconciliation). 7 pairs linked to existing PM-C04 subcontrols, 6 to new PM-C04-06, and 39 left unresolved with reasons. Rerun structural results: zero errors; 95 subcontrols, 1023 unique links, 954/1509 parent pairs linked, 555 open. PM-C04 now has 48 of 87 parent pairs linked; 39 remain. Earlier family counts in this record are historical. This is a draft semantic mapping, not normative, runtime or independent verification.
+
+## Cryptography and key lifecycle family reconciliation follow-up
+
+2026-12-23, proposed and unreviewed, baseline `a73fa77`: all 72 uncovered PM-C07 pairs were dispositioned in [PM-45](../CONTROL_IMPLEMENTATION_DESIGN.md#cryptography-and-key-lifecycle-family-semantic-reconciliation). 3 pairs linked to existing PM-C07 subcontrols, 12 to new PM-C07-06 to PM-C07-08, and 57 left unresolved with reasons. Rerun structural results: zero errors; 98 subcontrols, 1040 unique links, 969/1509 parent pairs linked, 540 open. PM-C07 now has 52 of 109 parent pairs linked; 57 remain. Earlier family counts in this record are historical. This is a draft semantic mapping, not normative, runtime or independent verification.
