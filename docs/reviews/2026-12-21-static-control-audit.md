@@ -308,3 +308,7 @@ Added [tools/check-control-crosswalk.mjs](../../tools/check-control-crosswalk.mj
 ## Backup and recovery family reconciliation follow-up
 
 2026-12-22, proposed and unreviewed, baseline `ec85b77`: all 27 uncovered PM-C13 pairs were dispositioned in [PM-45](../CONTROL_IMPLEMENTATION_DESIGN.md#backup-and-recovery-family-semantic-reconciliation). 8 pairs linked to existing PM-C13 subcontrols, 5 to new PM-C13-06, and 14 left unresolved with reasons. Rerun structural results: zero errors; 92 subcontrols, 993 unique links, 925/1509 parent pairs linked, 584 open. PM-C13 now has 31 of 45 parent pairs linked; 14 remain. Earlier family counts in this record are historical. This is a draft semantic mapping, not normative, runtime or independent verification.
+
+## Physical, device and media family reconciliation follow-up
+
+2026-12-23, proposed and unreviewed, baseline `5914743`: all 31 uncovered PM-C14 pairs were dispositioned in [PM-45](../CONTROL_IMPLEMENTATION_DESIGN.md#physical-device-and-media-family-semantic-reconciliation). 8 pairs linked to existing PM-C14 subcontrols, 8 to new PM-C14-06 and PM-C14-07, and 15 left unresolved with reasons. Rerun structural results: zero errors; 94 subcontrols, 1010 unique links, 941/1509 parent pairs linked, 568 open. PM-C14 now has 41 of 56 parent pairs linked; 15 remain. Earlier family counts in this record are historical. This is a draft semantic mapping, not normative, runtime or independent verification.
