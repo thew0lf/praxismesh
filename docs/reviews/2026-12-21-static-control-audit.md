@@ -324,3 +324,7 @@ Added [tools/check-control-crosswalk.mjs](../../tools/check-control-crosswalk.mj
 ## Threat exposure and malware family reconciliation follow-up
 
 2026-12-23, proposed and unreviewed, baseline `fa673ed`: all 39 uncovered PM-C08 pairs were dispositioned in [PM-45](../CONTROL_IMPLEMENTATION_DESIGN.md#threat-exposure-and-malware-family-semantic-reconciliation). 1 pair linked to existing PM-C08 subcontrols, 11 to new PM-C08-06 and PM-C08-07, and 27 left unresolved with reasons. Rerun structural results: zero errors; 100 subcontrols, 1053 unique links, 981/1509 parent pairs linked, 528 open. PM-C08 now has 39 of 66 parent pairs linked; 27 remain. Earlier family counts in this record are historical. This is a draft semantic mapping, not normative, runtime or independent verification.
+
+## Incident detection and response family reconciliation follow-up
+
+2026-12-23, proposed and unreviewed, baseline `72356f2`: all 86 uncovered PM-C12 pairs were dispositioned in [PM-45](../CONTROL_IMPLEMENTATION_DESIGN.md#incident-detection-and-response-family-semantic-reconciliation). 14 pairs linked to existing PM-C12 subcontrols, 13 to new PM-C12-06 to PM-C12-08, and 59 left unresolved with reasons. Rerun structural results: zero errors; 103 subcontrols, 1081 unique links, 1008/1509 parent pairs linked, 501 open. PM-C12 now has 57 of 116 parent pairs linked; 59 remain. Earlier family counts in this record are historical. This is a draft semantic mapping, not normative, runtime or independent verification.
