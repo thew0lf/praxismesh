@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-46 |
-| Revision | 0.55 |
+| Revision | 0.56 |
 | Updated | 2026-12-24 |
 | Owner | GGCLTMGT |
 | Status | Active |
@@ -138,6 +138,8 @@ Keep the current package active until all feasible corrective work is performed 
 
 2026-12-24, proposed and unreviewed: PM-C11 review corrections tightened the PM-C11-03 and PM-C11-05 contracts and the PM-V11-03 and PM-V11-05 pass conditions with assignment-time qualification and independence rejection, an independent check of seeded-defect review evidence and separate closure of recovery deficiencies and security findings. The PCI 11.1.2 link to PM-C11-03 is marked partial, and questionable PM-C11-01 parent references are tracked for explicit reconciliation, not removed. No link added or removed; structural validation reports zero errors and unchanged BL-008 counts, with 27 PM-C11 pairs still unresolved. No source access, applicability decision or independent acceptance. All nine blockers remain open.
 
+2026-12-24, proposed and unreviewed: PM-C16 review corrections tightened the PM-C16-06 contract and the PM-V16-06 pass condition with rejection of retention longer than the recorded legal maximum and hold-aware disposal, and confirmed SOC 2 CC7.4 and ISO A.8.33 remain unresolved for PM-C16. No link added or removed; structural validation reports zero errors and unchanged BL-008 counts, with 15 PM-C16 pairs still unresolved. No source access, applicability decision or independent acceptance. All nine blockers remain open.
+
 ## Related documentation
 
 [Remediation plan](REMEDIATION_PLAN.md), [Remediation process](REMEDIATION_PROCESS.md), [RM-08 evidence](reviews/2026-12-20-rm08-control-design.md), [RM-01 evidence](reviews/2026-12-20-rm01-documentation-remediation.md).
@@ -201,3 +203,4 @@ Keep the current package active until all feasible corrective work is performed 
 | 0.53 | 2026-12-24 | Recorded proposed PM-C09 review corrections; BL-008 counts unchanged |
 | 0.54 | 2026-12-24 | Recorded proposed PM-C02 review corrections; BL-008 counts unchanged |
 | 0.55 | 2026-12-24 | Recorded proposed PM-C11 review corrections; BL-008 counts unchanged |
+| 0.56 | 2026-12-24 | Recorded proposed PM-C16 review corrections; BL-008 counts unchanged |
