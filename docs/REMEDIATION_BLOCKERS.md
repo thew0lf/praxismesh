@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-46 |
-| Revision | 0.66 |
+| Revision | 0.67 |
 | Updated | 2026-12-24 |
 | Owner | GGCLTMGT |
 | Status | Active |
@@ -160,6 +160,8 @@ Keep the current package active until all feasible corrective work is performed 
 
 2026-12-24, proposed and unreviewed: the first-pass PM-C04 dispositions were compared pair by pair with the two earlier candidate reviews, which completes the comparison previously recorded as needing the owner. Of 52 pairs, 20 agree and 32 differ. The PCI 2.1.1 and ISO A.7.13 links are marked partial, disputed first-pass links stay provisional, and seven pairs that both candidates linked stay unresolved because no PM-C04 test exercises them. No link added or removed; structural validation reports zero errors and unchanged BL-008 counts: 1,092 narrower links, 1,009 of 1,509 parent pairs linked and 500 unresolved, 40 of them PM-C04. Candidate agreement is not independent verification. No source access, applicability decision or independent acceptance. All nine blockers remain open.
 
+2026-12-24, proposed and unreviewed: PM-C14 second follow-up review corrections marked the PCI 9.4.5.1 link to PM-C14-04 provisional. It is not relied on until the row wording and the 12-month interval are qualified against an authoritative source under BL-004 and the PM-V14-04 omission and overdue verification fixtures are executed and independently reviewed. The PM-C14-04 contract records the 12-month interval as a draft reading, and the PM-C14 crosswalk link rows annotate partial and provisional links. No link added or removed; structural validation reports zero errors and unchanged BL-008 counts: 1,092 narrower links, 1,009 of 1,509 parent pairs linked and 500 unresolved, 13 of them PM-C14. A provisional or partial link stays counted as linked; its open elements are recorded in PM-45. No source access, applicability decision or independent acceptance. All nine blockers remain open.
+
 ## Related documentation
 
 [Remediation plan](REMEDIATION_PLAN.md), [Remediation process](REMEDIATION_PROCESS.md), [RM-08 evidence](reviews/2026-12-20-rm08-control-design.md), [RM-01 evidence](reviews/2026-12-20-rm01-documentation-remediation.md).
@@ -234,3 +236,4 @@ Keep the current package active until all feasible corrective work is performed 
 | 0.64 | 2026-12-24 | Recorded proposed PM-C17 review corrections; BL-008 counts unchanged |
 | 0.65 | 2026-12-24 | Recorded proposed PM-C14 follow-up review corrections; BL-008 counts updated to 1,092 narrower links and 500 unresolved parent pairs |
 | 0.66 | 2026-12-24 | Recorded proposed PM-C04 candidate comparison; BL-008 counts unchanged |
+| 0.67 | 2026-12-24 | Recorded proposed PM-C14 second follow-up review corrections; BL-008 counts unchanged |

@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.79 |
+| Revision | 0.80 |
 | Updated | 2026-12-24 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -348,6 +348,8 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 
 2026-12-24, proposed and unreviewed: compared the first-pass PM-C04 dispositions pair by pair with the two earlier candidate reviews in [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#configuration-and-component-inventory-candidate-comparison), completing the comparison the PM-C04 correction pass left for the owner. Of 52 pairs, 20 agree and 32 differ. The PCI 2.1.1 link to PM-C04-03 and the ISO A.7.13 link to PM-C04-04 are marked partial. Seven pairs that both candidates linked to PM-C04-02 stay unresolved because no PM-V04-02 fixture exercises them, and no candidate draft subcontrol was adopted. Disputed first-pass links stay provisional; candidate agreement is not independent verification. No link added or removed. Zero structural errors; 103 subcontrols, 1092 links, 1009/1509 covered parent pairs; 500 remain, 40 of them PM-C04. All 19 RM-08 findings and nine blockers remain open; independent semantic review pending.
 
+2026-12-24, proposed and unreviewed: applied the PM-C14 review corrections in comment 8044852443 in [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#physical-device-and-media-second-follow-up-correction-pass). The PCI 9.4.5.1 link to PM-C14-04 is now provisional, pending authoritative source and interval qualification under BL-004 and executed omission and overdue fixtures. The later comment supersedes the follow-up pass decision not to mark it partial. The PM-C14-04 contract records the 12-month interval as a draft reading, and the PM-C14 crosswalk link rows now annotate partial and provisional links. The other 17 requested PM-C14 corrections were already satisfied by earlier passes. No link added or removed. Zero structural errors; 103 subcontrols, 1092 links, 1009/1509 covered parent pairs; 500 remain, 13 of them PM-C14. All 19 RM-08 findings and nine blockers remain open; independent semantic review pending.
+
 ## Revision history
 
 | Revision | Date | Change |
@@ -431,3 +433,4 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 | 0.77 | 2026-12-24 | Recorded proposed PM-C17 review corrections |
 | 0.78 | 2026-12-24 | Recorded proposed PM-C14 follow-up review corrections |
 | 0.79 | 2026-12-24 | Recorded proposed PM-C04 candidate comparison |
+| 0.80 | 2026-12-24 | Recorded proposed PM-C14 second follow-up review corrections |
