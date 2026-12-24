@@ -3,8 +3,8 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-45 |
-| Revision | 0.28 |
-| Updated | 2026-12-23 |
+| Revision | 0.29 |
+| Updated | 2026-12-24 |
 | Owner | GGCLTMGT |
 | Status | Proposed project control designs under approved RM-08; normative mapping, owners, qualification and verification pending |
 
@@ -1482,6 +1482,20 @@ Each row records the disposition of one previously uncovered PM-C12 parent pair.
 
 Open questions for independent review: (1) Confirm the PM-C12-06 boundary against PM-C16-05 for privacy complaints and conduct concerns, PM-C08-06 for privately reported vulnerabilities and PM-C02-04 for supplier notification obligations; decide whether SOC 2 CC1.1 conduct concerns should use the same intake, and whether already covered PCI A1.2.3 and ISO A.6.8 should also link PM-C12-06. They were not linked in this batch because they were not uncovered pairs. (2) PCI 12.10.7 and A3.2.5.2 are linked to PM-C12-03, whose test exercises credential revocation only; decide whether those pairs should also link PM-C12-07 before they are relied on, and confirm residual backup copy handling with PM-C06-04 and PM-C13-06. (3) PCI 12.10.1, 12.10.2 and 12.10.6 and ISO A.5.24 are linked to PM-C12-02, PM-C12-05 and PM-C10-08, but no linked test exercises plan revision, role assignment or exercise cadence; decide whether they should also link PM-C12-08, and where 24-hour response coverage for 12.10.3 is tested. (4) PM-V12-02 does not measure the time from alert to triage; PCI 6.4.2 requires immediate investigation and A3.5.1 timely handling. Decide whether a measured routing deadline must be added to PM-V12-02 before those links are relied on. (5) Many unresolved pairs carry a PM-C12-01 parent reference on rows whose assertions and tests contain no incident response element, including PCI 7.2.4, 7.2.5.1, 8.2.2, 8.2.5, 8.3.3, 8.3.4, 8.3.9, 8.3.10.1, 8.5.1, 9.4.6, 9.4.7, 10.2.1.4, 10.4.2.1, 10.6.3 and 12.6.1 to 12.6.3.2 and SOC 2 C1.2 and P4.3; separately, PCI 8.2.7, 10.2.1.6, 10.3.4 and 11.5.2 require alert generation but not routing. Decide whether those parent references are erroneous or imply an untested routing obligation. Any parent correction requires a recorded matrix revision and preservation of the original reference history.
 
+## Resource and capacity family semantic reconciliation
+
+2026-12-24, proposed and unreviewed. Reconciled the single PM-C17 parent pair that lacked a narrower link at baseline `e46df79` against the draft requirement assertion, source condition and planned verification of the framework row, and the assertion and test of each existing PM-C17 subcontrol. ISO/IEC 27001 clause 5.1 asks for accountable leadership, resource allocation, security objectives and integration with routine engineering, with review of actual results and corrective decisions; PM-VISO-5-1 inspects management decisions, allocated resources and follow-up evidence and separates project ownership from independent assurance. PM-C17-02 to PM-C17-05 test technical budgets, backpressure, capacity measurement and resource health. PM-V17-04 rejects capacity claims and scale-out decisions without measurement data, but it tests no management decision, allocated management system resource, follow-up or independence. Management review and resource decisions are already PM-C01-05, and resource planning against assigned capacity is PM-C01-07. PM-C01-07 explicitly assigns technical capacity to PM-C17-04. A new PM-C17 subcontrol would duplicate PM-C01-07, so no link or subcontrol is added. The pair remains unresolved and the gap stays visible. No acceptance, applicability decision or normative compliance claim is made.
+
+### Resource and capacity pair dispositions
+
+Each row records the disposition of one previously uncovered PM-C17 parent pair. Earlier PM-C17 crosswalk rows are retained unchanged.
+
+| Framework intent | Disposition | Narrower control | Rationale |
+| --- | --- | --- | --- |
+| PM-VISO-5-1 | Unresolved | — | Leadership commitment and resource decisions are PM-C01-05 and PM-C01-07; PM-V17-04 tests technical capacity measurement, not management decisions, follow-up or independence |
+
+Open questions for independent review: (1) Decide whether the PM-C17-01 parent reference on ISO 5.1 is intended. The reference may come only from the shared term "resource allocation" rather than from a leadership obligation. Any parent correction requires a recorded matrix revision and preservation of the original reference history. (2) If the reference is retained, decide whether the PM-C17-04 owner-reviewed capacity thresholds and decision should become a defined input to the PM-C01-05 management review packet. Record that input as a PM-C01-05 assertion with a test, not as a PM-C17 link. (3) The earlier links from PM-C17-04 to ISO 6.2, 7.1 and 9.1 were not part of this batch. The PM-C01 reconciliation linked 6.2 and 7.1 to PM-C01-07 and assigns technical capacity to PM-C17-04. Confirm that the PM-C17-04 links are limited to the technical capacity portion of those rows.
+
 ## Evidence record and lifecycle
 
 Persist a versioned control assessment record and immutable evidence references: framework/version/requirement, formal applicability and rationale, baseline relevance and risk rationale, scope, control design/revision, actual accountable owner, responsibility split, ADR and implementation reference, verification ID and criteria, trigger/cadence, expected event population, observed timestamp and actor, result (pass/fail/missing/not run), artifact digest, evidence classification/location/retention, reviewer, corrective action, exception authority and expiry. Do not infer success from absent evidence. Store confidential evidence in authorized project systems, not public Git. Use existing CI artifacts and operational records; retain integrity and independently verify completeness. Only an authorized independent reviewer and accountable human can close a finding; an AI-generated recommendation alone cannot.
@@ -1547,6 +1561,8 @@ The [2026-12-21 static audit](reviews/2026-12-21-static-control-audit.md) verifi
 
 2026-12-23, proposed and unreviewed: reconciled all 86 previously uncovered PM-C12 parent pairs ([incident detection and response family semantic reconciliation](#incident-detection-and-response-family-semantic-reconciliation)). 14 pairs linked to existing PM-C12 subcontrols (15 links), 13 pairs linked to three new subcontrols PM-C12-06 to PM-C12-08 (13 links), and 59 pairs left unresolved with recorded reasons; most unresolved pairs are identity, logging, awareness, vulnerability, media, governance and conditional payment rows whose assertions and tests contain no incident response element or whose conditions are not enabled. Structural validation reports zero errors; 103 subcontrols, 1081 links, 1008/1509 covered parent pairs; 501 remain, of which 59 are PM-C12. Independent semantic review is required before any link is relied on.
 
+2026-12-24, proposed and unreviewed: reconciled the single previously uncovered PM-C17 parent pair ([resource and capacity family semantic reconciliation](#resource-and-capacity-family-semantic-reconciliation)). No pair was linked to an existing subcontrol and no new subcontrol was added. ISO 5.1 is left unresolved because its leadership and resource decision assertions match PM-C01-05 and PM-C01-07, not a PM-C17 test. Structural validation reports zero errors; 103 subcontrols, 1081 links, 1008/1509 covered parent pairs; 501 remain, of which 1 is PM-C17. Independent semantic review is required before the disposition is relied on.
+
 ## Acceptance criteria
 
 - [ ] Reconcile exact requirement IDs, conditions and verification procedures from authorized text; add omitted IDs and remove erroneous entries with history.
@@ -1590,3 +1606,4 @@ The [2026-12-21 static audit](reviews/2026-12-21-static-control-audit.md) verifi
 | 0.26 | 2026-12-23 | Proposed cryptography and key lifecycle family pair reconciliation and three narrower PM-C07 subcontrols; unresolved pairs and open questions recorded |
 | 0.27 | 2026-12-23 | Proposed threat exposure and malware family pair reconciliation and two narrower PM-C08 subcontrols; unresolved pairs and open questions recorded |
 | 0.28 | 2026-12-23 | Proposed incident detection and response family pair reconciliation and three narrower PM-C12 subcontrols; unresolved pairs and open questions recorded |
+| 0.29 | 2026-12-24 | Proposed resource and capacity family pair reconciliation; one unresolved PM-C17 pair and open questions recorded; no new subcontrol |

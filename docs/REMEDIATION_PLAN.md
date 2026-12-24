@@ -3,8 +3,8 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.60 |
-| Updated | 2026-12-23 |
+| Revision | 0.61 |
+| Updated | 2026-12-24 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
 | Reviewed baseline | `4be0c7771656eab8b2e1ada28457f3b68ba783f8` |
@@ -310,6 +310,8 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 
 2026-12-23, proposed and unreviewed: reconciled all 86 uncovered PM-C12 incident detection and response pairs in [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#incident-detection-and-response-family-semantic-reconciliation): 14 linked to existing subcontrols, 13 linked to new PM-C12-06 to PM-C12-08, 59 unresolved with reasons. Zero structural errors; 103 subcontrols, 1081 links, 1008/1509 covered parent pairs; 501 remain. All 19 RM-08 findings and nine blockers remain open; independent semantic review pending.
 
+2026-12-24, proposed and unreviewed: reconciled the single uncovered PM-C17 resource and capacity pair in [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#resource-and-capacity-family-semantic-reconciliation): none linked, no new subcontrol, 1 unresolved with a reason (ISO 5.1 leadership and resource decisions belong to PM-C01-05 and PM-C01-07). Zero structural errors; 103 subcontrols, 1081 links, 1008/1509 covered parent pairs; 501 remain. All 19 RM-08 findings and nine blockers remain open; independent semantic review pending.
+
 ## Revision history
 
 | Revision | Date | Change |
@@ -374,3 +376,4 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 | 0.58 | 2026-12-23 | Recorded proposed cryptography and key lifecycle family pair reconciliation |
 | 0.59 | 2026-12-23 | Recorded proposed threat exposure and malware family pair reconciliation |
 | 0.60 | 2026-12-23 | Recorded proposed incident detection and response family pair reconciliation |
+| 0.61 | 2026-12-24 | Recorded proposed resource and capacity family pair reconciliation |

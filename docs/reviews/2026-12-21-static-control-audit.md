@@ -328,3 +328,7 @@ Added [tools/check-control-crosswalk.mjs](../../tools/check-control-crosswalk.mj
 ## Incident detection and response family reconciliation follow-up
 
 2026-12-23, proposed and unreviewed, baseline `72356f2`: all 86 uncovered PM-C12 pairs were dispositioned in [PM-45](../CONTROL_IMPLEMENTATION_DESIGN.md#incident-detection-and-response-family-semantic-reconciliation). 14 pairs linked to existing PM-C12 subcontrols, 13 to new PM-C12-06 to PM-C12-08, and 59 left unresolved with reasons. Rerun structural results: zero errors; 103 subcontrols, 1081 unique links, 1008/1509 parent pairs linked, 501 open. PM-C12 now has 57 of 116 parent pairs linked; 59 remain. Earlier family counts in this record are historical. This is a draft semantic mapping, not normative, runtime or independent verification.
+
+## Resource and capacity family reconciliation follow-up
+
+2026-12-24, proposed and unreviewed, baseline `e46df79`: the single uncovered PM-C17 pair was dispositioned in [PM-45](../CONTROL_IMPLEMENTATION_DESIGN.md#resource-and-capacity-family-semantic-reconciliation). No pair was linked to an existing subcontrol and no new subcontrol was added. ISO 5.1 remains unresolved with a reason. Rerun structural results: zero errors; 103 subcontrols, 1081 unique links, 1008/1509 parent pairs linked, 501 open. PM-C17 still has 13 of 14 parent pairs linked; 1 remains. Earlier family counts in this record are historical. This is a draft semantic mapping, not normative, runtime or independent verification.
