@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.75 |
+| Revision | 0.76 |
 | Updated | 2026-12-24 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -340,6 +340,8 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 
 2026-12-24, proposed and unreviewed: applied the recorded PM-C08 review corrections in [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#threat-exposure-and-malware-correction-pass). PM-C08-06 and PM-V08-06 keep scanner qualification and exact advisory matching, consume the PM-C04-02 coordinates and unresolved versions, and report an unavailable or stale advisory source, an unsupported ecosystem and an incomplete scan as not passed, which keeps PM-C09-06 promotion blocked. PM-C08-04 and PM-V08-04 run release-based limits, including one month for applicable critical and high patches, from the upstream release time, never reset them and count installation only on the observed fixed version. PM-C08-07 and PM-V08-07 report observed protection state only, measured against the independently reconciled PM-C04-06 population, and detect altered protection and missing telemetry without relying on producer self-report; PM-C04-06 keeps population and readiness, and PM-C14-07 keeps admission and revocation. Partial PM-C08-06 links were added to PCI 6.3.1 and ISO A.8.8 on already covered pairs, and PCI A1.2.3 is marked partial pending the PM-C12 private reporting channel. General monitoring rows and intrusion detection content currency stay outside PM-C08. First-pass PM-C08 links remain provisional. No link removed. Zero structural errors; 103 subcontrols, 1083 links, 1008/1509 covered parent pairs; 501 remain, 27 of them PM-C08. All 19 RM-08 findings and nine blockers remain open; independent semantic review pending.
 
+2026-12-24, proposed and unreviewed: applied the recorded PM-C12 review corrections in [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#incident-detection-and-response-correction-pass). PM-C12-06 and PM-V12-06 keep restricted intake, original receipt time and escalation, and add an authenticated private tenant reporting channel, cross-tenant denial of report content, reporter identity and report existence, routing only to authorized responders, and routing of privacy complaints and conduct concerns to PM-C16-05 and vulnerability reports to PM-C08-06 without duplicate cases, with a linked incident triage record when active compromise is indicated. PM-C12-07 and PM-V12-07 add discovery findings, a sensitive authentication data assessment, unknown source escalation, closure only after verified cleanup, obligation-specific residual backup disposition with access isolation and restore prevention instead of generic expiry, and reexposure after closure denied and reopening the case; case handling never permits keeping prohibited data, PM-C06 keeps prevention and retention, and PM-C13 keeps recovery. PM-C12-08 and PM-V12-08 add a 12-month review and exercise baseline or stricter applicable interval, a primary, backup and coverage window per role, and revision approver, reason, trigger and acknowledgment evidence. Eight partial links were added on already covered pairs: PM-C12-06 to PCI A1.2.3 and ISO A.6.8, PM-C12-07 to PCI 12.10.7 and A3.2.5.2, and PM-C12-08 to PCI 12.10.1, 12.10.2 and 12.10.6 and ISO A.5.24. PCI 3.2.1, 3.3.1 and 6.5.5 and the PM-C12-03 link to SOC 2 CC7.4 are marked partial. PCI 12.10.3 24-hour availability, alert routing timeliness and questionable PM-C12-01 parent references remain open. First-pass PM-C12 links remain provisional. No link removed. Zero structural errors; 103 subcontrols, 1091 links, 1008/1509 covered parent pairs; 501 remain, 59 of them PM-C12. All 19 RM-08 findings and nine blockers remain open; independent semantic review pending.
+
 ## Revision history
 
 | Revision | Date | Change |
@@ -419,3 +421,4 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 | 0.73 | 2026-12-24 | Recorded proposed PM-C04 review corrections |
 | 0.74 | 2026-12-24 | Recorded proposed PM-C07 review corrections |
 | 0.75 | 2026-12-24 | Recorded proposed PM-C08 review corrections |
+| 0.76 | 2026-12-24 | Recorded proposed PM-C12 review corrections |
