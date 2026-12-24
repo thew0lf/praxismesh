@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.70 |
+| Revision | 0.71 |
 | Updated | 2026-12-24 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -330,6 +330,8 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 
 2026-12-24, proposed and unreviewed: applied the recorded PM-C01 review corrections in [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#scope-governance-and-accountability-correction-pass). The PM-C01-07 contract and PM-V01-07 now require an explicit recorded disposition for every context item, which may be no action with rationale. They also require a measure for every objective, or a recorded justification with an owner-approved alternative evaluation where it cannot practicably be measured, and never a silent omission. The ISO A.5.36 link to PM-C01-06 is marked partial and limited to corrective closure; periodic adherence sampling stays an explicit gap. ISO A.8.27 stays unresolved for PM-C01. No link added or removed. Zero structural errors; 103 subcontrols, 1081 links, 1008/1509 covered parent pairs; 501 remain, 23 of them PM-C01. All 19 RM-08 findings and nine blockers remain open; independent semantic review pending.
 
+2026-12-24, proposed and unreviewed: applied the recorded PM-C13 review corrections in [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#backup-and-recovery-correction-pass). The PM-C13-06 contract and PM-V13-06 now distinguish decrypt-only retirement from destruction: a retired key version cannot encrypt a new backup copy, and destruction stays blocked until disposition of the last dependent copy is recorded, after which the block is released to PM-C07-08. A copy set without a copy whose failure domain, including identity and key dependencies, is explicitly independent of the primary state is an open recovery deficiency, not a flag. PM-V13-02 gained a PM-C07-04 integration fixture for copied-backup unreadability, and PM-C13-05 and PM-V13-05 now close a recovery deficiency only after a passing restore retest. The SOC 2 CC7.4 and ISO A.5.23 links are marked partial; PCI 3.5.1.2 and 6.5.1 stay unresolved for PM-C13. No link added or removed. Zero structural errors; 103 subcontrols, 1081 links, 1008/1509 covered parent pairs; 501 remain, 14 of them PM-C13. All 19 RM-08 findings and nine blockers remain open; independent semantic review pending.
+
 ## Revision history
 
 | Revision | Date | Change |
@@ -404,3 +406,4 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 | 0.68 | 2026-12-24 | Recorded proposed PM-C11 review corrections |
 | 0.69 | 2026-12-24 | Recorded proposed PM-C16 review corrections |
 | 0.70 | 2026-12-24 | Recorded proposed PM-C01 review corrections |
+| 0.71 | 2026-12-24 | Recorded proposed PM-C13 review corrections |
