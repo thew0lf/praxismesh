@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-45 |
-| Revision | 0.31 |
+| Revision | 0.32 |
 | Updated | 2026-12-24 |
 | Owner | GGCLTMGT |
 | Status | Proposed project control designs under approved RM-08; normative mapping, owners, qualification and verification pending |
@@ -544,6 +544,15 @@ Each row records the disposition of one previously uncovered PM-C15 parent pair.
 | PM-VISO-A-8-3 | Unresolved | — | Server-side tenant and resource authorization tested by PM-C05-03; PM-C15-03 test does not exercise cross-tenant access |
 | PM-VISO-A-8-11 | Unresolved | — | Masking and unmasking authorization are data treatment under PM-C06; PM-C15-03 denies rather than masks |
 | PM-VISO-A-8-16 | New subcontrol | PM-C15-07 | Model and tool activity monitored, alerts routed to accountable triage and silent producer detected |
+
+### Governed workflow correction pass
+
+2026-12-24, proposed and unreviewed, baseline `1aeb682`. Reviews the corrections recorded for PM-C15 on the RM-08 coordination issue. Where two comments conflict, the later comment governs; no conflict was found. No recorded comment asks for a change to a PM-C15 subcontrol, link, assertion or test. Remarks that only mention PM-C15 while correcting another family are not applied here: 8001359853 asks PM-C08 to leave general monitoring rows with PM-C10, PM-C12 and PM-C15, which is consistent with the current PM-C15-07 links to PCI 10.4.1.1, SOC 2 CC7.2 and ISO A.8.16; 7966377223 records PM-C15 commit ancestry only. No link was added or removed and no subcontrol, verification identifier or pass condition changed. Structural counts are unchanged: 103 subcontrols, 1081 links, 1008/1509 parent pairs, 501 remaining, of which 19 are PM-C15. All tests remain unexecuted.
+
+| Review comment | Requested correction | Disposition | Change |
+| --- | --- | --- | --- |
+| 7960758475 | Reconcile the 33 uncovered PM-C15 pairs, preserving source, condition and verification fit; record unjustified links as unresolved | Already satisfied | First pass at `25d6959` dispositioned all 33 pairs with reasons; 19 remain unresolved |
+| 7963818400 | Use `25d6959` as the serialized base for PM-C15 | Already satisfied | First pass recorded on baseline `25d6959`; no change |
 
 ## Data protection and lifecycle family semantic reconciliation
 
@@ -1597,6 +1606,8 @@ The [2026-12-21 static audit](reviews/2026-12-21-static-control-audit.md) verifi
 
 2026-12-24, proposed and unreviewed: applied the recorded PM-C03 review corrections ([network and execution boundary correction pass](#network-and-execution-boundary-correction-pass)). Tightened the PM-C03-07 contract and PM-V03-07 with detection content currency, unavailable or failed content update and covert outbound channel cases, so the existing PCI 11.5.1 and 11.5.1.1 links fit those rows' planned verification; confirmed PCI 6.2.4, 7.2.1, 7.3.3 and 10.6.2 remain unresolved for PM-C03. No link added or removed. Structural validation reports zero errors; 103 subcontrols, 1081 links, 1008/1509 covered parent pairs; 501 remain, of which 35 are PM-C03. Independent semantic review is required before any link is relied on.
 
+2026-12-24, proposed and unreviewed: reviewed the recorded PM-C15 corrections ([governed workflow correction pass](#governed-workflow-correction-pass)). Both requests naming PM-C15 were already satisfied by the first pass; no recorded comment asks for a change to a PM-C15 subcontrol, link, assertion or test. No link added or removed and no pass condition changed. Structural validation reports zero errors; 103 subcontrols, 1081 links, 1008/1509 covered parent pairs; 501 remain, of which 19 are PM-C15. Independent semantic review is required before any link is relied on.
+
 ## Acceptance criteria
 
 - [ ] Reconcile exact requirement IDs, conditions and verification procedures from authorized text; add omitted IDs and remove erroneous entries with history.
@@ -1643,3 +1654,4 @@ The [2026-12-21 static audit](reviews/2026-12-21-static-control-audit.md) verifi
 | 0.29 | 2026-12-24 | Proposed resource and capacity family pair reconciliation; one unresolved PM-C17 pair and open questions recorded; no new subcontrol |
 | 0.30 | 2026-12-24 | Proposed PM-C05 review corrections: five identity verification pass conditions tightened, one partial link marked, PCI 3.7.6 kept unresolved; no link change |
 | 0.31 | 2026-12-24 | Proposed PM-C03 review corrections: PM-C03-07 contract and PM-V03-07 gain detection content currency and covert outbound channel cases; four unresolved pairs confirmed; no link change |
+| 0.32 | 2026-12-24 | Proposed PM-C15 correction pass: both recorded requests already satisfied; no subcontrol, link or pass condition change |
