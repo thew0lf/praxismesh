@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.71 |
+| Revision | 0.72 |
 | Updated | 2026-12-24 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -332,6 +332,8 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 
 2026-12-24, proposed and unreviewed: applied the recorded PM-C13 review corrections in [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#backup-and-recovery-correction-pass). The PM-C13-06 contract and PM-V13-06 now distinguish decrypt-only retirement from destruction: a retired key version cannot encrypt a new backup copy, and destruction stays blocked until disposition of the last dependent copy is recorded, after which the block is released to PM-C07-08. A copy set without a copy whose failure domain, including identity and key dependencies, is explicitly independent of the primary state is an open recovery deficiency, not a flag. PM-V13-02 gained a PM-C07-04 integration fixture for copied-backup unreadability, and PM-C13-05 and PM-V13-05 now close a recovery deficiency only after a passing restore retest. The SOC 2 CC7.4 and ISO A.5.23 links are marked partial; PCI 3.5.1.2 and 6.5.1 stay unresolved for PM-C13. No link added or removed. Zero structural errors; 103 subcontrols, 1081 links, 1008/1509 covered parent pairs; 501 remain, 14 of them PM-C13. All 19 RM-08 findings and nine blockers remain open; independent semantic review pending.
 
+2026-12-24, proposed and unreviewed: applied the recorded PM-C14 review corrections in [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#physical-device-and-media-correction-pass). PM-C14-07 and PM-V14-07 now state PM-C14-07 as the admission posture decision owner with explicit baseline, session, network, malware and encryption interfaces. They reject an exception that would override a mandatory prohibition, honour an exception only within its recorded scope while its compensating measures are present, and end affected sessions when posture becomes stale or an exception expires. PM-C14-06 and PM-V14-06 add missing escort, departure before credential expiry, actual entry denial after termination and overdue access review fixtures; a recorded absence of a project-controlled area is scope evidence, not a pass or applicability decision. PM-C14-02 and PM-V14-02 require provider evidence current under PM-C02-05 for each relied-on location. The PCI 9.4.4 and ISO A.5.11 links are marked partial; PCI 9.4.5 and 9.4.5.1 stay unresolved for PM-C14. No link added or removed. Zero structural errors; 103 subcontrols, 1081 links, 1008/1509 covered parent pairs; 501 remain, 15 of them PM-C14. All 19 RM-08 findings and nine blockers remain open; independent semantic review pending.
+
 ## Revision history
 
 | Revision | Date | Change |
@@ -407,3 +409,4 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 | 0.69 | 2026-12-24 | Recorded proposed PM-C16 review corrections |
 | 0.70 | 2026-12-24 | Recorded proposed PM-C01 review corrections |
 | 0.71 | 2026-12-24 | Recorded proposed PM-C13 review corrections |
+| 0.72 | 2026-12-24 | Recorded proposed PM-C14 review corrections |

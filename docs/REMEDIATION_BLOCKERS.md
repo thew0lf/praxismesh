@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-46 |
-| Revision | 0.58 |
+| Revision | 0.59 |
 | Updated | 2026-12-24 |
 | Owner | GGCLTMGT |
 | Status | Active |
@@ -144,6 +144,8 @@ Keep the current package active until all feasible corrective work is performed 
 
 2026-12-24, proposed and unreviewed: PM-C13 review corrections tightened the PM-C13-06 contract and the PM-V13-06 pass condition with decrypt-only key retirement that cannot encrypt a new backup copy, destruction released only after disposition of the last dependent copy, and explicit failure domain independence including identity and key dependencies, where a missing independent copy is an open recovery deficiency. PM-V13-02 gained a PM-C07-04 integration fixture, and PM-C13-05 now closes a recovery deficiency only after a passing restore retest. The SOC 2 CC7.4 and ISO A.5.23 links are marked partial, with their uncovered elements recorded outside the remaining-pair count; PCI 3.5.1.2 and 6.5.1 stay unresolved for PM-C13. No link added or removed; structural validation reports zero errors and unchanged BL-008 counts, with 14 PM-C13 pairs still unresolved. No source access, applicability decision or independent acceptance. All nine blockers remain open.
 
+2026-12-24, proposed and unreviewed: PM-C14 review corrections tightened the PM-C14-02, PM-C14-06 and PM-C14-07 contracts and the PM-V14-02, PM-V14-06 and PM-V14-07 pass conditions with provider evidence current under PM-C02-05 for each relied-on location, missing escort, departure before credential expiry, actual entry denial after termination, overdue access review, a recorded absence of a project-controlled area treated as scope evidence only, rejection of exceptions that would override a mandatory prohibition, exception scope and compensating measure checks, and session end on stale posture or exception expiry. The PCI 9.4.4 and ISO A.5.11 links are marked partial, with their uncovered elements recorded outside the remaining-pair count; PCI 9.4.5 and 9.4.5.1 stay unresolved for PM-C14. No link added or removed; structural validation reports zero errors and unchanged BL-008 counts, with 15 PM-C14 pairs still unresolved. No source access, applicability decision or independent acceptance. All nine blockers remain open.
+
 ## Related documentation
 
 [Remediation plan](REMEDIATION_PLAN.md), [Remediation process](REMEDIATION_PROCESS.md), [RM-08 evidence](reviews/2026-12-20-rm08-control-design.md), [RM-01 evidence](reviews/2026-12-20-rm01-documentation-remediation.md).
@@ -210,3 +212,4 @@ Keep the current package active until all feasible corrective work is performed 
 | 0.56 | 2026-12-24 | Recorded proposed PM-C16 review corrections; BL-008 counts unchanged |
 | 0.57 | 2026-12-24 | Recorded proposed PM-C01 review corrections; BL-008 counts unchanged |
 | 0.58 | 2026-12-24 | Recorded proposed PM-C13 review corrections; BL-008 counts unchanged |
+| 0.59 | 2026-12-24 | Recorded proposed PM-C14 review corrections; BL-008 counts unchanged |
