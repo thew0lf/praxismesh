@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-46 |
-| Revision | 0.51 |
+| Revision | 0.52 |
 | Updated | 2026-12-24 |
 | Owner | GGCLTMGT |
 | Status | Active |
@@ -130,6 +130,8 @@ Keep the current package active until all feasible corrective work is performed 
 
 2026-12-24, proposed and unreviewed: PM-C15 correction pass found both recorded requests already satisfied by the first pass and no requested change to a PM-C15 subcontrol, link, assertion or test. No link added or removed; structural validation reports zero errors and unchanged BL-008 counts, with 19 PM-C15 pairs still unresolved. No source access, applicability decision or independent acceptance. All nine blockers remain open.
 
+2026-12-24, proposed and unreviewed: PM-C06 correction pass found both recorded requests already satisfied (pair reconciliation by the first pass; retention and hold ownership by PM-C06-04 and PM-C13-06) and no requested change to a PM-C06 subcontrol, link, assertion or test. No link added or removed; structural validation reports zero errors and unchanged BL-008 counts, with 51 PM-C06 pairs still unresolved. No source access, applicability decision or independent acceptance. All nine blockers remain open.
+
 ## Related documentation
 
 [Remediation plan](REMEDIATION_PLAN.md), [Remediation process](REMEDIATION_PROCESS.md), [RM-08 evidence](reviews/2026-12-20-rm08-control-design.md), [RM-01 evidence](reviews/2026-12-20-rm01-documentation-remediation.md).
@@ -189,3 +191,4 @@ Keep the current package active until all feasible corrective work is performed 
 | 0.49 | 2026-12-24 | Recorded proposed PM-C05 review corrections; BL-008 counts unchanged |
 | 0.50 | 2026-12-24 | Recorded proposed PM-C03 review corrections; BL-008 counts unchanged |
 | 0.51 | 2026-12-24 | Recorded proposed PM-C15 correction pass with no change required; BL-008 counts unchanged |
+| 0.52 | 2026-12-24 | Recorded proposed PM-C06 correction pass with no change required; BL-008 counts unchanged |

@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-45 |
-| Revision | 0.32 |
+| Revision | 0.33 |
 | Updated | 2026-12-24 |
 | Owner | GGCLTMGT |
 | Status | Proposed project control designs under approved RM-08; normative mapping, owners, qualification and verification pending |
@@ -664,6 +664,15 @@ Each row records the disposition of one previously uncovered PM-C06 parent pair.
 | PM-VISO-A-8-26 | Unresolved | — | Requirements derivation; no enforcement assertion to test |
 | PM-VISO-A-8-30 | Unresolved | — | Contracted development governance is PM-C02-04 and PM-C09-02; no PM-C06 test of client material handling |
 | PM-VISO-A-8-31 | Unresolved | — | No PM-C06 assertion excludes production data classes from non-production stores (see open question) |
+
+### Data protection correction pass
+
+2026-12-24, proposed and unreviewed, baseline `9c56ffc`. Reviews the corrections recorded for PM-C06 on the RM-08 coordination issue. Where two comments conflict, the later comment governs; no conflict was found. No recorded comment asks for a change to a PM-C06 subcontrol, link, assertion or test. Remarks that only mention PM-C06 are not applied as corrections: 7965745015 and 7966377223 record PM-C06 commit ancestry only. Comment 7971090767 corrects PM-C13 and states that PM-C06 owns retention and hold policy while PM-C13 enforces it for backup copies; that boundary is checked below and needs no PM-C06 change. No link was added or removed and no subcontrol, verification identifier or pass condition changed. Structural counts are unchanged: 103 subcontrols, 1081 links, 1008/1509 parent pairs, 501 remaining, of which 51 are PM-C06. All tests remain unexecuted.
+
+| Review comment | Requested correction | Disposition | Change |
+| --- | --- | --- | --- |
+| 7960758475 | Reconcile the 80 uncovered PM-C06 pairs, preserving source, condition and verification fit; record unjustified links as unresolved | Already satisfied | First pass at `01e591d` dispositioned all 80 pairs with reasons; 51 remain unresolved |
+| 7971090767 | PM-C06 owns retention and hold policy; PM-C13 enforces it for backup copies | Already satisfied | PM-C06-04 already owns purpose-specific retention, holds and disposal across stores, and PM-V06-04 tests hold denial; PM-C13-06 already defers record retention rules to PM-C06-04; the backup-copy treatments in that comment belong to the PM-C13 correction pass |
 
 ## Software change and release family semantic reconciliation
 
@@ -1608,6 +1617,8 @@ The [2026-12-21 static audit](reviews/2026-12-21-static-control-audit.md) verifi
 
 2026-12-24, proposed and unreviewed: reviewed the recorded PM-C15 corrections ([governed workflow correction pass](#governed-workflow-correction-pass)). Both requests naming PM-C15 were already satisfied by the first pass; no recorded comment asks for a change to a PM-C15 subcontrol, link, assertion or test. No link added or removed and no pass condition changed. Structural validation reports zero errors; 103 subcontrols, 1081 links, 1008/1509 covered parent pairs; 501 remain, of which 19 are PM-C15. Independent semantic review is required before any link is relied on.
 
+2026-12-24, proposed and unreviewed: reviewed the recorded PM-C06 corrections ([data protection correction pass](#data-protection-correction-pass)). The request to reconcile all PM-C06 pairs was already satisfied by the first pass, and the retention and hold ownership boundary stated in the PM-C13 review already matches PM-C06-04 and PM-C13-06; no recorded comment asks for a change to a PM-C06 subcontrol, link, assertion or test. No link added or removed and no pass condition changed. Structural validation reports zero errors; 103 subcontrols, 1081 links, 1008/1509 covered parent pairs; 501 remain, of which 51 are PM-C06. Independent semantic review is required before any link is relied on.
+
 ## Acceptance criteria
 
 - [ ] Reconcile exact requirement IDs, conditions and verification procedures from authorized text; add omitted IDs and remove erroneous entries with history.
@@ -1655,3 +1666,4 @@ The [2026-12-21 static audit](reviews/2026-12-21-static-control-audit.md) verifi
 | 0.30 | 2026-12-24 | Proposed PM-C05 review corrections: five identity verification pass conditions tightened, one partial link marked, PCI 3.7.6 kept unresolved; no link change |
 | 0.31 | 2026-12-24 | Proposed PM-C03 review corrections: PM-C03-07 contract and PM-V03-07 gain detection content currency and covert outbound channel cases; four unresolved pairs confirmed; no link change |
 | 0.32 | 2026-12-24 | Proposed PM-C15 correction pass: both recorded requests already satisfied; no subcontrol, link or pass condition change |
+| 0.33 | 2026-12-24 | Proposed PM-C06 correction pass: both recorded requests already satisfied; no subcontrol, link or pass condition change |
