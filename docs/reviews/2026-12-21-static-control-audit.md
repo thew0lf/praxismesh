@@ -332,3 +332,7 @@ Added [tools/check-control-crosswalk.mjs](../../tools/check-control-crosswalk.mj
 ## Resource and capacity family reconciliation follow-up
 
 2026-12-24, proposed and unreviewed, baseline `e46df79`: the single uncovered PM-C17 pair was dispositioned in [PM-45](../CONTROL_IMPLEMENTATION_DESIGN.md#resource-and-capacity-family-semantic-reconciliation). No pair was linked to an existing subcontrol and no new subcontrol was added. ISO 5.1 remains unresolved with a reason. Rerun structural results: zero errors; 103 subcontrols, 1081 unique links, 1008/1509 parent pairs linked, 501 open. PM-C17 still has 13 of 14 parent pairs linked; 1 remains. Earlier family counts in this record are historical. This is a draft semantic mapping, not normative, runtime or independent verification.
+
+## Identity family correction follow-up
+
+2026-12-24, proposed and unreviewed, baseline `41d5370`: recorded PM-C05 review corrections were applied in [PM-45](../CONTROL_IMPLEMENTATION_DESIGN.md#identity-correction-pass). Five verification pass conditions (PM-V05-02, PM-V05-03, PM-V05-05, PM-V05-06 and PM-V05-07) gained negative cases so existing links fit the linked rows; PCI 6.2.3.1 is marked as a partial link; PCI 3.7.6 remains unresolved. No link was added or removed. Rerun structural results: zero errors; 103 subcontrols, 1081 unique links, 1008/1509 parent pairs linked, 501 open; 37 PM-C05 pairs remain. Earlier family counts in this record are historical. This is a draft semantic correction, not normative, runtime or independent verification.

@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.61 |
+| Revision | 0.62 |
 | Updated | 2026-12-24 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -312,6 +312,8 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 
 2026-12-24, proposed and unreviewed: reconciled the single uncovered PM-C17 resource and capacity pair in [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#resource-and-capacity-family-semantic-reconciliation): none linked, no new subcontrol, 1 unresolved with a reason (ISO 5.1 leadership and resource decisions belong to PM-C01-05 and PM-C01-07). Zero structural errors; 103 subcontrols, 1081 links, 1008/1509 covered parent pairs; 501 remain. All 19 RM-08 findings and nine blockers remain open; independent semantic review pending.
 
+2026-12-24, proposed and unreviewed: applied the recorded PM-C05 review corrections in [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#identity-correction-pass): tightened PM-V05-02, PM-V05-03, PM-V05-05, PM-V05-06 and PM-V05-07; marked PCI 6.2.3.1 partial; kept PCI 3.7.6 unresolved. No link added or removed. Zero structural errors; 103 subcontrols, 1081 links, 1008/1509 covered parent pairs; 501 remain, 37 of them PM-C05. All 19 RM-08 findings and nine blockers remain open; independent semantic review pending.
+
 ## Revision history
 
 | Revision | Date | Change |
@@ -377,3 +379,4 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 | 0.59 | 2026-12-23 | Recorded proposed threat exposure and malware family pair reconciliation |
 | 0.60 | 2026-12-23 | Recorded proposed incident detection and response family pair reconciliation |
 | 0.61 | 2026-12-24 | Recorded proposed resource and capacity family pair reconciliation |
+| 0.62 | 2026-12-24 | Recorded proposed PM-C05 review corrections |
