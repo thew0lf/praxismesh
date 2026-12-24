@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-45 |
-| Revision | 0.49 |
+| Revision | 0.50 |
 | Updated | 2026-12-24 |
 | Owner | GGCLTMGT |
 | Status | Proposed project control designs under approved RM-08; normative mapping, owners, qualification and verification pending |
@@ -226,7 +226,7 @@ Owner approved continuation and requested all feasible checks on 2026-12-21. The
 | PM-C11-04 | PM-VPCI-11-4-2, PM-VPCI-11-4-3, PM-VSOC-PI1-3, PM-VISO-A-8-22, PM-VISO-A-8-34, PM-VISO-A-8-33, PM-VPCI-6-4-1, PM-VPCI-11-6-1, PM-VPCI-A3-2-5-1 |
 | PM-C11-05 | PM-VPCI-11-4-4, PM-VSOC-CC4-2, PM-VISO-10-2, PM-VISO-A-5-36 |
 | PM-C12-02 | PM-VPCI-10-7-2, PM-VPCI-12-10-5, PM-VSOC-CC7-2, PM-VSOC-CC7-3, PM-VISO-A-5-25, PM-VISO-A-6-8, PM-VISO-A-5-24, PM-VPCI-12-10-3, PM-VPCI-12-10-4-1, PM-VPCI-A1-2-3 |
-| PM-C12-03 | PM-VPCI-12-10-1, PM-VSOC-CC7-4, PM-VISO-A-5-26, PM-VISO-A-5-28, PM-VPCI-12-10-7, PM-VPCI-A3-2-5-2, PM-VPCI-A3-2-6-1 |
+| PM-C12-03 | PM-VPCI-12-10-1, PM-VSOC-CC7-4 (partial), PM-VISO-A-5-26, PM-VISO-A-5-28, PM-VPCI-12-10-7 (partial, access restriction only), PM-VPCI-A3-2-5-2 (partial, access restriction only), PM-VPCI-A3-2-6-1 |
 | PM-C12-04 | PM-VPCI-12-10-1, PM-VPCI-12-10-4, PM-VSOC-CC2-3, PM-VSOC-P6-6, PM-VISO-A-5-5, PM-VISO-7-4 |
 | PM-C12-05 | PM-VPCI-12-10-2, PM-VPCI-12-10-6, PM-VSOC-CC7-5, PM-VISO-A-5-27, PM-VISO-10-2, PM-VPCI-10-7-1, PM-VPCI-10-7-3, PM-VPCI-A3-3-1-1 |
 | PM-C13-02 | PM-VPCI-10-3-3, PM-VPCI-10-5-1, PM-VSOC-A1-2, PM-VISO-A-8-13, PM-VSOC-CC5-2 |
@@ -1720,9 +1720,9 @@ These rows supplement the earlier PM-C12 crosswalk rows; earlier links are retai
 | PM-C12-02 | PM-VPCI-6-4-2, PM-VPCI-10-4-1-1, PM-VPCI-10-4-3, PM-VPCI-11-2-1, PM-VPCI-11-5-1, PM-VPCI-11-5-1-1, PM-VPCI-A3-2-6, PM-VPCI-A3-3-1, PM-VPCI-A3-5-1, PM-VSOC-CC4-1, PM-VSOC-CC6-8, PM-VISO-A-8-7, PM-VISO-A-8-16 |
 | PM-C12-03 | PM-VPCI-A1-2-2 |
 | PM-C12-05 | PM-VPCI-10-4-3 |
-| PM-C12-06 | PM-VPCI-5-4-1, PM-VPCI-8-3-8, PM-VSOC-CC2-2, PM-VSOC-P6-5, PM-VISO-7-3, PM-VPCI-A1-2-3, PM-VISO-A-6-8 |
-| PM-C12-07 | PM-VPCI-3-2-1, PM-VPCI-3-3-1, PM-VPCI-6-5-5, PM-VSOC-P6-3, PM-VPCI-12-10-7, PM-VPCI-A3-2-5-2 |
-| PM-C12-08 | PM-VPCI-5-1-1, PM-VPCI-10-1-1, PM-VPCI-10-1-2, PM-VISO-A-5-37, PM-VPCI-12-10-1, PM-VPCI-12-10-2, PM-VPCI-12-10-6, PM-VISO-A-5-24 |
+| PM-C12-06 | PM-VPCI-5-4-1, PM-VPCI-8-3-8, PM-VSOC-CC2-2, PM-VSOC-P6-5, PM-VISO-7-3, PM-VPCI-A1-2-3 (partial), PM-VISO-A-6-8 (partial) |
+| PM-C12-07 | PM-VPCI-3-2-1 (partial), PM-VPCI-3-3-1 (partial), PM-VPCI-6-5-5 (partial), PM-VSOC-P6-3, PM-VPCI-12-10-7 (partial), PM-VPCI-A3-2-5-2 (partial) |
+| PM-C12-08 | PM-VPCI-5-1-1, PM-VPCI-10-1-1, PM-VPCI-10-1-2, PM-VISO-A-5-37, PM-VPCI-12-10-1 (partial), PM-VPCI-12-10-2 (partial), PM-VPCI-12-10-6 (partial), PM-VISO-A-5-24 (partial) |
 
 The PM-VPCI-A1-2-3, PM-VISO-A-6-8, PM-VPCI-12-10-7, PM-VPCI-A3-2-5-2, PM-VPCI-12-10-1, PM-VPCI-12-10-2, PM-VPCI-12-10-6 and PM-VISO-A-5-24 links were added in the correction pass at review request; each is partial, on a parent pair that was already covered, with its scope recorded in the [correction pass](#incident-detection-and-response-correction-pass).
 
@@ -1855,6 +1855,31 @@ Scope of the links added or marked partial in this pass:
 | PM-VISO-A-5-24 | PM-C12-08 (partial, added) | Documented roles, escalation procedure, exercises and stated coverage limitations. Contacts remain PM-C12-04 and evidence handling PM-C10-08 |
 | PM-VSOC-CC7-4 | PM-C12-03 (partial, existing) | Containment and custody portion only. Notification decision, response coordination and recovery are not linked from PM-C12 to this row |
 
+### Incident detection and response second correction pass
+
+2026-12-24, proposed and unreviewed, baseline `c31ec39`. Applies the PM-C12 review corrections in comment 8044852443, the bounded correction-stack review of the PM-C12 correction pass, and rechecks every earlier PM-C12 correction. Nineteen requested PM-C12 corrections were identified: eleven from comment 8037185203, one from comment 8001359853 and seven from comment 8044852443. The twelve earlier corrections were made by the PM-C12 correction pass above and are confirmed unchanged. Of the seven in 8044852443, five confirm earlier results and are already satisfied, and two are applied. No comment conflicts with another on PM-C12; 8044852443 agrees with the earlier pass that the PM-C12-03 links to PCI 12.10.7 and A3.2.5.2 cover access restriction only, and asks that this also appear in the link row. Other comments name PM-C12 but ask nothing of it: 7963683557 reports repeated scheduling, 8001359853 keeps general monitoring rows with PM-C10, PM-C12 and PM-C15 while correcting PM-C08, and 8032829247 sets the correction order and requests review. The general next work in 8044852443, a consolidated unresolved-question register and a pinned independent verification evidence package for the whole stack, is not a PM-C12 correction and is not started here.
+
+The PM-C12-03 links to PCI 12.10.7 and A3.2.5.2 sit in the earlier crosswalk, not in the PM-C12 reconciliation crosswalk; the correction pass above calls them first-pass links. Each is now annotated (partial, access restriction only) in its link row, and the scope rows below record the same limit. The earlier crosswalk annotates the PM-C12-03 link to SOC 2 CC7.4 as (partial), and the PM-C12 reconciliation crosswalk annotates each partial PM-C12-06, PM-C12-07 and PM-C12-08 link as (partial), matching the pair dispositions and the correction pass scope table. Annotations are limited to links that a disposition or scope row already records as partial; no other PM-C12 link was reclassified. The structural checker extracts link identifiers only, so annotations do not change counts. No link was added or removed, and no subcontrol, verification identifier, contract, pass condition, pair disposition or matrix parent reference changed. Structural counts are unchanged: 103 subcontrols, 1092 links, 1009/1509 parent pairs, 500 remaining, of which 59 are PM-C12. A partial link stays counted as a structural link; its open elements are recorded here, in the pair dispositions and in the correction pass, not in the checker's remaining-pair count. First-pass PM-C12 links remain provisional because candidate agreement was not independently verified. All tests remain unexecuted.
+
+| Review comment | Requested correction | Disposition | Change |
+| --- | --- | --- | --- |
+| 8037185203 | Eleven corrections on PM-C12-06 restricted intake and private tenant reporting, routing to PM-C16-05 and PM-C08-06, the partial PCI 3.2.1, 3.3.1 and 6.5.5 links, residual backup disposition, PCI 12.10.7 and A3.2.5.2 fixtures, PM-C06 and PM-C13 ownership, PM-C12-08 cadence and evidence, the PM-C12-08 links, SOC 2 CC7.4 and parent history | Already satisfied | Made by the PM-C12 correction pass; contracts, pass conditions and dispositions unchanged in this pass |
+| 8001359853 | PCI A1.2.3 remains partial pending the PM-C12 private reporting channel, reporter isolation and response evidence; condition unconfirmed | Already satisfied | Made by the PM-C12 correction pass; the PM-C12-06 link to PCI A1.2.3 is now also annotated (partial) in the link row |
+| 8044852443 | The eight new partial links are appropriate at draft design level | Already satisfied | Confirmation only. The eight links stay partial and provisional; no link changed |
+| 8044852443 | PM-C12-03 links to PCI 12.10.7 and A3.2.5.2 must explicitly remain partial, access restriction only, in the canonical link representation as well as the rationale | Applied | The earlier crosswalk PM-C12-03 row now reads PM-VPCI-12-10-7 (partial, access restriction only) and PM-VPCI-A3-2-5-2 (partial, access restriction only). Scope rows added below. PM-V12-03 is unchanged and still exercises credential revocation only |
+| 8044852443 | Retain the open 24-hour response coverage gap | Already satisfied | 24-hour response availability for PCI 12.10.3 remains open under reconciliation open question 3; no link or fixture added |
+| 8044852443 | Retain the open alert routing deadline gap | Already satisfied | PM-V12-02 still measures no time from alert to triage; open question 4 on PCI 6.4.2 and A3.5.1 remains open |
+| 8044852443 | Retain the open notification and recovery gaps | Already satisfied | SOC 2 CC7.4 stays partial, containment and custody only. PCI 12.10.7 legal obligation and notice decisions remain PM-C12-04 and PM-C16-05, and recovery PM-C13; no link added |
+| 8044852443 | Retain the open prohibited-data prevention gap; do not count response as prevention | Already satisfied | PCI 3.3.1.1, 3.3.1.2 and 3.3.1.3 stay unresolved for PM-C12. PCI 3.2.1, 3.3.1 and 6.5.5 stay partial, remediation evidence only, with prevention and retention under PM-C06. The scope rows below restate that the PM-C12-03 links are not prevention evidence |
+| 8044852443 | Reconcile canonical partial-link annotations against the dispositions | Applied for PM-C12 | Link rows annotate as (partial) the PM-C12-03 link to SOC 2 CC7.4; the PM-C12-06 links to PCI A1.2.3 and ISO A.6.8; the PM-C12-07 links to PCI 3.2.1, 3.3.1, 6.5.5, 12.10.7 and A3.2.5.2; and the PM-C12-08 links to PCI 12.10.1, 12.10.2 and 12.10.6 and ISO A.5.24. No disposition changed |
+
+Scope of the PM-C12-03 links annotated in this pass:
+
+| Framework intent | Narrower control | Scope |
+| --- | --- | --- |
+| PM-VPCI-12-10-7 | PM-C12-03 (partial, access restriction only, existing) | Restriction of access to affected locations during an exposure case, under the PM-C12-07 case. Not evidence of discovery, source investigation, removal, residual copy disposition, notification, recovery or prevention. Case handling is the partial PM-C12-07 link, prevention PM-C06, notice decisions PM-C12-04 and PM-C16-05, and recovery PM-C13. PM-V12-03 exercises credential revocation, so no PM-C12-03 fixture yet shows data access restriction |
+| PM-VPCI-A3-2-5-2 | PM-C12-03 (partial, access restriction only, existing) | Same scope as PCI 12.10.7. Discovery remains PM-C06-07; designated-entity condition unconfirmed |
+
 ## Resource and capacity family semantic reconciliation
 
 2026-12-24, proposed and unreviewed. Reconciled the single PM-C17 parent pair that lacked a narrower link at baseline `e46df79` against the draft requirement assertion, source condition and planned verification of the framework row, and the assertion and test of each existing PM-C17 subcontrol. ISO/IEC 27001 clause 5.1 asks for accountable leadership, resource allocation, security objectives and integration with routine engineering, with review of actual results and corrective decisions; PM-VISO-5-1 inspects management decisions, allocated resources and follow-up evidence and separates project ownership from independent assurance. PM-C17-02 to PM-C17-05 test technical budgets, backpressure, capacity measurement and resource health. PM-V17-04 rejects capacity claims and scale-out decisions without measurement data, but it tests no management decision, allocated management system resource, follow-up or independence. Management review and resource decisions are already PM-C01-05, and resource planning against assigned capacity is PM-C01-07. PM-C01-07 explicitly assigns technical capacity to PM-C17-04. A new PM-C17 subcontrol would duplicate PM-C01-07, so no link or subcontrol is added. The pair remains unresolved and the gap stays visible. No acceptance, applicability decision or normative compliance claim is made.
@@ -1986,6 +2011,8 @@ The [2026-12-21 static audit](reviews/2026-12-21-static-control-audit.md) verifi
 
 2026-12-24, proposed and unreviewed: applied the PM-C04 review corrections in comment 8044852443 ([configuration and component inventory second correction pass](#configuration-and-component-inventory-second-correction-pass)). Historical records saying the owner must supply the PM-C04 candidate reference now carry an appended supersession note pointing to the candidate comparison and the remaining artifact provenance gap; the earlier text is kept. The PM-C04 crosswalk link rows now annotate partial and provisional links, and the earlier PM-C04-02 link to PCI 9.4.5 is annotated partial. The other 24 requested PM-C04 corrections were already satisfied. No link added or removed. Structural validation reports zero errors; 103 subcontrols, 1092 links, 1009/1509 covered parent pairs; 500 remain, of which 40 are PM-C04. Independent semantic review is required before any link is relied on.
 
+2026-12-24, proposed and unreviewed: applied the PM-C12 review corrections in comment 8044852443 ([incident detection and response second correction pass](#incident-detection-and-response-second-correction-pass)). The PM-C12-03 links to PCI 12.10.7 and A3.2.5.2 are annotated (partial, access restriction only) in the link row, with scope rows stating that they are not discovery, removal, notification, recovery or prevention evidence. The PM-C12 link rows now annotate every link that a disposition records as partial. The other 17 requested PM-C12 corrections were already satisfied. No link added or removed. Structural validation reports zero errors; 103 subcontrols, 1092 links, 1009/1509 covered parent pairs; 500 remain, of which 59 are PM-C12. Independent semantic review is required before any link is relied on.
+
 ## Acceptance criteria
 
 - [ ] Reconcile exact requirement IDs, conditions and verification procedures from authorized text; add omitted IDs and remove erroneous entries with history.
@@ -2050,3 +2077,4 @@ The [2026-12-21 static audit](reviews/2026-12-21-static-control-audit.md) verifi
 | 0.47 | 2026-12-24 | Proposed PM-C04 candidate comparison: first-pass PM-C04 dispositions compared pair by pair with candidate reviews 7963956121 and 7964053517; 32 of 52 pairs differ; PCI 2.1.1 and ISO A.7.13 links marked partial; disputed links kept provisional; no link change |
 | 0.48 | 2026-12-24 | Proposed PM-C14 second follow-up review corrections from comment 8044852443: PCI 9.4.5.1 link to PM-C14-04 marked provisional; PM-C14-04 contract records the 12-month interval as a draft reading pending BL-004 qualification; PM-C14 crosswalk link rows annotate partial and provisional links; no link change |
 | 0.49 | 2026-12-24 | Proposed PM-C04 second review corrections from comment 8044852443: supersession notes appended to historical candidate reference records with the artifact provenance gap; PM-C04 crosswalk link rows annotate partial and provisional links; no link change |
+| 0.50 | 2026-12-24 | Proposed PM-C12 second review corrections from comment 8044852443: PM-C12-03 links to PCI 12.10.7 and A3.2.5.2 annotated partial, access restriction only, with scope rows; PM-C12 link rows annotate partial links; no link change |

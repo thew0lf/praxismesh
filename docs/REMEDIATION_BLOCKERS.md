@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-46 |
-| Revision | 0.68 |
+| Revision | 0.69 |
 | Updated | 2026-12-24 |
 | Owner | GGCLTMGT |
 | Status | Active |
@@ -164,6 +164,8 @@ Keep the current package active until all feasible corrective work is performed 
 
 2026-12-24, proposed and unreviewed: PM-C04 second review corrections from comment 8044852443 appended a supersession note to each historical record that says the owner must supply the PM-C04 candidate reference, including the PM-C04 correction entry above, without changing the earlier text. The note points to the candidate comparison and records the remaining artifact provenance gap: the candidates exist only as unreviewed issue comments made at an earlier baseline, with no pinned repository copy or digest. The PM-C04 crosswalk link rows now annotate partial and provisional links. No link added or removed; structural validation reports zero errors and unchanged BL-008 counts: 1,092 narrower links, 1,009 of 1,509 parent pairs linked and 500 unresolved, 40 of them PM-C04. No source access, applicability decision or independent acceptance. All nine blockers remain open.
 
+2026-12-24, proposed and unreviewed: PM-C12 second review corrections from comment 8044852443 annotated the PM-C12-03 links to PCI 12.10.7 and A3.2.5.2 as (partial, access restriction only) in the link row, with scope rows that exclude discovery, removal, notification, recovery and prevention. The PM-C12 link rows now annotate every link that a disposition records as partial. The open 24-hour response coverage, alert routing deadline, notification and recovery, and prohibited-data prevention gaps are retained. No link added or removed; structural validation reports zero errors and unchanged BL-008 counts: 1,092 narrower links, 1,009 of 1,509 parent pairs linked and 500 unresolved, 59 of them PM-C12. A partial link stays counted as linked; its open elements are recorded in PM-45. No source access, applicability decision or independent acceptance. All nine blockers remain open.
+
 ## Related documentation
 
 [Remediation plan](REMEDIATION_PLAN.md), [Remediation process](REMEDIATION_PROCESS.md), [RM-08 evidence](reviews/2026-12-20-rm08-control-design.md), [RM-01 evidence](reviews/2026-12-20-rm01-documentation-remediation.md).
@@ -240,3 +242,4 @@ Keep the current package active until all feasible corrective work is performed 
 | 0.66 | 2026-12-24 | Recorded proposed PM-C04 candidate comparison; BL-008 counts unchanged |
 | 0.67 | 2026-12-24 | Recorded proposed PM-C14 second follow-up review corrections; BL-008 counts unchanged |
 | 0.68 | 2026-12-24 | Recorded proposed PM-C04 second review corrections and candidate reference supersession; BL-008 counts unchanged |
+| 0.69 | 2026-12-24 | Recorded proposed PM-C12 second review corrections; BL-008 counts unchanged |
