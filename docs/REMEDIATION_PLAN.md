@@ -3,8 +3,8 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.82 |
-| Updated | 2026-12-24 |
+| Revision | 0.83 |
+| Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
 | Reviewed baseline | `4be0c7771656eab8b2e1ada28457f3b68ba783f8` |
@@ -354,6 +354,8 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 
 2026-12-24, proposed and unreviewed: applied the PM-C12 review corrections in comment 8044852443 in [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#incident-detection-and-response-second-correction-pass). The PM-C12-03 links to PCI 12.10.7 and A3.2.5.2 are annotated (partial, access restriction only) in the link row, and scope rows state that they are not discovery, removal, notification, recovery or prevention evidence. The PM-C12 link rows now annotate as (partial) every link that a disposition records as partial: SOC 2 CC7.4 for PM-C12-03, PCI A1.2.3 and ISO A.6.8 for PM-C12-06, PCI 3.2.1, 3.3.1, 6.5.5, 12.10.7 and A3.2.5.2 for PM-C12-07, and PCI 12.10.1, 12.10.2 and 12.10.6 and ISO A.5.24 for PM-C12-08. The open 24-hour response coverage, alert routing deadline, notification and recovery, and prohibited-data prevention gaps are retained. Of 19 requested PM-C12 corrections, 17 were already satisfied by the earlier PM-C12 correction pass or confirm its results, and 2 were applied; none declined and none needs the owner. No link added or removed. Zero structural errors; 103 subcontrols, 1092 links, 1009/1509 covered parent pairs; 500 remain, 59 of them PM-C12. All 19 RM-08 findings and nine blockers remain open; independent semantic review pending.
 
+2026-12-25, proposed and unreviewed: applied the PM-C12 review corrections in comment 8048958359 in [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#incident-detection-and-response-third-correction-pass). The PM-C12-03 contract limits read, export and restore access to affected originals and derived copies during a restricted data exposure case to responders assigned to the case, and keeps case evidence in a separate store only they can read. PM-V12-03 adds a planned, unexecuted negative fixture: access by an unassigned operator, a user of an unrelated tenant or a responder whose assignment has been revoked is denied and logged, an assigned responder keeps access, and case evidence is absent from the affected locations. Of 22 requested PM-C12 corrections, 21 were already satisfied by the earlier PM-C12 correction passes or confirm their results, and 1 was applied; none declined and none needs the owner. The PM-C12-03 links to PCI 12.10.7 and A3.2.5.2 stay partial, access restriction only, and provisional. No link added or removed. Zero structural errors; 103 subcontrols, 1092 links, 1009/1509 covered parent pairs; 500 remain, 59 of them PM-C12. All 19 RM-08 findings and nine blockers remain open; independent semantic review pending.
+
 ## Revision history
 
 | Revision | Date | Change |
@@ -440,3 +442,4 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 | 0.80 | 2026-12-24 | Recorded proposed PM-C14 second follow-up review corrections |
 | 0.81 | 2026-12-24 | Recorded proposed PM-C04 second review corrections and candidate reference supersession |
 | 0.82 | 2026-12-24 | Recorded proposed PM-C12 second review corrections |
+| 0.83 | 2026-12-25 | Recorded proposed PM-C12 third review corrections |
