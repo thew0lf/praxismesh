@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.74 |
+| Revision | 0.75 |
 | Updated | 2026-12-24 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -338,6 +338,8 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 
 2026-12-24, proposed and unreviewed: applied the recorded PM-C07 review corrections in [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#cryptography-and-key-lifecycle-correction-pass). PM-C07-06 and PM-V07-06 now evaluate exceptions with the shared PM-48 exception semantics without changing scope, permit exceptions only for items classified as exception-eligible, treat an unclassified item as a mandatory prohibition and terminate established connections at exception expiry or loss of compensating protection. PM-C07-07 and PM-V07-07 inventory certificate and trust material metadata and reconcile discovery coverage against an independent population; an unknown in-scope location prevents a complete result. PM-C07-08 and PM-V07-08 integrate with PM-C13-06 restore and dependency release, deny a new backup copy under a retired key, enumerate every recoverable key copy including wrapped and exported copies, require completed provider deletion and reject cryptographic erasure for an unqualified media type or provider method. The PCI 3.6.1.4 and ISO A.8.33 dispositions are marked partial, and the PCI 9.4.7, SOC 2 CC6.5 and ISO A.7.14 links are conditional on a qualified erasure method. Default credential replacement, verifier storage, audit secret exclusion, cryptographic code misuse and per-scope key deletion stay unresolved for PM-C07. First-pass PM-C07 links remain provisional. No link added or removed. Zero structural errors; 103 subcontrols, 1081 links, 1008/1509 covered parent pairs; 501 remain, 57 of them PM-C07. All 19 RM-08 findings and nine blockers remain open; independent semantic review pending.
 
+2026-12-24, proposed and unreviewed: applied the recorded PM-C08 review corrections in [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#threat-exposure-and-malware-correction-pass). PM-C08-06 and PM-V08-06 keep scanner qualification and exact advisory matching, consume the PM-C04-02 coordinates and unresolved versions, and report an unavailable or stale advisory source, an unsupported ecosystem and an incomplete scan as not passed, which keeps PM-C09-06 promotion blocked. PM-C08-04 and PM-V08-04 run release-based limits, including one month for applicable critical and high patches, from the upstream release time, never reset them and count installation only on the observed fixed version. PM-C08-07 and PM-V08-07 report observed protection state only, measured against the independently reconciled PM-C04-06 population, and detect altered protection and missing telemetry without relying on producer self-report; PM-C04-06 keeps population and readiness, and PM-C14-07 keeps admission and revocation. Partial PM-C08-06 links were added to PCI 6.3.1 and ISO A.8.8 on already covered pairs, and PCI A1.2.3 is marked partial pending the PM-C12 private reporting channel. General monitoring rows and intrusion detection content currency stay outside PM-C08. First-pass PM-C08 links remain provisional. No link removed. Zero structural errors; 103 subcontrols, 1083 links, 1008/1509 covered parent pairs; 501 remain, 27 of them PM-C08. All 19 RM-08 findings and nine blockers remain open; independent semantic review pending.
+
 ## Revision history
 
 | Revision | Date | Change |
@@ -416,3 +418,4 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 | 0.72 | 2026-12-24 | Recorded proposed PM-C14 review corrections |
 | 0.73 | 2026-12-24 | Recorded proposed PM-C04 review corrections |
 | 0.74 | 2026-12-24 | Recorded proposed PM-C07 review corrections |
+| 0.75 | 2026-12-24 | Recorded proposed PM-C08 review corrections |
