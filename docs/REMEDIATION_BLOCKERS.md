@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-46 |
-| Revision | 0.65 |
+| Revision | 0.66 |
 | Updated | 2026-12-24 |
 | Owner | GGCLTMGT |
 | Status | Active |
@@ -158,6 +158,8 @@ Keep the current package active until all feasible corrective work is performed 
 
 2026-12-24, proposed and unreviewed: PM-C14 follow-up review corrections tightened the PM-C14-04 contract and the PM-V14-04 pass condition with a media inventory entry per media item, omission detection that blocks transfer or reuse, and dated verification at the approved interval and after material change, with escalation of an overdue verification and corrective records. PM-C14-04 links were added to PCI 9.4.5, as partial and limited to media items, and to PCI 9.4.5.1. The PM-C04-04 link to PCI 9.4.5.1 was removed, because configuration drift is not media inventory evidence, and the PM-C04-02 link to PCI 9.4.5 is recorded as partial. BL-008 counts change accordingly: 1,092 narrower links, 1,009 of 1,509 parent pairs linked and 500 unresolved, with 13 PM-C14 pairs and 40 PM-C04 pairs unresolved. The PM-C04 rise follows from removing a link with no fitting assertion and is not a regression in design. Structural validation reports zero errors. No source access, applicability decision or independent acceptance. All nine blockers remain open.
 
+2026-12-24, proposed and unreviewed: the first-pass PM-C04 dispositions were compared pair by pair with the two earlier candidate reviews, which completes the comparison previously recorded as needing the owner. Of 52 pairs, 20 agree and 32 differ. The PCI 2.1.1 and ISO A.7.13 links are marked partial, disputed first-pass links stay provisional, and seven pairs that both candidates linked stay unresolved because no PM-C04 test exercises them. No link added or removed; structural validation reports zero errors and unchanged BL-008 counts: 1,092 narrower links, 1,009 of 1,509 parent pairs linked and 500 unresolved, 40 of them PM-C04. Candidate agreement is not independent verification. No source access, applicability decision or independent acceptance. All nine blockers remain open.
+
 ## Related documentation
 
 [Remediation plan](REMEDIATION_PLAN.md), [Remediation process](REMEDIATION_PROCESS.md), [RM-08 evidence](reviews/2026-12-20-rm08-control-design.md), [RM-01 evidence](reviews/2026-12-20-rm01-documentation-remediation.md).
@@ -231,3 +233,4 @@ Keep the current package active until all feasible corrective work is performed 
 | 0.63 | 2026-12-24 | Recorded proposed PM-C12 review corrections; BL-008 narrower link count updated to 1,091, parent pair counts unchanged |
 | 0.64 | 2026-12-24 | Recorded proposed PM-C17 review corrections; BL-008 counts unchanged |
 | 0.65 | 2026-12-24 | Recorded proposed PM-C14 follow-up review corrections; BL-008 counts updated to 1,092 narrower links and 500 unresolved parent pairs |
+| 0.66 | 2026-12-24 | Recorded proposed PM-C04 candidate comparison; BL-008 counts unchanged |

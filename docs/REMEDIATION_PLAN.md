@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.78 |
+| Revision | 0.79 |
 | Updated | 2026-12-24 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -346,6 +346,8 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 
 2026-12-24, proposed and unreviewed: applied the PM-C14 review corrections recorded after the first PM-C14 correction pass in [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#physical-device-and-media-follow-up-correction-pass). The review placed media inventory omission and dated media inventory reconciliation in PM-V14-04. The PM-C14-04 contract and PM-V14-04 now keep an inventory entry for each media item and treat an item found in custody, transfer, location or disposal records without an entry as an omission that blocks its transfer or reuse. They also verify the inventory at the approved interval and after material change, escalating an overdue verification and keeping a verification open while a discrepancy lacks investigation and corrective action. PM-C14-04 links were added to PCI 9.4.5, as partial and limited to media items, and to PCI 9.4.5.1. The PM-C04-04 link to PCI 9.4.5.1 was removed, because configuration drift is not media inventory evidence, and the earlier PM-C04-02 link to PCI 9.4.5 is recorded as partial, limited to component discrepancy. PCI 9.4.4 and ISO A.5.11 stay partial, and the nine earlier PM-C14 corrections were confirmed unchanged. Zero structural errors; 103 subcontrols, 1092 links, 1009/1509 covered parent pairs; 500 remain, 13 of them PM-C14 and 40 of them PM-C04. All 19 RM-08 findings and nine blockers remain open; independent semantic review pending.
 
+2026-12-24, proposed and unreviewed: compared the first-pass PM-C04 dispositions pair by pair with the two earlier candidate reviews in [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#configuration-and-component-inventory-candidate-comparison), completing the comparison the PM-C04 correction pass left for the owner. Of 52 pairs, 20 agree and 32 differ. The PCI 2.1.1 link to PM-C04-03 and the ISO A.7.13 link to PM-C04-04 are marked partial. Seven pairs that both candidates linked to PM-C04-02 stay unresolved because no PM-V04-02 fixture exercises them, and no candidate draft subcontrol was adopted. Disputed first-pass links stay provisional; candidate agreement is not independent verification. No link added or removed. Zero structural errors; 103 subcontrols, 1092 links, 1009/1509 covered parent pairs; 500 remain, 40 of them PM-C04. All 19 RM-08 findings and nine blockers remain open; independent semantic review pending.
+
 ## Revision history
 
 | Revision | Date | Change |
@@ -428,3 +430,4 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 | 0.76 | 2026-12-24 | Recorded proposed PM-C12 review corrections |
 | 0.77 | 2026-12-24 | Recorded proposed PM-C17 review corrections |
 | 0.78 | 2026-12-24 | Recorded proposed PM-C14 follow-up review corrections |
+| 0.79 | 2026-12-24 | Recorded proposed PM-C04 candidate comparison |
