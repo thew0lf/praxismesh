@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.69 |
+| Revision | 0.70 |
 | Updated | 2026-12-24 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -328,6 +328,8 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 
 2026-12-24, proposed and unreviewed: applied the recorded PM-C16 review corrections in [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#privacy-and-personal-data-correction-pass). The PM-C16-06 contract and PM-V16-06 now reject a configured retention period longer than the recorded legal maximum. They also suspend disposal of a record under a recorded legal hold until the hold is released, and escalate a hold that would exceed the legal maximum without choosing either automatically. SOC 2 CC7.4 and ISO A.8.33 stay unresolved for PM-C16. No link added or removed. Zero structural errors; 103 subcontrols, 1081 links, 1008/1509 covered parent pairs; 501 remain, 15 of them PM-C16. All 19 RM-08 findings and nine blockers remain open; independent semantic review pending.
 
+2026-12-24, proposed and unreviewed: applied the recorded PM-C01 review corrections in [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#scope-governance-and-accountability-correction-pass). The PM-C01-07 contract and PM-V01-07 now require an explicit recorded disposition for every context item, which may be no action with rationale. They also require a measure for every objective, or a recorded justification with an owner-approved alternative evaluation where it cannot practicably be measured, and never a silent omission. The ISO A.5.36 link to PM-C01-06 is marked partial and limited to corrective closure; periodic adherence sampling stays an explicit gap. ISO A.8.27 stays unresolved for PM-C01. No link added or removed. Zero structural errors; 103 subcontrols, 1081 links, 1008/1509 covered parent pairs; 501 remain, 23 of them PM-C01. All 19 RM-08 findings and nine blockers remain open; independent semantic review pending.
+
 ## Revision history
 
 | Revision | Date | Change |
@@ -401,3 +403,4 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 | 0.67 | 2026-12-24 | Recorded proposed PM-C02 review corrections |
 | 0.68 | 2026-12-24 | Recorded proposed PM-C11 review corrections |
 | 0.69 | 2026-12-24 | Recorded proposed PM-C16 review corrections |
+| 0.70 | 2026-12-24 | Recorded proposed PM-C01 review corrections |
