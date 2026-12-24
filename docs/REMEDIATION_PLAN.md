@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.65 |
+| Revision | 0.66 |
 | Updated | 2026-12-24 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -320,6 +320,8 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 
 2026-12-24, proposed and unreviewed: reviewed the recorded PM-C06 corrections in [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#data-protection-correction-pass): the pair reconciliation request was already satisfied by the first pass, and the retention and hold ownership boundary stated in the PM-C13 review already matches PM-C06-04 and PM-C13-06. No recorded comment asks for a PM-C06 subcontrol, link, assertion or test change. No link added or removed. Zero structural errors; 103 subcontrols, 1081 links, 1008/1509 covered parent pairs; 501 remain, 51 of them PM-C06. All 19 RM-08 findings and nine blockers remain open; independent semantic review pending.
 
+2026-12-24, proposed and unreviewed: applied the recorded PM-C09 review corrections in [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#software-change-and-release-correction-pass): tightened the PM-C09-02 contract and PM-V09-02 with seeded-defect review effectiveness, and the PM-C09-06 contract and PM-V09-06 with unclassifiable change, safeguard loss, incomplete or stale scan result, configuration deviation and overdue patch cases; marked PCI 2.2.1, 6.3.3 and the earlier PCI 6.2.3 link as partial; kept PCI 11.4.2, 11.4.3 and SOC CC5.2 unresolved for PM-C09. No link added or removed. Zero structural errors; 103 subcontrols, 1081 links, 1008/1509 covered parent pairs; 501 remain, 25 of them PM-C09. All 19 RM-08 findings and nine blockers remain open; independent semantic review pending.
+
 ## Revision history
 
 | Revision | Date | Change |
@@ -389,3 +391,4 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 | 0.63 | 2026-12-24 | Recorded proposed PM-C03 review corrections |
 | 0.64 | 2026-12-24 | Recorded proposed PM-C15 correction pass with no change required |
 | 0.65 | 2026-12-24 | Recorded proposed PM-C06 correction pass with no change required |
+| 0.66 | 2026-12-24 | Recorded proposed PM-C09 review corrections |
