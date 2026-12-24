@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.77 |
+| Revision | 0.78 |
 | Updated | 2026-12-24 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -344,6 +344,8 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 
 2026-12-24, proposed and unreviewed: applied the recorded PM-C17 review corrections in [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#resource-and-capacity-correction-pass). PM-C17-04 and PM-V17-04 now turn a capacity threshold breach into a proposed resource change supplied as a PM-C01-05 review input, deny a paid or distributed scale-out before an explicit owner decision is recorded, and state that PM-C17-04 supplies technical capacity evidence only. PM-C01-05 and PM-V01-05 now keep a management review open while the PM-C17-04 capacity input or a recorded resource decision is missing, and reject an acknowledgment-only decision. The PM-C17-04 links to ISO 6.2, 7.1 and 9.1 are marked partial; ISO 5.1 stays unresolved for PM-C17 with its parent reference unchanged pending source reconciliation. No link added or removed. Zero structural errors; 103 subcontrols, 1091 links, 1008/1509 covered parent pairs; 501 remain, 1 of them PM-C17. All 19 RM-08 findings and nine blockers remain open; independent semantic review pending.
 
+2026-12-24, proposed and unreviewed: applied the PM-C14 review corrections recorded after the first PM-C14 correction pass in [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#physical-device-and-media-follow-up-correction-pass). The review placed media inventory omission and dated media inventory reconciliation in PM-V14-04. The PM-C14-04 contract and PM-V14-04 now keep an inventory entry for each media item and treat an item found in custody, transfer, location or disposal records without an entry as an omission that blocks its transfer or reuse. They also verify the inventory at the approved interval and after material change, escalating an overdue verification and keeping a verification open while a discrepancy lacks investigation and corrective action. PM-C14-04 links were added to PCI 9.4.5, as partial and limited to media items, and to PCI 9.4.5.1. The PM-C04-04 link to PCI 9.4.5.1 was removed, because configuration drift is not media inventory evidence, and the earlier PM-C04-02 link to PCI 9.4.5 is recorded as partial, limited to component discrepancy. PCI 9.4.4 and ISO A.5.11 stay partial, and the nine earlier PM-C14 corrections were confirmed unchanged. Zero structural errors; 103 subcontrols, 1092 links, 1009/1509 covered parent pairs; 500 remain, 13 of them PM-C14 and 40 of them PM-C04. All 19 RM-08 findings and nine blockers remain open; independent semantic review pending.
+
 ## Revision history
 
 | Revision | Date | Change |
@@ -425,3 +427,4 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 | 0.75 | 2026-12-24 | Recorded proposed PM-C08 review corrections |
 | 0.76 | 2026-12-24 | Recorded proposed PM-C12 review corrections |
 | 0.77 | 2026-12-24 | Recorded proposed PM-C17 review corrections |
+| 0.78 | 2026-12-24 | Recorded proposed PM-C14 follow-up review corrections |
