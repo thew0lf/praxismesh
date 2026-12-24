@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-46 |
-| Revision | 0.63 |
+| Revision | 0.64 |
 | Updated | 2026-12-24 |
 | Owner | GGCLTMGT |
 | Status | Active |
@@ -154,6 +154,8 @@ Keep the current package active until all feasible corrective work is performed 
 
 2026-12-24, proposed and unreviewed: PM-C12 review corrections tightened the PM-C12-06, PM-C12-07 and PM-C12-08 contracts and the PM-V12-06, PM-V12-07 and PM-V12-08 pass conditions with an authenticated private tenant reporting channel and cross-tenant denial, routing of privacy complaints, conduct concerns and vulnerability reports to their owning families with incident escalation when warranted, prohibited-data discovery, unknown source, verified cleanup, obligation-specific residual backup disposition and blocked reexposure, and a 12-month review and exercise baseline with role coverage and revision acknowledgment evidence. Eight partial links were added at review request, all on already covered pairs, so the BL-008 narrower link count rises from 1,083 to 1,091 while the parent pair counts are unchanged. PCI 3.2.1, 3.3.1 and 6.5.5 and the PM-C12-03 link to SOC 2 CC7.4 are marked partial, with their uncovered elements recorded outside the remaining-pair count. First-pass PM-C12 links remain provisional. No link removed; structural validation reports zero errors, with 59 PM-C12 pairs still unresolved. No source access, applicability decision or independent acceptance. All nine blockers remain open.
 
+2026-12-24, proposed and unreviewed: PM-C17 review corrections tightened the PM-C17-04 contract and the PM-V17-04 pass condition so a capacity threshold breach produces only a proposed resource change, supplied as a management review input, and a paid or distributed scale-out before an explicit owner decision is denied; PM-C17-04 now supplies technical capacity evidence only. The PM-C01-05 contract and the PM-V01-05 pass condition were tightened so a management review cannot be completed without that capacity input and a recorded resource decision. The PM-C17-04 links to ISO 6.2, 7.1 and 9.1 are marked partial, with their uncovered elements recorded outside the remaining-pair count. ISO 5.1 stays unresolved for PM-C17 and its parent reference is unchanged, pending source reconciliation under BL-006. No link added or removed; structural validation reports zero errors and unchanged BL-008 counts, with 1 PM-C17 pair still unresolved. No source access, applicability decision or independent acceptance. All nine blockers remain open.
+
 ## Related documentation
 
 [Remediation plan](REMEDIATION_PLAN.md), [Remediation process](REMEDIATION_PROCESS.md), [RM-08 evidence](reviews/2026-12-20-rm08-control-design.md), [RM-01 evidence](reviews/2026-12-20-rm01-documentation-remediation.md).
@@ -225,3 +227,4 @@ Keep the current package active until all feasible corrective work is performed 
 | 0.61 | 2026-12-24 | Recorded proposed PM-C07 review corrections; BL-008 counts unchanged |
 | 0.62 | 2026-12-24 | Recorded proposed PM-C08 review corrections; BL-008 narrower link count updated to 1,083, parent pair counts unchanged |
 | 0.63 | 2026-12-24 | Recorded proposed PM-C12 review corrections; BL-008 narrower link count updated to 1,091, parent pair counts unchanged |
+| 0.64 | 2026-12-24 | Recorded proposed PM-C17 review corrections; BL-008 counts unchanged |
