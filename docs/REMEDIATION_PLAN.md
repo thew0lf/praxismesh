@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.67 |
+| Revision | 0.68 |
 | Updated | 2026-12-24 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -324,6 +324,8 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 
 2026-12-24, proposed and unreviewed: applied the recorded PM-C02 review corrections in [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#risk-supplier-and-competence-correction-pass): tightened the PM-C02-07 contract and PM-V02-07 so a migration plan, its approval or a risk acceptance cannot authorize continued use of a mandatorily prohibited protocol or suite, with a negative fixture; tightened the PM-C02-05 contract and PM-V02-05 with provider evidence scoped to each relied-on location and overdue location review cases. No link added or removed. Zero structural errors; 103 subcontrols, 1081 links, 1008/1509 covered parent pairs; 501 remain, 57 of them PM-C02. All 19 RM-08 findings and nine blockers remain open; independent semantic review pending.
 
+2026-12-24, proposed and unreviewed: applied the recorded PM-C11 review corrections in [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#assurance-and-testing-correction-pass): tightened the PM-C11-03 contract and PM-V11-03 with assignment-time qualification and independence rejection and an independent check of PM-C09-02 seeded-defect review evidence; tightened the PM-C11-05 contract and PM-V11-05 so recovery deficiencies and security findings close separately. Marked the PCI 11.1.2 link to PM-C11-03 partial, kept PCI 6.2.3 unresolved for PM-C11 and tracked questionable PM-C11-01 parent references for explicit reconciliation. No link added or removed. Zero structural errors; 103 subcontrols, 1081 links, 1008/1509 covered parent pairs; 501 remain, 27 of them PM-C11. All 19 RM-08 findings and nine blockers remain open; independent semantic review pending.
+
 ## Revision history
 
 | Revision | Date | Change |
@@ -395,3 +397,4 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 | 0.65 | 2026-12-24 | Recorded proposed PM-C06 correction pass with no change required |
 | 0.66 | 2026-12-24 | Recorded proposed PM-C09 review corrections |
 | 0.67 | 2026-12-24 | Recorded proposed PM-C02 review corrections |
+| 0.68 | 2026-12-24 | Recorded proposed PM-C11 review corrections |
