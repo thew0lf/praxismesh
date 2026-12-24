@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-45 |
-| Revision | 0.48 |
+| Revision | 0.49 |
 | Updated | 2026-12-24 |
 | Owner | GGCLTMGT |
 | Status | Proposed project control designs under approved RM-08; normative mapping, owners, qualification and verification pending |
@@ -205,7 +205,7 @@ Owner approved continuation and requested all feasible checks on 2026-12-21. The
 
 | Subcontrol | Existing framework verification intents |
 | --- | --- |
-| PM-C04-02 | PM-VPCI-6-3-2, PM-VPCI-12-5-1, PM-VSOC-CC2-1, PM-VISO-A-5-9, PM-VPCI-3-6-1-1, PM-VPCI-3-6-1-4, PM-VPCI-9-4-5, PM-VPCI-9-5-1, PM-VPCI-9-5-1-1, PM-VPCI-11-2-2, PM-VPCI-12-2-1 |
+| PM-C04-02 | PM-VPCI-6-3-2, PM-VPCI-12-5-1, PM-VSOC-CC2-1, PM-VISO-A-5-9, PM-VPCI-3-6-1-1, PM-VPCI-3-6-1-4, PM-VPCI-9-4-5 (partial), PM-VPCI-9-5-1, PM-VPCI-9-5-1-1, PM-VPCI-11-2-2, PM-VPCI-12-2-1 |
 | PM-C04-03 | PM-VPCI-2-2-1, PM-VPCI-2-2-2, PM-VPCI-2-2-4, PM-VSOC-CC6-8, PM-VISO-A-8-9, PM-VISO-A-8-19, PM-VISO-A-8-1, PM-VPCI-1-5-1, PM-VPCI-2-2-5, PM-VPCI-2-2-6, PM-VPCI-2-3-1, PM-VPCI-10-6-1 |
 | PM-C04-04 | PM-VPCI-1-2-1, PM-VPCI-11-5-2, PM-VSOC-CC7-1, PM-VISO-A-8-9, PM-VPCI-9-5-1-2, PM-VPCI-A3-3-2 |
 | PM-C04-05 | PM-VPCI-1-2-8, PM-VPCI-6-5-2, PM-VPCI-6-5-3, PM-VISO-A-8-9, PM-VSOC-CC5-2, PM-VPCI-10-2-1-7, PM-VPCI-A3-2-2-1 |
@@ -1307,14 +1307,14 @@ Pair dispositions changed in this pass, in addition to the two PM-C14 rows updat
 
 ### Configuration and component inventory reconciliation crosswalk
 
-These rows supplement the earlier PM-C04 crosswalk rows; earlier links are retained.
+These rows supplement the earlier PM-C04 crosswalk rows; earlier links are retained. A link marked (partial) covers only the portion stated in its pair disposition. A link marked (provisional) records draft traceability that is not relied on until independent semantic review of the PM-C04 dispositions and candidate comparison is recorded; every link in this table is provisional, because the correction pass and the candidate comparison kept all first-pass PM-C04 links provisional. Both remain counted as structural links (annotations added in the second correction pass).
 
 | Subcontrol | Existing framework verification intents |
 | --- | --- |
-| PM-C04-02 | PM-VPCI-6-3-1, PM-VPCI-6-3-3, PM-VISO-A-8-8 |
-| PM-C04-03 | PM-VPCI-1-2-5, PM-VPCI-2-1-1 |
-| PM-C04-04 | PM-VISO-A-7-13, PM-VISO-A-8-20 |
-| PM-C04-06 | PM-VPCI-5-2-1, PM-VPCI-5-2-3, PM-VPCI-7-3-1, PM-VPCI-10-2-1, PM-VPCI-11-3-1, PM-VSOC-CC6-1 |
+| PM-C04-02 | PM-VPCI-6-3-1 (partial, provisional), PM-VPCI-6-3-3 (partial, provisional), PM-VISO-A-8-8 (partial, provisional) |
+| PM-C04-03 | PM-VPCI-1-2-5 (provisional), PM-VPCI-2-1-1 (partial, provisional) |
+| PM-C04-04 | PM-VISO-A-7-13 (partial, provisional), PM-VISO-A-8-20 (provisional) |
+| PM-C04-06 | PM-VPCI-5-2-1 (provisional), PM-VPCI-5-2-3 (provisional), PM-VPCI-7-3-1 (provisional), PM-VPCI-10-2-1 (provisional), PM-VPCI-11-3-1 (provisional), PM-VSOC-CC6-1 (provisional) |
 
 ### Configuration and component inventory pair dispositions
 
@@ -1394,7 +1394,7 @@ Open questions for independent review: (1) Confirm the PM-C04-06 boundary agains
 | 7995458715 | Keep trust separation with PM-C03-04; PM-C04 consumes the result | Already satisfied | PCI 2.2.3 was already unresolved for PM-C04 and is linked to PM-C03-04 in the earlier crosswalk. No PM-V04-03 co-location fixture was added; rationale updated. Answers open question 4 for PCI 2.2.3 |
 | 7995458715 | Keep media disposal with PM-C14-04; PM-C04 consumes the result | Already satisfied | ISO A.7.14 was already unresolved for PM-C04 and is linked to PM-C14-04 in the earlier crosswalk. No PM-V04-02 retirement fixture was added; rationale updated. Answers open question 4 for ISO A.7.14 |
 | 7995458715 | Preserve questionable parent references until explicit historical reconciliation | Already satisfied | No matrix parent reference was changed or removed. Open question 5 on questionable PM-C04-01 parent references remains open for a recorded matrix change with history |
-| 7995458715 | Compare PM-C04 dispositions with the prior candidate under the existing disagreement policy; disputed links remain provisional | Needs owner | The prior candidate result is not available in this repository state, so no comparison was made and no disagreement could be recorded. Every first-pass PM-C04 link remains provisional pending that comparison. A reference to the candidate result is required to complete it |
+| 7995458715 | Compare PM-C04 dispositions with the prior candidate under the existing disagreement policy; disputed links remain provisional | Needs owner | The prior candidate result is not available in this repository state, so no comparison was made and no disagreement could be recorded. Every first-pass PM-C04 link remains provisional pending that comparison. A reference to the candidate result is required to complete it. Superseded (second correction pass): comment 8043371022 supplied the candidate references, and the [candidate comparison](#configuration-and-component-inventory-candidate-comparison) completed this item; no owner action remains for it. The artifact provenance gap recorded in the [second correction pass](#configuration-and-component-inventory-second-correction-pass) remains open |
 
 The PM-C14 correction pass also asked this pass to state where media inventory omission and dated media inventory reconciliation for PCI 9.4.5 and 9.4.5.1 belong. That handoff is not a review comment, and no link was changed for it. Proposed answer, for independent review: PM-C04-02 inventories components and PM-C04-06 reconciles safeguard coverage, and neither contract covers removable or offline media items. Media inventory omission and dated media reconciliation therefore belong with PM-C14-04, whose contract already reconciles media inventory, and need an explicit PM-V14-04 fixture before a PM-C14 link. The earlier crosswalk links PCI 9.4.5 to PM-C04-02 and PCI 9.4.5.1 to PM-C04-04. PM-V04-02 exercises an unregistered component, which fits only the device portion of the PCI 9.4.5 row test. PM-V04-04 exercises configuration drift, not a dated inventory verification. Whether to narrow the PCI 9.4.5 link to its device portion and to narrow or remove the PCI 9.4.5.1 link is left for independent review, because no review comment has yet asked for that change.
 
@@ -1450,6 +1450,33 @@ Pair differences. "First pass" is the current disposition. "Coverage draft" mean
 The 20 agreeing pairs are PCI 1.2.5, 6.3.1, 6.3.3, 9.2.2, 9.2.3, 10.3.4, 12.5.3, A1.1.3 and A2.1.1, SOC 2 A1.1, PI1.1 and C1.1, and ISO A.5.11, A.7.1, A.7.3, A.7.8, A.7.12, A.7.14, A.8.8 and A.8.20. For PCI 6.3.1 and 6.3.3 and ISO A.8.8, all three link PM-C04-02; the partial scope comes from the PM-C04 correction pass, not from the candidates. Agreement on these pairs is not independent verification, and their first-pass links stay provisional.
 
 Open questions for independent review: (1) Seven pairs were left unresolved by the first pass and linked to PM-C04-02 by both candidates: PCI 4.2.1.1, 11.2.1, 12.5.2, 12.5.2.1 and A3.2.1, SOC 2 CC3.2 and ISO 4.3. Decide whether any should gain a PM-V04-02 fixture, such as a topology change traced into the inventory for PCI 12.5.2 and ISO 4.3, before a partial link. (2) For PCI 5.3.1, decide whether PM-V04-04 should gain a disabled update setting fixture or whether PM-C08-03 remains the sole owner. (3) For ISO A.7.13, decide whether PM-V04-04 should gain a post-maintenance fixture or whether the partial link should be removed. (4) Add PCI 2.1.2 to the parent reference question in open question 5 of the semantic reconciliation.
+
+### Configuration and component inventory second correction pass
+
+2026-12-24, proposed and unreviewed, baseline `19fed62`. Applies the PM-C04 review corrections in comment 8044852443, the bounded correction-stack review of the candidate comparison, and rechecks every earlier PM-C04 correction. Twenty-six requested PM-C04 corrections were identified: twelve from comment 7995458715, five from comment 8037185203, three from comment 8043371022 and six from comment 8044852443. The twenty earlier corrections were made by the PM-C04 correction pass, the PM-C14 follow-up correction pass and the candidate comparison, and are confirmed unchanged; the comparison item that the correction pass recorded as needing the owner is now complete. Of the six in 8044852443, four confirm earlier results and are already satisfied, and two are applied. No comment conflicts with another on PM-C04. Other comments name PM-C04 but ask nothing of it: 7993584556 names the PM-C04-03 baseline interface while correcting PM-C14, 7997410961 keeps default credential replacement with PM-C04 while correcting PM-C07, 8001359853 states the PM-C04-06 population boundary while correcting PM-C08, 8032829247 only sets the correction order, and 8044852443 media inventory ownership for PM-C14-04 is a PM-C14 correction. The general next work in 8044852443, a consolidated unresolved-question register and a pinned independent verification evidence package for the whole stack, is not a PM-C04 correction and is not started here.
+
+Historical records that say the owner must supply the candidate reference are kept unchanged, and an explicit supersession note was appended to each: the PM-C04 correction pass row above and the PM-C04 correction records in the remediation plan, blocker register, session continuity record and static audit. Each note points to the candidate comparison and to the artifact provenance gap below. The PM-C04 reconciliation crosswalk rows now annotate each link as (partial), (provisional) or both, matching the pair dispositions, and the earlier crosswalk annotates the PM-C04-02 link to PCI 9.4.5 as (partial). The structural checker extracts link identifiers only, so annotations do not change counts. No link was added or removed, and no subcontrol, verification identifier, contract, pass condition, pair disposition or matrix parent reference changed. Structural counts are unchanged: 103 subcontrols, 1092 links, 1009/1509 parent pairs, 500 remaining, of which 40 are PM-C04. All tests remain unexecuted.
+
+Artifact provenance gap: the two candidate reviews exist only as comments 7963956121 and 7964053517 on the RM-08 coordination issue. They were made read-only at baseline `8b78e88` and are unreviewed. No repository copy, content digest or retained structural check output pins their content, and one candidate records that its check output copy was temporary and outside the repository. The comparison therefore rests on the comment text as received for that pass, and a later edit to either comment could not be detected from the repository. The gap closes only when the candidate content is pinned with a digest in the independent verification evidence package or an independent reviewer confirms it against the published comments. Until then the comparison outcomes stay provisional, and candidate agreement remains no evidence of correctness.
+
+| Review comment | Requested correction | Disposition | Change |
+| --- | --- | --- | --- |
+| 7995458715 | Eleven corrections on the PM-C04-06 boundary, independent discovery, fail-closed enrollment, the registered asset scan fixture, mandatory safeguard exceptions, PM-V04-02 identity and the PCI 6.3.1, 6.3.3 and ISO A.8.8 partial links, trustworthy time, trust separation, media disposal and parent references | Already satisfied | Made by the PM-C04 correction pass; contracts, pass conditions and dispositions unchanged |
+| 7995458715 | Compare PM-C04 dispositions with the prior candidate; disputed links remain provisional | Already satisfied | Recorded as needing the owner by the correction pass and completed by the candidate comparison; supersession note appended to the correction pass row |
+| 8037185203 | Component inventory is PM-C04-02, not media inventory | Already satisfied | The PM-C04-02 link to PCI 9.4.5 is partial, component discrepancy only, recorded by the PM-C14 follow-up correction pass; now also annotated (partial) in the earlier crosswalk |
+| 8037185203 | Configuration drift under PM-C04-04 is not periodic media inventory evidence | Already satisfied | PM-C04-04 link to PCI 9.4.5.1 removed by the PM-C14 follow-up correction pass; pair stays unresolved |
+| 8037185203 | Keep disputed links partial or unresolved pending fixture and source reconciliation | Already satisfied | Applied by the candidate comparison; unchanged |
+| 8037185203 | The PM-C04 owner item is a missing candidate reference; do not fabricate a comparison; keep disputed first-pass links provisional | Already satisfied | Applied by the candidate comparison using only the two posted candidate reviews |
+| 8037185203 | Recover the candidate artifact if available, otherwise record the evidence gap | Already satisfied | Recorded by the candidate comparison; the gap is restated above as an artifact provenance gap |
+| 8043371022 | Compare first-pass dispositions with both candidates pair by pair and record every difference | Already satisfied | Candidate comparison table: 32 differences of 52 pairs. This pass rechecked the 20 agreeing and 32 differing pairs against both candidate texts and found the same split; this is an author-level recheck, not independent verification |
+| 8043371022 | Keep a disagreeing link provisional unless source, condition and test settle it; agreement is not independent verification | Already satisfied | Applied by the candidate comparison; every first-pass PM-C04 link is now also annotated (provisional) in the crosswalk |
+| 8043371022 | Do not reopen PM-C04 corrections that are already satisfied | Already satisfied | No earlier correction reopened in this pass |
+| 8044852443 | Candidate agreement is not evidence | Already satisfied | Recorded in the candidate comparison; restated in the provenance gap above |
+| 8044852443 | Retain the seven unresolved pairs that both candidates linked to PM-C04-02 | Already satisfied | PCI 4.2.1.1, 11.2.1, 12.5.2, 12.5.2.1 and A3.2.1, SOC 2 CC3.2 and ISO 4.3 stay unresolved for PM-C04 |
+| 8044852443 | Retain the two partial dispositions | Already satisfied | PCI 2.1.1 to PM-C04-03 and ISO A.7.13 to PM-C04-04 stay Linked (partial) |
+| 8044852443 | Removal of the PM-C04-04 link to PCI 9.4.5.1 is justified | Already satisfied | Removed in the PM-C14 follow-up correction pass; the PM-C04 pair stays unresolved |
+| 8044852443 | Append explicit supersession of the historical text saying the owner must supply the candidate reference, pointing to the recovered comparison and the remaining artifact provenance gap, without deleting history | Applied | Supersession notes appended, without deleting or rewording the earlier text, to the correction pass row above, the remediation plan PM-C04 correction entry, BL-008 PM-C04 correction entry, the session continuity PM-C04 correction entry and the static audit PM-C04 correction follow-up. Artifact provenance gap recorded above |
+| 8044852443 | Reconcile canonical partial-link annotations against the dispositions | Applied for PM-C04 | PM-C04 reconciliation crosswalk rows annotate PCI 6.3.1, 6.3.3, 2.1.1 and ISO A.8.8 and A.7.13 as (partial, provisional) and the other eight first-pass links as (provisional). The earlier crosswalk annotates the PM-C04-02 link to PCI 9.4.5 as (partial). Annotations match the pair dispositions; no disposition changed |
 
 ## Cryptography and key lifecycle family semantic reconciliation
 
@@ -1957,6 +1984,8 @@ The [2026-12-21 static audit](reviews/2026-12-21-static-control-audit.md) verifi
 
 2026-12-24, proposed and unreviewed: applied the PM-C14 review corrections in comment 8044852443 ([physical, device and media second follow-up correction pass](#physical-device-and-media-second-follow-up-correction-pass)). The PCI 9.4.5.1 link to PM-C14-04 is now provisional pending authoritative source and interval qualification under BL-004 and executed omission and overdue fixtures. The PM-C14-04 contract records the 12-month interval as a draft reading. The PM-C14 crosswalk link rows now annotate partial and provisional links. No link added or removed. Structural validation reports zero errors; 103 subcontrols, 1092 links, 1009/1509 covered parent pairs; 500 remain, of which 13 are PM-C14. Independent semantic review is required before any link is relied on.
 
+2026-12-24, proposed and unreviewed: applied the PM-C04 review corrections in comment 8044852443 ([configuration and component inventory second correction pass](#configuration-and-component-inventory-second-correction-pass)). Historical records saying the owner must supply the PM-C04 candidate reference now carry an appended supersession note pointing to the candidate comparison and the remaining artifact provenance gap; the earlier text is kept. The PM-C04 crosswalk link rows now annotate partial and provisional links, and the earlier PM-C04-02 link to PCI 9.4.5 is annotated partial. The other 24 requested PM-C04 corrections were already satisfied. No link added or removed. Structural validation reports zero errors; 103 subcontrols, 1092 links, 1009/1509 covered parent pairs; 500 remain, of which 40 are PM-C04. Independent semantic review is required before any link is relied on.
+
 ## Acceptance criteria
 
 - [ ] Reconcile exact requirement IDs, conditions and verification procedures from authorized text; add omitted IDs and remove erroneous entries with history.
@@ -2020,3 +2049,4 @@ The [2026-12-21 static audit](reviews/2026-12-21-static-control-audit.md) verifi
 | 0.46 | 2026-12-24 | Proposed PM-C14 follow-up review corrections: PM-C14-04 and PM-V14-04 tightened with media inventory omission and dated verification; PM-C14-04 links added to PCI 9.4.5 (partial) and 9.4.5.1; PM-C04-04 link to PCI 9.4.5.1 removed; PM-C04-02 link to PCI 9.4.5 recorded as partial |
 | 0.47 | 2026-12-24 | Proposed PM-C04 candidate comparison: first-pass PM-C04 dispositions compared pair by pair with candidate reviews 7963956121 and 7964053517; 32 of 52 pairs differ; PCI 2.1.1 and ISO A.7.13 links marked partial; disputed links kept provisional; no link change |
 | 0.48 | 2026-12-24 | Proposed PM-C14 second follow-up review corrections from comment 8044852443: PCI 9.4.5.1 link to PM-C14-04 marked provisional; PM-C14-04 contract records the 12-month interval as a draft reading pending BL-004 qualification; PM-C14 crosswalk link rows annotate partial and provisional links; no link change |
+| 0.49 | 2026-12-24 | Proposed PM-C04 second review corrections from comment 8044852443: supersession notes appended to historical candidate reference records with the artifact provenance gap; PM-C04 crosswalk link rows annotate partial and provisional links; no link change |
