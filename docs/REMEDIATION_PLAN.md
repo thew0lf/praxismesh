@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.62 |
+| Revision | 0.63 |
 | Updated | 2026-12-24 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -314,6 +314,8 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 
 2026-12-24, proposed and unreviewed: applied the recorded PM-C05 review corrections in [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#identity-correction-pass): tightened PM-V05-02, PM-V05-03, PM-V05-05, PM-V05-06 and PM-V05-07; marked PCI 6.2.3.1 partial; kept PCI 3.7.6 unresolved. No link added or removed. Zero structural errors; 103 subcontrols, 1081 links, 1008/1509 covered parent pairs; 501 remain, 37 of them PM-C05. All 19 RM-08 findings and nine blockers remain open; independent semantic review pending.
 
+2026-12-24, proposed and unreviewed: applied the recorded PM-C03 review corrections in [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#network-and-execution-boundary-correction-pass): tightened the PM-C03-07 contract and PM-V03-07 with detection content currency, unavailable or failed content update and covert outbound channel cases; kept PCI 6.2.4, 7.2.1, 7.3.3 and 10.6.2 unresolved for PM-C03. No link added or removed. Zero structural errors; 103 subcontrols, 1081 links, 1008/1509 covered parent pairs; 501 remain, 35 of them PM-C03. All 19 RM-08 findings and nine blockers remain open; independent semantic review pending.
+
 ## Revision history
 
 | Revision | Date | Change |
@@ -380,3 +382,4 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 | 0.60 | 2026-12-23 | Recorded proposed incident detection and response family pair reconciliation |
 | 0.61 | 2026-12-24 | Recorded proposed resource and capacity family pair reconciliation |
 | 0.62 | 2026-12-24 | Recorded proposed PM-C05 review corrections |
+| 0.63 | 2026-12-24 | Recorded proposed PM-C03 review corrections |

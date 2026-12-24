@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-46 |
-| Revision | 0.49 |
+| Revision | 0.50 |
 | Updated | 2026-12-24 |
 | Owner | GGCLTMGT |
 | Status | Active |
@@ -126,6 +126,8 @@ Keep the current package active until all feasible corrective work is performed 
 
 2026-12-24, proposed and unreviewed: PM-C05 review corrections tightened five identity verification pass conditions, marked PCI 6.2.3.1 as a partial link and kept PCI 3.7.6 unresolved. No link added or removed; structural validation reports zero errors and unchanged BL-008 counts, with 37 PM-C05 pairs still unresolved. No source access, applicability decision or independent acceptance. All nine blockers remain open.
 
+2026-12-24, proposed and unreviewed: PM-C03 review corrections tightened the PM-C03-07 contract and PM-V03-07 with detection content currency and covert outbound channel cases, and confirmed PCI 6.2.4, 7.2.1, 7.3.3 and 10.6.2 remain unresolved for PM-C03. No link added or removed; structural validation reports zero errors and unchanged BL-008 counts, with 35 PM-C03 pairs still unresolved. No source access, applicability decision or independent acceptance. All nine blockers remain open.
+
 ## Related documentation
 
 [Remediation plan](REMEDIATION_PLAN.md), [Remediation process](REMEDIATION_PROCESS.md), [RM-08 evidence](reviews/2026-12-20-rm08-control-design.md), [RM-01 evidence](reviews/2026-12-20-rm01-documentation-remediation.md).
@@ -183,3 +185,4 @@ Keep the current package active until all feasible corrective work is performed 
 | 0.47 | 2026-12-23 | Updated BL-008 counts after proposed incident detection and response pair reconciliation |
 | 0.48 | 2026-12-24 | Recorded the unresolved PM-C17 pair in BL-008 after proposed resource and capacity pair reconciliation |
 | 0.49 | 2026-12-24 | Recorded proposed PM-C05 review corrections; BL-008 counts unchanged |
+| 0.50 | 2026-12-24 | Recorded proposed PM-C03 review corrections; BL-008 counts unchanged |

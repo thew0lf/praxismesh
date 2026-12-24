@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-45 |
-| Revision | 0.30 |
+| Revision | 0.31 |
 | Updated | 2026-12-24 |
 | Owner | GGCLTMGT |
 | Status | Proposed project control designs under approved RM-08; normative mapping, owners, qualification and verification pending |
@@ -394,7 +394,7 @@ Each row records the disposition of one previously uncovered PM-C05 parent pair.
 | Subcontrol | Proposed owner role | Trigger | Implementation contract | Verification ID and pass condition | Required evidence |
 | --- | --- | --- | --- | --- | --- |
 | PM-C03-06 — Network change authorization and accountable operation | Platform / governance | At network, route or policy change and at procedure or operator assignment change | Version network policy, rule sets and operating procedures and link them to the enforcing configuration. Bind each network, route and boundary-policy change to a reviewed plan, a recorded control-impact assessment and an action-bound approval by a currently assigned accountable human; agents may prepare changes but cannot approve them. Reconcile effective rule changes with approved change records after each change. | PM-V03-06: A synthetic network change without approval, without an impact assessment, approved by an unassigned principal or agent, or applied under an obsolete procedure revision is denied; an effective rule change with no matching approved record is flagged; an approved change succeeds and reconciles. | Policy and procedure revision, operator assignments, change plan, impact assessment, approval and effective-change reconciliation |
-| PM-C03-07 — Network enforcement health and traffic detection | Security / platform | During operation and on enforcement, sensor or policy-delivery failure | Monitor liveness and effective state of egress mediation, segmentation rules and qualified network detection for anomalous inbound and outbound traffic. Route alerts to accountable triage. When required network enforcement cannot be confirmed, fail closed for affected execution and connections; a silent sensor or empty rule set is not healthy. Reuse qualified existing monitoring. | PM-V03-07: In isolated fixtures remove the egress policy, stop the detection sensor and emit a benign anomalous outbound attempt; affected runner traffic is denied, each condition raises an alert to the assigned triage role and detector loss is not reported as healthy; restored enforcement reopens only after verification. | Enforcement and sensor health population, alert and triage records, fail-closed decision and restoration evidence |
+| PM-C03-07 — Network enforcement health and traffic detection | Security / platform | During operation, on detection content update and on enforcement, sensor, content or policy-delivery failure | Monitor liveness and effective state of egress mediation, segmentation rules and qualified network detection for anomalous inbound and outbound traffic, including covert outbound channels carried over permitted routes. Own the currency of network detection content (signatures, rules and baselines) against an approved currency limit; PM-C08 supplies qualified threat inputs but does not own detection content currency. Route alerts to accountable triage. When required network enforcement cannot be confirmed, fail closed for affected execution and connections; a silent sensor, an empty rule set or detection content that is stale or cannot be verified current is not healthy. Reuse qualified existing monitoring. | PM-V03-07: In isolated fixtures remove the egress policy, stop the detection sensor and emit a benign anomalous outbound attempt; affected runner traffic is denied, each condition raises an alert to the assigned triage role and detector loss is not reported as healthy; restored enforcement reopens only after verification. Load detection content older than its approved currency limit, and separately make the threat input or content update unavailable or fail; each case is reported unhealthy and alerted, never healthy. Send a benign synthetic covert outbound pattern (periodic beaconing or encoded data in name-resolution queries) over a route the egress policy permits; it is detected and alerted even though the connection is allowed. | Enforcement, sensor and detection content health population with content revision and age, alert and triage records, fail-closed decision and restoration evidence |
 
 ### Network and execution boundary reconciliation crosswalk
 
@@ -424,13 +424,13 @@ Each row records the disposition of one previously uncovered PM-C03 parent pair.
 | PM-VPCI-2-2-4 | Unresolved | — | Listener and service minimization is hardening under PM-C04-03; PM-C03 tests routes and task capabilities |
 | PM-VPCI-3-4-2 | Unresolved | — | Sensitivity-based copy and clipboard restriction in remote sessions; PM-C03-03 tests destinations, not session channels |
 | PM-VPCI-4-2-1 | Unresolved | — | Transport trust validation is PM-C07-02; canary blocking is classification, not a route decision |
-| PM-VPCI-6-2-4 | Unresolved | — | Application defect categories; PM-C03 tests network and runner boundaries, not input handling |
+| PM-VPCI-6-2-4 | Unresolved | — | Application defect categories; PM-C03 tests network and runner boundaries, not input handling (confirmed 2026-12-24) |
 | PM-VPCI-6-5-3 | Linked | PM-C03-05 | Environment route separation verified as part of segmentation; identities remain PM-C05-09; condition retained |
 | PM-VPCI-6-5-5 | Unresolved | — | Real payment data exclusion is classification and intake; no PM-C03 assertion |
-| PM-VPCI-7-2-1 | Unresolved | — | Role and resource authorization matrix is PM-C05-03; no distinct network or runner assertion |
+| PM-VPCI-7-2-1 | Unresolved | — | Role and resource authorization matrix is PM-C05-03; no distinct network or runner assertion (confirmed 2026-12-24) |
 | PM-VPCI-7-2-5 | Linked | PM-C03-04 | Runner capability limits deny unrelated process, workspace and control-plane operations |
 | PM-VPCI-7-3-1 | Linked | PM-C03-03 | Direct-route and alternate-path bypass of enforcement points denied; authorization logic remains PM-C05-03 |
-| PM-VPCI-7-3-3 | Unresolved | — | Grant-level default deny and authorization policy outage; no PM-C03 subcontrol tests authorization policy |
+| PM-VPCI-7-3-3 | Unresolved | — | Grant-level default deny and authorization policy outage; no PM-C03 subcontrol tests authorization policy (confirmed 2026-12-24) |
 | PM-VPCI-8-2-3 | Unresolved | — | Per-customer credential separation; no network or execution assertion; service-provider condition separate |
 | PM-VPCI-8-4-1 | Linked | PM-C03-03 | Direct-route denial to administrative entry points; factor enforcement remains PM-C05-04; condition retained |
 | PM-VPCI-8-4-2 | Linked | PM-C03-03 | Alternate entry routes cannot bypass the authenticated boundary; factors remain PM-C05-04; condition retained |
@@ -439,13 +439,13 @@ Each row records the disposition of one previously uncovered PM-C03 parent pair.
 | PM-VPCI-9-2-3 | Unresolved | — | Physical protection of network equipment; PM-C03 tests are logical |
 | PM-VPCI-10-3-2 | Unresolved | — | Audit store writer separation is identity and evidence integrity; no network assertion |
 | PM-VPCI-10-3-3 | Unresolved | — | Log delivery resilience is evidence availability under PM-C10-07; no route assertion |
-| PM-VPCI-10-6-2 | Unresolved | — | Time-source configuration control; PM-C03-03 destination test does not cover configuration change (see open question) |
+| PM-VPCI-10-6-2 | Unresolved | — | Time-source configuration control; PM-C03-03 destination test does not cover configuration change (see open question; confirmed 2026-12-24) |
 | PM-VPCI-10-7-2 | New subcontrol | PM-C03-07 | Network protection and segmentation liveness with fail-closed response; no existing PM-C03 test |
 | PM-VPCI-11-4-1 | Linked | PM-C03-05 | Segmentation scope and expected path matrix portion of methodology; tester and retention remain PM-C11 |
 | PM-VPCI-11-4-2 | Unresolved | — | Internal penetration testing is broader than the PM-C03-05 route matrix |
 | PM-VPCI-11-4-3 | Unresolved | — | External penetration testing is broader than the PM-C03-05 route matrix |
-| PM-VPCI-11-5-1 | New subcontrol | PM-C03-07 | Network intrusion detection coverage and benign alert fixture; no existing PM-C03 test |
-| PM-VPCI-11-5-1-1 | New subcontrol | PM-C03-07 | Detection of anomalous outbound traffic; PM-C03-03 denies but does not alert; service-provider condition retained |
+| PM-VPCI-11-5-1 | New subcontrol | PM-C03-07 | Network intrusion detection coverage, benign alert fixture and detection content update state; stale content or an unavailable update is reported unhealthy and alerted (PM-V03-07 corrected 2026-12-24); response remains PM-C12-02; no existing PM-C03 test |
+| PM-VPCI-11-5-1-1 | New subcontrol | PM-C03-07 | Detection of anomalous outbound traffic, including a benign covert outbound pattern over a permitted route (PM-V03-07 corrected 2026-12-24); PM-C03-03 denies but does not alert; response remains PM-C12-02; service-provider condition retained |
 | PM-VPCI-12-5-1 | Unresolved | — | Component inventory is PM-C04-02; PM-C03-02 records trust zones and routes, not components |
 | PM-VPCI-12-5-2-1 | Unresolved | — | Service-provider cadence condition; PM-C03-02 trigger is change-based |
 | PM-VPCI-12-5-3 | Unresolved | — | Organizational restructuring review; no network assertion |
@@ -470,6 +470,18 @@ Each row records the disposition of one previously uncovered PM-C03 parent pair.
 | PM-VISO-A-8-21 | Unresolved | — | Network service provider agreements and failure behavior; supplier and continuity scope |
 | PM-VISO-A-8-26 | Unresolved | — | Requirements derivation; no enforcement assertion to test |
 | PM-VISO-A-8-31 | Linked | PM-C03-05 | Cross-environment path denial verified by segmentation; credentials remain PM-C05-09 |
+
+### Network and execution boundary correction pass
+
+2026-12-24, proposed and unreviewed, baseline `f7aeb86`. Applies the review corrections recorded for PM-C03 on the RM-08 coordination issue. Where two comments conflict, the later comment governs; no conflict was found. Remarks that only mention PM-C03 while correcting another family are not applied here: 7993584556 (PM-C14-07 consumes PM-C03 network enforcement) and 7995458715 (PM-C04 keeps trust separation with PM-C03-04) ask nothing of PM-C03, and both are consistent with the current PM-C03-03 and PM-C03-04 contracts. No link was added or removed and no subcontrol or verification identifier changed. The PM-C03-07 contract and the PM-V03-07 pass condition were tightened so the existing PCI 11.5.1 and 11.5.1.1 links fit those rows' planned verification of update state and suspicious outbound communication. Structural counts are unchanged: 103 subcontrols, 1081 links, 1008/1509 parent pairs, 501 remaining, of which 35 are PM-C03. All tests remain unexecuted.
+
+| Review comment | Requested correction | Disposition | Change |
+| --- | --- | --- | --- |
+| 7960758475 | Reconcile the 55 uncovered PM-C03 pairs, preserving source, condition and verification fit; record unjustified links as unresolved | Already satisfied | First pass at `80f211b` dispositioned all 55 pairs with reasons; 35 remain unresolved |
+| 7963818400 | Retain the impact, approval and effective-change reconciliation contract and the enforcement-health negative fixtures of the selected candidate | Already satisfied | PM-C03-06 and PM-V03-06, and PM-C03-07 and PM-V03-07, are present; PM-V03-07 is extended below, not weakened |
+| 7963818400 | Do not link application defect classes, role matrices, authorization outage or time-source settings without matching assertions | Already satisfied | PCI 6.2.4, 7.2.1, 7.3.3 and 10.6.2 remain unresolved for PM-C03; rationale rows note the confirmation |
+| 8001359853 | PM-C03-07 owns network intrusion detection content currency, with PM-C08 threat inputs; add an explicit stale-content fixture if absent | Applied | Fixture was absent. PM-C03-07 contract assigns content currency against an approved limit; PM-V03-07 adds stale content and unavailable or failed update cases; PCI 11.5.1 rationale updated |
+| 8001359853 | PM-C03-07 owns covert-channel detection | Applied | PM-C03-07 contract covers covert outbound channels over permitted routes; PM-V03-07 adds a benign covert outbound pattern case; PCI 11.5.1.1 rationale updated |
 
 ## Governed workflow family semantic reconciliation
 
@@ -1583,6 +1595,8 @@ The [2026-12-21 static audit](reviews/2026-12-21-static-control-audit.md) verifi
 
 2026-12-24, proposed and unreviewed: applied the recorded PM-C05 review corrections ([identity correction pass](#identity-correction-pass)). Tightened PM-V05-02, PM-V05-03, PM-V05-05, PM-V05-06 and PM-V05-07 so existing links fit the linked rows' planned verification; marked PCI 6.2.3.1 as a partial link; confirmed PCI 3.7.6 remains unresolved. No link added or removed. Structural validation reports zero errors; 103 subcontrols, 1081 links, 1008/1509 covered parent pairs; 501 remain, of which 37 are PM-C05. Independent semantic review is required before any link is relied on.
 
+2026-12-24, proposed and unreviewed: applied the recorded PM-C03 review corrections ([network and execution boundary correction pass](#network-and-execution-boundary-correction-pass)). Tightened the PM-C03-07 contract and PM-V03-07 with detection content currency, unavailable or failed content update and covert outbound channel cases, so the existing PCI 11.5.1 and 11.5.1.1 links fit those rows' planned verification; confirmed PCI 6.2.4, 7.2.1, 7.3.3 and 10.6.2 remain unresolved for PM-C03. No link added or removed. Structural validation reports zero errors; 103 subcontrols, 1081 links, 1008/1509 covered parent pairs; 501 remain, of which 35 are PM-C03. Independent semantic review is required before any link is relied on.
+
 ## Acceptance criteria
 
 - [ ] Reconcile exact requirement IDs, conditions and verification procedures from authorized text; add omitted IDs and remove erroneous entries with history.
@@ -1628,3 +1642,4 @@ The [2026-12-21 static audit](reviews/2026-12-21-static-control-audit.md) verifi
 | 0.28 | 2026-12-23 | Proposed incident detection and response family pair reconciliation and three narrower PM-C12 subcontrols; unresolved pairs and open questions recorded |
 | 0.29 | 2026-12-24 | Proposed resource and capacity family pair reconciliation; one unresolved PM-C17 pair and open questions recorded; no new subcontrol |
 | 0.30 | 2026-12-24 | Proposed PM-C05 review corrections: five identity verification pass conditions tightened, one partial link marked, PCI 3.7.6 kept unresolved; no link change |
+| 0.31 | 2026-12-24 | Proposed PM-C03 review corrections: PM-C03-07 contract and PM-V03-07 gain detection content currency and covert outbound channel cases; four unresolved pairs confirmed; no link change |
