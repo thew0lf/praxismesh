@@ -15,6 +15,10 @@ These records document previously approved architectural direction. Implementati
 | [0009](0009-ai-threat-prevention.md) | AI-assisted adversarial threat prevention by design |
 | [0010](0010-progressive-delivery.md) | Progressive delivery, reuse and scope discipline |
 | [0011](0011-design-system-licensing.md) | Design-system-driven UI and licensing governance |
+| [0012](0012-minimal-single-host-topology.md) | Minimal single-host topology for the first version (Proposed, unreviewed; RM-02) |
+| [0013](0013-deployment-portability-contract.md) | Deployment portability contract and staged provider support (Proposed, unreviewed; RM-02) |
+
+Records 0012 onward are proposed decisions awaiting owner decision and independent review; they are not approved direction.
 
 ## Mandatory decision criteria
 

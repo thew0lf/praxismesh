@@ -3,8 +3,8 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-31 |
-| Revision | 0.10 |
-| Updated | 2026-12-20 |
+| Revision | 0.11 |
+| Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Active tracking register |
 
@@ -171,6 +171,10 @@ Apply [PM-35](REMEDIATION_PROCESS.md) after the specialist design reviews. Recon
 
 [PM-REV-018](reviews/2026-12-20-rm08-control-design.md) traces all 19 RM-08 findings and SR-13 to initial control designs and verification intents in [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md). No individual disposition changes; normative mapping, scope, named owners and independent evidence remain outstanding.
 
+## RM-02 treatment evidence
+
+[PM-REV-021](reviews/2026-12-25-rm02-design-package.md) records a proposed, unreviewed design treatment and closing-evidence plan for all twelve RM-02 findings, with proposed [ADR 0012](adr/0012-minimal-single-host-topology.md) and [ADR 0013](adr/0013-deployment-portability-contract.md). No disposition changes; AI-10 keeps its existing status and the other eleven remain open.
+
 ## Follow-up
 
 - Assign accountable owners and affected milestones before implementation.
@@ -192,3 +196,4 @@ Apply [PM-35](REMEDIATION_PROCESS.md) after the specialist design reviews. Recon
 | 0.8 | 2026-12-20 | Linked RM-01 author-level evidence without changing dispositions |
 | 0.9 | 2026-12-20 | Recorded full static documentation verification; dispositions unchanged |
 | 0.10 | 2026-12-20 | Linked RM-08 control design evidence without closing findings |
+| 0.11 | 2026-12-25 | Linked proposed RM-02 design package without changing dispositions |

@@ -3,8 +3,8 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-36 |
-| Revision | 0.5 |
-| Updated | 2026-12-20 |
+| Revision | 0.6 |
+| Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved design; qualification and independent verification pending |
 
@@ -79,6 +79,8 @@ Describe a portable capability contract for approved compute/runner placement, n
 
 Next decision work: derive exact control and acceptance requirements from RM-08, compare existing components and the three topology candidates on the same workload and risk boundaries, prepare a proposed ADR and bounded implementation plan, obtain required approval, then execute the authorized isolated prototype. No provisional measurements, resource capacity, dependency selection, costs or acceptance invented. Retain launch controls at their designated gate.
 
+2026-12-25: proposed [ADR 0012](adr/0012-minimal-single-host-topology.md) recommends T1 for the first version and proposed [ADR 0013](adr/0013-deployment-portability-contract.md) the provider capability contract with a local profile only; build tasks and control mapping are in [PM-REV-021](reviews/2026-12-25-rm02-design-package.md). Both are unreviewed and unapproved; the twelve verification intents above are unchanged and unexecuted.
+
 ## Acceptance criteria
 
 - [x] Owner approval of platform engineering design (2026-12-20).
@@ -109,3 +111,4 @@ Next decision work: derive exact control and acceptance requirements from RM-08,
 | 0.3 | 2026-12-20 | Linked optional OCI reference profile |
 | 0.4 | 2026-12-20 | Clarified platform operational responsibility and service reuse |
 | 0.5 | 2026-12-20 | Added bounded topology options, twelve qualification intents and provider capability contract |
+| 0.6 | 2026-12-25 | Linked proposed RM-02 ADRs and design package |

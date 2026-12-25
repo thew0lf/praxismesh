@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.84 |
+| Revision | 0.85 |
 | Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -23,7 +23,7 @@ Owner approved all twelve treatment packages on 2026-12-20. Work in dependency-a
 | --- | ---: | --- |
 | RM-01 | 14 | Author-level static remediation complete; independent, rendering and publication verification pending |
 | RM-08 | 19 | Active; 464 provisional mappings (280 PCI, 61 SOC 2, 123 ISO); structural cross-framework checks complete for this checkpoint; all 19 findings remain open; source/condition, scope, SoA, ownership, decomposition and acceptance outstanding |
-| RM-02 | 12 | Planned |
+| RM-02 | 12 | Design package proposed, unreviewed: [ADR 0012](adr/0012-minimal-single-host-topology.md), [ADR 0013](adr/0013-deployment-portability-contract.md), [PM-REV-021](reviews/2026-12-25-rm02-design-package.md); owner decisions OD-01 to OD-04 open; all 12 findings open |
 | RM-03 | 6 | Planned |
 | RM-04 | 13 | Planned |
 | RM-05 | 10 | Planned |
@@ -358,6 +358,8 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 
 2026-12-25, proposed and unreviewed: prepared the documentation requested in comment 8044852443 under the owner approval in comment 8067795290. The PM-C17-04 link row in PM-45, recorded in its resource and capacity link annotation section, now marks ISO 6.2, 7.1 and 9.1 partial, technical capacity only; the PM-C14, PM-C04 and PM-C12 annotations were already in place. The [consolidated unresolved-question register](reviews/2026-12-25-rm08-unresolved-question-register.md) records 204 distinct questions from all 204 execution-side reports, of which 148 contain questions: 98 open, 47 partly answered and 44 answered by a cited later comment, with the rest addressed but unconfirmed, overtaken or not carried forward. The [verification evidence package guide](reviews/2026-12-25-rm08-verification-evidence-guide.md) publishes the [measured evidence](reviews/2026-12-25-rm08-measured-evidence.md) and [full checker output](reviews/2026-12-25-rm08-checker-output.json) for input commit `38ee617` with repeat commands, expected results and limits. A structural pass is not semantic acceptance. No link added or removed. Zero structural errors; 103 subcontrols, 1092 links, 1009/1509 covered parent pairs; 500 remain. All 19 RM-08 findings and nine blockers remain open; independent semantic review and test execution pending.
 
+2026-12-25, proposed and unreviewed: under the owner direction in comment 8068053706, RM-08 drafting stops except for requested corrections, its findings and gates stay open, and RM-02 starts. The [RM-02 design package](reviews/2026-12-25-rm02-design-package.md) (PM-REV-021) recommends PM-36 candidate T1 for the first version in [ADR 0012](adr/0012-minimal-single-host-topology.md): one Ubuntu host with a modular control plane, PostgreSQL, rootless runner containers under a separate account, one local inference server and Git, with task state and job admission in the database and no workflow engine, event bus, identity or secret server, object store or observability stack. [ADR 0013](adr/0013-deployment-portability-contract.md) adds a provider-neutral capability contract with only the local profile built; OCI and other providers wait for the reference hosting gate. The package lists the applicable PM-C subcontrols and PM-V IDs, the controls that wait and their gates, fifteen ordered build tasks B01 to B15 and a disposition for each of the twelve findings. Owner decisions OD-01 to OD-04 are recorded in the new [owner decision list](OWNER_DECISIONS.md) (PM-49). Both ADRs are Proposed; affected ADR approval still requires the RM-08 gates (BL-004 to BL-008), owner answers and independent review. No product code, test execution, measurement or provisioning. All 12 RM-02 findings remain open. Next: requested corrections, then RM-03.
+
 ## Revision history
 
 | Revision | Date | Change |
@@ -446,3 +448,4 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 | 0.82 | 2026-12-24 | Recorded proposed PM-C12 second review corrections |
 | 0.83 | 2026-12-25 | Recorded proposed PM-C12 third review corrections |
 | 0.84 | 2026-12-25 | Recorded the proposed PM-C17-04 link annotation, unresolved-question register and verification evidence package requested in comment 8044852443 |
+| 0.85 | 2026-12-25 | Recorded the proposed RM-02 design package under the owner direction in comment 8068053706 |
