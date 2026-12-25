@@ -3,8 +3,8 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-25 |
-| Revision | 0.5 |
-| Date | 2026-12-20 |
+| Revision | 0.6 |
+| Date | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved design; implementation and independent verification pending |
 
@@ -49,6 +49,10 @@ Immediately revoke/rotate exposed credentials, contain disclosure, notify respon
 
 [PM-47](TECHNOLOGY_AWARE_SECURITY.md) records SEC-001–SEC-018 and the proposed scanner matrix. Discover each project's actual components and artifacts; apply qualified relevant checks, preserve provenance and distinguish incomplete or unsupported coverage from passing results. Required failed or unavailable checks block the relevant protected gate. No AI override, no waiver of mandatory controls, no approval of candidate scanner versions or licenses by listing them.
 
+## Proposed first-version design
+
+2026-12-25: proposed [ADR 0018](adr/0018-secure-delivery-supply-chain.md) and design package [PM-REV-026](reviews/2026-12-25-rm07-design-package.md) apply these layers to the PraxisMesh repository and the product's publication check for the first version. Both are unreviewed and unapproved; no control above is configured or verified.
+
 ## Acceptance criteria
 
 - [ ] Test staged and outgoing-history detection using synthetic secrets and sensitive data.
@@ -74,3 +78,4 @@ Immediately revoke/rotate exposed credentials, contain disclosure, notify respon
 | 0.3 | 2026-12-20 | Adopted approved environment and ref governance |
 | 0.4 | 2026-12-20 | Linked proposed platform release qualification |
 | 0.5 | 2026-12-20 | Linked technology-aware scanner requirements and fail-closed gates |
+| 0.6 | 2026-12-25 | Linked proposed RM-07 ADR 0018 and design package; no requirement changed |

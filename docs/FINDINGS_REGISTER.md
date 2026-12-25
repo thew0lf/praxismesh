@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-31 |
-| Revision | 0.15 |
+| Revision | 0.16 |
 | Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Active tracking register |
@@ -191,6 +191,10 @@ Apply [PM-35](REMEDIATION_PROCESS.md) after the specialist design reviews. Recon
 
 [PM-REV-025](reviews/2026-12-25-rm06-design-package.md) records a proposed, unreviewed design treatment and closing-evidence plan for all sixteen RM-06 findings and SR-09, SR-11, with proposed [ADR 0017](adr/0017-knowledge-integrity-data-lifecycle.md). No disposition changes; all sixteen remain open.
 
+## RM-07 treatment evidence
+
+[PM-REV-026](reviews/2026-12-25-rm07-design-package.md) records a proposed, unreviewed design treatment and closing-evidence plan for all nineteen RM-07 findings and SR-08, with proposed [ADR 0018](adr/0018-secure-delivery-supply-chain.md). No disposition changes: PCI-12 keeps Design approved — verification open, LIC-01 keeps Design addressed — verification open, and the other seventeen remain open. BL-009 remains open.
+
 ## Follow-up
 
 - Assign accountable owners and affected milestones before implementation.
@@ -217,3 +221,4 @@ Apply [PM-35](REMEDIATION_PROCESS.md) after the specialist design reviews. Recon
 | 0.13 | 2026-12-25 | Linked proposed RM-05 design package without changing dispositions |
 | 0.14 | 2026-12-25 | Linked proposed RM-06 design package without changing dispositions |
 | 0.15 | 2026-12-25 | Recorded the proposed RM-05 design corrections from review comment 8069388467 without changing dispositions |
+| 0.16 | 2026-12-25 | Linked proposed RM-07 design package without changing dispositions |

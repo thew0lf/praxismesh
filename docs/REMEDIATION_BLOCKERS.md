@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-46 |
-| Revision | 0.70 |
+| Revision | 0.71 |
 | Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Active |
@@ -168,6 +168,8 @@ Keep the current package active until all feasible corrective work is performed 
 
 2026-12-25, proposed and unreviewed: PM-C12 third review corrections from comment 8048958359 added data access restriction to the PM-C12-03 contract and a planned, unexecuted negative fixture to PM-V12-03: during a restricted data exposure case, access to affected originals and derived copies by an unassigned operator, a user of an unrelated tenant or a responder whose assignment has been revoked is denied and logged, assigned responders keep access and case evidence stays isolated. The PM-C12-03 links to PCI 12.10.7 and A3.2.5.2 stay partial, access restriction only. No link added or removed; structural validation reports zero errors and unchanged BL-008 counts: 1,092 narrower links, 1,009 of 1,509 parent pairs linked and 500 unresolved, 59 of them PM-C12. No source access, applicability decision or independent acceptance. All nine blockers remain open.
 
+2026-12-25, proposed and unreviewed: the RM-07 design package ([ADR 0018](adr/0018-secure-delivery-supply-chain.md), [PM-REV-026](reviews/2026-12-25-rm07-design-package.md)) proposes the BL-009 treatment: repository bootstrap safeguards D01 to D05, including the main branch and release tag rules, push protection, CI settings and a settings check, with owner decision OD-11 open. Nothing has been configured or tested. BL-009 stays open until the D05 evidence is independently reviewed and remains a gate for product launch and protected release acceptance, not for documentation work. No row changed; all nine blockers remain open.
+
 ## Related documentation
 
 [Remediation plan](REMEDIATION_PLAN.md), [Remediation process](REMEDIATION_PROCESS.md), [RM-08 evidence](reviews/2026-12-20-rm08-control-design.md), [RM-01 evidence](reviews/2026-12-20-rm01-documentation-remediation.md).
@@ -246,3 +248,4 @@ Keep the current package active until all feasible corrective work is performed 
 | 0.68 | 2026-12-24 | Recorded proposed PM-C04 second review corrections and candidate reference supersession; BL-008 counts unchanged |
 | 0.69 | 2026-12-24 | Recorded proposed PM-C12 second review corrections; BL-008 counts unchanged |
 | 0.70 | 2026-12-25 | Recorded proposed PM-C12 third review corrections; BL-008 counts unchanged |
+| 0.71 | 2026-12-25 | Recorded the proposed RM-07 treatment for BL-009; blocker unchanged and open |

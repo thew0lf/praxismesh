@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.91 |
+| Revision | 0.92 |
 | Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -28,7 +28,7 @@ Owner approved all twelve treatment packages on 2026-12-20. Work in dependency-a
 | RM-04 | 13 | Design package proposed, unreviewed: [ADR 0015](adr/0015-governed-agent-execution-tool-model-access.md), [PM-REV-023](reviews/2026-12-25-rm04-design-package.md); owner decision OD-07 open, OD-02 note added; all 13 findings and SR-03, SR-04, SR-05, SR-07, SR-15 open |
 | RM-05 | 10 | Design package proposed, unreviewed: [ADR 0016](adr/0016-task-state-approval-effect-reconciliation.md), [PM-REV-024](reviews/2026-12-25-rm05-design-package.md); design corrections from review comment 8069388467 applied in revision 0.2, unreviewed; owner decision OD-08 open; all 10 findings and SR-06, SR-10, SR-12 open |
 | RM-06 | 16 | Design package proposed, unreviewed: [ADR 0017](adr/0017-knowledge-integrity-data-lifecycle.md), [PM-REV-025](reviews/2026-12-25-rm06-design-package.md); owner decisions OD-09 and OD-10 open; all 16 findings and SR-09, SR-11 open |
-| RM-07 | 19 | Planned |
+| RM-07 | 19 | Design package proposed, unreviewed: [ADR 0018](adr/0018-secure-delivery-supply-chain.md), [PM-REV-026](reviews/2026-12-25-rm07-design-package.md); owner decisions OD-11 to OD-13 open; all 19 findings, SR-08 and BL-009 open |
 | RM-09 | 16 | Planned |
 | RM-10 | 7 | Planned |
 | RM-11 | 7 | Planned |
@@ -467,3 +467,4 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 | 0.89 | 2026-12-25 | Recorded the proposed RM-05 design package under the owner direction in comment 8068053706 |
 | 0.90 | 2026-12-25 | Recorded the proposed RM-06 design package under the owner direction in comment 8068053706 |
 | 0.91 | 2026-12-25 | Recorded the proposed RM-05 design corrections from review comment 8069388467 |
+| 0.92 | 2026-12-25 | Recorded the proposed RM-07 design package under the owner direction in comment 8068053706 |

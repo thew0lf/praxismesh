@@ -3,8 +3,8 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-33 |
-| Revision | 0.3 |
-| Updated | 2026-12-20 |
+| Revision | 0.4 |
+| Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved policy and review treatments; dependency review and enforcement pending |
 
@@ -21,6 +21,10 @@ Reuse established inventory and SPDX-based policy tooling; evaluate candidates a
 ## Approved qualification requirements
 
 The [licensing review](reviews/2026-12-20-open-source-licensing.md) requires exact-version and edition qualification, intended integration/distribution review, model checkpoint terms, upgrade reassessment and reusable SPDX/SBOM gates. Owner approved the review treatments on 2026-12-20. Actual dependency decisions, distribution obligations and independent verification remain pending.
+
+## Proposed first-version design
+
+2026-12-25: proposed [ADR 0018](adr/0018-secure-delivery-supply-chain.md) and design package [PM-REV-026](reviews/2026-12-25-rm07-design-package.md) express this policy as a versioned licence policy, review records and a CI check over an SBOM, with distribution obligations waiting for the first distributed package. Both are unreviewed and unapproved; no dependency has been reviewed and no check exists.
 
 ## Acceptance criteria
 
@@ -44,3 +48,4 @@ The [licensing review](reviews/2026-12-20-open-source-licensing.md) requires exa
 | 0.1 | 2026-12-20 | Incorporated approved licensing directive |
 | 0.2 | 2026-12-20 | Linked proposed licensing review recommendations |
 | 0.3 | 2026-12-20 | Recorded licensing review approval |
+| 0.4 | 2026-12-25 | Linked proposed RM-07 ADR 0018 and design package; policy unchanged |
