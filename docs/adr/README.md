@@ -26,6 +26,8 @@ These records document previously approved architectural direction. Implementati
 | [0020](0020-ai-qualification-independent-review.md) | AI qualification, requalification and independent review for the first version (Proposed, unreviewed; RM-10) |
 | [0021](0021-test-traceability-tiers-engineering-acceptance.md) | Test traceability, test tiers and engineering acceptance for the first version (Proposed, unreviewed; RM-11) |
 | [0022](0022-terminal-interaction-contract-ui-gate.md) | Terminal interaction contract for the first version and the browser UI gate (Proposed, unreviewed; RM-12) |
+| [0023](0023-model-roles-single-catalogue.md) | Model roles and one catalogue, with no model version in design, configuration or prompts (Proposed, unreviewed; RM-02, RM-04, RM-10) |
+| [0024](0024-optional-enterprise-model-provider-bedrock.md) | Optional enterprise model provider through a gateway adapter, starting with Amazon Bedrock (Proposed, unreviewed; off by default, after the first version) |
 
 Records 0012 onward are proposed decisions awaiting owner decision and independent review; they are not approved direction.
 

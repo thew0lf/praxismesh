@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-ADR-0015 |
-| Revision | 0.1 |
+| Revision | 0.2 |
 | Date | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Proposed; unreviewed; not approved |
@@ -203,6 +203,10 @@ Build tasks G01 to G10, their interfaces, dependencies, positive and negative te
 
 Before approval: owner answers to OD-02 and OD-07 in [PM-49](../OWNER_DECISIONS.md), approval of ADR 0012 and ADR 0014 or equivalent decisions, independent review of this record, and the RM-08 gates for affected ADR approval recorded in [PM-46](../REMEDIATION_BLOCKERS.md) (BL-004 to BL-008). Build tasks may start as bounded qualification only after the RM-07 repository bootstrap safeguards are in place for executable code.
 
+## Proposed amendments
+
+Proposed 2026-12-25, unreviewed and not in force; the text above is unchanged. [ADR 0023](0023-model-roles-single-catalogue.md#proposed-amendments): route requests name a model role, entries carry a pin, and a newly approved entry applies from the next task while restrictions still apply at the next call. [ADR 0024](0024-optional-enterprise-model-provider-bedrock.md#proposed-amendments): revisits option M2 and defines the adapter credential, endpoint rule and extra entry fields for an activated external provider.
+
 ## Related documentation
 
 - [Architecture contracts](../ARCHITECTURE_CONTRACTS.md#managed-execution-and-model-access)
@@ -218,3 +222,4 @@ Before approval: owner answers to OD-02 and OD-07 in [PM-49](../OWNER_DECISIONS.
 | Revision | Date | Change |
 | --- | --- | --- |
 | 0.1 | 2026-12-25 | Proposed RM-04 governed execution, tool and model access decision; unreviewed |
+| 0.2 | 2026-12-25 | Added a pointer to amendments proposed in ADR 0023 and ADR 0024 (comment 8074962682); decision text unchanged |

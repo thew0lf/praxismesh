@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-ADR-0020 |
-| Revision | 0.1 |
+| Revision | 0.2 |
 | Date | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Proposed; unreviewed; not approved |
@@ -195,6 +195,10 @@ Build tasks Q01 to Q12, their interfaces, dependencies, positive and negative te
 
 Before approval: owner answers to OD-16 and OD-17, and to OD-02 and OD-03 or acceptance of their working assumptions, in [PM-49](../OWNER_DECISIONS.md); approval of ADR 0012 and ADR 0014 to ADR 0016 and ADR 0018 or equivalent decisions; independent review of this record; and the RM-08 gates for affected ADR approval recorded in [PM-46](../REMEDIATION_BLOCKERS.md) (BL-004 to BL-008). Build tasks may start as bounded qualification only after the RM-07 repository bootstrap safeguards are in place for executable code.
 
+## Proposed amendments
+
+Proposed 2026-12-25, unreviewed and not in force; the text above is unchanged. [ADR 0023](0023-model-roles-single-catalogue.md#proposed-amendments): explicit approval after a passed record, and rollback per model role. [ADR 0024](0024-optional-enterprise-model-provider-bedrock.md#proposed-amendments): a second profile form for provider-hosted models, latency and cost gates instead of host memory, and scheduled drift checks.
+
 ## Related documentation
 
 - [AI engineering qualification](../AI_ENGINEERING.md)
@@ -209,3 +213,4 @@ Before approval: owner answers to OD-16 and OD-17, and to OD-02 and OD-03 or acc
 | Revision | Date | Change |
 | --- | --- | --- |
 | 0.1 | 2026-12-25 | Proposed RM-10 AI qualification, requalification and independent review decision; unreviewed |
+| 0.2 | 2026-12-25 | Added a pointer to amendments proposed in ADR 0023 and ADR 0024 (comment 8074962682); decision text unchanged |

@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-REV-023 |
-| Revision | 0.1 |
+| Revision | 0.2 |
 | Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Proposed; author-level; unreviewed; no acceptance, approval or test result claimed |
@@ -112,9 +112,9 @@ G01, G02 and G03 can start as written once B06, B07 and B08 are done; G02 needs 
 ### G03 — Model route policy
 
 - **Creates:** `config/models.yaml` schema 2, `src/praxismesh/gateway/policy.py`.
-- **Interfaces:** `route(ModelRequest(task_id, model, task_kind, context_classification, scope_ids)) -> Route | Deny(reason)`; configuration loader rules from ADR 0015 (external entries need supplier qualification, transfer, terms and owner decision references, and none loads while OD-02 is local only); classification order Public, Internal, Confidential, Restricted, with unknown treated as Restricted.
+- **Interfaces:** `route(ModelRequest(task_id, role, task_kind, context_classification, scope_ids)) -> Route | Deny(reason)` (`role` replaces `model` in revision 0.2, [ADR 0023](../adr/0023-model-roles-single-catalogue.md)); the route carries the resolved entry, which a task keeps from admission to its end; configuration loader rules from ADR 0015 (external entries need supplier qualification, transfer, terms and owner decision references, and none loads while OD-02 is local only); classification order Public, Internal, Confidential, Restricted, with unknown treated as Restricted.
 - **Depends on:** B07, B08.
-- **Tests:** G03-P1 a permitted local route succeeds. G03-N1 unknown model denied. G03-N2 checkpoint digest mismatch denied and service start refused (reuses B08-N2). G03-N3 Confidential context against an Internal-limited entry denied; unknown classification denied as Restricted (PM-V06-02 portion). G03-N4 fallback to an unlisted model denied; a listed fallback whose limits do not permit the request denied. G03-N5 an external entry without a supplier qualification reference prevents loading (PM-V02-04). G03-N6 any external entry while OD-02 is local only prevents loading. G03-N7 an endpoint other than the loopback inference port prevents loading. G03-N8 the owner account and a task container connecting directly to the inference port are refused (direct bypass, reuses B07). G03-N9 removing a model from the catalogue during a task denies its next call and suspends the task. G03-N10 every decision record carries model, version, catalogue revision, classification and reason; a record missing one is rejected (PM-V10-02).
+- **Tests:** G03-P1 a permitted local route succeeds. G03-N1 unknown model denied. G03-N2 checkpoint digest mismatch denied and service start refused (reuses B08-N2). G03-N3 Confidential context against an Internal-limited entry denied; unknown classification denied as Restricted (PM-V06-02 portion). G03-N4 fallback to an unlisted model denied; a listed fallback whose limits do not permit the request denied. G03-N5 an external entry without a supplier qualification reference prevents loading (PM-V02-04). G03-N6 any external entry while OD-02 is local only prevents loading. G03-N7 an endpoint other than the loopback inference port prevents loading. G03-N8 the owner account and a task container connecting directly to the inference port are refused (direct bypass, reuses B07). G03-N9 removing a model from the catalogue during a task denies its next call and suspends the task. G03-N10 every decision record carries model, version, catalogue revision, classification and reason; a record missing one is rejected (PM-V10-02). Added in revision 0.2: G03-P2 a decision record holds role, policy, entry, provider, exact model identifier, pin and, once Q01 exists, profile digest. G03-N11 a record that names only the role is rejected (PM-V10-02). G03-N12 approving a newer entry during a task does not change that task's model, while withdrawing its entry denies the next call and suspends it. G03-N13 a fallback list that crosses provider or location does not load.
 - **Done when:** all tests pass on a real host with the stub inference server.
 
 ### G04 — Agent loop and context separation
@@ -229,3 +229,4 @@ Not in the first version, and why: gVisor or microVM runtimes (synthetic owner-w
 | Revision | Date | Change |
 | --- | --- | --- |
 | 0.1 | 2026-12-25 | Proposed RM-04 design package; author-level, unreviewed |
+| 0.2 | 2026-12-25 | G03 routes by model role and records the full resolution, proposed in ADR 0023 (comment 8074962682); unreviewed |

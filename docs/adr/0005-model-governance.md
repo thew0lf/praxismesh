@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-ADR-0005 |
-| Revision | 0.1 |
+| Revision | 0.2 |
 | Date | 2026-12-20 |
 | Owner | GGCLTMGT |
 | Status | Architectural direction approved; implementation and independent review pending |
@@ -32,6 +32,10 @@ Apply the scoped access, data protection and evidence requirements in [Security]
 
 - [ ] Test allowed/denied models, overrides, fallback and policy change mid-task.
 
+## Proposed amendments
+
+Proposed 2026-12-25, unreviewed and not in force; the approved text above is unchanged. [ADR 0023](0023-model-roles-single-catalogue.md#proposed-amendments) reads role defaults as model roles in one catalogue. [ADR 0024](0024-optional-enterprise-model-provider-bedrock.md#proposed-amendments) makes the ban on unauthorized fallback explicit across provider, location, routing mode and endpoint. Neither conflicts with the approved direction.
+
 ## Related documentation
 
 - [Design specification](../MODEL_GOVERNANCE.md)
@@ -41,3 +45,4 @@ Apply the scoped access, data protection and evidence requirements in [Security]
 | Revision | Date | Change |
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Expanded approved direction into an individual decision record during technical writing review |
+| 0.2 | 2026-12-25 | Added a pointer to amendments proposed in ADR 0023 and ADR 0024 (comment 8074962682); decision text unchanged |

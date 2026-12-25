@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.96 |
+| Revision | 0.97 |
 | Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -378,6 +378,8 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 
 2026-12-25, proposed and unreviewed: the [RM-12 design package](reviews/2026-12-25-rm12-design-package.md) (PM-REV-030) recommends, in [ADR 0022](adr/0022-terminal-interaction-contract-ui-gate.md), keeping the first version command-line only, as PM-27 provides, and meeting PM-32 in terminal form: one standard-library output module for the command line, approval helper, notification and login banner that makes control and bidirectional characters in untrusted text visible, uses colour only through five semantic roles mapped to the terminal's named colours, honours `NO_COLOR`, wraps instead of truncating and never animates; one versioned, library-neutral vocabulary of roles, state labels, severity words, error messages with next actions and exit codes that a later interface must reuse; explicit scope, classification and derivation on displayed items; typed confirmation of irreversible commands and no `--yes` on approval or publication; transcript rules on every pull request and one manual screen reader, high-contrast and enlarged-text review before the first release. No browser interface, listener, component library, frontend toolchain, design-token tool, terminal application framework, Click, Typer or Rich, or bundled UI asset is added; a browser interface waits for a UI gate with its own decision record, prototype comparison, web tokens, browser security controls and browser accessibility tests. The package lists the applicable PM-C15, PM-C05, PM-C06, PM-C10, PM-C09 and PM-C12 subcontrol portions and PM-V IDs, the controls that wait and their gates, six build tasks U01 to U06 interleaved with the RM-02 to RM-11 tasks, recorded changes to B01, B12, W04, W07, O02, D06, I12 and T01, and a disposition for UI-01. Owner decision OD-19 is added to [PM-49](OWNER_DECISIONS.md). The findings register links the package. ADR 0022 is Proposed; approval still requires ADR 0012, ADR 0016 and ADR 0021 or equivalent decisions, the RM-08 gates (BL-004 to BL-008), the OD-19 answer or acceptance of its working assumption and independent review. No product code, test execution or measurement. PM-45 unchanged. UI-01 remains open with its status unchanged. All twelve packages now have a proposed design package. Next: requested corrections naming RM-02 to RM-12.
 
+2026-12-25, proposed and unreviewed: two owner requirements relayed in comment 8074962682. The [design package](reviews/2026-12-25-model-roles-bedrock-design-package.md) (PM-REV-031) recommends, in [ADR 0023](adr/0023-model-roles-single-catalogue.md), that everything outside one catalogue names a model role; that a role holds one pinned entry or follows the newest approved entry of a family; and that qualification, approval and rollback stay explicit. In [ADR 0024](adr/0024-optional-enterprise-model-provider-bedrock.md) it recommends an optional Amazon Bedrock adapter in its own process, off by default and built after the first version. First-version changes are limited to B08, G03, Q01 and Q09. Build tasks M01 to M12 come after B15, with sixteen rows of switch-on controls. ADR 0005, 0012, 0013, 0015 and 0020 gained pointers to proposed amendments; their decision text is unchanged. No owner decision was added, because OD-02 already covers sending text outside. The provider pages named in the request were not opened, so provider facts are to verify. No product code, account, spending or test execution. PM-45 unchanged; all findings and blockers remain open. Next: review of ADR 0023 and ADR 0024, then requested corrections naming RM-02 to RM-12.
+
 ## Revision history
 
 | Revision | Date | Change |
@@ -478,3 +480,4 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 | 0.94 | 2026-12-25 | Recorded the proposed RM-10 design package under the owner direction in comment 8068053706 |
 | 0.95 | 2026-12-25 | Recorded the proposed RM-11 design package under the owner direction in comment 8068053706 |
 | 0.96 | 2026-12-25 | Recorded the proposed RM-12 design package under the owner direction in comment 8068053706 |
+| 0.97 | 2026-12-25 | Recorded the proposed model role and optional enterprise provider designs requested in comment 8074962682 |

@@ -3,8 +3,8 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-07 |
-| Revision | 0.6 |
-| Updated | 2026-12-20 |
+| Revision | 0.7 |
+| Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
 
@@ -30,6 +30,28 @@ Council membership is selectable within the same policy. If policy permits one p
 
 [PM-30](AI_ENGINEERING.md) requires versioned model/host qualification, repeated task-based evaluation, material-change requalification and approved rollback. All model policy, privacy and safety controls remain mandatory. Owner-approved; implementation and verification pending.
 
+## Model roles and version adoption (proposed)
+
+Proposed 2026-12-25 in [ADR 0023](adr/0023-model-roles-single-catalogue.md), unreviewed.
+
+- Code, design documents, prompts, requests and all other configuration must name a **model role** (`primary`, `fast`, `review`), never a model or version. A model role is not an agent identity or an access right.
+- One catalogue must map each role to a provider and model. Every entry is pinned: a local checkpoint by digest, a provider-hosted model by its exact identifier. Moving aliases must be refused.
+- A role either **holds** one entry or **follows** a family. Following means the newest *approved* entry in the family's reviewed order. PraxisMesh computes this itself and must not rely on a provider alias.
+- A new entry starts as a candidate, must pass [ADR 0020](adr/0020-ai-qualification-independent-review.md) qualification, and is then approved by a person. Changing a model must not need a code change.
+- If the resolved entry fails a check, work stops. The catalogue must not slide back to an older entry by itself. Rollback is a deliberate hold on an earlier qualified entry, which stays installed.
+- Every task and piece of evidence must record the exact provider, model identifier, pin and settings that ran, not only the role.
+
+## Optional enterprise providers (proposed)
+
+Proposed 2026-12-25 in [ADR 0024](adr/0024-optional-enterprise-model-provider-bedrock.md), unreviewed. Not part of the first version.
+
+- Local inference stays the default. An external provider must be off until [OD-02](OWNER_DECISIONS.md) permits it and every [switch-on control](reviews/2026-12-25-model-roles-bedrock-design-package.md#4-controls-that-must-pass-before-the-adapter-is-switched-on) has passed. The only earlier use is the authorized qualification stage, with synthetic data.
+- Amazon Bedrock is the first planned provider, in the organization's own AWS account, with one account per organization. Provider names and types stay inside its adapter so that others can follow the same contract.
+- Only the gateway's adapter may hold provider credentials. They must be short-lived and least-privilege. The runner never holds them.
+- Processing location must be explicit. Geographic or global routing needs a matching transfer record.
+- If the provider fails, work must stop with a clear reason. It must never move to another provider, location, routing mode or endpoint.
+- The core must not depend on optional provider features.
+
 ## Data processing restrictions
 
 The [privacy architecture](PRIVACY_DATA_PROTECTION.md) requires purpose, data classification, provider retention/training terms, processing location and transfer authorization checks at model invocation. Model approval alone does not authorize disclosure. The design is owner-approved; detailed deployment policies require approval and verification.
@@ -45,11 +67,19 @@ Record selection reason, model, policy revision, allowed/denied decision, usage 
 - [ ] Test policy changes mid-task, budget exhaustion and direct-call bypass attempts.
 - [ ] Provide a local-only configuration and auditable council selection.
 
+Proposed with ADR 0023 and ADR 0024:
+
+- [ ] Adopt and roll back a model by a catalogue change alone, with no code change.
+- [ ] Show a followed role using the newest approved entry, never a candidate.
+- [ ] Show evidence that names the exact model and settings for every call.
+- [ ] Verify all switch-on controls before enabling an enterprise provider.
+
 ## Related documentation
 
 - [Agents](AGENTS.md)
 - [Configuration](CONFIGURATION.md)
 - [Testing](TESTING.md)
+- [Model roles and Bedrock design package](reviews/2026-12-25-model-roles-bedrock-design-package.md) (Proposed, unreviewed)
 
 ## Revision history
 
@@ -61,3 +91,4 @@ Record selection reason, model, policy revision, allowed/denied decision, usage 
 | 0.4 | 2026-12-20 | Adopted approved model privacy requirements |
 | 0.5 | 2026-12-20 | Linked AI qualification and lifecycle review |
 | 0.6 | 2026-12-20 | Recorded approved AI lifecycle design |
+| 0.7 | 2026-12-25 | Added proposed model role, version adoption and optional enterprise provider rules from comment 8074962682 (ADR 0023, ADR 0024); approved text unchanged |

@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-ADR-0013 |
-| Revision | 0.1 |
+| Revision | 0.2 |
 | Date | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Proposed; unreviewed; not approved |
@@ -50,6 +50,10 @@ Consequences: no cloud account, credential or infrastructure state exists in the
 
 Build tasks B02 (profile file and preflight) and B13 (export and restore) in [PM-REV-021](../reviews/2026-12-25-rm02-design-package.md#3-build-plan). Evidence: PM-VTOP-08 (contract and local conformance), PM-VTOP-02 (repeatable install), PM-VTOP-07 portion (portable restore). PM-VTOP-09 and PM-VTOP-11 wait for the reference hosting gate. Nothing has run.
 
+## Proposed amendments
+
+Proposed 2026-12-25, unreviewed and not in force; the text above is unchanged. [ADR 0023](0023-model-roles-single-catalogue.md#proposed-amendments): execution evidence may hold provider, model and location identifiers as opaque text, a narrow exception to decision 3. [ADR 0024](0024-optional-enterprise-model-provider-bedrock.md#proposed-amendments): using Amazon Bedrock as a model provider does not make AWS a hosting profile.
+
 ## Related documentation
 
 - [ADR 0004](0004-open-source-cloud-portability.md)
@@ -62,3 +66,4 @@ Build tasks B02 (profile file and preflight) and B13 (export and restore) in [PM
 | Revision | Date | Change |
 | --- | --- | --- |
 | 0.1 | 2026-12-25 | Proposed RM-02 portability decision; unreviewed |
+| 0.2 | 2026-12-25 | Added a pointer to amendments proposed in ADR 0023 and ADR 0024 (comment 8074962682); decision text unchanged |

@@ -1,0 +1,232 @@
+# ADR 0024: Optional enterprise model provider through a gateway adapter, starting with Amazon Bedrock
+
+| Document control | Value |
+| --- | --- |
+| Identifier | PM-ADR-0024 |
+| Revision | 0.1 |
+| Date | 2026-12-25 |
+| Owner | GGCLTMGT |
+| Status | Proposed; unreviewed; not approved; not part of the first version |
+| Packages | [RM-04](../REMEDIATION_PLAN.md#rm-04--governed-ai-execution-tool-and-model-access), with RM-05, RM-06, RM-08, RM-09 and RM-10 portions |
+| Design package | [PM-REV-031](../reviews/2026-12-25-model-roles-bedrock-design-package.md) (switch-on controls, build tasks M01 to M12) |
+| Source | Owner requirement relayed in comment 8074962682, part 2 |
+| Builds on | [ADR 0023](0023-model-roles-single-catalogue.md), [ADR 0012](0012-minimal-single-host-topology.md), [ADR 0013](0013-deployment-portability-contract.md), [ADR 0015](0015-governed-agent-execution-tool-model-access.md), [ADR 0016](0016-task-state-approval-effect-reconciliation.md), [ADR 0020](0020-ai-qualification-independent-review.md) (all Proposed); [ADR 0005](0005-model-governance.md) (approved direction) |
+
+Status: Proposed
+
+## Context and requirements
+
+The owner asked that an organization be able to run Claude and other approved models in its own Amazon Web Services (AWS) account through Amazon Bedrock. ADR 0015 already defines external catalogue entries that cannot load while [OD-02](../OWNER_DECISIONS.md) is local only. This record decides how such a provider is attached, where its credentials live and what must be true before it is used.
+
+**Provider facts in this record are not verified.** The [Bedrock page named in the request](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock) was not opened while writing. Endpoint behaviour, AWS service features, prices, regions, permission names and feature lists are *to verify* against current provider documentation in build tasks M04, M07 and M10. The design treats an unknown answer as "not allowed".
+
+**Requirements this decision must meet:**
+
+1. Off by default and absent from the first version. Local inference stays the default. OD-02 still decides whether anything may leave the computer.
+2. All calls go through the existing gateway, catalogue, classification, budget and qualification checks.
+3. Credentials are short-lived, come from an IAM (AWS Identity and Access Management) role with least permission, and never reach the runner, the model, a prompt, the database, a log or an export.
+4. The organization chooses where its data is processed, and a broader location is never chosen silently.
+5. If the provider is unavailable, work stops with a clear reason. It never moves to another provider, region, routing mode or endpoint.
+6. AWS names and types stay inside the adapter; the same contract admits other enterprise providers.
+7. The core never depends on a feature that Bedrock lacks.
+
+**Findings and risks touched, none closed or re-assigned:** PA-03, PA-08, SE-03, PCI-03, DP-03, DP-08, PR-08, SR-05, SR-07.
+
+## Security, privacy, compliance and licensing impact
+
+The controls that must pass before switch-on are in [PM-REV-031 section 4](../reviews/2026-12-25-model-roles-bedrock-design-package.md#4-controls-that-must-pass-before-the-adapter-is-switched-on). Every one is mandatory before real work uses this route, regardless of operating mode; an earlier stage allows synthetic qualification tasks only. Provider certifications do not transfer to PraxisMesh, and no compliance is claimed.
+
+| Trust boundary | Enforced by | What crosses it |
+| --- | --- | --- |
+| Control plane to adapter | Local socket open only to the `praxis` account; adapter re-checks the root-owned catalogue | A neutral request for one approved entry |
+| Adapter to AWS | Host firewall for the adapter account only, verified TLS, IAM role limited to approved models and locations | Minimized, classified context; the model reply |
+| Organization to organization | One AWS account and one adapter instance per organization | Nothing |
+| Runner to AWS | No network (ADR 0015) and no credential | Nothing |
+
+**Residual risks**
+
+- Once text is sent, the provider's terms and the organization's AWS settings govern it. Local deletion cannot recall it.
+- A provider snapshot identifier cannot be checked like a file digest. Reply checks and repeated fixture runs detect some changes, not all.
+- AWS administrators of the organization can change logging, permissions or network settings outside PraxisMesh. Checks detect this at the next check, not instantly.
+- A credential for obtaining short-lived sessions still has to exist on a host outside AWS. It is limited to that one use.
+
+**Licensing:** the AWS software development kit (SDK) and its dependencies need [PM-33](../LICENSE_GOVERNANCE.md) review. It is installed only with the optional adapter, so the open-source core has no proprietary dependency.
+
+## Alternatives and qualification
+
+Scored qualitatively; nothing has been measured.
+
+### How the provider is attached
+
+| Criterion | A1 Adapter inside the control-plane process | **A2 Small adapter process under its own account, part of the gateway (recommended)** | A3 LiteLLM proxy service | A4 Callers use the AWS SDK |
+| --- | --- | --- | --- | --- |
+| Credential exposure | Same process as the database and broker | Only the adapter account can read it | Proxy holds it, with a wider feature set | Spread across callers |
+| Network | Opens a route for the control plane | Only the adapter account gets a route | Only the proxy gets a route | Any caller |
+| AWS types contained | By import rule only | By process and import rule | Behind another project's types | No |
+| Added parts | SDK in the core | One optional process and socket | A service with many unused providers; licence and version to review | None |
+| Decision | Reject | Adopt | Reconsider when three or more providers are in use | Reject |
+
+This revisits option M2 (LiteLLM) in ADR 0015, which was to be reconsidered with the first external provider.
+
+### Endpoint
+
+| Criterion | **E1 Messages API endpoint, `bedrock-mantle` (preferred, as requested)** | E2 `bedrock-runtime` (alternative) |
+| --- | --- | --- |
+| Request shape | The Messages API shape, so a direct-API adapter could share most of the mapping (to verify) | AWS-specific invocation shapes (to verify) |
+| Models | Which approved models and vendors it serves is to verify | Expected to be the route for models E1 does not serve (to verify) |
+| Identifiers, permissions, logging, private networking | To verify separately | To verify separately; may differ from E1 |
+
+The endpoint kind is part of the entry and its qualified profile. Moving an entry between E1 and E2 is therefore a new entry with its own qualification, never a runtime switch. E2 is built only when an approved model or a mandatory control needs it.
+
+### Credentials
+
+| Option | Decision |
+| --- | --- |
+| **K1 Short-lived session from an IAM role.** On an AWS host: the host's workload role. Elsewhere: federation from the organization's identity provider, or certificate-based role access (IAM Roles Anywhere). Availability to verify | Adopt |
+| K2 Interactive sign-in by a person, giving a time-limited session | Allowed for the synthetic qualification in M11 only; unsuitable for unattended work |
+| K3 Long-lived Bedrock API keys or IAM user access keys | Not the default. The first adapter does not accept them; allowing one would need a new decision with a stated reason and expiry |
+
+## Decision and consequences
+
+**Recommended:** A2 with E1 and K1.
+
+```mermaid
+flowchart LR
+  LOOP["Agent loop"] --> GW["Gateway: role, catalogue, classification, budget"]
+  GW -->|"default"| LLM["Local inference"]
+  GW -. "off by default" .-> AD["Provider adapter: own account, own credential"]
+  AD -. "verified TLS" .-> BR["Bedrock in the organization's AWS account"]
+  RUN["Runner: no network, no credential"]
+  LOOP --> RUN
+```
+
+### Provider contract
+
+- `ModelProviderPort`: `describe()`, `complete(request) -> result | ProviderError`, `check() -> findings`. Local inference and every enterprise provider implement it.
+- The neutral request holds: entry, messages, tool definitions, maximum output, the settings in the qualified profile, deadline and reservation reference.
+- The neutral result holds: content, tool-call proposals, stop reason, usage, requested and reported model identifiers, processing location when reported, and provider request reference.
+- Error kinds: `unavailable`, `throttled`, `timeout_outcome_unknown`, `credentials_unavailable`, `access_denied`, `model_unavailable`, `invalid_request`, `response_mismatch`, `content_refused`.
+- Catalogue terms are neutral as well: `processing.mode` (`single_region`, `geography`, `global`), `processing.locations`, `credential_ref`, `endpoint_ref`, `retention_ref`, `supplier_ref`, `transfer_ref`, `organization`.
+- AWS account numbers, role names, region codes and endpoint names live only in a root-owned adapter settings file, referenced by name. Evidence may hold them as opaque text ([ADR 0023](0023-model-roles-single-catalogue.md#proposed-amendments)).
+- A setting the model does not accept is an error when the catalogue loads. It is never dropped or changed silently.
+
+### Credentials and permissions
+
+- Only the adapter account can use the credential source. The SDK's search for other credential locations is disabled, so an owner's personal AWS sign-in is never picked up.
+- The role may only invoke the listed models at the chosen endpoint and location, plus the read-only calls M07 needs. It cannot enable or subscribe to models, change logging, manage keys or permissions, or create API keys. Exact permission names are *to verify*.
+- Sessions use the shortest practical lifetime (placeholder: one hour) and exist in memory only. An expired session that cannot be renewed stops work.
+
+### Location, retention and logging
+
+| Routing | Where a request may be processed | Rule |
+| --- | --- | --- |
+| Single region | The chosen region | Default |
+| Geographic | Any region the provider lists in that geography | Needs a transfer record naming every listed region |
+| Global | Any region the provider uses for global routing | Refused unless a transfer record explicitly accepts worldwide processing; never for data with a location restriction |
+
+- An entry without a stated routing mode does not load. If a model is offered only with broader routing, it is unavailable to an organization that has not accepted that routing.
+- Storage of logs and the location of support access are recorded separately, because processing location alone does not settle residency.
+- Before use, the supplier record states for the exact account, endpoint and model: retention period, use for training, human review and abuse monitoring, subprocessors and deletion. Unknown means blocked ([PM-23](../PRIVACY_DATA_PROTECTION.md)).
+- Provider-side logging of prompts and replies stays off. If the organization must have it, it goes to storage in its own account and region, encrypted, access-limited, with a retention period and a deletion path, and is treated as the same classification as the content.
+- AWS activity logs (who called what, without content) are enabled in the organization's account. PraxisMesh stores its usual decision record and no raw prompts.
+- Highest classification per entry starts at Internal. Confidential needs its own approval. Restricted data, credentials and payment data are never sent.
+
+### Networking
+
+- Only the adapter account gets an outbound route; `praxis`, `praxis-run` and `praxis-llm` keep none.
+- A private endpoint in the organization's network is preferred when the host can reach one. Its availability for each endpoint and region is *to verify*.
+- Otherwise the adapter uses the public endpoint through a destination allowlist, covering only the inference and session endpoints. A host firewall filters addresses, not names, so M02 must show how the name restriction is enforced.
+- Certificate and name checks cannot be disabled, and redirects are refused.
+
+### Organization separation
+
+One organization has its own AWS account, role, adapter instance, service account, settings, budget and logs. A catalogue entry belongs to exactly one organization, and the gateway checks it against the task's tenant. No credential or entry is shared. PraxisMesh never pools several clients in one provider account.
+
+### Budget and hard stops
+
+- The hard stop is local. Before sending, W03 reserves the worst-case cost: input size plus maximum output, at a dated price table approved with the entry. Missing or expired prices deny the call. Limits apply per task, per day and per month for the organization.
+- An unanswered request stays charged, as W03 already requires. SDK automatic retries are off, because a hidden retry could be billed without a reservation.
+- AWS budget alerts are a second warning. They can lag behind use and are not the hard stop (to verify).
+- Reaching a limit suspends the task with `budget_exhausted`. Raising a limit is a human action through `praxis-maint`.
+
+### Model access and qualification
+
+- Model access is enabled by the organization's AWS administrator, accepting any vendor terms. PraxisMesh cannot request it.
+- Each entry passes the ADR 0020 suites through the real route. Its profile replaces checkpoint, quantization, chat template and runtime digests with: provider, endpoint kind, exact model identifier, processing mode, adapter version and API version. The host-memory gate is replaced by latency and cost gates.
+- A reported model identifier that differs from the expected one gives `response_mismatch`: the reply is discarded and the entry stops serving. If the endpoint does not report one, that gap is stated in the qualification record.
+- A small fixture subset is repeated on a schedule (placeholder: weekly) to detect drift. A result below the gates withdraws the entry from real work until it is fully requalified.
+- Provider end-of-life dates are recorded and raise an alert (placeholder: 90 days before). A retired model stops; it is not replaced automatically.
+- Held-back fixtures sent to a provider count as disclosed and are replaced before the next selection.
+
+### Failure behaviour
+
+| Condition | Result |
+| --- | --- |
+| Unavailable or throttled, no reply started | At most three attempts to the same endpoint, each newly reserved and rechecked, then suspend with `provider_unavailable` or `provider_throttled` |
+| Timeout or connection lost after sending | No automatic retry; reservation stays charged; suspend with `provider_outcome_unknown` |
+| Credential expired or access denied | Suspend with `provider_credentials_unavailable` or `provider_access_denied`; owner alert |
+| Model withdrawn, retired or mismatched | Suspend with `provider_model_unavailable` or `provider_response_mismatch`; entry disabled |
+| Provider refuses the content | Step fails and is recorded; it is not sent elsewhere |
+
+A person may choose another qualified entry through a reviewed catalogue change, including the local one, after the usual checks. A fallback list that crosses provider, location, routing mode or endpoint does not load.
+
+### Features the core must not depend on
+
+The core uses only: messages, client-side tool definitions, a stop reason and usage counts. The list below is a **starting checklist, not a verified comparison**. M04 confirms each line against current documentation for both endpoints and records the result.
+
+| Direct-API feature that may be missing or different on Bedrock (to verify) | PraxisMesh position |
+| --- | --- |
+| Server-run tools: web search, web fetch, code execution | Not used; tools run through the PraxisMesh catalogue |
+| Provider-hosted tool connections (Model Context Protocol connector), agent or skill hosting | Not used; ADR 0015 keeps dispatch local |
+| File storage service | Not used; context is sent in the request |
+| Message batches in the direct-API form | Not used; may be an adapter optimization later |
+| Model listing service | Not used; the catalogue is the list |
+| Usage, cost and administration services | Not used; the W03 ledger is authoritative |
+| Token counting before a call | Optional; otherwise a conservative local estimate is reserved |
+| Prompt caching, structured output, reasoning settings, beta features | Optional entry capabilities in the profile; absence must not break a task |
+| Same-day availability of new models | Not assumed; an entry exists only after qualification |
+
+### Proposed amendments
+
+These take effect only if this record is approved. Earlier texts are unchanged apart from a pointer.
+
+| Record | Proposed amendment |
+| --- | --- |
+| [ADR 0005](0005-model-governance.md) | No conflict. "Unauthorized fallback" is made explicit: no fallback across provider, location, routing mode or endpoint |
+| [ADR 0012](0012-minimal-single-host-topology.md) | The external route becomes an optional adapter process under its own account, outside the control-plane process. The first version keeps its five processes |
+| [ADR 0013](0013-deployment-portability-contract.md) | No conflict with hosting: using Bedrock does not make AWS a hosting profile, and OCI stays the next hosting provider. The identifier exception is in ADR 0023 |
+| [ADR 0015](0015-governed-agent-execution-tool-model-access.md) | M2 (LiteLLM) is revisited and not chosen. The adapter, as well as the broker, may hold one credential of its own; the endpoint rule admits the adapter socket for an activated external entry; entries gain processing mode, organization and price reference |
+| [ADR 0020](0020-ai-qualification-independent-review.md) | A second profile form for provider-hosted models, latency and cost gates instead of host memory, scheduled drift checks |
+
+**Consequences**
+
+- An organization gains a governed route to stronger models at the cost of an AWS account, supplier and transfer work, running costs and one more process to operate.
+- Without the adapter, nothing changes: no SDK, credential, account or network route exists.
+- The contract is proved by a second, fake provider in tests. No second real provider is promised.
+
+**What would change the recommendation**
+
+| Evidence | Change |
+| --- | --- |
+| E1 lacks an approved model, private networking or a mandatory log control (M04, M07) | Use E2 for the affected entries |
+| No acceptable short-lived credential source exists for the organization's host | Do not activate; host PraxisMesh where a workload role is available |
+| Three or more external providers are in use | Compare the adapters with LiteLLM again |
+
+## Implementation and verification
+
+Build tasks M01 to M12 are in [PM-REV-031 section 5](../reviews/2026-12-25-model-roles-bedrock-design-package.md#5-build-plan-after-the-first-working-version), after the first working version. Nothing here authorizes an AWS account, spending, credentials, product code or external model use.
+
+Before approval: independent review, approval of ADR 0023 and the ADRs it builds on, individual control reconciliation for this route, and the RM-08 gates in [PM-46](../REMEDIATION_BLOCKERS.md) (BL-004 to BL-008). Switch-on additionally needs an owner answer to OD-02 that permits it.
+
+## Related documentation
+
+- [Model governance](../MODEL_GOVERNANCE.md)
+- [Privacy and data protection](../PRIVACY_DATA_PROTECTION.md)
+- [Security risk register](../SECURITY_RISK_REGISTER.md)
+- [Owner decisions](../OWNER_DECISIONS.md)
+
+## Revision history
+
+| Revision | Date | Change |
+| --- | --- | --- |
+| 0.1 | 2026-12-25 | Proposed optional enterprise provider decision requested in comment 8074962682; unreviewed |

@@ -3,8 +3,8 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-03 |
-| Revision | 0.4 |
-| Updated | 2026-12-20 |
+| Revision | 0.5 |
+| Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
 
@@ -26,6 +26,8 @@ Define the proposed agent roles, configurable model profiles, independent consul
 | Sentinel | Independent reasoning model; GPT-OSS family candidate | Security, risk and regression analysis |
 
 Model families are candidates, not proven rankings or fixed dependencies. Checkpoint selection requires reproducible evaluations, licensing and policy approval. Agent identity must survive model replacement.
+
+Proposed 2026-12-25, unreviewed: each agent role uses a model role from the one catalogue and never names a model version ([ADR 0023](adr/0023-model-roles-single-catalogue.md)). The families above remain evaluation candidates.
 
 ## Initial package qualification
 
@@ -64,5 +66,6 @@ External models are optional; share only authorized context. Review and consulta
 | 0.2 | 2026-12-20 | Technical writing review; clarified requirements, boundaries and verification criteria |
 | 0.3 | 2026-12-20 | Linked proposed AI qualification and basic package role boundaries |
 | 0.4 | 2026-12-20 | Recorded approved AI qualification boundary |
+| 0.5 | 2026-12-25 | Linked proposed model roles (ADR 0023); role catalog unchanged |
 
 Preserve multi-repository and monorepo support in all modes (PM-R25 / PM-43). Track modernization-enabling contracts (PM-R26 / PM-44) without introducing dedicated migration automation into the basic package. Reuse existing Git, task, evidence and knowledge capabilities. Never assume cross-repository authorization or infer migration parity from code translation. Maintain milestone IDs and evidence; no unapproved scope expansion.

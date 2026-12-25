@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-31 |
-| Revision | 0.20 |
+| Revision | 0.21 |
 | Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Active tracking register |
@@ -211,6 +211,10 @@ Apply [PM-35](REMEDIATION_PROCESS.md) after the specialist design reviews. Recon
 
 [PM-REV-030](reviews/2026-12-25-rm12-design-package.md) records a proposed, unreviewed design treatment and closing-evidence plan for UI-01, with proposed [ADR 0022](adr/0022-terminal-interaction-contract-ui-gate.md). No disposition change; UI-01 remains open with status "Design addressed — verification open".
 
+## Model role and enterprise provider additions
+
+[PM-REV-031](reviews/2026-12-25-model-roles-bedrock-design-package.md) records proposed, unreviewed design additions requested in comment 8074962682, with [ADR 0023](adr/0023-model-roles-single-catalogue.md) and [ADR 0024](adr/0024-optional-enterprise-model-provider-bedrock.md). They relate to AI-01, AI-07, AI-11, PA-03, PA-08, SE-03, PCI-03, DP-03, DP-08 and PR-08, and to SR-05 and SR-07. No finding is added, re-assigned or closed, and no disposition changes.
+
 ## Follow-up
 
 - Assign accountable owners and affected milestones before implementation.
@@ -242,3 +246,4 @@ Apply [PM-35](REMEDIATION_PROCESS.md) after the specialist design reviews. Recon
 | 0.18 | 2026-12-25 | Linked proposed RM-10 design package without changing dispositions |
 | 0.19 | 2026-12-25 | Linked proposed RM-11 design package without changing dispositions |
 | 0.20 | 2026-12-25 | Linked proposed RM-12 design package without changing dispositions |
+| 0.21 | 2026-12-25 | Linked the proposed model role and enterprise provider designs without changing dispositions |

@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-REV-021 |
-| Revision | 0.1 |
+| Revision | 0.2 |
 | Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Proposed; author-level; unreviewed; no acceptance, approval or test result claimed |
@@ -136,10 +136,10 @@ Repository layout used below: `src/praxismesh/<module>/`, `migrations/`, `deploy
 
 ### B08 — Inference service slot and model gateway
 
-- **Creates:** `deploy/systemd/praxis-llm.service` (llama.cpp server as `praxis-llm`, loopback), `config/models.yaml` (name, checkpoint digest, licence reference, location, capabilities, context limit), `src/praxismesh/gateway/`.
-- **Interfaces:** `GatewayPort.complete(request, scope, reservation) -> ModelResult`; checks catalog entry, local-only setting (OD-02) and remaining token reservation; records usage.
+- **Creates:** `deploy/systemd/praxis-llm.service` (llama.cpp server as `praxis-llm`, loopback), `config/models.yaml` (name, checkpoint digest, licence reference, location, capabilities, context limit), `src/praxismesh/gateway/`. Added in revision 0.2 ([ADR 0023](../adr/0023-model-roles-single-catalogue.md)): the catalogue starts with `roles` (`primary`, `fast`, `review`; `hold` or `follow`), `families` (ordered entries) and pinned `entries` with a state; `tools/check_model_names.py` in routine CI.
+- **Interfaces:** `GatewayPort.complete(request, scope, reservation) -> ModelResult`; the request names a model role, never a model, and `resolve(role, catalogue) -> Entry | Deny(reason)` is a pure function (revision 0.2); checks catalog entry, local-only setting (OD-02) and remaining token reservation; records usage.
 - **Depends on:** B04, B05; checkpoint chosen under RM-10 (a small openly licensed checkpoint may be used for wiring after licence review).
-- **Tests:** B08-P1 deterministic stub server in routine CI; opt-in live run on the host. B08-N1 a model not in the catalog is denied. B08-N2 checkpoint digest mismatch prevents service start. B08-N3 an external endpoint in configuration is rejected while OD-02 is local only. B08-N4 backend unavailable suspends the task as dependency unavailable, with no fallback (PM-V17-05, PM-V13-04). B08-N5 token use beyond the reservation stops the call.
+- **Tests:** B08-P1 deterministic stub server in routine CI; opt-in live run on the host. B08-N1 a model not in the catalog is denied. B08-N2 checkpoint digest mismatch prevents service start. B08-N3 an external endpoint in configuration is rejected while OD-02 is local only. B08-N4 backend unavailable suspends the task as dependency unavailable, with no fallback (PM-V17-05, PM-V13-04). B08-N5 token use beyond the reservation stops the call. Added in revision 0.2: B08-P2 changing only the catalogue moves a following role to a newer approved stub entry, with no code change; a held role stays. B08-N6 a newer `candidate` or a `withdrawn` entry is never resolved for a real task, and an unknown role is denied (PM-V15-03). B08-N7 an entry without an exact pin, or with an alias as its model, does not load (PM-V04-02). B08-N8 when the resolved entry fails its digest check, the call is denied and no older entry is used. B08-N9 a catalogue identifier planted in code, a template, a prompt, a contract or another configuration file fails the repository check (PM-V04-05). B08-N10 a catalogue whose local roles resolve to different entries on the single inference server does not load.
 - **Done when:** all tests pass; the live run is recorded with model, version and settings.
 
 ### B09 — Knowledge repository and rebuildable search
@@ -242,3 +242,4 @@ Not in the first version, and why: the workflow engine (the database already pro
 | Revision | Date | Change |
 | --- | --- | --- |
 | 0.1 | 2026-12-25 | Proposed RM-02 design package; author-level, unreviewed |
+| 0.2 | 2026-12-25 | B08 gains model roles, pinned entries and a stray identifier check, proposed in ADR 0023 (comment 8074962682); unreviewed |
