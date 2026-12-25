@@ -3,11 +3,12 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-REV-019 |
-| Revision | 0.1 |
+| Revision | 0.2 |
 | Date | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Input commit | `38ee617014b361fc505fc4cae1be141801e32bca` |
-| Request | Comment 8044852443, third item; documentation task approved in comment 8067795290 |
+| Evidence-publishing commit | `8b58aa47e04e9d52f0e1b60c3d12b998c60d42f7`, as verified in comment 8068411789 |
+| Request | Comment 8044852443, third item; documentation task approved in comment 8067795290; follow-ups in comment 8068411789 |
 | Status | Proposed and unreviewed. Author-prepared guide to measured structural evidence; independent execution and semantic review pending |
 
 ## Purpose and scope
@@ -85,7 +86,19 @@ node -e 'const r=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));
 node tools/check-control-crosswalk.mjs --require-complete > /dev/null; echo "exit $?"
 ```
 
-Expected: `exit 0`; output digest `2decf753af4b125140b8cec6b501013cde4e7bcbdd6771ab64a508d5b4c03cb5`; the counts line in the pinned values table; then `exit 1` for the strict run. If the digest differs, compare the content with the published output from a checkout of the commit that publishes this package, for example `diff "$out" docs/reviews/2026-12-25-rm08-checker-output.json`. A difference only in a trailing line ending is a capture difference; any other difference is a failed reproduction.
+Expected: `exit 0`; output digest `2decf753af4b125140b8cec6b501013cde4e7bcbdd6771ab64a508d5b4c03cb5`; the counts line in the pinned values table; then `exit 1` for the strict run.
+
+If the digest differs, compare the content with the published output. The detached input checkout does not contain the published file, because the file was added by the later evidence-publishing commit. Read it from that commit with `git show`, without switching or modifying the measured checkout:
+
+```sh
+pub=$(mktemp)
+git show 8b58aa47e04e9d52f0e1b60c3d12b998c60d42f7:docs/reviews/2026-12-25-rm08-checker-output.json > "$pub"; echo "exit $?"
+sha256sum "$pub"
+diff "$out" "$pub"; echo "exit $?"
+git status --porcelain
+```
+
+The clone must contain the evidence-publishing commit. Expected: `exit 0` from `git show`; a published file digest equal to the measured output digest, because the file was published unchanged (this guide did not measure the published copy); and no output from `git status --porcelain`, which shows the measured checkout was not changed. A difference only in a trailing line ending is a capture difference; any other difference is a failed reproduction. The published measured evidence file, `docs/reviews/2026-12-25-rm08-measured-evidence.md`, can be read from the same commit in the same way.
 
 ### 4. Repeat the negative fixtures
 
@@ -122,6 +135,26 @@ d=$(fixture); sed -i '/^| PM-C05-02 — /d' "$d/docs/CONTROL_IMPLEMENTATION_DESI
 
 The fixture commands in this guide are author-written reconstructions from the measured changes and first errors. They were not executed for this guide. A reviewer should record the observed exit, error count and first error for each fixture next to the measured values.
 
+NF-2 and NF-4 in particular are reconstructed fixtures, not the exact measured mutations: the measured evidence does not name the deleted SOC 2 row or the renamed identifier, so a reproduction can match the measured exit and first error without repeating the measured edit. This limitation stays until an independent run records the exact edits.
+
+### 5. Record exact edits and all checker inputs
+
+For future independent verification, record the exact edit and the digest of every checker input for each fixture, run in the fixture directory before calling `report`. The checker reads its own file and eight documents, listed in the checker source.
+
+```sh
+inputs() { (cd "$1" && sha256sum tools/check-control-crosswalk.mjs \
+  docs/PCI_DSS_IMPLEMENTATION_MATRIX.md docs/SOC2_IMPLEMENTATION_MATRIX.md \
+  docs/ISO27001_IMPLEMENTATION_MATRIX.md docs/CONTROL_IMPLEMENTATION_DESIGN.md \
+  docs/RULES_ENGINE.md docs/PLATFORM_ENGINEERING.md docs/TRACEABILITY.md \
+  docs/REMEDIATION_BLOCKERS.md); }
+edit() { diff -r docs "$1/docs" > "$1/edit.diff"; cat "$1/edit.diff"; sha256sum "$1/edit.diff"; }
+
+# example for one fixture: create, change, record, then run
+d=$(fixture); sed -i '/PM-VPCI-1-2-1:/p' "$d/docs/PCI_DSS_IMPLEMENTATION_MATRIX.md"; edit "$d"; inputs "$d"; report "$d"
+```
+
+Run `inputs .` once on the unmodified checkout as well. No measured values exist for the edit files or for the four documents that the measured evidence does not pin, so these steps have no expected digests; the reviewer records the observed values. Expected: each `edit.diff` shows exactly the one intended change and each fixture changes the digest of exactly one input document. These commands were not executed for this guide.
+
 ## What the evidence does not prove
 
 - **No semantic acceptance.** The checker validates identifiers, counts, parent compatibility and that every framework row has at least one narrower link. It does not read rationales, partial, provisional or conditional annotations, pass conditions or pair dispositions. Zero structural errors does not show that any link, disposition or correction is right.
@@ -129,6 +162,7 @@ The fixture commands in this guide are author-written reconstructions from the m
 - **No executed control tests.** Every PM-V verification case remains planned and unexecuted, including the planned PM-V12-03 negative fixture.
 - **No independent execution.** The measured values were produced on the execution side, not by an independent reviewer. Independent execution of these commands remains outstanding.
 - **Partial input pinning.** The checker also reads `docs/RULES_ENGINE.md`, `docs/PLATFORM_ENGINEERING.md`, `docs/TRACEABILITY.md` and `docs/REMEDIATION_BLOCKERS.md`. Their digests are not in the evidence; they are pinned only through the input tree.
+- **Reconstructed NF-2 and NF-4.** The NF-2 and NF-4 commands are reconstructions, not the exact measured mutations, and the measured fixture runs did not record their exact edits or the digests of all checker inputs.
 - **Limited fixtures.** Five fixtures show that five kinds of corruption are rejected. They do not show that the checker detects a link moved to another compatible row, a removed or changed annotation, a deleted disposition row, altered rationale text or any other change it does not inspect.
 - **One runtime.** Only Node v24.24.0 on Linux x86_64 was measured.
 - **Source, scope and ownership.** Nothing here reconciles requirements against authoritative text (BL-004 to BL-006), confirms applicability or scope (BL-007, BL-008), names owners or establishes reviewer independence.
@@ -137,11 +171,22 @@ The fixture commands in this guide are author-written reconstructions from the m
 
 All 19 RM-08 findings, BL-001 to BL-009, the `--require-complete` gate and every acceptance gate remain open.
 
+## Tracked evidence-review items
+
+Comment 8068411789 recorded these as tracked evidence-review items, not grounds to interrupt the queued packages. They stay open until a reviewer records a disposition.
+
+| ID | Item | Source | Treatment in this guide | Answer by | Status |
+| --- | --- | --- | --- | --- | --- |
+| ER-01 | The detached input checkout does not contain the published output file; retrieve it from the evidence-publishing commit for comparison without switching the measured checkout | Comment 8068411789 | Step 3 reads the file with `git show` from `8b58aa47e04e9d52f0e1b60c3d12b998c60d42f7` and checks that the measured checkout is unchanged | Reviewer | Addressed, unconfirmed; the added commands were not executed |
+| ER-02 | NF-2 and NF-4 are reconstructed fixtures, not exact measured mutations; retain that limitation | Comment 8068411789 | Stated after the fixture table and in the limits | Reviewer | Open; the limitation stays |
+| ER-03 | Capture the exact edits and all checker input digests in future independent verification | Comment 8068411789 | Step 5 gives recording commands for the edit and the nine checker inputs | Test execution | Open until an independent run records the values |
+
 ## Acceptance criteria
 
-- [ ] An independent reviewer repeats steps 1 to 4 from the input commit and records observed results, runtime and any deviation.
-- [ ] The reviewer confirms the published evidence and output files match the measured digests.
-- [ ] The reviewer records the disposition of each limit above; none is closed by this guide.
+- [ ] An independent reviewer repeats steps 1 to 5 from the input commit and records observed results, runtime and any deviation.
+- [ ] The reviewer confirms the published evidence and output files, read from the evidence-publishing commit, match the measured digests.
+- [ ] The reviewer records the exact edit and the nine checker input digests for each fixture.
+- [ ] The reviewer records the disposition of each limit above and of ER-01 to ER-03; none is closed by this guide.
 
 ## Related references
 
@@ -152,3 +197,4 @@ PM-45 control implementation design, PM-46 blocker register, PM-37 remediation p
 | Revision | Date | Change |
 | --- | --- | --- |
 | 0.1 | 2026-12-25 | Proposed evidence package for comment 8044852443: measured evidence and full gap output published unchanged, with repeat commands, expected results and limits |
+| 0.2 | 2026-12-25 | Proposed follow-ups from comment 8068411789: step 3 reads the published output from the evidence-publishing commit with `git show` without switching the measured checkout; NF-2 and NF-4 limitation stated explicitly; step 5 added to record exact edits and all nine checker input digests in future independent verification; tracked items ER-01 to ER-03. Measured values unchanged; the evidence still describes input commit `38ee617` only |

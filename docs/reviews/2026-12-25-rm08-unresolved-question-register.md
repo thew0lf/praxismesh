@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-REV-020 |
-| Revision | 0.1 |
+| Revision | 0.2 |
 | Date | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Baseline | `38ee617014b361fc505fc4cae1be141801e32bca` |
@@ -18,7 +18,7 @@ This register collects every question, decision request and needs-owner item rai
 
 - **Reports searched:** all 204 execution-side reports on the issue, comment ids 7961598855 to 8056853230. Every report was opened; none was sampled.
 - **Reports with questions:** 148. The other 56 are structural check outputs, rejected or failed requests, status-only reports, or reports that only point to questions listed in another report.
-- **Answers:** the 27 owner and reviewer comments, 7960758475 to 8067795290, were read to find answers. A question is marked answered only where a later comment answers it, and that comment is cited. A report that applies a change is not treated as an answer.
+- **Answers:** the 27 owner and reviewer comments, 7960758475 to 8067795290, were read to find answers. A question is marked answered only where a later comment answers it, and that comment is cited. A report that applies a change is not treated as an answer. Revision 0.2 also checked the two later comments, 8068053706 and 8068411789, for answers; only 8068411789 answers a row (RQ-X-11). Reports after 8056853230 were not searched again in revision 0.2, so questions they may raise are not yet in this register.
 - **Merging:** a question asked again by a later report, or by several candidate runs, is one row listing every source. Repeated family questions on different requirement rows, such as each family's parent-reference question, stay separate rows.
 - **Identifiers:** some early reports redacted four-part requirement identifiers. Where the row is evident from context it is named; otherwise the question is recorded without it.
 - **Order:** cross-cutting questions first, then families in PM-45 order.
@@ -65,7 +65,7 @@ Coordination reports often repeat the same question. To keep every source withou
 | RQ-X-08 | Close the PM-C04 candidate artifact provenance gap by pinning the candidate text with a digest, or by independent confirmation against the published comments | 8045091972 (ade66121d076) Q3 | PM-C04 candidate comparison; comments 7963956121 and 7964053517 | Reviewer | Open. The evidence package PM-REV-019 does not pin the candidate text |
 | RQ-X-09 | Perform the independent semantic review of the correction stack, including the 32 PM-C04 candidate differences checked only at author level, and the independent test execution | 8045091972 (ade66121d076) Q4; 8043482012 (2505857ee74e); 8044876859 (b7649e3232f3); later coordination reports in set L | All 17 families; RM-08 findings | Reviewer, test execution | Open: 8044852443, 8048958359 and 8051606791 each state this remains outstanding |
 | RQ-X-10 | Review each new stack head against the C17 family base | 8034708183 (76ad08da0d22); 8036926385 (18d734f259fc); 8037744192 (6608524ff87c); 8037772775 (9cc2c5e8ece1); 8043482012 (2505857ee74e); 8043556278 (e11e5ebafe9a); 8043580908 (8fd0c7d62756); 8043970818 (5ec40149d20f); 8045240705 (0c976d7782be); 8045265865 (70c55ec7c4b1); 8049062210 (fb42805c8058); 8049084867 (547e1598a9eb) | Correction stack | Reviewer | Answered at design level only: 8044852443 (`a3e0a0d`), 8048958359 (`3fe07b7`) and 8051606791 (`38ee617`). Semantic review and execution remain under RQ-X-09 |
-| RQ-X-11 | Fix one annotation convention for partial and provisional links in link rows: per-row provisional marks, scope phrases inside the row, annotation inside the earlier shared crosswalk, and application to every family | 8032987070 (cb95484c8b01) Q5; 8044972655 (431d4a78a485) Q1; 8045091972 (ade66121d076) Q1, Q2; 8045216255 (4dfb10242329) Q1, Q2, Q5 | PM-45 crosswalk rows, all families | Reviewer | Partly answered: 8044852443 required canonical annotation for its PM-C14, PM-C12, PM-C17 and PM-C04 dispositions, and 8048958359 verified the PM-C12-03 and PM-C14-04 row forms at design level. The convention for the other families, and per-row provisional marks for PM-C12, PM-C07 and PM-C08, remain open |
+| RQ-X-11 | Fix one annotation convention for partial and provisional links in link rows: per-row provisional marks, scope phrases inside the row, annotation inside the earlier shared crosswalk, and application to every family | 8032987070 (cb95484c8b01) Q5; 8044972655 (431d4a78a485) Q1; 8045091972 (ade66121d076) Q1, Q2; 8045216255 (4dfb10242329) Q1, Q2, Q5 | PM-45 crosswalk rows, all families | Reviewer | Answered: 8044852443 required canonical annotation for its PM-C14, PM-C12, PM-C17 and PM-C04 dispositions, and 8048958359 verified the PM-C12-03 and PM-C14-04 row forms at design level. 8068411789 sets the rule for the rest: use the partial annotation convention for already established partial dispositions when their family or package is reviewed; defer unreviewed classifications, including provisional marks; no blanket annotation pass and no reopening of finished RM-08 families. Applying it to each family waits for that family's review |
 | RQ-X-12 | Should partial and provisional links count as mapped pairs, should a strict count exclude them, and should a recorded historical or not-applicable disposition be accepted instead of a gap or a forced link | 7961908160 (2a48a2cc40ae) Q1; 7964054023 (4c64982f58c7) Q1; 8044972655 (431d4a78a485) Q2; 8044995754 (10eb5c33824b) | Structural checker counting; PCI 6.4.1, 11.6.1, 12.3.2, A2.1.1, A2.1.2, 9.4.5.1 | Owner, reviewer | Open. A checker change is outside documentation scope |
 | RQ-X-13 | Reconcile row wording, conditions, retention periods and cadences against authoritative PCI DSS, AICPA and ISO/IEC text before any disposition is relied on | 7961811298 (de3f181d0f65) Q6; 7963536152 (9e3c71965f5f) Q7; 7961842953 (fdefa299baee) Q6; 7961908671 (4390bde009a1) Q7; 7963472012 (a74932e96904) Q1; 7963599632 (a4c2bd71d280) Q8; 7963665080 (f1a403054ea7) Q5; 7963730525 (601f3b8d1691) Q6; 7963792889 (e1ee3c9196f3) Q6; 7963825796 (3fc4093c9219) Q9; 7963956121 (06da9f57beb2) Q4; 7964053517 (34716478e746) Q7; 7963956672 (3c96d9fa97f1) Q7; 7964152938 (232a4257be0c) Q5; 7964221213 (22504b84737d) Q7; 7964153463 (8d9630bf0c3b) Q6; 7964186565 (68c1cc51580d) Q7; 7964221846 (810ddb3d2f17) Q7; 7964287258 (df32e96972e4) Q7; 7964254695 (a0e8e77599e8) Q4; 7964286855 (d2f4db4ac02f) Q2 | BL-004 to BL-006 | Source access | Open |
 | RQ-X-14 | Confirm that links to conditional rows (service provider, designated entity, multi-tenant, point of interaction, wireless, public web, legacy) activate no requirement, and decide applicability, including what the local development profile can meet by an absence record or provider assurance | 7961811298 (de3f181d0f65) Q6; 7963730177 (5ba12200a1df) Q4; 7961908160 (2a48a2cc40ae) Q7; 7961908671 (4390bde009a1) Q2; 7963472012 (a74932e96904) Q2; 7963632719 (c5d945debcd9) Q5; 7963730525 (601f3b8d1691) Q5; 7963471615 (9662f8b9f12a) Q7; 7963665080 (f1a403054ea7) Q4; 7963792889 (e1ee3c9196f3) Q3; 7963825796 (3fc4093c9219) Q8; 7963956121 (06da9f57beb2) Q4; 7964053517 (34716478e746) Q7; 7963956672 (3c96d9fa97f1) Q6; 7964054023 (4c64982f58c7) Q7; 7964221846 (810ddb3d2f17) Q2; 7964153463 (8d9630bf0c3b) Q2; 7964286855 (d2f4db4ac02f) Q8; 7964221213 (22504b84737d) Q6; 7964287258 (df32e96972e4) Q4 | BL-007, BL-008 | Owner | Open |
@@ -356,8 +356,8 @@ Coordination reports often repeat the same question. To keep every source withou
 | Reports containing questions | 148 |
 | Distinct questions (rows) | 204 |
 | Open | 98 |
-| Partly answered | 47 |
-| Answered | 44 |
+| Partly answered | 46 |
+| Answered | 45 |
 | Addressed, unconfirmed | 3 |
 | Overtaken | 3 |
 | Not carried forward | 9 |
@@ -381,3 +381,4 @@ PM-45 control implementation design, PM-46 blocker register, PM-37 remediation p
 | Revision | Date | Change |
 | --- | --- | --- |
 | 0.1 | 2026-12-25 | Proposed register for comment 8044852443 from all 204 execution-side reports and 27 owner and reviewer comments |
+| 0.2 | 2026-12-25 | RQ-X-11 changed from partly answered to answered, citing comment 8068411789; totals now 46 partly answered and 45 answered. Comments 8068053706 and 8068411789 checked for answers; reports after 8056853230 not searched again. No other row changed |

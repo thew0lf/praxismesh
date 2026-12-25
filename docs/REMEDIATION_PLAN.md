@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.85 |
+| Revision | 0.86 |
 | Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -360,6 +360,8 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 
 2026-12-25, proposed and unreviewed: under the owner direction in comment 8068053706, RM-08 drafting stops except for requested corrections, its findings and gates stay open, and RM-02 starts. The [RM-02 design package](reviews/2026-12-25-rm02-design-package.md) (PM-REV-021) recommends PM-36 candidate T1 for the first version in [ADR 0012](adr/0012-minimal-single-host-topology.md): one Ubuntu host with a modular control plane, PostgreSQL, rootless runner containers under a separate account, one local inference server and Git, with task state and job admission in the database and no workflow engine, event bus, identity or secret server, object store or observability stack. [ADR 0013](adr/0013-deployment-portability-contract.md) adds a provider-neutral capability contract with only the local profile built; OCI and other providers wait for the reference hosting gate. The package lists the applicable PM-C subcontrols and PM-V IDs, the controls that wait and their gates, fifteen ordered build tasks B01 to B15 and a disposition for each of the twelve findings. Owner decisions OD-01 to OD-04 are recorded in the new [owner decision list](OWNER_DECISIONS.md) (PM-49). Both ADRs are Proposed; affected ADR approval still requires the RM-08 gates (BL-004 to BL-008), owner answers and independent review. No product code, test execution, measurement or provisioning. All 12 RM-02 findings remain open. Next: requested corrections, then RM-03.
 
+2026-12-25, proposed and unreviewed: recorded the RM-08 evidence-review follow-ups in comment 8068411789. The verification evidence package guide (PM-REV-019, revision 0.2) now reads the published checker output from evidence-publishing commit `8b58aa4` with `git show` instead of the detached input checkout, keeps NF-2 and NF-4 recorded as reconstructed fixtures, adds a step that records exact edits and all nine checker input digests for future independent verification, and tracks these as ER-01 to ER-03. The unresolved-question register (PM-REV-020, revision 0.2) marks RQ-X-11 answered: the partial annotation convention applies to already established partial dispositions when their family or package is reviewed, unreviewed classifications wait, and there is no blanket annotation pass or reopening of finished families. Measured evidence unchanged. No link added or removed. Zero structural errors; 103 subcontrols, 1092 links, 1009/1509 covered parent pairs; 500 remain. All 19 RM-08 findings and nine blockers remain open; independent semantic review and test execution pending. RM-02 was not interrupted or queued again; RM-03 follows.
+
 ## Revision history
 
 | Revision | Date | Change |
@@ -449,3 +451,4 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 | 0.83 | 2026-12-25 | Recorded proposed PM-C12 third review corrections |
 | 0.84 | 2026-12-25 | Recorded the proposed PM-C17-04 link annotation, unresolved-question register and verification evidence package requested in comment 8044852443 |
 | 0.85 | 2026-12-25 | Recorded the proposed RM-02 design package under the owner direction in comment 8068053706 |
+| 0.86 | 2026-12-25 | Recorded the proposed RM-08 evidence-guide and register follow-ups from comment 8068411789 |
