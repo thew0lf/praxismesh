@@ -20,6 +20,7 @@ These records document previously approved architectural direction. Implementati
 | [0014](0014-identity-scope-ownership-isolation.md) | Identity, scope ownership and tenant data isolation for the first version (Proposed, unreviewed; RM-03) |
 | [0015](0015-governed-agent-execution-tool-model-access.md) | Governed agent execution, tool mediation and model access for the first version (Proposed, unreviewed; RM-04) |
 | [0016](0016-task-state-approval-effect-reconciliation.md) | Task state authority, action-bound approval and effect reconciliation for the first version (Proposed, unreviewed; RM-05) |
+| [0017](0017-knowledge-integrity-data-lifecycle.md) | Knowledge integrity, data classification and lifecycle for the first version (Proposed, unreviewed; RM-06) |
 
 Records 0012 onward are proposed decisions awaiting owner decision and independent review; they are not approved direction.
 

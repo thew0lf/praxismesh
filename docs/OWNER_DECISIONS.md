@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-49 |
-| Revision | 0.4 |
+| Revision | 0.5 |
 | Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Open decision list; no decision below has been answered |
@@ -24,6 +24,8 @@ One short list, for the whole project, of decisions that need the owner. Technic
 | OD-06 | RM-03 | Will anyone other than you need to use the first version, for example a colleague, a client or a second computer over the network? | No; add other people only after the first version works | Whether the first version needs a sign-in service, multi-factor sign-in and a network connection (PM-C05-04); Team mode gate | Only you, on the one computer; other people appear only in test data | Open |
 | OD-07 | RM-04 | While PraxisMesh works on a task, its work area has no internet connection, so it can only use programming tools and libraries that were prepared in advance. Is that acceptable for the first version, or must tasks be able to download packages (for example from PyPI or npm) while they run? | Accept no internet during tasks for the first version; add a tightly limited download path later if real tasks need it | Runner network rules (B07, G01); runner image contents; whether network change, detection and transport controls (PM-C03-06, PM-C03-07, PM-C07-02) move into the first version ([ADR 0015](adr/0015-governed-agent-execution-tool-model-access.md)) | No internet during tasks; needed tools and libraries are built into the prepared work environment | Open |
 | OD-08 | RM-05 | Before PraxisMesh publishes any change, you will approve it yourself. In the first version you would do this by typing your computer password (the one you use for administrator commands) every time you approve. Is that acceptable, or do you want to use a security key (a small USB device you touch) instead? | Use your password for the first version; add a security key later, and before anyone else uses PraxisMesh or it publishes to a real Git host | Approval build task W04 in [ADR 0016](adr/0016-task-state-approval-effect-reconciliation.md); whether a security key module is added to the install | Password for every approval, no security key | Open |
+| OD-09 | RM-06 | In the first version, will PraxisMesh hold only your own work and made-up test data, or also real personal information about other people (for example clients or colleagues) or real confidential material from a client? Card payment details are never allowed either way. | Only your own work and test data for the first version; add other people's personal information or client material only after the extra privacy steps for it are built | Whether the privacy request process, lawful-basis and notice records and a privacy risk assessment must be built before the first version is used (PM-C16-02, PM-C16-04 in [ADR 0017](adr/0017-knowledge-integrity-data-lifecycle.md)); closure evidence for DP-10 | Only your own work and made-up test data |
+| OD-10 | RM-06 | How long should PraxisMesh keep things before deleting them automatically? Proposed defaults: notes written by PraxisMesh's AI agent that you have not approved 90 days, files produced by tasks 90 days, logs 30 days, backup and export copies 35 days, approved knowledge until you delete it. Do any contracts or laws you work under require longer or shorter periods? | Accept the proposed defaults unless a contract or law you know of says otherwise | Retention settings in build task K07 of [ADR 0017](adr/0017-knowledge-integrity-data-lifecycle.md); closure evidence for DP-06 | The proposed defaults, with no longer legal or contractual period known |
 
 ## Revision history
 
@@ -33,3 +35,4 @@ One short list, for the whole project, of decisions that need the owner. Technic
 | 0.2 | 2026-12-25 | Added RM-03 decisions OD-05 and OD-06 |
 | 0.3 | 2026-12-25 | Added RM-04 decision OD-07; noted in OD-02 that its answer also governs what an outside coding assistant may receive (question, recommendation and status unchanged) |
 | 0.4 | 2026-12-25 | Added RM-05 decision OD-08 |
+| 0.5 | 2026-12-25 | Added RM-06 decisions OD-09 and OD-10 |
