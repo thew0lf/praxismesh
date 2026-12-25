@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-REV-026 |
-| Revision | 0.2 |
+| Revision | 0.3 |
 | Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Proposed; author-level; unreviewed; no acceptance, approval or test result claimed |
@@ -65,7 +65,7 @@ Waiting never means waived; each blocks the named gate until verified.
 
 ## 3. Build plan
 
-Same repository layout and test conventions as PM-REV-021 section 3, plus `tools/delivery/` (delivery scripts using only the Python standard library until B01 exists), `supply-chain/` (policy, review records, exceptions), `config/scanner/`, `.githooks/` and `.github/`. Test IDs are `D<task>-P<n>` (positive) and `D<task>-N<n>` (negative). Gates are tested by running the real scripts and scanners against synthetic fixture repositories created in temporary directories; repository rule tests run against the real repository with synthetic content and are recorded with pull request and commit identifiers. D01 has been started; its state is under the task.
+Same repository layout and test conventions as PM-REV-021 section 3, plus `tools/delivery/` (delivery scripts using only the Python standard library until B01 exists), `supply-chain/` (policy, review records, exceptions), `config/scanner/`, `.githooks/` and `.github/`. Test IDs are `D<task>-P<n>` (positive) and `D<task>-N<n>` (negative). Gates are tested by running the real scripts and scanners against synthetic fixture repositories created in temporary directories; repository rule tests run against the real repository with synthetic content and are recorded with pull request and commit identifiers. D01 and D02 have been started; their state is under each task.
 
 ### Combined order with RM-02 to RM-06
 
@@ -106,6 +106,7 @@ D01 to D05 are the "RM-07 repository bootstrap safeguards" that PM-REV-021 makes
 - **Depends on:** D01.
 - **Tests:** D02-P1 the number of commits scanned equals the number of commits reachable from all refs. D02-N1 in a scratch copy only, a synthetic secret seeded in an old commit on a side branch and behind a tag is found (proves all-ref coverage). D02-N2 the record contains no secret value.
 - **Done when:** the record states tool version, rule digest, commit count, findings and dispositions, and every real finding has completed its revocation step.
+- **As built (2026-12-25, unreviewed):** `tools/delivery/history_scan.py` makes the mirror clone, scans it with the D01 rules and writes the record. It compares the commit counts of Git and Gitleaks, redacts file names that hold a secret, and writes no record when the scan is incomplete. A ref that does not point to a commit stops the scan and is named. The command and the triage steps are in the [delivery tools page](../../tools/delivery/README.md#scan-the-complete-history-of-a-repository). Not done yet: the scan of the public repository, its record and the triage. They need network access and the pinned scanner, whose checksum is still to be recorded (D01). No result for the public repository is claimed.
 
 ### D03 — Local commit and push hooks
 
@@ -254,3 +255,4 @@ Not in the first version, and why: a separate CI server or a self-hosted runner 
 | --- | --- | --- |
 | 0.1 | 2026-12-25 | Proposed RM-07 design package; author-level, unreviewed |
 | 0.2 | 2026-12-25 | Recorded how D01 was built and what is outstanding, and the owner approval of ADR 0012 under Builds on; plan unchanged |
+| 0.3 | 2026-12-25 | Recorded how D02 was built and that the scan of the public repository is outstanding; plan unchanged |

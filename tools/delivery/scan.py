@@ -21,6 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 RULES = ROOT / "config" / "scanner" / "base.toml"
+LOCK = ROOT / "tools" / "delivery" / "tools.lock"
 TOOLS = ROOT / ".tools"
 PINNED_SCANNER = TOOLS / "bin" / "gitleaks"
 ALLOWLIST = ".gitleaksignore"
@@ -31,6 +32,8 @@ GITLEAKS_FOUND = 3  # distinct from 1, which Gitleaks also uses for its own erro
 # is reported. It is joined here to keep this file and its bytecode free of it.
 INLINE_ALLOW = ":".join(("gitleaks", "allow"))
 INLINE_ALLOW_RULE = "praxis-inline-allow"
+
+REDACTED_NAME = "(file name redacted)"
 
 # Gitleaks skips a file that looks binary. Empty lines in front move every file
 # signature it knows; the one furthest in, for ISO images, is at byte 32769.
@@ -84,8 +87,21 @@ class Finding:
     fingerprint: str
 
 
+@dataclass(frozen=True)
+class CommitScan:
+    commits: int
+    commits_with_files: int  # as counted by Gitleaks
+    findings: list[Finding]
+
+
+def escape_name(name: str) -> str:
+    """Return a file name as printable ASCII that fits in one line and one table cell."""
+    return ascii(name)[1:-1].replace("`", r"\x60").replace("|", r"\x7c")
+
+
 def make_finding(rule: str, file: str, line: int, commit: str = "") -> Finding:
-    location = f"{file}:{rule}:{line}"  # the same form that Gitleaks uses
+    # The form that Gitleaks uses, except that an unusual file name is escaped.
+    location = f"{escape_name(file)}:{rule}:{line}"
     return Finding(rule, file, line, commit, f"{commit}:{location}" if commit else location)
 
 
@@ -112,6 +128,11 @@ def load_allowlist(source: Path) -> set[str]:
     return {line for line in lines if line and not line.startswith("#")}
 
 
+def is_allowlisted(finding: Finding, allowlist: set[str]) -> bool:
+    # An inline allow comment cannot be allowlisted, because nobody can see what it hides.
+    return finding.rule != INLINE_ALLOW_RULE and finding.fingerprint in allowlist
+
+
 def child_environment() -> dict[str, str]:
     """Return an environment in which only this script decides how Git behaves."""
     environment = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
@@ -121,6 +142,7 @@ def child_environment() -> dict[str, str]:
         "GIT_CONFIG_COUNT": str(len(GIT_SETTINGS)),
         "GIT_LITERAL_PATHSPECS": "1",
         "GIT_NO_REPLACE_OBJECTS": "1",
+        "GIT_TERMINAL_PROMPT": "0",
     }
     for index, (key, value) in enumerate(GIT_SETTINGS):
         environment[f"GIT_CONFIG_KEY_{index}"] = key
@@ -148,8 +170,32 @@ def find_scanner(requested: Path | None) -> Path:
     return Path(scanner).resolve()
 
 
+def locked_version() -> str:
+    try:
+        tools = tomllib.loads(LOCK.read_text(encoding="utf-8"))["tool"]
+        versions = {tool["version"] for tool in tools if tool["name"] == "gitleaks"}
+    except (ValueError, KeyError, TypeError) as error:
+        raise ScanError(f"invalid lock file {LOCK}: {error!r}") from error
+    if len(versions) != 1:
+        raise ScanError(f"{LOCK} must name one gitleaks version")
+    return versions.pop()
+
+
+def scanner_version(scanner: Path) -> str:
+    result = subprocess.run([scanner, "version"], capture_output=True, text=True, timeout=30)
+    version = result.stdout.strip()
+    if result.returncode != 0 or not version:
+        raise ScanError(f"{scanner} does not report its version")
+    return version
+
+
+def is_pinned(scanner: Path) -> bool:
+    """Tell whether this is the installed scanner in the version that is locked now."""
+    return scanner == PINNED_SCANNER.resolve() and scanner_version(scanner) == locked_version()
+
+
 def report_scanner(scanner: Path) -> None:
-    if scanner == PINNED_SCANNER.resolve():
+    if is_pinned(scanner):
         print(f"scanner: {scanner} (pinned)", file=sys.stderr)
     else:
         print(
@@ -159,8 +205,11 @@ def report_scanner(scanner: Path) -> None:
         )
 
 
-def run_gitleaks(scanner: Path, source: Path, *mode: str) -> list[Finding]:
-    """Run Gitleaks inside source, so that reported paths are relative to it."""
+def run_gitleaks(scanner: Path, source: Path, *mode: str) -> tuple[list[Finding], str]:
+    """Return the findings and the log of Gitleaks.
+
+    It runs inside source, so that reported paths are relative to it.
+    """
     with tempfile.TemporaryDirectory(prefix="praxis-scan-") as temporary:
         report = Path(temporary) / "report.json"
         command = [
@@ -181,13 +230,14 @@ def run_gitleaks(scanner: Path, source: Path, *mode: str) -> list[Finding]:
     # scan_paths is the only authority for path-only rules; it also covers empty files.
     path_rule_ids = {rule.rule_id for rule in load_path_rules()}
     try:
-        return [
+        findings = [
             make_finding(e["RuleID"], e["File"], e["StartLine"], e["Commit"])
             for e in entries
             if e["RuleID"] not in path_rule_ids
         ]
     except (KeyError, TypeError) as error:
         raise ScanError(f"unexpected gitleaks report: {error!r}") from error
+    return findings, os.fsdecode(result.stderr)
 
 
 def scan_contents(scanner: Path, contents: Iterable[tuple[str, bytes]]) -> list[Finding]:
@@ -205,12 +255,29 @@ def scan_contents(scanner: Path, contents: Iterable[tuple[str, bytes]]) -> list[
             copy = tree / name
             copy.parent.mkdir(parents=True, exist_ok=True)
             copy.write_bytes(TEXT_PREFIX + content)
-        for found in run_gitleaks(scanner, Path(temporary), "--no-git"):
+        matches, _ = run_gitleaks(scanner, Path(temporary), "--no-git")
+        for found in matches:
             name = found.file.removeprefix("tree/")
             # A rule that also matches the empty lines in front starts before line 1.
             line = max(1, found.line - len(TEXT_PREFIX))
             findings.append(make_finding(found.rule, name, line))
     return findings
+
+
+def redact_names(scanner: Path, findings: list[Finding]) -> list[Finding]:
+    """Replace every file name that itself holds a secret, so that it can be reported."""
+    names = sorted({finding.file for finding in findings})
+    contents = (
+        (str(index), os.fsencode(f"{name}\n{escape_name(name)}\n"))
+        for index, name in enumerate(names)
+    )
+    unsafe = {names[int(found.file)] for found in scan_contents(scanner, contents)}
+    return [
+        make_finding(finding.rule, REDACTED_NAME, finding.line, finding.commit)
+        if finding.file in unsafe
+        else finding
+        for finding in findings
+    ]
 
 
 def scan_paths(rules: list[PathRule], paths: Iterable[tuple[str, str]]) -> list[Finding]:
@@ -222,12 +289,16 @@ def scan_paths(rules: list[PathRule], paths: Iterable[tuple[str, str]]) -> list[
     ]
 
 
+def check_complete(source: Path) -> None:
+    if git(source, "rev-parse", "--is-shallow-repository").strip() != "false":
+        raise ScanError("the repository is a shallow clone; fetch the full history first")
+
+
 def resolve_revisions(source: Path, text: str) -> list[str]:
     """Turn a revision or range into commit IDs, so that every step scans the same commits."""
     if text.startswith("-"):
         raise ScanError(f"not a revision range: {text}")
-    if git(source, "rev-parse", "--is-shallow-repository").strip() != "false":
-        raise ScanError("the repository is a shallow clone; fetch the full history first")
+    check_complete(source)
     revisions = []
     for name in git(source, "rev-parse", "--revs-only", text, "--").split():
         excluded = "^" if name.startswith("^") else ""
@@ -264,7 +335,7 @@ def scan_inline_allow(source: Path, revisions: list[str]) -> list[Finding]:
             source, "show", *LOG_OPTIONS, "--text", "-U0", "--format=", commit, "--", path
         )
         if not patch:
-            raise ScanError(f"cannot read the change to {path!a} in {commit}")
+            raise ScanError(f"cannot read a changed file in {commit}")
         if any(line.startswith("+") and INLINE_ALLOW in line for line in patch.split("\n")):
             findings.append(make_finding(INLINE_ALLOW_RULE, path, 0, commit))
     return findings
@@ -307,19 +378,31 @@ def scan_messages(scanner: Path, source: Path, commits: dict[str, str]) -> list[
     ]
 
 
-def scan_range(
-    scanner: Path, rules: list[PathRule], source: Path, text: str
-) -> list[Finding]:
-    revisions = resolve_revisions(source, text)
+def check_coverage(log: str, expected: int) -> None:
+    """Compare the commit count of Gitleaks with the number it must have scanned."""
+    counted = re.search(r"(\d+) commits scanned", log)
+    if counted is None:
+        raise ScanError("gitleaks did not report how many commits it scanned")
+    if int(counted[1]) != expected:
+        raise ScanError(f"gitleaks scanned {counted[1]} of {expected} commits that have files")
+
+
+def scan_commits(
+    scanner: Path, rules: list[PathRule], source: Path, revisions: list[str]
+) -> CommitScan:
+    """Scan the commits that git log selects with these revisions."""
     commits = commit_messages(source, revisions)
     print(f"scanning {len(commits)} commits", file=sys.stderr)
+    paths = list(commit_paths(source, revisions))
     log_options = " ".join((*LOG_OPTIONS, "--text", *revisions, "--"))
-    return [
-        *run_gitleaks(scanner, source, f"--log-opts={log_options}"),
-        *scan_inline_allow(source, revisions),
-        *scan_messages(scanner, source, commits),
-        *scan_paths(rules, commit_paths(source, revisions)),
-    ]
+    findings, log = run_gitleaks(scanner, source, f"--log-opts={log_options}")
+    # Gitleaks does not count a commit that adds and changes no file.
+    commits_with_files = len({commit for commit, _ in paths})
+    check_coverage(log, commits_with_files)
+    findings += scan_inline_allow(source, revisions)
+    findings += scan_messages(scanner, source, commits)
+    findings += scan_paths(rules, paths)
+    return CommitScan(len(commits), commits_with_files, findings)
 
 
 def directory_files(source: Path) -> list[str]:
@@ -366,6 +449,17 @@ def parse_arguments() -> argparse.Namespace:
     return parser.parse_args()
 
 
+def write_new_file(path: Path, text: str) -> None:
+    """Write a file that must not exist yet, and leave nothing behind on failure."""
+    file = path.open("x", encoding="utf-8")
+    try:
+        with file as output:
+            output.write(text)
+    except BaseException:
+        path.unlink()
+        raise
+
+
 def run(args: argparse.Namespace) -> list[Finding]:
     args.report.unlink(missing_ok=True)  # never leave an older result behind
     scanner = find_scanner(args.scanner)
@@ -377,18 +471,15 @@ def run(args: argparse.Namespace) -> list[Finding]:
     else:
         source = args.source.resolve()
         if args.mode == "range":
-            findings = scan_range(scanner, rules, source, args.revisions)
+            revisions = resolve_revisions(source, args.revisions)
+            findings = scan_commits(scanner, rules, source, revisions).findings
         else:
             findings = scan_directory(scanner, rules, source)
         allowlist = load_allowlist(source)
-    # An inline allow comment cannot be allowlisted, because nobody can see what it hides.
-    findings = [
-        finding
-        for finding in findings
-        if finding.rule == INLINE_ALLOW_RULE or finding.fingerprint not in allowlist
-    ]
+    findings = [finding for finding in findings if not is_allowlisted(finding, allowlist)]
+    findings = redact_names(scanner, findings)
     report = json.dumps([vars(finding) for finding in findings], indent=2)
-    args.report.write_text(report + "\n", encoding="utf-8")
+    write_new_file(args.report, report + "\n")
     return findings
 
 

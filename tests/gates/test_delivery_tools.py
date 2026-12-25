@@ -12,16 +12,21 @@ import shutil
 import subprocess
 import sys
 import tarfile
-import tempfile
 import tomllib
 import unittest
 from pathlib import Path
 from unittest import mock
 
 from fixtures.secrets import synthetic
+from support import (
+    DELIVERY,
+    ROOT,
+    RepositoryTest,
+    TemporaryDirectoryTest,
+    failing_writes,
+    write_changed_scanner,
+)
 
-ROOT = Path(__file__).resolve().parents[2]
-DELIVERY = ROOT / "tools" / "delivery"
 INSTALLER = DELIVERY / "install-tools.sh"
 SCANNER = DELIVERY / "scan.py"
 LOCK = DELIVERY / "tools.lock"
@@ -33,16 +38,10 @@ import scan  # noqa: E402
 
 # A scanner that finds nothing: it writes an empty report to the requested path.
 STUB_SCANNER = """#!/bin/sh
+if [ "$1" = version ]; then echo "VERSION"; exit; fi
 while [ "$1" != --report-path ]; do shift; done
 echo '[]' > "$2"
 """
-
-
-class TemporaryDirectoryTest(unittest.TestCase):
-    def setUp(self) -> None:
-        temporary = tempfile.TemporaryDirectory()
-        self.addCleanup(temporary.cleanup)
-        self.tmp = Path(temporary.name).resolve()
 
 
 class InstallToolsTest(TemporaryDirectoryTest):
@@ -196,34 +195,10 @@ class InstallToolsTest(TemporaryDirectoryTest):
         self.assertFalse(self.dest.exists())
 
 
-class ScanTest(TemporaryDirectoryTest):
+class ScanTest(RepositoryTest):
     def setUp(self) -> None:
         super().setUp()
-        self.source = self.tmp / "source"
-        self.source.mkdir()
         self.report = self.tmp / "report.json"
-
-    def write(self, name: str, content: str = "") -> None:
-        path = self.source / name
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(content, encoding="utf-8")
-
-    def git(self, *args: str) -> str:
-        identity = ("-c", "user.name=Synthetic", "-c", "user.email=synthetic@example.invalid")
-        return subprocess.run(
-            ["git", *identity, *args], cwd=self.source, env=scan.child_environment(),
-            check=True, capture_output=True, text=True,
-        ).stdout.strip()  # fmt: skip
-
-    def start_repository(self) -> str:
-        self.git("init", "--quiet", "--initial-branch=main")
-        self.write("README.md", "synthetic\n")
-        return self.commit("start")
-
-    def commit(self, message: str) -> str:
-        self.git("add", "--all", "--force")
-        self.git("commit", "--quiet", "--message", message)
-        return self.git("rev-parse", "HEAD")
 
     def scan(
         self, *args: str, stdin: str = "", script: Path = SCANNER, cwd: Path = ROOT,
@@ -240,19 +215,19 @@ class ScanTest(TemporaryDirectoryTest):
             "range", revisions, "--source", str(self.source), variables=variables
         )
 
-    def write_stub(self, path: Path) -> None:
+    def write_stub(self, path: Path, version: str = "0.0.0") -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(STUB_SCANNER, encoding="utf-8")
+        path.write_text(STUB_SCANNER.replace("VERSION", version), encoding="utf-8")
         path.chmod(0o755)
 
     def copy_checkout(self) -> Path:
-        """Copy the scan script and its rules to another root and return the script."""
-        script = self.tmp / "checkout" / SCANNER.relative_to(ROOT)
-        rules = self.tmp / "checkout" / RULES.relative_to(ROOT)
-        for original, copy in ((SCANNER, script), (RULES, rules)):
-            copy.parent.mkdir(parents=True)
+        """Copy the scan script, rules and lock to another root and return the script."""
+        checkout = self.tmp / "checkout"
+        for original in (SCANNER, RULES, LOCK):
+            copy = checkout / original.relative_to(ROOT)
+            copy.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(original, copy)
-        return script
+        return checkout / SCANNER.relative_to(ROOT)
 
     def findings(self, result: subprocess.CompletedProcess[str]) -> list[dict[str, object]]:
         """Return the reported findings, after checking that the scan completed."""
@@ -415,11 +390,41 @@ class ScanTest(TemporaryDirectoryTest):
     def test_D01_N2_installed_scanner_is_reported_as_pinned(self) -> None:
         script = self.copy_checkout()
         pinned = self.tmp / "checkout" / ".tools" / "bin" / "gitleaks"
-        self.write_stub(pinned)
+        tools = tomllib.loads(LOCK.read_text(encoding="utf-8"))["tool"]
+        self.write_stub(pinned, next(t["version"] for t in tools if t["name"] == "gitleaks"))
         result = self.scan("stdin", script=script)
         self.assertEqual(self.findings(result), [])
         self.assertIn(f"scanner: {pinned} (pinned)", result.stderr)
         self.assertNotIn("WARNING", result.stderr)
+
+    def test_D01_N2_installed_scanner_in_another_version_is_not_pinned(self) -> None:
+        script = self.copy_checkout()
+        installed = self.tmp / "checkout" / ".tools" / "bin" / "gitleaks"
+        self.write_stub(installed, "0.0.0")
+        result = self.scan("stdin", script=script)
+        self.assertEqual(self.findings(result), [])
+        self.assertIn(f"WARNING: scanner {installed} is not the pinned", result.stderr)
+
+    def test_D01_N2_range_with_commits_missed_by_gitleaks_is_an_error(self) -> None:
+        self.start_repository()
+        self.write("notes.txt", "clean\n")
+        self.commit("second")
+        scanner = self.tmp / "gitleaks"
+        write_changed_scanner(
+            scanner, 'args = [re.sub("(--log-opts=).*", r"\\1--max-count=1", a) for a in args]'
+        )
+        result = self.scan(
+            "range", "HEAD", "--source", str(self.source), "--scanner", str(scanner)
+        )
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("gitleaks scanned 1 of 2 commits", result.stderr)
+        self.assertFalse(self.report.exists())
+
+    def test_D01_N2_failed_write_leaves_no_report(self) -> None:
+        arguments = ["scan.py", "dir", str(self.source), "--report", str(self.report)]
+        with mock.patch.object(sys, "argv", arguments), failing_writes():
+            self.assertEqual(scan.main(), 2)
+        self.assertFalse(self.report.exists())
 
     def test_D01_N2_malformed_rule_file_is_an_error(self) -> None:
         script = self.copy_checkout()
@@ -554,6 +559,19 @@ class ScanTest(TemporaryDirectoryTest):
                 for value in values:
                     # A plain assertNotIn would print the value on failure.
                     self.assertIsNone(re.search(value, output), "a value was not redacted")
+
+    def test_D01_N6_secret_in_a_file_name_is_redacted(self) -> None:
+        self.start_repository()
+        value = synthetic.credential()
+        self.write(f"{value}/.env")
+        self.write("app/.env")
+        self.commit("add")
+        for args in (("dir", str(self.source)), ("range", "HEAD", "--source", str(self.source))):
+            with self.subTest(args[0]):
+                result = self.scan(*args)
+                self.assertEqual(self.files(result), {"app/.env", "(file name redacted)"})
+                output = result.stderr + self.report.read_text(encoding="utf-8")
+                self.assertFalse(value in output, "a value was not redacted")
 
 
 if __name__ == "__main__":

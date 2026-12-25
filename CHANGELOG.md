@@ -13,4 +13,6 @@
 
 - Added the shared secret scanning rules, a redacting scan command, the pinned tool installer and `tools/check`, which runs every automated check (build task D01). The scanner checksum is still to be recorded.
 
+- Added a scan of the complete history of a repository that writes a redacted record (build task D02). The public repository has not been scanned with it yet.
+
 No runtime release has been published.
