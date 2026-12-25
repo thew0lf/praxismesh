@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-49 |
-| Revision | 0.1 |
+| Revision | 0.2 |
 | Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Open decision list; no decision below has been answered |
@@ -20,9 +20,12 @@ One short list, for the whole project, of decisions that need the owner. Technic
 | OD-02 | RM-02 | In the first version, may code or project text be sent to an outside AI service, or should everything stay on your computer? | Keep everything on your computer for the first version; revisit after the first working version | Model gateway configuration (B08); scope of RM-04 and RM-06 work for the first version | Local only; the outside route exists in the design but is switched off | Open |
 | OD-03 | RM-02 | Which computer will run the first version, and is it your everyday computer or a separate one? Please give its memory, free disk space and whether it has a graphics card. | Your everyday Ubuntu computer is acceptable, because each part runs under its own separate account; a separate computer is better if you have one | Install and measurement tasks B02 and B14; model size choice under RM-10 | The owner's existing Ubuntu computer, 64-bit Intel or AMD, specifications unknown until preflight runs | Open |
 | OD-04 | RM-02 | After the first measurements, will you accept the measured limits (how many tasks run at once, how long a task may take, how much disk and memory PraxisMesh may use) as the first version's targets? | Accept the measured values with the safety margin shown in the report; revisit when the workload changes | Closure evidence for PR-05 and DO-11; any later scale-out (PM-C17-04, PM-C01-05) | One task at a time; no capacity or availability promise | Open; asked after build task B14 |
+| OD-05 | RM-03 | Does the project work you do in PraxisMesh belong to a company or organization you run, or to you personally? Your private notes stay yours either way. | Record an organization (your company, or yourself as a sole trader) as owner of project work, and yourself as owner of private notes, so ownership does not need to change if others join later | Default owner of project, client and team spaces in [ADR 0014](adr/0014-identity-scope-ownership-isolation.md); install task I04; closure evidence for DP-01 | An organization record representing you owns project work; you personally own private notes | Open |
+| OD-06 | RM-03 | Will anyone other than you need to use the first version, for example a colleague, a client or a second computer over the network? | No; add other people only after the first version works | Whether the first version needs a sign-in service, multi-factor sign-in and a network connection (PM-C05-04); Team mode gate | Only you, on the one computer; other people appear only in test data | Open |
 
 ## Revision history
 
 | Revision | Date | Change |
 | --- | --- | --- |
 | 0.1 | 2026-12-25 | Created; added RM-02 decisions OD-01 to OD-04 |
+| 0.2 | 2026-12-25 | Added RM-03 decisions OD-05 and OD-06 |

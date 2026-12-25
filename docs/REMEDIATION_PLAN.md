@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.86 |
+| Revision | 0.87 |
 | Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -24,7 +24,7 @@ Owner approved all twelve treatment packages on 2026-12-20. Work in dependency-a
 | RM-01 | 14 | Author-level static remediation complete; independent, rendering and publication verification pending |
 | RM-08 | 19 | Active; 464 provisional mappings (280 PCI, 61 SOC 2, 123 ISO); structural cross-framework checks complete for this checkpoint; all 19 findings remain open; source/condition, scope, SoA, ownership, decomposition and acceptance outstanding |
 | RM-02 | 12 | Design package proposed, unreviewed: [ADR 0012](adr/0012-minimal-single-host-topology.md), [ADR 0013](adr/0013-deployment-portability-contract.md), [PM-REV-021](reviews/2026-12-25-rm02-design-package.md); owner decisions OD-01 to OD-04 open; all 12 findings open |
-| RM-03 | 6 | Planned |
+| RM-03 | 6 | Design package proposed, unreviewed: [ADR 0014](adr/0014-identity-scope-ownership-isolation.md), [PM-REV-022](reviews/2026-12-25-rm03-design-package.md); owner decisions OD-05 and OD-06 open; all 6 findings and SR-01, SR-02 open |
 | RM-04 | 13 | Planned |
 | RM-05 | 10 | Planned |
 | RM-06 | 16 | Planned |
@@ -362,6 +362,8 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 
 2026-12-25, proposed and unreviewed: recorded the RM-08 evidence-review follow-ups in comment 8068411789. The verification evidence package guide (PM-REV-019, revision 0.2) now reads the published checker output from evidence-publishing commit `8b58aa4` with `git show` instead of the detached input checkout, keeps NF-2 and NF-4 recorded as reconstructed fixtures, adds a step that records exact edits and all nine checker input digests for future independent verification, and tracks these as ER-01 to ER-03. The unresolved-question register (PM-REV-020, revision 0.2) marks RQ-X-11 answered: the partial annotation convention applies to already established partial dispositions when their family or package is reviewed, unreviewed classifications wait, and there is no blanket annotation pass or reopening of finished families. Measured evidence unchanged. No link added or removed. Zero structural errors; 103 subcontrols, 1092 links, 1009/1509 covered parent pairs; 500 remain. All 19 RM-08 findings and nine blockers remain open; independent semantic review and test execution pending. RM-02 was not interrupted or queued again; RM-03 follows.
 
+2026-12-25, proposed and unreviewed: the [RM-03 design package](reviews/2026-12-25-rm03-design-package.md) (PM-REV-022) recommends, in [ADR 0014](adr/0014-identity-scope-ownership-isolation.md), operating system accounts verified by Unix socket peer credentials and mapped to a principal registry; distinct human and agent principals, with agent access only through a recorded delegation; one database for all tenants with two independent enforcement layers, one authorization module called by every interface and forced row-level security with tenant-qualified composite keys and transaction-local context; ownership and custody recorded per scope, separately from grants; ordered checked SQL migrations with an expand-then-contract rule and a schema version gate; and Solo-to-Team expansion rehearsed in tests as a recorded, reversible grant operation. No identity server, authorization service or policy engine is added. The package lists the applicable PM-C05, PM-C01, PM-C06, PM-C09, PM-C10 and PM-C13 subcontrol portions and PM-V IDs, the controls that wait and their gates, thirteen build tasks I01 to I13 interleaved with RM-02 tasks B01 to B15, recorded changes to B03, B04, B12 and B13, and a disposition for each of the six findings and SR-01, SR-02. Owner decisions OD-05 and OD-06 are added to [PM-49](OWNER_DECISIONS.md). ADR 0014 is Proposed; approval still requires ADR 0012 or an equivalent topology decision, the RM-08 gates (BL-004 to BL-008), owner answers and independent review. No product code, test execution or measurement. PM-45 unchanged. All 6 RM-03 findings remain open. Next: requested corrections, then RM-04.
+
 ## Revision history
 
 | Revision | Date | Change |
@@ -452,3 +454,4 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 | 0.84 | 2026-12-25 | Recorded the proposed PM-C17-04 link annotation, unresolved-question register and verification evidence package requested in comment 8044852443 |
 | 0.85 | 2026-12-25 | Recorded the proposed RM-02 design package under the owner direction in comment 8068053706 |
 | 0.86 | 2026-12-25 | Recorded the proposed RM-08 evidence-guide and register follow-ups from comment 8068411789 |
+| 0.87 | 2026-12-25 | Recorded the proposed RM-03 design package under the owner direction in comment 8068053706 |
