@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-31 |
-| Revision | 0.14 |
+| Revision | 0.15 |
 | Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Active tracking register |
@@ -185,7 +185,7 @@ Apply [PM-35](REMEDIATION_PROCESS.md) after the specialist design reviews. Recon
 
 ## RM-05 treatment evidence
 
-[PM-REV-024](reviews/2026-12-25-rm05-design-package.md) records a proposed, unreviewed design treatment and closing-evidence plan for all ten RM-05 findings and SR-06, SR-10, SR-12, with proposed [ADR 0016](adr/0016-task-state-approval-effect-reconciliation.md). No disposition changes; all ten remain open.
+[PM-REV-024](reviews/2026-12-25-rm05-design-package.md) records a proposed, unreviewed design treatment and closing-evidence plan for all ten RM-05 findings and SR-06, SR-10, SR-12, with proposed [ADR 0016](adr/0016-task-state-approval-effect-reconciliation.md). No disposition changes; all ten remain open. 2026-12-25, appended: PM-REV-024 revision 0.2 and ADR 0016 revision 0.2 apply, at author level and unreviewed, the four design corrections requested in bounded review comment 8069388467 (approval channel limited to synthetic qualification with challenge-bound confirmation, no direct runtime writes, separate retry authorization with fencing and provenance, unknown reservations kept charged with an exact canonical encoding and response compatibility rule). They are design corrections, not implementation acceptance; all ten findings and SR-06, SR-10, SR-12 remain open.
 
 ## RM-06 treatment evidence
 
@@ -216,3 +216,4 @@ Apply [PM-35](REMEDIATION_PROCESS.md) after the specialist design reviews. Recon
 | 0.12 | 2026-12-25 | Linked proposed RM-03 and RM-04 design packages without changing dispositions |
 | 0.13 | 2026-12-25 | Linked proposed RM-05 design package without changing dispositions |
 | 0.14 | 2026-12-25 | Linked proposed RM-06 design package without changing dispositions |
+| 0.15 | 2026-12-25 | Recorded the proposed RM-05 design corrections from review comment 8069388467 without changing dispositions |

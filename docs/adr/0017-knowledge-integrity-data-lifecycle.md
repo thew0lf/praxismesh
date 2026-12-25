@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-ADR-0017 |
-| Revision | 0.1 |
+| Revision | 0.2 |
 | Date | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Proposed; unreviewed; not approved |
@@ -57,6 +57,7 @@ Applicable first-version subcontrols, their PM-V verification IDs and the contro
 - A branch already published to a real Git host cannot be erased by PraxisMesh. Publication to a real host waits for RM-07 and runs only after the repository data loss prevention checks.
 - Tombstones keep record identifiers and content digests. A digest of a short value could confirm a guess; tombstones store digests of whole revisions only, are readable only by the control plane and maintenance accounts, and are never published.
 - A program running under the owner's login can still propose knowledge. Proposals are labelled unverified, expire unless approved, and approval needs the owner's password (ADR 0016).
+- Knowledge promotion inherits the ADR 0016 revision 0.2 corrections: through A1 it is accepted only for isolated synthetic qualification and uses the confirmation bound to the exact server challenge; approval of real knowledge content where a compromised owner session is a threat waits for the stronger trusted confirmation chosen under OD-08. Knowledge record and revision state, like task state, is changed only through narrow authorized functions, never by direct runtime writes, with the trigger as a second layer.
 
 **Licensing:** one tool is added, `git filter-repo`, for history removal on the host. Its version and licence are *to verify* in build task B01 under [PM-33](../LICENSE_GOVERNANCE.md); if it fails review, history removal falls back to rebuilding the scope repository from retained revisions (K08). The secret scanner is the one chosen by the RM-07 bootstrap safeguards and is reused, not selected here. PostgreSQL full-text search, `pg_dump`, systemd journal namespaces and timers are parts of components already in the inventory.
 
@@ -220,3 +221,4 @@ Before approval: the owner's answers to OD-09 and OD-10 in [PM-49](../OWNER_DECI
 | Revision | Date | Change |
 | --- | --- | --- |
 | 0.1 | 2026-12-25 | Proposed RM-06 knowledge integrity, classification and data lifecycle decision; unreviewed |
+| 0.2 | 2026-12-25 | Aligned the knowledge promotion residual risk with the ADR 0016 revision 0.2 corrections from review comment 8069388467 (A1 limited to synthetic qualification, challenge-bound confirmation, no direct runtime writes); no other change; unreviewed |
