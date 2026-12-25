@@ -3,12 +3,12 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-REV-021 |
-| Revision | 0.3 |
+| Revision | 0.4 |
 | Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
-| Status | Proposed; author-level; unreviewed; no acceptance, approval or test result claimed |
+| Status | Approved by the owner on 2026-12-25; author-level; independent review pending; no test result claimed |
 | Package | [RM-02](../REMEDIATION_PLAN.md#rm-02--minimal-governed-topology-and-portability) |
-| Decisions | [ADR 0012](../adr/0012-minimal-single-host-topology.md), [ADR 0013](../adr/0013-deployment-portability-contract.md) (both Proposed) |
+| Decisions | [ADR 0012](../adr/0012-minimal-single-host-topology.md), [ADR 0013](../adr/0013-deployment-portability-contract.md) (both approved 2026-12-25) |
 
 ## Purpose and scope
 
@@ -244,3 +244,4 @@ Not in the first version, and why: the workflow engine (the database already pro
 | 0.1 | 2026-12-25 | Proposed RM-02 design package; author-level, unreviewed |
 | 0.2 | 2026-12-25 | B08 gains model roles, pinned entries and a stray identifier check, proposed in ADR 0023 (comment 8074962682); unreviewed |
 | 0.3 | 2026-12-25 | B08 gains an explicit current entry and withdrawal tests N11 and N12 from review comment 8075244674; unreviewed |
+| 0.4 | 2026-12-25 | Recorded owner approval of RM-02 (comment 8077708560); plan unchanged |

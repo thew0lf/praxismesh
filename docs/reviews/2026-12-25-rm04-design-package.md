@@ -3,13 +3,13 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-REV-023 |
-| Revision | 0.3 |
+| Revision | 0.4 |
 | Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Proposed; author-level; unreviewed; no acceptance, approval or test result claimed |
 | Package | [RM-04](../REMEDIATION_PLAN.md#rm-04--governed-ai-execution-tool-and-model-access) |
 | Decision | [ADR 0015](../adr/0015-governed-agent-execution-tool-model-access.md) (Proposed) |
-| Builds on | [PM-REV-021](2026-12-25-rm02-design-package.md) with [ADR 0012](../adr/0012-minimal-single-host-topology.md), and [PM-REV-022](2026-12-25-rm03-design-package.md) with [ADR 0014](../adr/0014-identity-scope-ownership-isolation.md) (all proposed, unreviewed) |
+| Builds on | [PM-REV-021](2026-12-25-rm02-design-package.md) with [ADR 0012](../adr/0012-minimal-single-host-topology.md) (approved by the owner on 2026-12-25), and [PM-REV-022](2026-12-25-rm03-design-package.md) with [ADR 0014](../adr/0014-identity-scope-ownership-isolation.md) (proposed, unreviewed) |
 
 ## Purpose and scope
 
@@ -231,3 +231,4 @@ Not in the first version, and why: gVisor or microVM runtimes (synthetic owner-w
 | 0.1 | 2026-12-25 | Proposed RM-04 design package; author-level, unreviewed |
 | 0.2 | 2026-12-25 | G03 routes by model role and records the full resolution, proposed in ADR 0023 (comment 8074962682); unreviewed |
 | 0.3 | 2026-12-25 | G03 gains withdrawal tests N14 to N16 from review comment 8075244674; unreviewed |
+| 0.4 | 2026-12-25 | Recorded the owner approval of RM-02 (comment 8077708560) under Builds on; plan unchanged |

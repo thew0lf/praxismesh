@@ -3,13 +3,13 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-REV-030 |
-| Revision | 0.1 |
+| Revision | 0.2 |
 | Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Proposed; author-level; unreviewed; no acceptance, approval, selection or test result claimed |
 | Package | [RM-12](../REMEDIATION_PLAN.md#rm-12--accessible-ui-and-design-system-boundary) |
 | Decision | [ADR 0022](../adr/0022-terminal-interaction-contract-ui-gate.md) (Proposed) |
-| Builds on | [PM-REV-021](2026-12-25-rm02-design-package.md) to [PM-REV-029](2026-12-25-rm11-design-package.md) with [ADR 0012](../adr/0012-minimal-single-host-topology.md) to [ADR 0021](../adr/0021-test-traceability-tiers-engineering-acceptance.md) (all proposed, unreviewed); [PM-32](../UI_DESIGN_SYSTEM.md), [PM-13](../DASHBOARD.md), [PM-27](../DELIVERY_SCOPE.md), [ADR 0011](../adr/0011-design-system-licensing.md) and [PM-REV-010](2026-12-20-ui-licensing-directive.md) (owner-approved direction) |
+| Builds on | [PM-REV-021](2026-12-25-rm02-design-package.md) to [PM-REV-029](2026-12-25-rm11-design-package.md) with [ADR 0012](../adr/0012-minimal-single-host-topology.md) to [ADR 0021](../adr/0021-test-traceability-tiers-engineering-acceptance.md) (PM-REV-021, ADR 0012 and ADR 0013 approved by the owner on 2026-12-25; the others proposed, unreviewed); [PM-32](../UI_DESIGN_SYSTEM.md), [PM-13](../DASHBOARD.md), [PM-27](../DELIVERY_SCOPE.md), [ADR 0011](../adr/0011-design-system-licensing.md) and [PM-REV-010](2026-12-20-ui-licensing-directive.md) (owner-approved direction) |
 
 ## Purpose and scope
 
@@ -161,3 +161,4 @@ Recorded push-back on the RM-12 text: "Define accessible tokens, navigation, fee
 | Revision | Date | Change |
 | --- | --- | --- |
 | 0.1 | 2026-12-25 | Proposed RM-12 design package; author-level, unreviewed |
+| 0.2 | 2026-12-25 | Recorded the owner approval of RM-02 (comment 8077708560) under Builds on; plan unchanged |

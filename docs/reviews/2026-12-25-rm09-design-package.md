@@ -3,13 +3,13 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-REV-027 |
-| Revision | 0.1 |
+| Revision | 0.2 |
 | Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Proposed; author-level; unreviewed; no acceptance, approval or test result claimed |
 | Package | [RM-09](../REMEDIATION_PLAN.md#rm-09--operational-security-recovery-and-resilience) |
 | Decision | [ADR 0019](../adr/0019-operational-security-backup-recovery.md) (Proposed) |
-| Builds on | [PM-REV-021](2026-12-25-rm02-design-package.md) to [PM-REV-026](2026-12-25-rm07-design-package.md) with [ADR 0012](../adr/0012-minimal-single-host-topology.md) to [ADR 0018](../adr/0018-secure-delivery-supply-chain.md) (all proposed, unreviewed) |
+| Builds on | [PM-REV-021](2026-12-25-rm02-design-package.md) to [PM-REV-026](2026-12-25-rm07-design-package.md) with [ADR 0012](../adr/0012-minimal-single-host-topology.md) to [ADR 0018](../adr/0018-secure-delivery-supply-chain.md) (PM-REV-021, ADR 0012 and ADR 0013 approved by the owner on 2026-12-25; the others proposed, unreviewed) |
 
 ## Purpose and scope
 
@@ -271,3 +271,4 @@ Recorded push-back on existing targets: the PM-09 targets stay as written, but t
 | Revision | Date | Change |
 | --- | --- | --- |
 | 0.1 | 2026-12-25 | Proposed RM-09 design package; author-level, unreviewed |
+| 0.2 | 2026-12-25 | Recorded the owner approval of RM-02 (comment 8077708560) under Builds on; plan unchanged |

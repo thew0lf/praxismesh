@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-10 |
-| Revision | 0.5 |
+| Revision | 0.6 |
 | Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -26,7 +26,7 @@ Define trust boundaries, required controls and secure human/agent communication 
 | External services | Scoped tokens, verified webhooks, authorized egress and classification |
 | Audit | Attributable, protected records with retention and access policies |
 
-Proposed for the first version, unreviewed: [ADR 0012](adr/0012-minimal-single-host-topology.md) and [ADR 0014](adr/0014-identity-scope-ownership-isolation.md) use operating system accounts, one authorization module and encrypted host service credentials on a single host, without Keycloak, OPA as a service or OpenBao. Keycloak with OIDC and multi-factor authentication returns with Team mode or the first network listener. No required control is waived, and the candidates above are unchanged until those decisions are approved.
+For the first version, [ADR 0012](adr/0012-minimal-single-host-topology.md) (approved by the owner on 2026-12-25) and [ADR 0014](adr/0014-identity-scope-ownership-isolation.md) (proposed, unreviewed) use operating system accounts, one authorization module and encrypted host service credentials on a single host, without Keycloak, OPA as a service or OpenBao. Keycloak with OIDC and multi-factor authentication returns with Team mode or the first network listener. No required control is waived, and the candidates above are unchanged until both decisions are approved.
 
 ## Threat model
 
@@ -65,3 +65,4 @@ Core security controls are not restricted to enterprise deployments. Align with 
 | 0.3 | 2026-12-20 | Added threat-model, risk-register and AI defense proposal references |
 | 0.4 | 2026-12-20 | Incorporated approved AI threat prevention principle |
 | 0.5 | 2026-12-25 | Linked proposed ADR 0012 and ADR 0014; existing text unchanged |
+| 0.6 | 2026-12-25 | Recorded owner approval of ADR 0012 |

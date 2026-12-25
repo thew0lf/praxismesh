@@ -3,13 +3,13 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-REV-022 |
-| Revision | 0.1 |
+| Revision | 0.2 |
 | Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Proposed; author-level; unreviewed; no acceptance, approval or test result claimed |
 | Package | [RM-03](../REMEDIATION_PLAN.md#rm-03--identity-tenant-ownership-and-data-isolation) |
 | Decision | [ADR 0014](../adr/0014-identity-scope-ownership-isolation.md) (Proposed) |
-| Builds on | [PM-REV-021](2026-12-25-rm02-design-package.md) and [ADR 0012](../adr/0012-minimal-single-host-topology.md) (both proposed, unreviewed) |
+| Builds on | [PM-REV-021](2026-12-25-rm02-design-package.md) and [ADR 0012](../adr/0012-minimal-single-host-topology.md) (both approved by the owner on 2026-12-25) |
 
 ## Purpose and scope
 
@@ -226,3 +226,4 @@ Not in the first version, and why: an identity server or enterprise identity pro
 | Revision | Date | Change |
 | --- | --- | --- |
 | 0.1 | 2026-12-25 | Proposed RM-03 design package; author-level, unreviewed |
+| 0.2 | 2026-12-25 | Recorded the owner approval of RM-02 (comment 8077708560) under Builds on; plan unchanged |

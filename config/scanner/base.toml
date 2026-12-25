@@ -1,0 +1,52 @@
+# SPDX-License-Identifier: Apache-2.0
+# Shared Gitleaks rules for this repository and, later, the product.
+# A rule with a path and no regex is a path-only rule. tools/delivery/scan.py
+# applies those rules itself, because Gitleaks skips empty and binary files.
+# Keep the expressions valid in both Go (RE2) and Python.
+title = "PraxisMesh base rules"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "praxis-canary"
+description = "Synthetic PraxisMesh canary"
+regex = '''PRAXIS-CANARY-[0-9a-f]{32}'''
+keywords = ["praxis-canary-"]
+
+[[rules]]
+id = "praxis-terraform-state"
+description = "Terraform state file"
+path = '''(?i)\.tfstate(\.[^/]*)?$'''
+
+[[rules]]
+id = "praxis-terraform-plan"
+description = "Terraform plan file"
+path = '''(?i)\.tfplan$'''
+
+[[rules]]
+id = "praxis-terraform-directory"
+description = "File in a Terraform working directory"
+path = '''(^|/)\.terraform/'''
+
+[[rules]]
+id = "praxis-private-key-file"
+description = "Private key file"
+path = '''(?i)(\.(pem|key|ppk)|(^|/)id_(rsa|dsa|ecdsa|ed25519)(_sk)?)$'''
+
+[[rules]]
+id = "praxis-keystore"
+description = "Keystore or password database"
+path = '''(?i)\.(p12|pfx|jks|kdbx)$'''
+
+[[rules]]
+id = "praxis-environment-file"
+description = "Environment file"
+path = '''(^|/)\.env(\.[^/]*)?$'''
+[rules.allowlist]
+paths = ['''(^|/)\.env\.example$''']
+
+[[rules]]
+id = "praxis-credential-export"
+description = "Exported or stored credentials"
+path = '''(?i)(^|/)(credentials(\.json)?|[^/]*credentials\.csv|rootkey\.csv|[^/]*accesskeys\.csv|client_secret[^/]*\.json|service[-_]account[^/]*\.json|\.netrc|\.pgpass|\.pypirc|\.git-credentials)$'''

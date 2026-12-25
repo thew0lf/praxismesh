@@ -3,14 +3,14 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-ADR-0013 |
-| Revision | 0.2 |
+| Revision | 0.3 |
 | Date | 2026-12-25 |
 | Owner | GGCLTMGT |
-| Status | Proposed; unreviewed; not approved |
+| Status | Approved by the owner on 2026-12-25; implementation and independent review pending |
 | Package | [RM-02](../REMEDIATION_PLAN.md#rm-02--minimal-governed-topology-and-portability) |
 | Design package | [PM-REV-021](../reviews/2026-12-25-rm02-design-package.md) |
 
-Status: Proposed
+Status: Approved (owner, 2026-12-25)
 
 ## Context and requirements
 
@@ -67,3 +67,4 @@ Proposed 2026-12-25, unreviewed and not in force; the text above is unchanged. [
 | --- | --- | --- |
 | 0.1 | 2026-12-25 | Proposed RM-02 portability decision; unreviewed |
 | 0.2 | 2026-12-25 | Added a pointer to amendments proposed in ADR 0023 and ADR 0024 (comment 8074962682); decision text unchanged |
+| 0.3 | 2026-12-25 | Recorded owner approval (comment 8077708560); decision text unchanged |

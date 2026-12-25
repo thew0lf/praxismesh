@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-31 |
-| Revision | 0.24 |
+| Revision | 0.25 |
 | Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Active tracking register |
@@ -173,7 +173,7 @@ Apply [PM-35](REMEDIATION_PROCESS.md) after the specialist design reviews. Recon
 
 ## RM-02 treatment evidence
 
-[PM-REV-021](reviews/2026-12-25-rm02-design-package.md) records a proposed, unreviewed design treatment and closing-evidence plan for all twelve RM-02 findings, with proposed [ADR 0012](adr/0012-minimal-single-host-topology.md) and [ADR 0013](adr/0013-deployment-portability-contract.md). No disposition changes; AI-10 keeps its existing status and the other eleven remain open.
+[PM-REV-021](reviews/2026-12-25-rm02-design-package.md) records a design treatment and closing-evidence plan for all twelve RM-02 findings, with [ADR 0012](adr/0012-minimal-single-host-topology.md) and [ADR 0013](adr/0013-deployment-portability-contract.md). The owner approved the design on 2026-12-25 (comment 8077708560); independent review is pending. No disposition changes; AI-10 keeps its existing status and the other eleven remain open.
 
 ## RM-03 treatment evidence
 
@@ -258,3 +258,4 @@ Revision 0.3 of ADR 0024 and PM-REV-031 adds the preventive retention guardrail 
 | 0.22 | 2026-12-25 | Recorded the proposed corrections from review comment 8075244674 without changing dispositions |
 | 0.23 | 2026-12-25 | Recorded the proposed additions from review comment 8076363592 without changing dispositions |
 | 0.24 | 2026-12-25 | Linked the list of known unfixed points for comment 8077230620 without changing dispositions |
+| 0.25 | 2026-12-25 | Recorded the owner approval of the RM-02 design (comment 8077708560) without changing dispositions |

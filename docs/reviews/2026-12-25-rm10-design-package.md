@@ -3,13 +3,13 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-REV-028 |
-| Revision | 0.3 |
+| Revision | 0.4 |
 | Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Proposed; author-level; unreviewed; no acceptance, approval, selection or test result claimed |
 | Package | [RM-10](../REMEDIATION_PLAN.md#rm-10--ai-qualification-and-independent-engineering-review) |
 | Decision | [ADR 0020](../adr/0020-ai-qualification-independent-review.md) (Proposed) |
-| Builds on | [PM-REV-021](2026-12-25-rm02-design-package.md) to [PM-REV-027](2026-12-25-rm09-design-package.md) with [ADR 0012](../adr/0012-minimal-single-host-topology.md) to [ADR 0019](../adr/0019-operational-security-backup-recovery.md) (all proposed, unreviewed); [PM-30](../AI_ENGINEERING.md) (owner-approved design) |
+| Builds on | [PM-REV-021](2026-12-25-rm02-design-package.md) to [PM-REV-027](2026-12-25-rm09-design-package.md) with [ADR 0012](../adr/0012-minimal-single-host-topology.md) to [ADR 0019](../adr/0019-operational-security-backup-recovery.md) (PM-REV-021, ADR 0012 and ADR 0013 approved by the owner on 2026-12-25; the others proposed, unreviewed); [PM-30](../AI_ENGINEERING.md) (owner-approved design) |
 
 ## Purpose and scope
 
@@ -237,3 +237,4 @@ Recorded push-back on the RM-10 text: "qualify exact backend, checkpoint and hos
 | 0.1 | 2026-12-25 | Proposed RM-10 design package; author-level, unreviewed |
 | 0.2 | 2026-12-25 | Q01 and Q09 gain approval and rollback per model role, proposed in ADR 0023 (comment 8074962682); unreviewed |
 | 0.3 | 2026-12-25 | Q01 gains withdrawal and its tests N11 to N13; Q05 gains the same-model label and test N8, from review comment 8075244674; unreviewed |
+| 0.4 | 2026-12-25 | Recorded the owner approval of RM-02 (comment 8077708560) under Builds on; plan unchanged |

@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: Apache-2.0
+# Run every automated check and test in the repository. Usage: bash tools/check
+set -euo pipefail
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
+
+failed=()
+
+run() {
+  local name=$1
+  shift
+  printf '== %s\n' "$name"
+  "$@" || failed+=("$name")
+}
+
+run "Shell scripts" shellcheck tools/check tools/delivery/*.sh
+
+# The full crosswalk report is long, so it is shown only when the check fails.
+printf '== Control crosswalk\n'
+if ! report=$(node tools/check-control-crosswalk.mjs); then
+  printf '%s\n' "$report"
+  failed+=("Control crosswalk")
+fi
+
+run "Delivery gate tests" python3 -m unittest discover --start-directory tests/gates --verbose
+
+if ((${#failed[@]})); then
+  printf 'FAILED: %s\n' "${failed[@]}" >&2
+  exit 1
+fi
+printf 'All checks passed.\n'

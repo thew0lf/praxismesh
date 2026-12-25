@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: Apache-2.0
+# Delivery tools, in TOML. install-tools.sh installs exactly these.
+# The review record for each tool is in supply-chain/reviews.yaml; change both together.
+#
+# An empty sha256 means that nobody has recorded the checksum yet. The installer
+# then refuses to install anything. See tools/delivery/README.md for how to record it.
+
+[[tool]]
+name = "gitleaks"
+version = "8.16.0"
+platform = "linux-x86_64"
+url = "https://github.com/gitleaks/gitleaks/releases/download/v8.16.0/gitleaks_8.16.0_linux_x64.tar.gz"
+sha256 = ""
+member = "gitleaks"
+version_args = ["version"]

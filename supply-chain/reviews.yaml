@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: Apache-2.0
+# Review records for third-party components (PM-33, ADR 0018).
+# A null reviewer means that no person has reviewed the record yet.
+reviews:
+  - name: gitleaks
+    ecosystem: github-release
+    version: "8.16.0"
+    platform: linux-x86_64
+    source: https://github.com/gitleaks/gitleaks/releases/download/v8.16.0/gitleaks_8.16.0_linux_x64.tar.gz
+    sha256: ""
+    sha256_status: to record; the release could not be downloaded when this record was written
+    licence: MIT
+    licence_status: >-
+      to verify against the licence file in the release archive; the Ubuntu package
+      of Gitleaks declares the Expat (MIT) licence, but the release itself was not opened
+    licence_text: https://github.com/gitleaks/gitleaks/blob/v8.16.0/LICENSE
+    use: tool
+    distribution: not_distributed
+    integration: separate_program
+    reviewer: null
+    recorded: 2026-12-25
+    next_review: before the first installation from tools.lock

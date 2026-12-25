@@ -3,13 +3,13 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-REV-029 |
-| Revision | 0.1 |
+| Revision | 0.2 |
 | Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Proposed; author-level; unreviewed; no acceptance, approval, selection or test result claimed |
 | Package | [RM-11](../REMEDIATION_PLAN.md#rm-11--testing-maintenance-and-engineering-acceptance) |
 | Decision | [ADR 0021](../adr/0021-test-traceability-tiers-engineering-acceptance.md) (Proposed) |
-| Builds on | [PM-REV-021](2026-12-25-rm02-design-package.md) to [PM-REV-028](2026-12-25-rm10-design-package.md) with [ADR 0012](../adr/0012-minimal-single-host-topology.md) to [ADR 0020](../adr/0020-ai-qualification-independent-review.md) (all proposed, unreviewed); [PM-16](../TESTING.md), [PM-34](../SOFTWARE_ENGINEERING.md), [PM-REV-011](2026-12-20-senior-software-engineering.md) and [PM-REV-015](2026-12-20-testing-architecture.md) (owner-approved design) |
+| Builds on | [PM-REV-021](2026-12-25-rm02-design-package.md) to [PM-REV-028](2026-12-25-rm10-design-package.md) with [ADR 0012](../adr/0012-minimal-single-host-topology.md) to [ADR 0020](../adr/0020-ai-qualification-independent-review.md) (PM-REV-021, ADR 0012 and ADR 0013 approved by the owner on 2026-12-25; the others proposed, unreviewed); [PM-16](../TESTING.md), [PM-34](../SOFTWARE_ENGINEERING.md), [PM-REV-011](2026-12-20-senior-software-engineering.md) and [PM-REV-015](2026-12-20-testing-architecture.md) (owner-approved design) |
 
 ## Purpose and scope
 
@@ -221,3 +221,4 @@ Recorded push-back on the RM-11 text: "real database/runner integration" in ever
 | Revision | Date | Change |
 | --- | --- | --- |
 | 0.1 | 2026-12-25 | Proposed RM-11 design package; author-level, unreviewed |
+| 0.2 | 2026-12-25 | Recorded the owner approval of RM-02 (comment 8077708560) under Builds on; plan unchanged |

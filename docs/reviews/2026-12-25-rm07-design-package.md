@@ -3,13 +3,13 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-REV-026 |
-| Revision | 0.1 |
+| Revision | 0.2 |
 | Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Proposed; author-level; unreviewed; no acceptance, approval or test result claimed |
 | Package | [RM-07](../REMEDIATION_PLAN.md#rm-07--secure-delivery-licensing-and-supply-chain-integrity) |
 | Decision | [ADR 0018](../adr/0018-secure-delivery-supply-chain.md) (Proposed) |
-| Builds on | [PM-REV-021](2026-12-25-rm02-design-package.md) with [ADR 0012](../adr/0012-minimal-single-host-topology.md), [PM-REV-023](2026-12-25-rm04-design-package.md) with [ADR 0015](../adr/0015-governed-agent-execution-tool-model-access.md), [PM-REV-024](2026-12-25-rm05-design-package.md) with [ADR 0016](../adr/0016-task-state-approval-effect-reconciliation.md) and [PM-REV-025](2026-12-25-rm06-design-package.md) with [ADR 0017](../adr/0017-knowledge-integrity-data-lifecycle.md) (all proposed, unreviewed) |
+| Builds on | [PM-REV-021](2026-12-25-rm02-design-package.md) with [ADR 0012](../adr/0012-minimal-single-host-topology.md) (approved by the owner on 2026-12-25), [PM-REV-023](2026-12-25-rm04-design-package.md) with [ADR 0015](../adr/0015-governed-agent-execution-tool-model-access.md), [PM-REV-024](2026-12-25-rm05-design-package.md) with [ADR 0016](../adr/0016-task-state-approval-effect-reconciliation.md) and [PM-REV-025](2026-12-25-rm06-design-package.md) with [ADR 0017](../adr/0017-knowledge-integrity-data-lifecycle.md) (the last three proposed, unreviewed) |
 
 ## Purpose and scope
 
@@ -65,7 +65,7 @@ Waiting never means waived; each blocks the named gate until verified.
 
 ## 3. Build plan
 
-Same repository layout and test conventions as PM-REV-021 section 3, plus `tools/delivery/` (delivery scripts using only the Python standard library until B01 exists), `supply-chain/` (policy, review records, exceptions), `config/scanner/`, `.githooks/` and `.github/`. Test IDs are `D<task>-P<n>` (positive) and `D<task>-N<n>` (negative). Gates are tested by running the real scripts and scanners against synthetic fixture repositories created in temporary directories; repository rule tests run against the real repository with synthetic content and are recorded with pull request and commit identifiers. No task has been started.
+Same repository layout and test conventions as PM-REV-021 section 3, plus `tools/delivery/` (delivery scripts using only the Python standard library until B01 exists), `supply-chain/` (policy, review records, exceptions), `config/scanner/`, `.githooks/` and `.github/`. Test IDs are `D<task>-P<n>` (positive) and `D<task>-N<n>` (negative). Gates are tested by running the real scripts and scanners against synthetic fixture repositories created in temporary directories; repository rule tests run against the real repository with synthetic content and are recorded with pull request and commit identifiers. D01 has been started; its state is under the task.
 
 ### Combined order with RM-02 to RM-06
 
@@ -97,6 +97,7 @@ D01 to D05 are the "RM-07 repository bootstrap safeguards" that PM-REV-021 makes
 - **Depends on:** nothing.
 - **Tests:** D01-P1 the tools install and report the locked versions. D01-N1 an altered checksum in the lock stops installation and nothing is installed. D01-N2 a synthetic credential outside the allowlist is found. D01-N3 an empty `terraform.tfstate`, a private key file and a `.env` file are each found by the path rules. D01-N4 an allowlisted fixture passes, and the same content at another path is found. D01-N5 a canary is found in plain text and inside a JSON string. D01-N6 no report contains a secret value. The exact commands for range, directory and standard input scanning are recorded; a missing mode is recorded with its fallback (ADR 0018).
 - **Done when:** tests pass on the owner's Ubuntu host and in a clean container; each tool's version, checksum and licence (verified, or to verify with the reason) is in `reviews.yaml`.
+- **As built (2026-12-25, unreviewed):** the fingerprint allowlist is the file `.gitleaksignore`, because Gitleaks does not read fingerprints from `.gitleaks.toml`. `tools/delivery/scan.py` runs every scan and applies the path-only rules itself, because Gitleaks skips empty and binary files. It also scans commit messages and the messages of annotated tags on commits in the range, reports the Gitleaks inline allow comment as a finding that cannot be allowlisted, refuses a shallow clone, and warns when the scanner is not the pinned one; such a result is not qualified evidence. For D03: the message of a new tag on a commit outside the scanned range is not covered. Commands, fallbacks and limits are in the [delivery tools page](../../tools/delivery/README.md). Synthetic credentials are generated at run time, not stored. Not done yet: recording the Gitleaks release checksum and verifying its licence file, and the runs on the owner's host and in a clean container.
 
 ### D02 — Baseline history scan of the existing repository
 
@@ -252,3 +253,4 @@ Not in the first version, and why: a separate CI server or a self-hosted runner 
 | Revision | Date | Change |
 | --- | --- | --- |
 | 0.1 | 2026-12-25 | Proposed RM-07 design package; author-level, unreviewed |
+| 0.2 | 2026-12-25 | Recorded how D01 was built and what is outstanding, and the owner approval of ADR 0012 under Builds on; plan unchanged |

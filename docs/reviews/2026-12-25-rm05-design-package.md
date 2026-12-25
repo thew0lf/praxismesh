@@ -3,13 +3,13 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-REV-024 |
-| Revision | 0.2 |
+| Revision | 0.3 |
 | Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Proposed; author-level; design corrections from bounded review comment 8069388467 applied and not yet reviewed (section 8); no acceptance, approval or test result claimed |
 | Package | [RM-05](../REMEDIATION_PLAN.md#rm-05--task-consistency-approvals-and-resource-controls) |
 | Decision | [ADR 0016](../adr/0016-task-state-approval-effect-reconciliation.md) (Proposed) |
-| Builds on | [PM-REV-021](2026-12-25-rm02-design-package.md) with [ADR 0012](../adr/0012-minimal-single-host-topology.md), [PM-REV-022](2026-12-25-rm03-design-package.md) with [ADR 0014](../adr/0014-identity-scope-ownership-isolation.md), and [PM-REV-023](2026-12-25-rm04-design-package.md) with [ADR 0015](../adr/0015-governed-agent-execution-tool-model-access.md) (all proposed, unreviewed) |
+| Builds on | [PM-REV-021](2026-12-25-rm02-design-package.md) with [ADR 0012](../adr/0012-minimal-single-host-topology.md) (approved by the owner on 2026-12-25), [PM-REV-022](2026-12-25-rm03-design-package.md) with [ADR 0014](../adr/0014-identity-scope-ownership-isolation.md), and [PM-REV-023](2026-12-25-rm04-design-package.md) with [ADR 0015](../adr/0015-governed-agent-execution-tool-model-access.md) (the last two proposed, unreviewed) |
 
 ## Purpose and scope
 
@@ -252,3 +252,4 @@ Bounded independent design review comment 8069388467 of commit `b2bc117` accepte
 | --- | --- | --- |
 | 0.1 | 2026-12-25 | Proposed RM-05 design package; author-level, unreviewed |
 | 0.2 | 2026-12-25 | Applied the four design corrections from bounded review comment 8069388467 (section 8) to sections 1 to 4 and 7; author-level, unreviewed; all findings, risks and gates open |
+| 0.3 | 2026-12-25 | Recorded the owner approval of RM-02 (comment 8077708560) under Builds on; plan unchanged |

@@ -3,13 +3,13 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-REV-025 |
-| Revision | 0.2 |
+| Revision | 0.3 |
 | Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Proposed; author-level; unreviewed; no acceptance, approval or test result claimed |
 | Package | [RM-06](../REMEDIATION_PLAN.md#rm-06--knowledge-integrity-privacy-and-data-lifecycle) |
 | Decision | [ADR 0017](../adr/0017-knowledge-integrity-data-lifecycle.md) (Proposed) |
-| Builds on | [PM-REV-021](2026-12-25-rm02-design-package.md) with [ADR 0012](../adr/0012-minimal-single-host-topology.md), [PM-REV-022](2026-12-25-rm03-design-package.md) with [ADR 0014](../adr/0014-identity-scope-ownership-isolation.md), [PM-REV-023](2026-12-25-rm04-design-package.md) with [ADR 0015](../adr/0015-governed-agent-execution-tool-model-access.md) and [PM-REV-024](2026-12-25-rm05-design-package.md) with [ADR 0016](../adr/0016-task-state-approval-effect-reconciliation.md) (all proposed, unreviewed) |
+| Builds on | [PM-REV-021](2026-12-25-rm02-design-package.md) with [ADR 0012](../adr/0012-minimal-single-host-topology.md) (approved by the owner on 2026-12-25), [PM-REV-022](2026-12-25-rm03-design-package.md) with [ADR 0014](../adr/0014-identity-scope-ownership-isolation.md), [PM-REV-023](2026-12-25-rm04-design-package.md) with [ADR 0015](../adr/0015-governed-agent-execution-tool-model-access.md) and [PM-REV-024](2026-12-25-rm05-design-package.md) with [ADR 0016](../adr/0016-task-state-approval-effect-reconciliation.md) (the last three proposed, unreviewed) |
 
 ## Purpose and scope
 
@@ -254,3 +254,4 @@ Not in the first version, and why: pgvector, BGE-M3 or another embedding model (
 | --- | --- | --- |
 | 0.1 | 2026-12-25 | Proposed RM-06 design package; author-level, unreviewed |
 | 0.2 | 2026-12-25 | Aligned K03-N4 and K04 with the ADR 0016 revision 0.2 corrections from review comment 8069388467 (no direct runtime writes, challenge-bound confirmation, A1 limited to synthetic qualification); no other change; author-level, unreviewed |
+| 0.3 | 2026-12-25 | Recorded the owner approval of RM-02 (comment 8077708560) under Builds on; plan unchanged |

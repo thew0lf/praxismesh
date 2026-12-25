@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: Apache-2.0
+# Loaded when Gitleaks is run directly. The path below is relative to the
+# current directory, so run Gitleaks from the repository root.
+# Synthetic fixtures are allowlisted by fingerprint in .gitleaksignore, one per
+# line: "<commit>:<file>:<rule>:<line>". Do not allowlist paths or patterns here.
+title = "PraxisMesh repository rules"
+
+[extend]
+path = "config/scanner/base.toml"

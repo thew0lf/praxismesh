@@ -15,8 +15,8 @@ These records document previously approved architectural direction. Implementati
 | [0009](0009-ai-threat-prevention.md) | AI-assisted adversarial threat prevention by design |
 | [0010](0010-progressive-delivery.md) | Progressive delivery, reuse and scope discipline |
 | [0011](0011-design-system-licensing.md) | Design-system-driven UI and licensing governance |
-| [0012](0012-minimal-single-host-topology.md) | Minimal single-host topology for the first version (Proposed, unreviewed; RM-02) |
-| [0013](0013-deployment-portability-contract.md) | Deployment portability contract and staged provider support (Proposed, unreviewed; RM-02) |
+| [0012](0012-minimal-single-host-topology.md) | Minimal single-host topology for the first version (Approved 2026-12-25; RM-02) |
+| [0013](0013-deployment-portability-contract.md) | Deployment portability contract and staged provider support (Approved 2026-12-25; RM-02) |
 | [0014](0014-identity-scope-ownership-isolation.md) | Identity, scope ownership and tenant data isolation for the first version (Proposed, unreviewed; RM-03) |
 | [0015](0015-governed-agent-execution-tool-model-access.md) | Governed agent execution, tool mediation and model access for the first version (Proposed, unreviewed; RM-04) |
 | [0016](0016-task-state-approval-effect-reconciliation.md) | Task state authority, action-bound approval and effect reconciliation for the first version (Proposed, unreviewed; RM-05) |
@@ -29,7 +29,7 @@ These records document previously approved architectural direction. Implementati
 | [0023](0023-model-roles-single-catalogue.md) | Model roles and one catalogue, with no model version in design, configuration or prompts (Proposed, unreviewed; RM-02, RM-04, RM-10) |
 | [0024](0024-optional-enterprise-model-provider-bedrock.md) | Optional enterprise model provider through a gateway adapter, starting with Amazon Bedrock (Proposed, unreviewed; off by default, after the first version) |
 
-Records 0012 onward are proposed decisions awaiting owner decision and independent review; they are not approved direction.
+The owner approved records 0012 and 0013 on 2026-12-25; their independent review is pending. Records 0014 onward are proposed decisions awaiting owner decision and independent review; they are not approved direction.
 
 ## Mandatory decision criteria
 

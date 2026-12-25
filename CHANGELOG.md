@@ -11,4 +11,6 @@
 
 - Documented security engineering findings, STRIDE threat model, security risk register and proposed AI-assisted adversarial threat prevention architecture.
 
+- Added the shared secret scanning rules, a redacting scan command, the pinned tool installer and `tools/check`, which runs every automated check (build task D01). The scanner checksum is still to be recorded.
+
 No runtime release has been published.
