@@ -3,8 +3,8 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-32 |
-| Revision | 0.1 |
-| Updated | 2026-12-20 |
+| Revision | 0.2 |
+| Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Approved directive; technology selection pending |
 
@@ -25,6 +25,10 @@ The basic package remains CLI/host-first; dashboard delivery follows the approve
 - [ ] Verify responsive layouts, themes, accessible feedback, authorization and scope switching.
 - [ ] Verify distributed assets and dependency licenses before release.
 
+## Proposed first-version design
+
+[ADR 0022](adr/0022-terminal-interaction-contract-ui-gate.md) (Proposed, unreviewed) and the [RM-12 design package](reviews/2026-12-25-rm12-design-package.md) propose how this directive applies to the command-line first version and the gate a browser interface must pass. They select no dependency. The directive text and acceptance criteria above are unchanged and remain open.
+
 ## References
 
 - [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
@@ -37,3 +41,4 @@ The basic package remains CLI/host-first; dashboard delivery follows the approve
 | Revision | Date | Change |
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Adopted approved UI directive without selecting dependencies |
+| 0.2 | 2026-12-25 | Linked the proposed RM-12 design without changing the directive or its acceptance criteria |

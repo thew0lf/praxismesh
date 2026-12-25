@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-31 |
-| Revision | 0.19 |
+| Revision | 0.20 |
 | Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Active tracking register |
@@ -207,6 +207,10 @@ Apply [PM-35](REMEDIATION_PROCESS.md) after the specialist design reviews. Recon
 
 [PM-REV-029](reviews/2026-12-25-rm11-design-package.md) records a proposed, unreviewed design treatment and closing-evidence plan for all seven RM-11 findings (SW-09, SW-10, SW-11, TA-01, TA-06, TA-07, TA-08), with proposed [ADR 0021](adr/0021-test-traceability-tiers-engineering-acceptance.md). No disposition changes; all seven remain open.
 
+## RM-12 treatment evidence
+
+[PM-REV-030](reviews/2026-12-25-rm12-design-package.md) records a proposed, unreviewed design treatment and closing-evidence plan for UI-01, with proposed [ADR 0022](adr/0022-terminal-interaction-contract-ui-gate.md). No disposition change; UI-01 remains open with status "Design addressed — verification open".
+
 ## Follow-up
 
 - Assign accountable owners and affected milestones before implementation.
@@ -237,3 +241,4 @@ Apply [PM-35](REMEDIATION_PROCESS.md) after the specialist design reviews. Recon
 | 0.17 | 2026-12-25 | Linked proposed RM-09 design package without changing dispositions |
 | 0.18 | 2026-12-25 | Linked proposed RM-10 design package without changing dispositions |
 | 0.19 | 2026-12-25 | Linked proposed RM-11 design package without changing dispositions |
+| 0.20 | 2026-12-25 | Linked proposed RM-12 design package without changing dispositions |
