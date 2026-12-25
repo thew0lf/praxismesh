@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-45 |
-| Revision | 0.51 |
+| Revision | 0.52 |
 | Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Proposed project control designs under approved RM-08; normative mapping, owners, qualification and verification pending |
@@ -157,7 +157,7 @@ Owner approved the preceding RM-08 design direction on 2026-12-21 and authorized
 | PM-C15-06 | PM-VPCI-6-2-4, PM-VPCI-6-5-1, PM-VSOC-CC8-1, PM-VSOC-PI1-3, PM-VSOC-PI1-5, PM-VISO-A-8-28 |
 | PM-C17-02 | PM-VPCI-A1-1-3, PM-VSOC-A1-1, PM-VISO-A-8-6 |
 | PM-C17-03 | PM-VSOC-A1-1, PM-VISO-A-8-6, PM-VISO-A-8-14 |
-| PM-C17-04 | PM-VSOC-CC3-1, PM-VSOC-CC9-1, PM-VSOC-A1-1, PM-VISO-6-2, PM-VISO-7-1, PM-VISO-9-1, PM-VISO-A-8-6 |
+| PM-C17-04 | PM-VSOC-CC3-1, PM-VSOC-CC9-1, PM-VSOC-A1-1, PM-VISO-6-2 (partial, technical capacity only), PM-VISO-7-1 (partial, technical capacity only), PM-VISO-9-1 (partial, technical capacity only), PM-VISO-A-8-6 |
 | PM-C17-05 | PM-VSOC-CC7-2, PM-VSOC-A1-1, PM-VISO-A-5-30, PM-VISO-A-7-11, PM-VISO-A-8-16 |
 
 All 132 representative crosswalk links were checked against the existing framework design rows and their parent control references; this is structural traceability, not normative equivalence or complete requirement-level decomposition. All tests remain planned. Separate immutable task/approval intent, rule evaluation and domain enforcement; a successful evaluator decision or AI output never substitutes for actual authorization and verification. Reuse PM-48 rules, PM-47 scanner and PM-36 topology qualification; measure minimum implementation and avoid an additional mandatory service unless justified. Local and optional cloud profiles retain equal mandatory safeguards. No change to the RM-08 source, scope, ownership and independent acceptance gates.
@@ -1934,6 +1934,16 @@ Scope of the links marked partial in this pass:
 | PM-VISO-7-1 | PM-C17-04 (partial, existing) | Technical capacity limits and dependencies only. Human, financial and management system resource allocation and gap escalation remain PM-C01-07, and resource decisions PM-C01-05 |
 | PM-VISO-9-1 | PM-C17-04 (partial, existing) | Technical capacity measurement records and thresholds only. Management system measures, methods, timing, accountable reviewers and evaluation criteria remain PM-C10-03 and PM-C10-06. The PM-C11 pair stays unresolved |
 
+### Resource and capacity link annotation
+
+2026-12-25, proposed and unreviewed, baseline `38ee617`. Comment 8044852443 asks that canonical partial-link annotations be reconciled against its PM-C14, PM-C12, PM-C17 and PM-C04 dispositions. The PM-C14, PM-C04 and PM-C12 link rows were annotated by their second correction passes. The PM-C17-04 row in the execution and deployment crosswalk still listed ISO 6.2, 7.1 and 9.1 without the partial status that the PM-C17 correction pass recorded, so the link row now marks each one (partial, technical capacity only), matching the scope rows above. Annotation of the other families' partial and provisional links is not part of this request and awaits reviewer confirmation of the convention. No link, subcontrol, verification identifier, contract, pass condition, pair disposition or matrix parent reference changed. ISO 5.1 stays unresolved with its PM-C17-01 parent reference unchanged pending source reconciliation, and the PM-C17-04 links to SOC 2 CC3.1 and CC9.1 remain for independent review under the technical capacity limit. All tests remain unexecuted.
+
+| Review comment | Requested correction | Disposition | Change |
+| --- | --- | --- | --- |
+| 8044852443 | PM-C01-05 cross-family edit is appropriate; capacity is an input and the resource decision stays with governance; no automatic paid scale-out | Already satisfied | Made by the PM-C17 correction pass; contracts and tests unchanged |
+| 8044852443 | Keep the ISO 5.1 parent history and the unresolved PM-C17 disposition pending source qualification | Already satisfied | ISO 5.1 stays unresolved; PM-C17-01 parent reference unchanged |
+| 8044852443 | Reconcile canonical partial-link annotations against these dispositions | Applied for PM-C17 | PM-C17-04 link row annotates ISO 6.2, 7.1 and 9.1 as (partial, technical capacity only) |
+
 ## Evidence record and lifecycle
 
 Persist a versioned control assessment record and immutable evidence references: framework/version/requirement, formal applicability and rationale, baseline relevance and risk rationale, scope, control design/revision, actual accountable owner, responsibility split, ADR and implementation reference, verification ID and criteria, trigger/cadence, expected event population, observed timestamp and actor, result (pass/fail/missing/not run), artifact digest, evidence classification/location/retention, reviewer, corrective action, exception authority and expiry. Do not infer success from absent evidence. Store confidential evidence in authorized project systems, not public Git. Use existing CI artifacts and operational records; retain integrity and independently verify completeness. Only an authorized independent reviewer and accountable human can close a finding; an AI-generated recommendation alone cannot.
@@ -2099,3 +2109,4 @@ The [2026-12-21 static audit](reviews/2026-12-21-static-control-audit.md) verifi
 | 0.49 | 2026-12-24 | Proposed PM-C04 second review corrections from comment 8044852443: supersession notes appended to historical candidate reference records with the artifact provenance gap; PM-C04 crosswalk link rows annotate partial and provisional links; no link change |
 | 0.50 | 2026-12-24 | Proposed PM-C12 second review corrections from comment 8044852443: PM-C12-03 links to PCI 12.10.7 and A3.2.5.2 annotated partial, access restriction only, with scope rows; PM-C12 link rows annotate partial links; no link change |
 | 0.51 | 2026-12-25 | Proposed PM-C12 third review corrections from comment 8048958359: PM-C12-03 contract and PM-V12-03 add data access restriction for affected originals and derived copies during a restricted case, with a planned negative fixture, assigned responder access and isolated case evidence; no link change |
+| 0.52 | 2026-12-25 | Proposed annotation from comment 8044852443: PM-C17-04 link row marks ISO 6.2, 7.1 and 9.1 as partial, technical capacity only; no link change |

@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.83 |
+| Revision | 0.84 |
 | Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -356,6 +356,8 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 
 2026-12-25, proposed and unreviewed: applied the PM-C12 review corrections in comment 8048958359 in [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#incident-detection-and-response-third-correction-pass). The PM-C12-03 contract limits read, export and restore access to affected originals and derived copies during a restricted data exposure case to responders assigned to the case, and keeps case evidence in a separate store only they can read. PM-V12-03 adds a planned, unexecuted negative fixture: access by an unassigned operator, a user of an unrelated tenant or a responder whose assignment has been revoked is denied and logged, an assigned responder keeps access, and case evidence is absent from the affected locations. Of 22 requested PM-C12 corrections, 21 were already satisfied by the earlier PM-C12 correction passes or confirm their results, and 1 was applied; none declined and none needs the owner. The PM-C12-03 links to PCI 12.10.7 and A3.2.5.2 stay partial, access restriction only, and provisional. No link added or removed. Zero structural errors; 103 subcontrols, 1092 links, 1009/1509 covered parent pairs; 500 remain, 59 of them PM-C12. All 19 RM-08 findings and nine blockers remain open; independent semantic review pending.
 
+2026-12-25, proposed and unreviewed: prepared the documentation requested in comment 8044852443 under the owner approval in comment 8067795290. The PM-C17-04 link row in PM-45, recorded in its resource and capacity link annotation section, now marks ISO 6.2, 7.1 and 9.1 partial, technical capacity only; the PM-C14, PM-C04 and PM-C12 annotations were already in place. The [consolidated unresolved-question register](reviews/2026-12-25-rm08-unresolved-question-register.md) records 204 distinct questions from all 204 execution-side reports, of which 148 contain questions: 98 open, 47 partly answered and 44 answered by a cited later comment, with the rest addressed but unconfirmed, overtaken or not carried forward. The [verification evidence package guide](reviews/2026-12-25-rm08-verification-evidence-guide.md) publishes the [measured evidence](reviews/2026-12-25-rm08-measured-evidence.md) and [full checker output](reviews/2026-12-25-rm08-checker-output.json) for input commit `38ee617` with repeat commands, expected results and limits. A structural pass is not semantic acceptance. No link added or removed. Zero structural errors; 103 subcontrols, 1092 links, 1009/1509 covered parent pairs; 500 remain. All 19 RM-08 findings and nine blockers remain open; independent semantic review and test execution pending.
+
 ## Revision history
 
 | Revision | Date | Change |
@@ -443,3 +445,4 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 | 0.81 | 2026-12-24 | Recorded proposed PM-C04 second review corrections and candidate reference supersession |
 | 0.82 | 2026-12-24 | Recorded proposed PM-C12 second review corrections |
 | 0.83 | 2026-12-25 | Recorded proposed PM-C12 third review corrections |
+| 0.84 | 2026-12-25 | Recorded the proposed PM-C17-04 link annotation, unresolved-question register and verification evidence package requested in comment 8044852443 |
