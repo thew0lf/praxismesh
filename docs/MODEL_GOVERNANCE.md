@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-07 |
-| Revision | 0.7 |
+| Revision | 0.8 |
 | Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -39,16 +39,19 @@ Proposed 2026-12-25 in [ADR 0023](adr/0023-model-roles-single-catalogue.md), unr
 - A role either **holds** one entry or **follows** a family. Following means the newest *approved* entry in the family's reviewed order. PraxisMesh computes this itself and must not rely on a provider alias.
 - A new entry starts as a candidate, must pass [ADR 0020](adr/0020-ai-qualification-independent-review.md) qualification, and is then approved by a person. Changing a model must not need a code change.
 - If the resolved entry fails a check, work stops. The catalogue must not slide back to an older entry by itself. Rollback is a deliberate hold on an earlier qualified entry, which stays installed.
+- Withdrawing an entry is a deliberate decision, not a failed check. It must suspend every role that uses the entry until a reviewed change names another qualified entry. Records of past use stay unchanged.
+- The `review` model role must not be treated as an independent reviewer, whether or not it shares a model with the builder.
 - Every task and piece of evidence must record the exact provider, model identifier, pin and settings that ran, not only the role.
 
 ## Optional enterprise providers (proposed)
 
 Proposed 2026-12-25 in [ADR 0024](adr/0024-optional-enterprise-model-provider-bedrock.md), unreviewed. Not part of the first version.
 
-- Local inference stays the default. An external provider must be off until [OD-02](OWNER_DECISIONS.md) permits it and every [switch-on control](reviews/2026-12-25-model-roles-bedrock-design-package.md#4-controls-that-must-pass-before-the-adapter-is-switched-on) has passed. The only earlier use is the authorized qualification stage, with synthetic data.
+- Local inference stays the default. An external provider must be off until [OD-02](OWNER_DECISIONS.md) permits it and every [switch-on control](reviews/2026-12-25-model-roles-bedrock-design-package.md#4-controls-that-must-pass-before-the-adapter-is-switched-on) has passed. The only earlier use is the authorized qualification stage, with synthetic data. Any real work, whatever its classification, also needs independent acceptance of the boundary evidence.
 - Amazon Bedrock is the first planned provider, in the organization's own AWS account, with one account per organization. Provider names and types stay inside its adapter so that others can follow the same contract.
 - Only the gateway's adapter may hold provider credentials. They must be short-lived and least-privilege. The runner never holds them.
-- Processing location must be explicit. Geographic or global routing needs a matching transfer record.
+- Processing location must be explicit. Geographic or global routing needs a transfer record that approves the complete set of destination regions. An unknown or changed set must be refused, and the actual region must not be inferred from the endpoint that was called.
+- The provider's retention policy in force must be verified explicitly for each endpoint, region, project and model. Where zero retention is required, an inherited or default value must be refused, and so must a model that cannot meet it. Stateful API storage and invocation logging are checked separately.
 - If the provider fails, work must stop with a clear reason. It must never move to another provider, location, routing mode or endpoint.
 - The core must not depend on optional provider features.
 
@@ -71,6 +74,8 @@ Proposed with ADR 0023 and ADR 0024:
 
 - [ ] Adopt and roll back a model by a catalogue change alone, with no code change.
 - [ ] Show a followed role using the newest approved entry, never a candidate.
+- [ ] Show that withdrawing the active entry suspends its roles, during a task and before the next one, without selecting an older entry.
+- [ ] Show that retention drift, a retaining override, stateful storage and a changed destination set each block an external entry.
 - [ ] Show evidence that names the exact model and settings for every call.
 - [ ] Verify all switch-on controls before enabling an enterprise provider.
 
@@ -92,3 +97,4 @@ Proposed with ADR 0023 and ADR 0024:
 | 0.5 | 2026-12-20 | Linked AI qualification and lifecycle review |
 | 0.6 | 2026-12-20 | Recorded approved AI lifecycle design |
 | 0.7 | 2026-12-25 | Added proposed model role, version adoption and optional enterprise provider rules from comment 8074962682 (ADR 0023, ADR 0024); approved text unchanged |
+| 0.8 | 2026-12-25 | Corrected the proposed withdrawal, review role, retention, destination and activation rules from review comment 8075244674; approved text unchanged |

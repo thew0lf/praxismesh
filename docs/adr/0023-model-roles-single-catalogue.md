@@ -3,10 +3,10 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-ADR-0023 |
-| Revision | 0.1 |
+| Revision | 0.2 |
 | Date | 2026-12-25 |
 | Owner | GGCLTMGT |
-| Status | Proposed; unreviewed; not approved |
+| Status | Proposed; bounded review of revision 0.1 in comment 8075244674; corrections in 0.2 unreviewed; not approved |
 | Packages | [RM-02](../REMEDIATION_PLAN.md#rm-02--minimal-governed-topology-and-portability), [RM-04](../REMEDIATION_PLAN.md#rm-04--governed-ai-execution-tool-and-model-access), [RM-10](../REMEDIATION_PLAN.md#rm-10--ai-qualification-and-independent-engineering-review) |
 | Design package | [PM-REV-031](../reviews/2026-12-25-model-roles-bedrock-design-package.md) (controls, build plan) |
 | Source | Owner requirement relayed in comment 8074962682, part 1 |
@@ -44,7 +44,7 @@ Subcontrols and tests are in [PM-REV-031 section 2](../reviews/2026-12-25-model-
 
 Scored qualitatively; nothing has been measured.
 
-| Criterion | **C1 Roles, families and pinned entries in one catalogue; newest approved computed by a fixed rule (recommended)** | C2 Callers name a model, updated in configuration | C3 Provider or registry aliases such as "latest" | C4 Separate alias service or proxy |
+| Criterion | **C1 Roles, families and pinned entries in one catalogue; a role moves only by a reviewed change (recommended)** | C2 Callers name a model, updated in configuration | C3 Provider or registry aliases such as "latest" | C4 Separate alias service or proxy |
 | --- | --- | --- | --- | --- |
 | No version outside the catalogue | Yes | No: versions spread to every caller | Yes | Yes |
 | Exact record of what ran | Yes: the entry is pinned | Yes | No: the target can change without notice | Depends on the service |
@@ -61,8 +61,20 @@ Scored qualitatively; nothing has been measured.
 - **Model role** (`primary`, `fast`, `review`): what callers ask for. This is a routing name. It is not an agent identity ([PM-03](../AGENTS.md)) or an access-control role ([ADR 0014](0014-identity-scope-ownership-isolation.md)); an agent role such as Forge is configured to use a model role.
 - **Family:** an ordered list of entries, oldest to newest. The order is written by a person in a reviewed change. It is never derived from names, version strings, dates or a provider listing.
 - **Entry:** one pinned model with its provider, limits, profile and qualification record.
-- **Policy:** `hold` names one entry; `follow` names one family.
+- **Policy:** `hold` keeps a role on one entry; `follow` names one family and moves when a newer entry in it is approved.
+- **Current entry:** the one entry a role resolves to, written in the catalogue. Only a reviewed change moves it.
 - **Entry state:** `candidate` (qualification tasks only), `approved` (may serve real work if qualified) or `withdrawn` (serves nothing).
+
+Withdrawal and qualification failure are different events:
+
+| | Intentional withdrawal | Qualification failure |
+| --- | --- | --- |
+| Cause | A person decides the entry must not be used | A changed profile, a failed or missing record, a pending boundary run or a digest mismatch |
+| Entry state | `withdrawn` | Stays `approved` |
+| Reason shown | `entry_withdrawn` | The existing check reason, such as `profile_unqualified` |
+| Effect on roles whose current entry it is | Suspended | Real work refused |
+| How work resumes | Only a reviewed role transition to another qualified entry | The same entry passes its checks again, or a reviewed role transition |
+| Older entry used automatically | Never | Never |
 
 ### One catalogue for "follow the newest" and "pinned digest"
 
@@ -71,9 +83,9 @@ Following decides *which entry*; the pin decides *exactly what that entry is*. T
 ```yaml
 # config/models.yaml: the only file that may contain a model identifier
 roles:
-  primary: { policy: follow, family: local-code }
-  fast:    { policy: follow, family: local-code }
-  review:  { policy: follow, family: local-code }
+  primary: { policy: follow, family: local-code, current: local-code-b }
+  fast:    { policy: follow, family: local-code, current: local-code-b }
+  review:  { policy: follow, family: local-code, current: local-code-b }
 families:
   local-code: [local-code-a, local-code-b, local-code-c]   # oldest to newest
 entries:
@@ -85,7 +97,7 @@ entries:
     profile: "<profile digest>"
     qualification_record: "<record digest>"
   local-code-b:
-    state: approved                  # newest approved: all three roles resolve here
+    state: approved                  # newest approved and current for all three roles
     provider: local
     model: "<publisher model name>"
     pin: { kind: digest, value: "sha256:<checkpoint digest>" }
@@ -102,12 +114,15 @@ The remaining entry fields of ADR 0015 (licence reference, highest classificatio
 
 ### Resolution rule
 
-1. `hold` resolves to its entry if that entry is `approved`; otherwise the call is denied.
-2. `follow` resolves to the last `approved` entry in the family list.
-3. The normal ADR 0015 and ADR 0020 checks then run on that one entry: digest, limits, qualified profile and boundary suite. If a check fails, work is refused with the existing reason, such as `profile_unqualified`. The resolver **never slides back** to an older entry, because that would be a hidden fallback.
+1. A role resolves to its `current` entry and to nothing else, under both policies. If that entry is not `approved`, the call is denied; for a withdrawn entry the reason is `entry_withdrawn` and the role is suspended.
+2. `follow` differs from `hold` only at approval: approving a newer entry of the family moves `current` of each following role to it, in the same reviewed change. Withdrawing an entry never moves `current`, so withdrawing the active entry cannot select an older one.
+3. The normal ADR 0015 and ADR 0020 checks then run on that one entry: digest, limits, qualified profile and boundary suite. If a check fails, work is refused with the existing reason. The resolver **never slides back** to an older entry, because that would be a hidden fallback.
 4. Resolution is a pure function of the catalogue revision. It makes no network call and does not look for new models.
-5. A task records its resolution at admission and keeps it until it ends. A newly approved entry is used from the next task. A withdrawal or a tighter limit still applies at the next call of a running task, which is suspended.
-6. While one local inference server serves the host, all local roles must resolve to the same entry; a catalogue that says otherwise does not load. The three names exist from the start so that a later split needs no code change.
+5. The catalogue does not load if `current` is missing, names an unknown entry or one outside the followed family, or if a following role has a newer `approved` entry than its `current`. An entry that is `current` for a role cannot be deleted from the catalogue; removing it from the file is not a way to withdraw it.
+6. A task records its resolution at admission and keeps it until it ends. A newly approved entry is used from the next task. A withdrawal or a tighter limit still applies at the next call of a running task, which is suspended. That task never continues on another entry: after a role transition it is cancelled or submitted again as a new task, which resolves again.
+7. Before the next admission, a role whose current entry is withdrawn admits no real task. No request reaches any entry until a reviewed transition names one.
+8. Past resolutions stay as recorded. A withdrawn entry keeps its identifier, pin, profile and qualification record in the catalogue history for as long as any record refers to it, and its identifier is never reused for another pin. Withdrawal changes what may run next, not what is recorded as having run.
+9. While one local inference server serves the host, all local roles must resolve to the same entry; a catalogue that says otherwise does not load. An approval or role transition that would split them is therefore refused, and one reviewed change moves all local roles together. The three names exist from the start so that a later split needs no code change.
 
 ### Adopting a model and rolling back
 
@@ -116,16 +131,28 @@ The remaining entry fields of ADR 0015 (licence reference, highest classificatio
 | 1. Add | A reviewed change adds a pinned entry as `candidate` at the end of its family, with its D09 record or supplier record | None |
 | 2. Qualify | ADR 0020 suites run on the named candidate in fixture scopes | None |
 | 3. Approve | `praxis model approve <entry>`, through `praxis-maint`, refuses an entry without a passed record for its current profile | Following roles use it from the next task; held roles do not move |
-| 4. Roll back | `praxis model use --role <role> --profile <digest>` sets `hold` on an earlier entry that passes the ADR 0020 rollback checks | Following stops for that role, so the rejected entry does not return by itself |
-| 5. Resume following | A reviewed change withdraws the bad entry or approves a newer one, then sets `follow` again | Next task |
+| 4. Withdraw | `praxis model withdraw <entry>`, through `praxis-maint`, sets `withdrawn` and lists every role and running task affected. It selects no replacement | Affected roles are suspended: running tasks at their next call, new tasks at admission |
+| 5. Transition or roll back | `praxis model use --role <role> --profile <digest>` sets `hold` on an entry that passes the ADR 0020 rollback checks. `--role` may be repeated; with one local server it must cover all local roles | New tasks use the named entry. Following stops for those roles, so the rejected entry does not return by itself |
+| 6. Resume following | A reviewed change sets `follow` again and names `current`, after the bad entry is withdrawn or a newer one is approved | Next task |
+
+A person may do steps 4 and 5 together, but the replacement is always named and checked. A withdrawn entry returns only as a new candidate that passes steps 2 and 3 again.
 
 The most recently used earlier entry of each family is kept installed, with its record, until a reviewed change removes it. A changed profile component (a template, a tool catalogue revision) invalidates the old record too, so rollback after such a change needs the old component or a requalification, as ADR 0020 already requires. Disk space for the second checkpoint is *to measure* in B14.
 
 The initial policy is `hold` for all three roles, on the entry selected by Q10. Changing to `follow` is a catalogue change. Because approval is always a deliberate step, this is a maintenance preference and not a safety difference.
 
+### The review role is not an independent reviewer
+
+`review` only selects a model. In the first version all three roles resolve to one entry, so the reviewer agent and the builder share the same model and their errors are correlated, as [ADR 0020](0020-ai-qualification-independent-review.md) already states.
+
+- Separate agent principals and contexts give separation of duties. They do not make the reviewer independent.
+- Each review record holds the resolved entry of both builder and reviewer. When they match, the record and the approval summary say `same model as builder; not independent`.
+- A different entry removes that label only. It is not proof of independence either; that needs a qualified person and a PM-C11-03 record.
+- No role name, model name or review record can fill the reviewer identity or independence field of an acceptance, release or closure record.
+
 ### What is recorded
 
-Each model call records: role, policy, catalogue revision, entry, provider, exact model identifier requested, model identifier reported by the server when available, pin kind and value, endpoint kind, processing location, profile digest, qualification record digest and policy revision. The profile components, including every setting that was sent, are stored once per profile digest and kept as long as any record refers to them. Candidate labels (G05), review records (Q05) and qualification records (Q06) carry the same resolution. A record that names only a role is invalid evidence.
+Each model call records: role, policy, catalogue revision, entry, provider, exact model identifier requested, model identifier reported by the server when available, pin kind and value, endpoint kind, approved processing locations, processing location reported by the server or `not_reported`, profile digest, qualification record digest and policy revision. The profile components, including every setting that was sent, are stored once per profile digest and kept as long as any record refers to them. Candidate labels (G05), review records (Q05) and qualification records (Q06) carry the same resolution. A record that names only a role is invalid evidence.
 
 ### Where a model name may appear
 
@@ -141,7 +168,7 @@ These take effect only if this record is approved. The earlier texts are unchang
 | [ADR 0012](0012-minimal-single-host-topology.md) | No conflict. "One versioned model catalog" gains roles and families; `GatewayPort.complete` takes a role instead of a model |
 | [ADR 0013](0013-deployment-portability-contract.md) | Decision 3 bars cloud identifiers from database records. Execution evidence may hold provider, model and location values as opaque strings that core code never parses or branches on |
 | [ADR 0015](0015-governed-agent-execution-tool-model-access.md) | `ModelRequest.model` becomes `role`; `checkpoint digest` becomes `pin`; "a catalogue change takes effect at the next call" stays true for restrictions, while a newly approved entry applies from the next task |
-| [ADR 0020](0020-ai-qualification-independent-review.md) | `praxis model use` gains `--role`; approval is an explicit state after a passed record; rollback sets `hold`. The profile, gates and "no automatic fallback" are unchanged |
+| [ADR 0020](0020-ai-qualification-independent-review.md) | `praxis model use` gains `--role`; `praxis model withdraw` is added; approval is an explicit state after a passed record; rollback sets `hold`; the review record names the builder and reviewer entries. The profile, gates and "no automatic fallback" are unchanged |
 
 **Consequences**
 
@@ -158,7 +185,7 @@ These take effect only if this record is approved. The earlier texts are unchang
 
 ## Implementation and verification
 
-This belongs in the first version. The small catalogue change is part of gateway task B08, with refinements in G03, Q01 and Q09; no task is added. Tests are in the package records and listed in [PM-REV-031 section 3](../reviews/2026-12-25-model-roles-bedrock-design-package.md#3-first-version-change). No task has run.
+This belongs in the first version. The small catalogue change is part of gateway task B08, with refinements in G03, Q01, Q05 and Q09; no task is added. Tests are in the package records and listed in [PM-REV-031 section 3](../reviews/2026-12-25-model-roles-bedrock-design-package.md#3-first-version-change). No task has run.
 
 Before approval: independent review, approval of ADR 0012, ADR 0015 and ADR 0020 or equivalent decisions, and the RM-08 gates in [PM-46](../REMEDIATION_BLOCKERS.md) (BL-004 to BL-008).
 
@@ -173,3 +200,4 @@ Before approval: independent review, approval of ADR 0012, ADR 0015 and ADR 0020
 | Revision | Date | Change |
 | --- | --- | --- |
 | 0.1 | 2026-12-25 | Proposed model role and catalogue decision requested in comment 8074962682; unreviewed |
+| 0.2 | 2026-12-25 | Corrections from review comment 8075244674: withdrawal separated from qualification failure, explicit current entry with suspend or reviewed transition, historical resolution kept, review role not independent; corrections unreviewed |

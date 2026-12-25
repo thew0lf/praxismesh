@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.97 |
+| Revision | 0.98 |
 | Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -380,6 +380,8 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 
 2026-12-25, proposed and unreviewed: two owner requirements relayed in comment 8074962682. The [design package](reviews/2026-12-25-model-roles-bedrock-design-package.md) (PM-REV-031) recommends, in [ADR 0023](adr/0023-model-roles-single-catalogue.md), that everything outside one catalogue names a model role; that a role holds one pinned entry or follows the newest approved entry of a family; and that qualification, approval and rollback stay explicit. In [ADR 0024](adr/0024-optional-enterprise-model-provider-bedrock.md) it recommends an optional Amazon Bedrock adapter in its own process, off by default and built after the first version. First-version changes are limited to B08, G03, Q01 and Q09. Build tasks M01 to M12 come after B15, with sixteen rows of switch-on controls. ADR 0005, 0012, 0013, 0015 and 0020 gained pointers to proposed amendments; their decision text is unchanged. No owner decision was added, because OD-02 already covers sending text outside. The provider pages named in the request were not opened, so provider facts are to verify. No product code, account, spending or test execution. PM-45 unchanged; all findings and blockers remain open. Next: review of ADR 0023 and ADR 0024, then requested corrections naming RM-02 to RM-12.
 
+2026-12-25, proposed and unreviewed: applied the three corrections in bounded review comment 8075244674 of commit `b9e373e`. [ADR 0023](adr/0023-model-roles-single-catalogue.md) revision 0.2 gives each role an explicit current entry, so withdrawing the active entry suspends the role until a reviewed transition and never selects an older entry; past resolutions stay as recorded, and the review role is not an independent reviewer. [ADR 0024](adr/0024-optional-enterprise-model-provider-bedrock.md) revision 0.2 requires explicit verification of the retention policy in force, refuses inherited or default values where zero is required, separates stateful storage from logging, requires the complete approved destination set, and lists provider facts PF-01 to PF-11 needed before acceptance: two checked by the reviewer, nine open. [PM-REV-031](reviews/2026-12-25-model-roles-bedrock-design-package.md) revision 0.2 separates mock, real account and live evidence and requires independent boundary acceptance before any real work. New planned tests: B08-N11 and N12, G03-N14 to N16, Q01-N11 to N13, Q05-N8, M04-N8 and N9, M07-N6 to N13, M10-N6 and N7. No AWS call, spending, product code or test execution. PM-45 unchanged; zero structural errors and 500 gaps; all findings, nine blockers and every gate remain open. Next: review of these corrections and answers to the nine open provider facts, then requested corrections naming RM-02 to RM-12.
+
 ## Revision history
 
 | Revision | Date | Change |
@@ -481,3 +483,4 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 | 0.95 | 2026-12-25 | Recorded the proposed RM-11 design package under the owner direction in comment 8068053706 |
 | 0.96 | 2026-12-25 | Recorded the proposed RM-12 design package under the owner direction in comment 8068053706 |
 | 0.97 | 2026-12-25 | Recorded the proposed model role and optional enterprise provider designs requested in comment 8074962682 |
+| 0.98 | 2026-12-25 | Recorded the proposed corrections to ADR 0023, ADR 0024 and PM-REV-031 from review comment 8075244674 |

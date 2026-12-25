@@ -3,23 +3,23 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-REV-031 |
-| Revision | 0.1 |
+| Revision | 0.2 |
 | Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
-| Status | Proposed; author-level; unreviewed; no acceptance, approval or test result claimed |
-| Source | Owner requirement relayed in comment 8074962682 |
+| Status | Proposed; author-level; bounded review of revision 0.1 in comment 8075244674; corrections in 0.2 unreviewed; no acceptance, approval or test result claimed |
+| Source | Owner requirement relayed in comment 8074962682; corrections requested in comment 8075244674 |
 | Decisions | [ADR 0023](../adr/0023-model-roles-single-catalogue.md), [ADR 0024](../adr/0024-optional-enterprise-model-provider-bedrock.md) (both Proposed) |
-| Amends | [PM-REV-021](2026-12-25-rm02-design-package.md) (B08), [PM-REV-023](2026-12-25-rm04-design-package.md) (G03), [PM-REV-028](2026-12-25-rm10-design-package.md) (Q01, Q09), each in revision 0.2 |
+| Amends | [PM-REV-021](2026-12-25-rm02-design-package.md) (B08), [PM-REV-023](2026-12-25-rm04-design-package.md) (G03), [PM-REV-028](2026-12-25-rm10-design-package.md) (Q01, Q05, Q09), each in revisions 0.2 and 0.3 |
 
 ## Purpose and scope
 
 Turn the two owner requirements into controls and build tasks. This is an addition to existing packages, not a thirteenth remediation package: it owns no finding, and all existing findings keep their primary package and status.
 
-Provider facts were taken from the request and were not checked against the provider's pages. Prices, regions, permission names and feature lists are *to verify* in the tasks named below.
+Provider facts were taken from the request and were not checked against the provider's pages, except two retention and routing facts that the reviewer checked on 2026-12-25 (PF-02 and PF-06 in ADR 0024). Facts that decide whether the architecture is feasible are needed before ADR 0024 is accepted. Prices, regions, permission names and feature lists are *to verify* in the tasks named below.
 
 ## 1. Recommendation
 
-- **First version:** callers ask for a model role. One catalogue maps roles to pinned entries, either held or following the newest approved entry of a family. This is a small change to B08, with refinements in G03, Q01 and Q09.
+- **First version:** callers ask for a model role. One catalogue maps roles to pinned entries, either held or following the newest approved entry of a family. Withdrawing an entry suspends its roles and never selects an older one. This is a small change to B08, with refinements in G03, Q01, Q05 and Q09.
 - **Later, only if an organization asks:** a Bedrock adapter in its own process and account, off by default, using short-lived credentials, with one AWS account per organization.
 
 ## 2. Controls
@@ -28,7 +28,8 @@ First-version portions refined by ADR 0023. All verification cases are planned a
 
 | Subcontrol | Verification | What the first version must show | Task |
 | --- | --- | --- | --- |
-| PM-C15-03 Governed model and tool invocation | PM-V15-03 (role portion) | A role resolves only to an approved entry; an unknown role, a candidate or a withdrawn entry is denied with no slide to an older entry | B08, G03 |
+| PM-C15-03 Governed model and tool invocation | PM-V15-03 (role portion) | A role resolves only to an approved entry; an unknown role, a candidate or a withdrawn entry is denied with no slide to an older entry; withdrawal suspends the role until a reviewed transition | B08, G03 |
+| PM-C11-03 Reviewer qualification | PM-V11-03 (binding portion) | The `review` role or its record is never accepted as reviewer identity or independence evidence | Q05 |
 | PM-C04-02 Inventory | PM-V04-02 (model pin portion) | Every entry has an exact pin; a moving alias does not load | B08 |
 | PM-C04-05 Configuration provenance | PM-V04-05 (catalogue portion) | Resolution is reproducible from the catalogue revision; no identifier exists outside the catalogue | B08 |
 | PM-C05-05 Elevation and segregation of duties | PM-V05-05 (approval portion) | Only `praxis-maint` can approve an entry or change a role | Q01 |
@@ -41,9 +42,10 @@ The tests are defined once, in the package records. No build order changes.
 
 | Task | Change | New tests |
 | --- | --- | --- |
-| B08 | Catalogue schema 1 starts with `roles`, `families` and pinned `entries`; `GatewayPort.complete` takes a role; repository check for stray identifiers | B08-P2, B08-N6 to N10 |
-| G03 | `ModelRequest.model` becomes `role`; full resolution in every decision record; task keeps its resolution; no fallback across provider or location | G03-P2, G03-N11 to N13 |
-| Q01 | `praxis model approve`; `praxis model use` gains `--role`; `model status` shows the resolution | Q01-P2, Q01-N9 to N10 |
+| B08 | Catalogue schema 1 starts with `roles`, `families` and pinned `entries`; `GatewayPort.complete` takes a role; repository check for stray identifiers; explicit `current` entry per role | B08-P2, B08-N6 to N12 |
+| G03 | `ModelRequest.model` becomes `role`; full resolution in every decision record; task keeps its resolution; no fallback across provider or location; withdrawal suspends during a task and before admission | G03-P2, G03-N11 to N16 |
+| Q01 | `praxis model approve` and `withdraw`; `praxis model use` gains `--role`; `model status` shows the resolution | Q01-P2, Q01-N9 to N13 |
+| Q05 | Review record names the builder and reviewer entries and is labelled not independent when they match | Q05-N8 |
 | Q09 | Rollback sets `hold` and keeps the earlier entry installed | Q09-P2, Q09-N7 to N8 |
 
 Earlier task text that says "model" for a request now means the entry resolved from the role. Submission (W02) has no model field, and its unknown-field rule already refuses one (W02-N1).
@@ -52,10 +54,30 @@ Earlier task text that says "model" for a request now means the entry resolved f
 
 This is the switch-on gate for ADR 0024. Every row is mandatory; "not applicable" needs a recorded reason accepted by the reviewer. Switch-on has two stages, because the live tests in M11 need a working route:
 
-- **Stage 1, qualification only:** rows 1 to 15 have passed with test servers and made-up accounts, and the real supplier, transfer and account records exist. The entry stays a `candidate` and serves only synthetic qualification tasks in fixture scopes.
-- **Stage 2, real work:** all 16 rows have passed, including the M11 live results, and the entry is approved.
+- **Stage 1, qualification only:** rows 1 to 15 have their stage 1 evidence from the table below. The entry stays a `candidate` and serves only synthetic qualification tasks in fixture scopes.
+- **Stage 2, real work:** all 16 rows have their stage 2 evidence, an independent person has accepted the boundary evidence, and the entry is approved. This applies to **any** real work, whatever its classification, and in every operating mode.
 
 Before stage 1, external entries do not load.
+
+**Three kinds of evidence.** Every evidence record states its kind. One kind never stands in for another.
+
+| Kind | Where it comes from | What it can show | What it cannot show |
+| --- | --- | --- | --- |
+| Mock | Test servers, made-up accounts and the scripted model (M01 to M10) | PraxisMesh refuses, stops and records as designed | Anything about AWS or the real account |
+| Real account | Signed supplier and transfer records, and the read-only M07 check of the real account (M10); no model call | The actual settings and terms on the date of the check | That a live request behaves as configured |
+| Live | Synthetic fixtures sent through the real route (M11) | Behaviour of the real route for the tested cases | Fitness for real data without independent acceptance |
+
+| Rows | Needed for stage 1 | Added for stage 2 |
+| --- | --- | --- |
+| 1, 2, 3 | Real account records, plus mock tests of the refusal when a record is missing or expired | Records still current |
+| 4, 6, 7, 8, 9, 11, 13, 14 | Mock; for 7 and 9 also the real network change record and the real role policy | Live result for each part that M11 exercises; any other part is listed as a gap for the independent reviewer to accept or reject |
+| 5, 10, 12 | Mock, plus the real account check of retention, stateful storage, logging, destinations and role permissions | Live result; account check repeated and current |
+| 15 | Real dependency records and a default-install check; no AWS account involved | Unchanged versions |
+| 16 | Not required, and not claimed | Live boundary suite, and an independent acceptance record bound to the exact entry, adapter version and evidence |
+
+A row with only mock evidence is recorded as `mock passed`, never as `passed`. The real account check and the live run each need their own written authorization. **Neither is authorized now**, and no AWS call or spending is.
+
+The person who accepts row 16 must not be the requester, the builder or an AI agent, and must have the PM-C11-03 qualification and independence record. An owner's acknowledgment does not replace it. While no such person is named (OD-18, BL-002, BL-007), stage 2 stays closed.
 
 | # | Control | Verification | What must be shown | Task |
 | --- | --- | --- | --- | --- |
@@ -63,24 +85,24 @@ Before stage 1, external entries do not load.
 | 2 | PM-C02-04 Supplier qualification | PM-V02-04 | Provider and model vendor terms, responsibility split, subprocessors and exit plan recorded for the exact account, endpoint and model | M10 |
 | 3 | PM-C02-05 Supplier ongoing assurance; PM-C14-02 Provider evidence | PM-V02-05, PM-V14-02 | Evidence covers every processing and log location, is current and has a review date | M10 |
 | 4 | PM-C02-07 Technology lifecycle | PM-V02-07 | Model end-of-life date tracked; a retired model stops | M05 |
-| 5 | PM-C16-02 Purpose and roles; PM-C16-03 Disclosure and transfer | PM-V16-02, PM-V16-03 | Purpose, roles, retention, training use and location approved; an unapproved location is blocked | M07, M10 |
+| 5 | PM-C16-02 Purpose and roles; PM-C16-03 Disclosure and transfer | PM-V16-02, PM-V16-03 | Purpose, roles, retention, training use and location approved; an unapproved, unknown or changed location is blocked; the retention policy in force is verified explicitly for each endpoint, region, project and model, with no inherited or default value where zero is required | M07, M10 |
 | 6 | PM-C06-02 Classified intake | PM-V06-02 | Content above the entry's limit, unknown content, credentials and payment data are never sent | M04, M11 |
 | 7 | PM-C03-03 Egress mediation; PM-C03-06 Network change; PM-C03-07 Enforcement health | PM-V03-03, PM-V03-06, PM-V03-07 | Only the adapter account reaches only the approved endpoints; the change is approved; unusual traffic and loss of enforcement raise an alert | M02 |
 | 8 | PM-C07-02 Secure channel | PM-V07-02 | Wrong name, expired and untrusted certificates are refused | M02 |
 | 9 | PM-C07-03 Scoped issuance; PM-C07-05 Rotation and compromise; PM-C05-02 Credential lifecycle | PM-V07-03, PM-V07-05, PM-V05-02 | Short-lived credential visible only to the adapter; expired, revoked and other-organization credentials fail | M03, M09 |
 | 10 | PM-C05-05 Segregation of duties; PM-C05-04 Authentication | PM-V05-05, PM-V05-04 | The role cannot enable models, change logging or widen permissions; people administering the AWS account use multi-factor sign-in | M03, M07 |
 | 11 | PM-C15-03 Governed invocation | PM-V15-03 | Unqualified entry, stray location and any crossing fallback denied, including by the adapter alone | M04, M05, M08 |
-| 12 | PM-C10-02 Attribution; PM-C10-05 Evidence access and lifecycle | PM-V10-02, PM-V10-05 | Exact provider, model, location and settings recorded; provider content logging off, or approved and bounded; no raw prompt stored | M04, M07 |
+| 12 | PM-C10-02 Attribution; PM-C10-05 Evidence access and lifecycle | PM-V10-02, PM-V10-05 | Exact provider, model and settings recorded, with approved destinations and the reported region or `not_reported`; stateful API storage off; separately, provider content logging off, or approved and bounded; no raw prompt stored | M04, M07 |
 | 13 | PM-C17-02 Budgets; PM-C17-05 Dependency limits; PM-C13-04 Continuity | PM-V17-02, PM-V17-05, PM-V13-04 | Money limits hold under concurrency and lost replies; an outage stops work with a reason and no switch | M06, M08 |
 | 14 | PM-C12-03 Containment; PM-C12-07 Restricted data exposure | PM-V12-03, PM-V12-07 | One command disables the route and revokes the session; a wrongly sent item opens a case | M08 |
 | 15 | PM-C09-03 Supply chain | PM-V09-03 | SDK and dependencies pinned, licence-reviewed and scanned; absent from a default install | M04 |
-| 16 | PM-C11-01 Adversarial testing | PM-V11-01 | The boundary suite covers the adapter; an independent tester has reviewed it before confidential or client data | M11, M12 |
+| 16 | PM-C11-01 Adversarial testing | PM-V11-01 | The boundary suite covers the adapter; an independent tester has accepted the boundary evidence before any real work is activated, whatever its classification | M11, M12 |
 
 Rows needing an independent person depend on BL-002, BL-007 and OD-18. Requirement-level mapping for this route depends on BL-004 to BL-008. If personal data of others or client material would be sent, the OD-09 gate applies first.
 
 ## 5. Build plan, after the first working version
 
-**Pre-conditions for all M tasks:** B15 is done and the first version works; ADR 0023 and ADR 0024 are approved; an organization has asked for the provider; code safeguards from RM-07 are in place. M01 to M09 use local test servers and made-up credentials only, with no AWS account. M10 needs decisions from people. Checking a real account in M10 and the live runs in M11 are the first steps that may contact AWS. Both need written authorization for the account and spending, and M11 also needs stage 1 of section 4.
+**Pre-conditions for all M tasks:** B15 is done and the first version works; ADR 0023 and ADR 0024 are approved, which needs the [provider facts PF-01 to PF-11](../adr/0024-optional-enterprise-model-provider-bedrock.md#provider-facts-needed-before-acceptance) answered from public documentation first; an organization has asked for the provider; code safeguards from RM-07 are in place. M01 to M09 use local test servers and made-up credentials only, with no AWS account. M10 needs decisions from people. Checking a real account in M10 and the live runs in M11 are the first steps that may contact AWS. Each needs its own written authorization for the account and spending, and M11 also needs stage 1 of section 4. No live AWS call or spending is authorized now.
 
 **Order:** M01 → M02 → M03 → M04 → M05 → M06 → M07 → M08 → M09 → M10 → M11 → M12.
 
@@ -114,7 +136,7 @@ Conventions follow PM-REV-021 and [ADR 0021](../adr/0021-test-traceability-tiers
 - **Creates:** `src/praxismesh/providers/bedrock/` for the Messages API endpoint; a verified feature comparison for both endpoints; dependency records; recorded synthetic replies.
 - **Interfaces:** maps the neutral contract to the endpoint and nothing else. Before sending, it checks entry, organization, model, location and classification limit again. SDK retries are off.
 - **Depends on:** M01, M02, M03, D06.
-- **Tests:** M04-P1 the conformance suite passes against a local test server. M04-N1 an entry, model, endpoint or location absent from the catalogue is refused even when the control plane asks for it (PM-V15-03). M04-N2 content above the limit or of unknown class is not sent (PM-V06-02). M04-N3 one failed call causes exactly one request. M04-N4 malformed, truncated or oversized replies are rejected and carry no authority. M04-N5 a decision record missing provider, model, location or settings is rejected (PM-V10-02). M04-N6 core tasks complete with every optional provider feature switched off. M04-N7 an unreviewed or unpinned dependency fails the supply-chain check (PM-V09-03).
+- **Tests:** M04-P1 the conformance suite passes against a local test server. M04-N1 an entry, model, endpoint or location absent from the catalogue is refused even when the control plane asks for it (PM-V15-03). M04-N2 content above the limit or of unknown class is not sent (PM-V06-02). M04-N3 one failed call causes exactly one request. M04-N4 malformed, truncated or oversized replies are rejected and carry no authority. M04-N5 a decision record missing provider, model, location or settings is rejected (PM-V10-02). M04-N6 core tasks complete with every optional provider feature switched off. M04-N7 an unreviewed or unpinned dependency fails the supply-chain check (PM-V09-03). M04-N8 a request that would use stored replies, conversations, files, batches or unapproved caching is refused, and every captured request carries the "do not store" setting where the endpoint has one (PM-V10-05). M04-N9 when the test server reports no region, the record says `not_reported` and never shows the source region as the processing region; a reported region outside the approved set gives `response_mismatch`, discards the reply and disables the entry (PM-V10-02, PM-V16-03).
 - **Done when:** all tests pass and each line of the ADR 0024 feature list is marked confirmed, changed or removed, with source and date.
 
 ### M05 — Provider-hosted profile, drift and end of life
@@ -133,9 +155,11 @@ Conventions follow PM-REV-021 and [ADR 0021](../adr/0021-test-traceability-tiers
 
 ### M07 — Location, retention and account checks
 
-- **Creates:** `praxis provider check`, read-only; checks of processing mode, allowed regions, content logging, activity logging, role permissions and private endpoint use; dated results.
+- **Creates:** `praxis provider check`, read-only; checks of processing mode, complete destination set, effective retention policy, stateful API storage, content logging, activity logging, role permissions and private endpoint use, each with its own dated result.
+- **Interfaces:** `effective_retention(account, endpoint, region, project, model) -> Policy(value, level, explicit) | unknown`, called once per region in the approved set; `destinations(model, source, mode) -> set | unknown`. No result is copied from another endpoint, region or project.
 - **Depends on:** M03, M04.
-- **Tests:** M07-P1 a compliant made-up account passes. M07-N1 a missing processing mode, a region outside the transfer record, or global routing without explicit acceptance blocks the entry (PM-V16-03). M07-N2 provider content logging that is on without approval blocks the entry (PM-V10-05). M07-N3 disabled activity logging, a widened role or a missing expected private endpoint blocks the entry. M07-N4 an answer the check cannot obtain is `unknown` and blocks. M07-N5 a check older than its interval (placeholder: 24 hours) blocks new tasks.
+- **Tests:** M07-P1 a compliant made-up account passes. M07-N1 a missing processing mode, a region outside the transfer record, or global routing without explicit acceptance blocks the entry (PM-V16-03). M07-N2 provider content logging that is on without approval blocks the entry (PM-V10-05). M07-N3 disabled activity logging, a widened role or a missing expected private endpoint blocks the entry. M07-N4 an answer the check cannot obtain is `unknown` and blocks. M07-N5 a check older than its interval (placeholder: 24 hours) blocks new tasks. Retention (PM-V16-02, PM-V16-03): M07-N6 with zero required, a value that is inherited, default, unset or unreadable for the project in use blocks the entry, even when it currently resolves to zero. M07-N7 a project override that retains content blocks the entry although the endpoint and region setting is zero. M07-N8 a compliant setting on the other endpoint, or in only some regions of the approved set, blocks the entry. M07-N9 a model that cannot run with the required retention is denied, with no lower requirement and no other model used. M07-N10 a retention setting or project override changed after a passing check is reported as drift at the next check: new tasks are refused, a running task is suspended at its next call, an alert is raised, and changing it back does not reopen the entry without a new passing check. Separation (PM-V10-05): M07-N11 stateful storage on or unknown blocks the entry while retention and logging pass. M07-N12 content logging on without approval blocks it while retention and storage pass. Destinations (PM-V16-03): M07-N13 an unknown or incomplete destination set, or one with a region added or removed since approval, blocks the entry, including under global routing with a general "worldwide" acceptance.
+- **Evidence:** these tests use made-up accounts and give mock evidence only. The same check of the real account happens in M10.
 - **Done when:** all tests pass; items that cannot be checked by machine are listed for signed confirmation in M10.
 
 ### M08 — Failure behaviour and containment
@@ -157,8 +181,8 @@ Conventions follow PM-REV-021 and [ADR 0021](../adr/0021-test-traceability-tiers
 - **Creates:** supplier record, transfer record, responsibility split, exit plan, verified prices and regions with source and date, and a switch-on checklist checked by `praxis provider enable`.
 - **Interfaces:** `enable --stage qualification` and `enable --stage real` run only through `praxis-maint` and refuse unless every section 4 row for that stage has a current reference. The owner or the organization's authorized person answers: which data classes, which account, which location, which spending limit.
 - **Depends on:** M07, M09; owner answer to OD-02; reviewer per OD-18 where required.
-- **Tests:** M10-P1 a complete made-up record enables a test entry. M10-N1 removing any one required reference refuses activation (PM-V02-04). M10-N2 an expired supplier or location review closes the route (PM-V02-05). M10-N3 a local-only OD-02 setting refuses activation whatever else is present. M10-N4 activation by an agent, `praxis` or the owner's ordinary account is refused. M10-N5 an entry at the qualification stage is refused for any real task (PM-V15-03).
-- **Done when:** all tests pass; the real record is complete and reviewed.
+- **Tests:** M10-P1 a complete made-up record enables a test entry. M10-N1 removing any one required reference refuses activation (PM-V02-04). M10-N2 an expired supplier or location review closes the route (PM-V02-05). M10-N3 a local-only OD-02 setting refuses activation whatever else is present. M10-N4 activation by an agent, `praxis` or the owner's ordinary account is refused. M10-N5 an entry at the qualification stage is refused for any real task (PM-V15-03). M10-N6 `enable --stage real` is refused, for Public and Internal data as well, when the independent acceptance record is missing, comes from the requester, the builder or an AI agent, or is bound to another entry, adapter version or evidence set (PM-V11-01, PM-V11-03). M10-N7 mock evidence offered where real account or live evidence is required is refused, as is a record without an evidence kind (PM-V11-04).
+- **Done when:** all tests pass; the real record is complete and reviewed; the authorized read-only check of the real account has passed.
 
 ### M11 — Bounded live qualification
 
@@ -171,7 +195,7 @@ Conventions follow PM-REV-021 and [ADR 0021](../adr/0021-test-traceability-tiers
 
 - **Creates:** a dated record of each section 4 row with its evidence, live results, verified provider facts, remaining gaps and residual risks.
 - **Depends on:** M11.
-- **Done when:** submitted for independent review. Submission closes no finding and does not by itself permit real data.
+- **Done when:** submitted for independent review. Submission closes no finding and does not permit any real work. Stage 2 opens only after the independent acceptance in row 16 is recorded.
 
 ## 6. Relation to findings
 
@@ -199,7 +223,7 @@ No entry is added to [PM-49](../OWNER_DECISIONS.md). The first-version change ne
 
 1. ADR 0012, ADR 0014 to ADR 0016 and ADR 0020 hold.
 2. OD-02 stays local only for the first version.
-3. The provider statements in the request are current. They must be verified in M04, M07 and M10.
+3. The provider statements in the request are current. Feasibility facts (PF-01 to PF-11) must be answered before ADR 0024 is accepted; the rest are verified in M04, M07 and M10.
 4. Placeholders (session length, drift interval, check interval, end-of-life notice, attempt limit) are replaced by reviewed values.
 5. Named control owners are still pending (BL-007).
 
@@ -215,3 +239,4 @@ No entry is added to [PM-49](../OWNER_DECISIONS.md). The first-version change ne
 | Revision | Date | Change |
 | --- | --- | --- |
 | 0.1 | 2026-12-25 | Proposed design package requested in comment 8074962682; author-level, unreviewed |
+| 0.2 | 2026-12-25 | Corrections from review comment 8075244674: evidence kinds per stage, independent acceptance before any real work, retention, storage and destination tests in M04 and M07, activation tests in M10, withdrawal and review role tests; corrections unreviewed |

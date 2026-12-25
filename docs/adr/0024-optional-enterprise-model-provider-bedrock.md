@@ -3,10 +3,10 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-ADR-0024 |
-| Revision | 0.1 |
+| Revision | 0.2 |
 | Date | 2026-12-25 |
 | Owner | GGCLTMGT |
-| Status | Proposed; unreviewed; not approved; not part of the first version |
+| Status | Proposed; bounded review of revision 0.1 in comment 8075244674; corrections in 0.2 unreviewed; not approved; not part of the first version |
 | Packages | [RM-04](../REMEDIATION_PLAN.md#rm-04--governed-ai-execution-tool-and-model-access), with RM-05, RM-06, RM-08, RM-09 and RM-10 portions |
 | Design package | [PM-REV-031](../reviews/2026-12-25-model-roles-bedrock-design-package.md) (switch-on controls, build tasks M01 to M12) |
 | Source | Owner requirement relayed in comment 8074962682, part 2 |
@@ -18,7 +18,12 @@ Status: Proposed
 
 The owner asked that an organization be able to run Claude and other approved models in its own Amazon Web Services (AWS) account through Amazon Bedrock. ADR 0015 already defines external catalogue entries that cannot load while [OD-02](../OWNER_DECISIONS.md) is local only. This record decides how such a provider is attached, where its credentials live and what must be true before it is used.
 
-**Provider facts in this record are not verified.** The [Bedrock page named in the request](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock) was not opened while writing. Endpoint behaviour, AWS service features, prices, regions, permission names and feature lists are *to verify* against current provider documentation in build tasks M04, M07 and M10. The design treats an unknown answer as "not allowed".
+**Provider facts in this record are mostly not verified.** The [Bedrock page named in the request](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock) was not opened while writing. The exception is a small set of retention and routing facts that the reviewer checked on 2026-12-25 and reported in comment 8075244674, from the [AWS data retention page](https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html) and the [AWS article on enforcing zero data retention](https://aws.amazon.com/blogs/security/enforce-zero-data-retention-on-amazon-bedrock-with-bedrock-projects-and-service-control-policies/):
+
+- Retention settings are specific to an endpoint and a region. Projects can override them, and models have their own defaults.
+- With cross-region processing, retained data can be placed in the destination regions.
+
+These two facts are recorded on the reviewer's report; the pages were not opened again for this revision. Facts the architecture depends on are listed under [provider facts needed before acceptance](#provider-facts-needed-before-acceptance). Prices, model and region lists and exact permission names change often and stay build-time checks in M04, M07 and M10. The design treats an unknown answer as "not allowed".
 
 **Requirements this decision must meet:**
 
@@ -47,7 +52,8 @@ The controls that must pass before switch-on are in [PM-REV-031 section 4](../re
 
 - Once text is sent, the provider's terms and the organization's AWS settings govern it. Local deletion cannot recall it.
 - A provider snapshot identifier cannot be checked like a file digest. Reply checks and repeated fixture runs detect some changes, not all.
-- AWS administrators of the organization can change logging, permissions or network settings outside PraxisMesh. Checks detect this at the next check, not instantly.
+- AWS administrators of the organization can change logging, permissions or network settings outside PraxisMesh. Checks detect this at the next check, not instantly. If someone loosens a retention setting between two checks, content sent in that time may be kept by the provider and cannot be recalled.
+- The region that actually processed a request may not be reported. PraxisMesh can then show only the approved set of regions, not the actual one.
 - A credential for obtaining short-lived sessions still has to exist on a host outside AWS. It is limited to that one use.
 
 **Licensing:** the AWS software development kit (SDK) and its dependencies need [PM-33](../LICENSE_GOVERNANCE.md) review. It is installed only with the optional adapter, so the open-source core has no proprietary dependency.
@@ -75,6 +81,7 @@ This revisits option M2 (LiteLLM) in ADR 0015, which was to be reconsidered with
 | Request shape | The Messages API shape, so a direct-API adapter could share most of the mapping (to verify) | AWS-specific invocation shapes (to verify) |
 | Models | Which approved models and vendors it serves is to verify | Expected to be the route for models E1 does not serve (to verify) |
 | Identifiers, permissions, logging, private networking | To verify separately | To verify separately; may differ from E1 |
+| Retention settings | Specific to this endpoint and region (reviewer-checked) | Specific to this endpoint and region; a result for E1 says nothing about E2 |
 
 The endpoint kind is part of the entry and its qualified profile. Moving an entry between E1 and E2 is therefore a new entry with its own qualification, never a runtime switch. E2 is built only when an approved model or a mandatory control needs it.
 
@@ -104,9 +111,9 @@ flowchart LR
 
 - `ModelProviderPort`: `describe()`, `complete(request) -> result | ProviderError`, `check() -> findings`. Local inference and every enterprise provider implement it.
 - The neutral request holds: entry, messages, tool definitions, maximum output, the settings in the qualified profile, deadline and reservation reference.
-- The neutral result holds: content, tool-call proposals, stop reason, usage, requested and reported model identifiers, processing location when reported, and provider request reference.
+- The neutral result holds: content, tool-call proposals, stop reason, usage, requested and reported model identifiers, processing location as reported or `not_reported`, and provider request reference.
 - Error kinds: `unavailable`, `throttled`, `timeout_outcome_unknown`, `credentials_unavailable`, `access_denied`, `model_unavailable`, `invalid_request`, `response_mismatch`, `content_refused`.
-- Catalogue terms are neutral as well: `processing.mode` (`single_region`, `geography`, `global`), `processing.locations`, `credential_ref`, `endpoint_ref`, `retention_ref`, `supplier_ref`, `transfer_ref`, `organization`.
+- Catalogue terms are neutral as well: `processing.mode` (`single_region`, `geography`, `global`), `processing.source`, `processing.locations` (the complete approved destination set), `retention.required` (`zero` or a stated period), `credential_ref`, `endpoint_ref`, `retention_ref`, `supplier_ref`, `transfer_ref`, `organization`.
 - AWS account numbers, role names, region codes and endpoint names live only in a root-owned adapter settings file, referenced by name. Evidence may hold them as opaque text ([ADR 0023](0023-model-roles-single-catalogue.md#proposed-amendments)).
 - A setting the model does not accept is an error when the catalogue loads. It is never dropped or changed silently.
 
@@ -121,11 +128,32 @@ flowchart LR
 | Routing | Where a request may be processed | Rule |
 | --- | --- | --- |
 | Single region | The chosen region | Default |
-| Geographic | Any region the provider lists in that geography | Needs a transfer record naming every listed region |
-| Global | Any region the provider uses for global routing | Refused unless a transfer record explicitly accepts worldwide processing; never for data with a location restriction |
+| Geographic | Any region the provider lists in that geography | Needs a transfer record approving the complete destination set, for processing and for retained data |
+| Global | Any region the provider uses for global routing | Refused unless the complete destination set is known and a transfer record approves every region in it. A general acceptance of "worldwide" is not enough. Never for data with a location restriction |
 
 - An entry without a stated routing mode does not load. If a model is offered only with broader routing, it is unavailable to an organization that has not accepted that routing.
+- **Complete set:** the destinations the provider currently publishes for the exact model, source region and routing mode must equal the approved set. An unknown, incomplete, added or removed region blocks the entry until the transfer record is reviewed again.
+- **Actual region:** the region of the endpoint that was called is recorded as the *source*. It is never recorded or shown as the place where processing happened. The actual region is recorded only when the provider reports it for that request; otherwise the record says `not_reported` with the approved set. A reported region outside the set gives `response_mismatch`, disables the entry and opens an exposure case.
 - Storage of logs and the location of support access are recorded separately, because processing location alone does not settle residency.
+
+**Effective retention policy.** The entry states the retention it requires. The starting value is `zero`; a longer period needs a supplier record that accepts that exact period. Before use, M07 resolves and records the policy that is in force for the exact account, endpoint, region, project and model:
+
+1. Read each level separately: the endpoint and region setting, the project override and the model default. A result for one endpoint or region is never applied to another.
+2. When zero retention is required, zero must be set explicitly for the project the adapter uses. An inherited, default, unset or unreadable value is refused, even if it would currently resolve to zero, because a later change elsewhere could alter it unnoticed.
+3. A model that needs or defaults to retention that cannot be set to the required value is incompatible. The entry is denied; the requirement is not lowered and no other model is chosen.
+4. For cross-region routing, the check covers every region in the approved set. Which region's setting governs a routed request is to verify; until that is known, every region must comply.
+5. The check is repeated at its interval and after any known change. A difference from the recorded policy is drift: new tasks are refused, running tasks are suspended at their next call and the owner is alerted. Returning to the earlier value needs a new passing check.
+6. The organization should also block the change at its source with an AWS organization policy that prevents loosening retention. The title of the cited AWS article names service control policies for this; what they can enforce for the chosen endpoint is to verify. It adds to the check and does not replace it.
+
+**Four separate questions.** Passing one says nothing about the others:
+
+| Question | Rule |
+| --- | --- |
+| Does the provider retain request and reply content? | Effective retention policy above |
+| Does an API feature keep state, such as stored replies, conversations, files, batches or caches? | Not used. The adapter sends the explicit "do not store" setting where one exists. An endpoint that stores by default without a way to switch it off is refused. Prompt caching stays off unless the supplier record shows that it meets the same retention and location rules |
+| Does invocation logging copy content to the organization's own storage? | Off, or approved and bounded, as described below |
+| Do abuse monitoring or human review keep or expose content? | Stated in the supplier record; unknown means blocked |
+
 - Before use, the supplier record states for the exact account, endpoint and model: retention period, use for training, human review and abuse monitoring, subprocessors and deletion. Unknown means blocked ([PM-23](../PRIVACY_DATA_PROTECTION.md)).
 - Provider-side logging of prompts and replies stays off. If the organization must have it, it goes to storage in its own account and region, encrypted, access-limited, with a retention period and a deletion path, and is treated as the same classification as the content.
 - AWS activity logs (who called what, without content) are enabled in the organization's account. PraxisMesh stores its usual decision record and no raw prompts.
@@ -154,7 +182,7 @@ One organization has its own AWS account, role, adapter instance, service accoun
 - Model access is enabled by the organization's AWS administrator, accepting any vendor terms. PraxisMesh cannot request it.
 - Each entry passes the ADR 0020 suites through the real route. Its profile replaces checkpoint, quantization, chat template and runtime digests with: provider, endpoint kind, exact model identifier, processing mode, adapter version and API version. The host-memory gate is replaced by latency and cost gates.
 - A reported model identifier that differs from the expected one gives `response_mismatch`: the reply is discarded and the entry stops serving. If the endpoint does not report one, that gap is stated in the qualification record.
-- A small fixture subset is repeated on a schedule (placeholder: weekly) to detect drift. A result below the gates withdraws the entry from real work until it is fully requalified.
+- A small fixture subset is repeated on a schedule (placeholder: weekly) to detect drift. A result below the gates is a qualification failure: real work is refused with `profile_unqualified` until the entry is fully requalified. It does not set the entry to `withdrawn` and selects no other entry ([ADR 0023](0023-model-roles-single-catalogue.md#terms)).
 - Provider end-of-life dates are recorded and raise an alert (placeholder: 90 days before). A retired model stops; it is not replaced automatically.
 - Held-back fixtures sent to a provider count as disclosed and are replaced before the next selection.
 
@@ -165,7 +193,8 @@ One organization has its own AWS account, role, adapter instance, service accoun
 | Unavailable or throttled, no reply started | At most three attempts to the same endpoint, each newly reserved and rechecked, then suspend with `provider_unavailable` or `provider_throttled` |
 | Timeout or connection lost after sending | No automatic retry; reservation stays charged; suspend with `provider_outcome_unknown` |
 | Credential expired or access denied | Suspend with `provider_credentials_unavailable` or `provider_access_denied`; owner alert |
-| Model withdrawn, retired or mismatched | Suspend with `provider_model_unavailable` or `provider_response_mismatch`; entry disabled |
+| Model removed or retired by the provider, or model or region mismatched | Suspend with `provider_model_unavailable` or `provider_response_mismatch`; entry disabled; no other entry is selected |
+| Account, retention, storage or destination check failed, stale or unknown | Refuse new tasks; suspend running tasks at the next call with `provider_policy_unverified`; owner alert |
 | Provider refuses the content | Step fails and is recorded; it is not sent elsewhere |
 
 A person may choose another qualified entry through a reviewed catalogue change, including the local one, after the usual checks. A fallback list that crosses provider, location, routing mode or endpoint does not load.
@@ -179,12 +208,33 @@ The core uses only: messages, client-side tool definitions, a stop reason and us
 | Server-run tools: web search, web fetch, code execution | Not used; tools run through the PraxisMesh catalogue |
 | Provider-hosted tool connections (Model Context Protocol connector), agent or skill hosting | Not used; ADR 0015 keeps dispatch local |
 | File storage service | Not used; context is sent in the request |
+| Stored replies or server-side conversation state | Not used; each request carries its own context and is sent with storage switched off |
 | Message batches in the direct-API form | Not used; may be an adapter optimization later |
 | Model listing service | Not used; the catalogue is the list |
 | Usage, cost and administration services | Not used; the W03 ledger is authoritative |
 | Token counting before a call | Optional; otherwise a conservative local estimate is reserved |
 | Prompt caching, structured output, reasoning settings, beta features | Optional entry capabilities in the profile; absence must not break a task |
 | Same-day availability of new models | Not assumed; an entry exists only after qualification |
+
+### Provider facts needed before acceptance
+
+The recommendation holds only if these facts are true. Each needs an answer from public provider documentation, with source, date and reader, before this record is accepted. Reading documentation needs no AWS account, call or spending. None is a test result.
+
+| ID | Fact | Status on 2026-12-25 | If the answer is no or stays unknown |
+| --- | --- | --- | --- |
+| PF-01 | E1 accepts short-lived IAM role sessions, and permission can be limited to chosen models, endpoint and locations | Open; exact IAM capability not verified in the review | K1 with E1 is not feasible; compare E2 again |
+| PF-02 | Retention settings are endpoint- and region-specific, with project overrides and model defaults | Checked by the reviewer; sources above | Not applicable |
+| PF-03 | The value in force at each level can be read with read-only permission, and zero can be set explicitly per project | Open | Zero cannot be shown; no activation where zero is required |
+| PF-04 | It can be determined which models are incompatible with zero retention | Open | Treat the model as incompatible |
+| PF-05 | Every feature of the endpoint that keeps state is documented and can be left unused or switched off | Open | The endpoint is refused |
+| PF-06 | Cross-region processing can place retained data in destination regions | Checked by the reviewer; sources above | Not applicable |
+| PF-07 | The complete destination set is published for each routing mode, and it is documented which region's retention setting applies | Open | Only single-region routing is possible |
+| PF-08 | Whether the reply or an activity record reports the actual processing region | Open | The record stays `not_reported`; the design still holds |
+| PF-09 | What invocation logging covers for E1, and that its state can be read | Open | Logging cannot be shown to be off; the endpoint is refused |
+| PF-10 | The host can reach E1 through a private endpoint, or through a public name that can be allowlisted | Open; private networking not verified in the review | M02 has no enforceable route; the adapter is not feasible |
+| PF-11 | E1 returns usage counts, a stop reason and client-side tool calls | Open | The core contract or W03 settlement cannot be met; compare E2 again |
+
+Build-time checks that may stay open at acceptance: which models are offered in which regions, the members of a destination set on a given day, prices, quotas, end-of-life dates and exact permission names. They are still checked before activation.
 
 ### Proposed amendments
 
@@ -216,7 +266,7 @@ These take effect only if this record is approved. Earlier texts are unchanged a
 
 Build tasks M01 to M12 are in [PM-REV-031 section 5](../reviews/2026-12-25-model-roles-bedrock-design-package.md#5-build-plan-after-the-first-working-version), after the first working version. Nothing here authorizes an AWS account, spending, credentials, product code or external model use.
 
-Before approval: independent review, approval of ADR 0023 and the ADRs it builds on, individual control reconciliation for this route, and the RM-08 gates in [PM-46](../REMEDIATION_BLOCKERS.md) (BL-004 to BL-008). Switch-on additionally needs an owner answer to OD-02 that permits it.
+Before approval: an answer to every open [provider fact](#provider-facts-needed-before-acceptance), independent review, approval of ADR 0023 and the ADRs it builds on, individual control reconciliation for this route, and the RM-08 gates in [PM-46](../REMEDIATION_BLOCKERS.md) (BL-004 to BL-008). Switch-on additionally needs an owner answer to OD-02 that permits it, and activation for any real work needs independent acceptance of the boundary evidence.
 
 ## Related documentation
 
@@ -230,3 +280,4 @@ Before approval: independent review, approval of ADR 0023 and the ADRs it builds
 | Revision | Date | Change |
 | --- | --- | --- |
 | 0.1 | 2026-12-25 | Proposed optional enterprise provider decision requested in comment 8074962682; unreviewed |
+| 0.2 | 2026-12-25 | Corrections from review comment 8075244674: explicit effective retention policy, stateful storage separated from logging, complete destination set, no inferred region, provider facts needed before acceptance; corrections unreviewed |

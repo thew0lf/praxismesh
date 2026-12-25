@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-31 |
-| Revision | 0.21 |
+| Revision | 0.22 |
 | Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Active tracking register |
@@ -215,6 +215,8 @@ Apply [PM-35](REMEDIATION_PROCESS.md) after the specialist design reviews. Recon
 
 [PM-REV-031](reviews/2026-12-25-model-roles-bedrock-design-package.md) records proposed, unreviewed design additions requested in comment 8074962682, with [ADR 0023](adr/0023-model-roles-single-catalogue.md) and [ADR 0024](adr/0024-optional-enterprise-model-provider-bedrock.md). They relate to AI-01, AI-07, AI-11, PA-03, PA-08, SE-03, PCI-03, DP-03, DP-08 and PR-08, and to SR-05 and SR-07. No finding is added, re-assigned or closed, and no disposition changes.
 
+Revision 0.2 of all three records applies the corrections in bounded review comment 8075244674 (withdrawal, retention and destinations, evidence stages). The review accepted no design; the corrections are unreviewed and all dispositions stay unchanged. The review role correction also touches AI-05, which stays open.
+
 ## Follow-up
 
 - Assign accountable owners and affected milestones before implementation.
@@ -247,3 +249,4 @@ Apply [PM-35](REMEDIATION_PROCESS.md) after the specialist design reviews. Recon
 | 0.19 | 2026-12-25 | Linked proposed RM-11 design package without changing dispositions |
 | 0.20 | 2026-12-25 | Linked proposed RM-12 design package without changing dispositions |
 | 0.21 | 2026-12-25 | Linked the proposed model role and enterprise provider designs without changing dispositions |
+| 0.22 | 2026-12-25 | Recorded the proposed corrections from review comment 8075244674 without changing dispositions |
