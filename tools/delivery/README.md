@@ -30,7 +30,7 @@ Limits:
 
 - The Gitleaks default rules ignore the content of some paths, such as `vendor`, images and PDF files; path rules still apply there.
 - Compressed or encoded content, such as an archive, is not unpacked.
-- `range` does not see the message of a new tag on a commit outside the range. The `pre-push` hook does.
+- `range` does not see the message of a new tag on a commit outside the range. The `pre-push` hook does. The CI job `secrets` fetches no tags; the weekly scan covers them.
 - `dir` leaves out `.git` and the `.tools` directory of this repository.
 
 ## Local hooks
@@ -61,6 +61,45 @@ Each linked worktree uses its own `.githooks` and needs its own scanner. Until y
 - It does not see the commit message.
 - Git does not run it for a merge without conflicts.
 - With `git commit --amend` it does not scan again what the amended commit already contains, because it compares with the current `HEAD`.
+
+## CI checks
+
+[`ci.yml`](../../.github/workflows/ci.yml) runs three jobs for every pull request and every change of main:
+
+| Job | What it checks |
+| --- | --- |
+| `secrets` | A redacted `range` scan of every commit of the pull request, or of every commit since the previous head of main |
+| `workflow-policy` | The [workflow policy](#workflow-policy) |
+| `docs` | The structure of the control crosswalk |
+
+A finding, a failed scanner download or a scan that cannot be completed fails the job. That includes a change of main after a force-push, because the previous head is then missing. **Until the [scanner checksum](#install-the-pinned-scanner) is recorded, `secrets` and the weekly scan always fail.**
+
+[`weekly.yml`](../../.github/workflows/weekly.yml) makes the [complete history scan](#scan-the-complete-history-of-a-repository) every Monday, or when someone starts it, and shows the redacted record in the run summary. It has no memory of earlier triage: a finding that is not in the allowlist fails every run.
+
+A pull request runs with its own version of the checks, rules and allowlist, so it can weaken them. A reviewer must look at every change in `.github`, `tools`, `config/scanner` and `.gitleaksignore`. A job blocks a merge only once the repository rules require it (build task D05).
+
+### Workflow policy
+
+```bash
+python3 tools/delivery/check_workflows.py .github/workflows
+```
+
+Exit code 0 means every workflow follows the policy, 1 means problems and 2 means the check could not be completed. A workflow fails if it has:
+
+- an action that is not pinned to a 40-character commit; local and container actions are refused too
+- no `permissions` at the top level
+- a write permission or a trigger filter, if pull requests trigger it
+- a secret or the workflow token in an expression, if pull requests trigger it; of the `github` context, only the form `github.<name>` is accepted, and not `github.token`
+- the trigger `pull_request_target` or `workflow_run`
+- a runner other than `ubuntu-24.04`
+- an expression (`${{ }}`) inside a `run` script or an action input named `script`; set a variable in `env` and use that in the script
+- a setting that the policy does not cover, such as `if`, `continue-on-error`, `container` or a reusable workflow
+
+The script reads only simple YAML: block mappings, indented lists, one-line values, `[a, b]` lists, `{}` and `|` blocks. It refuses anything else, such as anchors, `|-` or `>` blocks. To use another setting, add it to the script together with a rule and tests.
+
+The check does not look inside a pinned action. An action can receive the read-only workflow token as the default of one of its inputs, so review its code before you pin it.
+
+The workflows check out with plain Git, so they use no action at the moment. `dependabot.yml` proposes updates as soon as they do.
 
 ## Scan the complete history of a repository
 

@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-25 |
-| Revision | 0.7 |
+| Revision | 0.8 |
 | Date | 2026-12-26 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved design; implementation and independent verification pending |
@@ -55,6 +55,8 @@ Immediately revoke/rotate exposed credentials, contain disclosure, notify respon
 
 2026-12-26: the [local pre-commit and pre-push hooks](../tools/delivery/README.md#local-hooks) for this repository are built. They are not independently verified, and each contributor must enable them.
 
+2026-12-26: the [CI checks](../tools/delivery/README.md#ci-checks) for pull requests, main and the weekly history scan are written. They have not run on the repository host, are not independently verified, and no repository rule requires them yet.
+
 ## Acceptance criteria
 
 - [ ] Test staged and outgoing-history detection using synthetic secrets and sensitive data.
@@ -82,3 +84,4 @@ Immediately revoke/rotate exposed credentials, contain disclosure, notify respon
 | 0.5 | 2026-12-20 | Linked technology-aware scanner requirements and fail-closed gates |
 | 0.6 | 2026-12-25 | Linked proposed RM-07 ADR 0018 and design package; no requirement changed |
 | 0.7 | 2026-12-26 | Linked the local hooks built in task D03; no requirement changed |
+| 0.8 | 2026-12-26 | Linked the CI checks built in task D04; no requirement changed |

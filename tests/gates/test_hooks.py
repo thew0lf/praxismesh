@@ -4,20 +4,22 @@
 Git runs the real hooks in a scratch repository with a local bare remote.
 """
 
-import hashlib
-import json
 import os
-import platform
 import re
 import shutil
 import subprocess
 import sys
-import tarfile
 import unittest
 from pathlib import Path
 
 from fixtures.secrets import synthetic
-from support import ROOT, RepositoryTest, write_changed_scanner
+from support import (
+    ROOT,
+    RepositoryTest,
+    lock_local_scanner,
+    report_version,
+    write_changed_scanner,
+)
 
 sys.path.insert(0, str(ROOT / "tools" / "delivery"))
 import scan  # noqa: E402
@@ -26,10 +28,6 @@ VERSION = "1.2.3"
 NO_OBJECT = "0" * 40
 NOT_COMPLETED = "the scan could not be completed"
 CHECKOUT = (".githooks", "config", "tools")
-
-
-def report_version(version: str) -> str:
-    return f'if args == ["version"]: sys.exit(print("{version}"))'
 
 
 class HookTest(RepositoryTest):
@@ -46,28 +44,9 @@ class HookTest(RepositoryTest):
         self.scanner = self.source / ".tools" / "bin" / "gitleaks"
         self.lock = self.source / "tools" / "delivery" / "tools.lock"
         self.launchers = self.source / ".git" / "praxis-hooks"
-        self.write_lock()
+        lock_local_scanner(self.tmp, self.lock, VERSION)
         result = self.bootstrap()
         self.assertEqual(result.returncode, 0, result.stderr)
-
-    def write_lock(self) -> None:
-        """Lock a scanner that reports the locked version and otherwise is the real one."""
-        program = self.tmp / "package" / "gitleaks"
-        write_changed_scanner(program, report_version(VERSION))
-        archive = self.tmp / "gitleaks.tar.gz"
-        with tarfile.open(archive, "w:gz") as tar:
-            tar.add(program, "gitleaks")
-        entry = {
-            "name": "gitleaks",
-            "version": VERSION,
-            "platform": f"{platform.system().lower()}-{platform.machine()}",
-            "url": archive.as_uri(),
-            "sha256": hashlib.sha256(archive.read_bytes()).hexdigest(),
-            "member": "gitleaks",
-            "version_args": ["version"],
-        }
-        lines = [f"{field} = {json.dumps(value)}" for field, value in entry.items()]
-        self.lock.write_text("\n".join(["[[tool]]", *lines, ""]), encoding="utf-8")
 
     def bootstrap(
         self, *args: str, top: Path | None = None, **variables: str

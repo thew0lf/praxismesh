@@ -8,7 +8,7 @@ Run `bash tools/check` before proposing a change; it runs every automated check 
 
 ## Local commit and push hooks
 
-Run `bash tools/delivery/bootstrap.sh` once in each clone and linked worktree. It installs the pinned scanner and enables two hooks: one scans staged files before a commit, the other scans every outgoing commit and tag before a push. They are early feedback and can be skipped, so they do not replace the checks on a pull request. See [local hooks](tools/delivery/README.md#local-hooks) for what they cover and what to do when one stops you. Until the scanner checksum is recorded in `tools.lock`, the bootstrap stops without enabling the hooks.
+Run `bash tools/delivery/bootstrap.sh` once in each clone and linked worktree. It installs the pinned scanner and enables two hooks: one scans staged files before a commit, the other scans every outgoing commit and tag before a push. They are early feedback and can be skipped, so they do not replace the [checks on a pull request](tools/delivery/README.md#ci-checks). See [local hooks](tools/delivery/README.md#local-hooks) for what they cover and what to do when one stops you. Until the scanner checksum is recorded in `tools.lock`, the bootstrap stops without enabling the hooks.
 
 ## Engineering standards
 

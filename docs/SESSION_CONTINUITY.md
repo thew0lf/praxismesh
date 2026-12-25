@@ -149,6 +149,8 @@ The prior verified published checkpoint is `a3ef560b02204bb7763248072776c322cbc4
 
 2026-12-26 build task D03 on baseline `7e206f2`, unreviewed. Added the [local commit and push hooks](../tools/delivery/README.md#local-hooks) and the bootstrap script that enables them. Open for D03: the bootstrap cannot finish in a real clone until the checksum open under D01 is recorded. The four findings of one review were fixed in one pass; the fixes are not reviewed. No finding or blocker closed. Next: D04.
 
+2026-12-26 build task D04 on baseline `2ea928c`, unreviewed. Added the [CI workflows and the workflow policy check](../tools/delivery/README.md#ci-checks). The required check names for D05 are `secrets`, `workflow-policy` and `docs`. Open for D04: a run on a real pull request on the repository host; `secrets` and the weekly scan fail there until the checksum open under D01 is recorded. The four findings of one review were fixed in one pass; the fixes are not reviewed. No finding or blocker closed. Next: B01 with D06 to D08; D05 waits for OD-11 and OD-12.
+
 ## Owner review queue — next available session
 
 2026-12-21: all five items marked reviewed by the owner in the conversation UI. The owner subsequently approved the detailed control-design direction and authorized continuation; no final affected ADR approval, source access, named ownership or independent acceptance inferred. Retain these outstanding material dependencies; previously authorized routine engineering does not require repeated approval. Owner review is not a substitute for independent verification or formal assessment.

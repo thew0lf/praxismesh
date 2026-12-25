@@ -1,0 +1,59 @@
+# SPDX-License-Identifier: Apache-2.0
+# Checks for every pull request and every change of main. The job names are the names
+# of the required checks. tools/delivery/check_workflows.py limits what may be used here.
+#
+# Each job checks out with Git alone: the repository is public, so no action and no
+# credentials are needed.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  secrets:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out the change with its history
+        run: |
+          git init --quiet .
+          git fetch --quiet "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$GITHUB_SHA"
+          git checkout --quiet --detach FETCH_HEAD
+      - name: Install the pinned scanner
+        run: bash tools/delivery/install-tools.sh
+      - name: Scan every commit of the change
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          python3 tools/delivery/scan.py range "${BASE:?}..${HEAD:?}" \
+            --scanner .tools/bin/gitleaks --report "$RUNNER_TEMP/secrets.json"
+
+  workflow-policy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out the change
+        run: |
+          git init --quiet .
+          git fetch --quiet --depth=1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$GITHUB_SHA"
+          git checkout --quiet --detach FETCH_HEAD
+      - name: Check the workflows
+        run: python3 tools/delivery/check_workflows.py .github/workflows
+
+  docs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out the change
+        run: |
+          git init --quiet .
+          git fetch --quiet --depth=1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$GITHUB_SHA"
+          git checkout --quiet --detach FETCH_HEAD
+      - name: Check the control crosswalk
+        run: node tools/check-control-crosswalk.mjs

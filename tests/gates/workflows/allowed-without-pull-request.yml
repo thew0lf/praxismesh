@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: Apache-2.0
+# Secrets and write permission are allowed if no pull request triggers the workflow.
+name: Allowed without pull requests
+
+on: [push, workflow_dispatch]
+
+permissions: read-all
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - env:
+          VALUE: ${{ secrets.EXAMPLE }}
+        run: test -n "$VALUE"

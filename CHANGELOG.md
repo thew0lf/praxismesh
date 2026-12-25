@@ -17,4 +17,6 @@
 
 - Added local hooks that scan staged files before a commit and every outgoing commit and tag before a push, and a bootstrap script that enables them (build task D03). The bootstrap waits for the scanner checksum.
 
+- Added CI workflows that scan every commit of a pull request, check the workflows against a policy and check the control crosswalk, and a weekly scan of the complete history (build task D04). The scans fail until the scanner checksum is recorded, and no repository rule requires the checks yet.
+
 No runtime release has been published.

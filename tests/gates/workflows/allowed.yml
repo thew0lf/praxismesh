@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: Apache-2.0
+# Everything here is close to a rule and allowed. It must have no problem.
+name: Allowed, unlike pull_request_target or a self-hosted runner
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  actions: none
+
+jobs:
+  secrets:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - uses: example/action/nested@0123456789abcdef0123456789abcdef01234567 # v1
+        with:
+          result: ${{ needs.secrets.result }}
+      - name: Event text in an environment variable
+        env:
+          SCRIPT: ${{ github.event.pull_request.title }}
+        run: |
+          # no secrets are used here
+          echo "$SCRIPT"

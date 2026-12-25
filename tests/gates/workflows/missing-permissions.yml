@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: Apache-2.0
+name: Permissions only in the job
+on:
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - run: "true"

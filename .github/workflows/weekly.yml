@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: Apache-2.0
+# Scans the complete history of all branches, tags and pull requests once a week.
+name: Weekly
+
+on:
+  schedule:
+    - cron: "23 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  history:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out main
+        run: |
+          git init --quiet .
+          git fetch --quiet --depth=1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$GITHUB_SHA"
+          git checkout --quiet --detach FETCH_HEAD
+      - name: Install the pinned scanner
+        run: bash tools/delivery/install-tools.sh
+      - name: Scan the complete history
+        run: |
+          status=0
+          record=$RUNNER_TEMP/history.md
+          python3 tools/delivery/history_scan.py "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            --scanner .tools/bin/gitleaks --record "$record" --identifier PM-REV-000 || status=$?
+          # The redacted record names the findings. There is none if the scan failed.
+          if [ -f "$record" ]; then cat "$record" >> "$GITHUB_STEP_SUMMARY"; fi
+          exit "$status"

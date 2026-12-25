@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: Apache-2.0
+# Proposes updates for the pinned commits of CI actions, and for nothing else.
+# The workflows use no action yet.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

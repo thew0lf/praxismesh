@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-REV-026 |
-| Revision | 0.4 |
+| Revision | 0.5 |
 | Updated | 2026-12-26 |
 | Owner | GGCLTMGT |
 | Status | Proposed; author-level; unreviewed; no acceptance, approval or test result claimed |
@@ -65,7 +65,7 @@ Waiting never means waived; each blocks the named gate until verified.
 
 ## 3. Build plan
 
-Same repository layout and test conventions as PM-REV-021 section 3, plus `tools/delivery/` (delivery scripts using only the Python standard library until B01 exists), `supply-chain/` (policy, review records, exceptions), `config/scanner/`, `.githooks/` and `.github/`. Test IDs are `D<task>-P<n>` (positive) and `D<task>-N<n>` (negative). Gates are tested by running the real scripts and scanners against synthetic fixture repositories created in temporary directories; repository rule tests run against the real repository with synthetic content and are recorded with pull request and commit identifiers. D01, D02 and D03 have been started; their state is under each task.
+Same repository layout and test conventions as PM-REV-021 section 3, plus `tools/delivery/` (delivery scripts using only the Python standard library until B01 exists), `supply-chain/` (policy, review records, exceptions), `config/scanner/`, `.githooks/` and `.github/`. Test IDs are `D<task>-P<n>` (positive) and `D<task>-N<n>` (negative). Gates are tested by running the real scripts and scanners against synthetic fixture repositories created in temporary directories; repository rule tests run against the real repository with synthetic content and are recorded with pull request and commit identifiers. D01 to D04 have been started; their state is under each task.
 
 ### Combined order with RM-02 to RM-06
 
@@ -124,6 +124,7 @@ D01 to D05 are the "RM-07 repository bootstrap safeguards" that PM-REV-021 makes
 - **Depends on:** D01, D03.
 - **Tests:** D04-P1 a documentation pull request passes all three jobs. D04-N1 a pull request whose earlier commit adds and later commit removes a synthetic secret fails `secrets`, and the job log and report show only a redacted value (PM-V09-04, PM-V10-05). D04-N2 each fixture workflow (tag-pinned action, missing permissions, `pull_request_target`, self-hosted runner, secret in a pull request job, event text in `run`) fails `check_workflows.py`. D04-N3 a failed scanner download fails `secrets`; it is never skipped. D04-N4 a checker error fails `docs`.
 - **Done when:** `ci.yml` passes on a documentation pull request, every negative fixture fails as listed, and the job names are recorded for D05.
+- **As built (2026-12-26, unreviewed):** the required check names for D05 are `secrets`, `workflow-policy` and `docs`. The jobs check out with plain Git instead of a pinned checkout action, because no action commit could be verified when this was written; the repository is public, so no credentials are used. `.github/dependabot.yml` therefore has nothing to update yet. `check_workflows.py` reads a small part of YAML itself, because Python has no YAML reader. It is stricter than planned: it refuses every expression in a script, every runner except `ubuntu-24.04`, filters on pull request triggers, and every setting it has no rule for, such as `if`, `continue-on-error`, containers and reusable workflows. A task that needs one of these adds it with a rule and tests. The weekly workflow holds the history scan only; D12 adds its suite, and the RM-11 tasks add the jobs that PM-REV-029 lists. The tests run the scripts of the real jobs in local clones. Limits are in the [delivery tools page](../../tools/delivery/README.md#ci-checks). Not done yet: a run on a real pull request on the repository host, where `secrets` and the weekly scan fail until the Gitleaks checksum is recorded (D01).
 
 ### D05 — Repository rules, host settings and responsibility record
 
@@ -258,3 +259,4 @@ Not in the first version, and why: a separate CI server or a self-hosted runner 
 | 0.2 | 2026-12-25 | Recorded how D01 was built and what is outstanding, and the owner approval of ADR 0012 under Builds on; plan unchanged |
 | 0.3 | 2026-12-25 | Recorded how D02 was built and that the scan of the public repository is outstanding; plan unchanged |
 | 0.4 | 2026-12-26 | Recorded how D03 was built and what is outstanding; plan unchanged |
+| 0.5 | 2026-12-26 | Recorded how D04 was built and what is outstanding; plan unchanged |

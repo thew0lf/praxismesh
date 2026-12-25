@@ -15,6 +15,8 @@ run() {
 
 run "Shell scripts" shellcheck tools/check tools/delivery/*.sh .githooks/*
 
+run "Workflow policy" python3 tools/delivery/check_workflows.py .github/workflows
+
 # The full crosswalk report is long, so it is shown only when the check fails.
 printf '== Control crosswalk\n'
 if ! report=$(node tools/check-control-crosswalk.mjs); then
