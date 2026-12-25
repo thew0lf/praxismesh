@@ -18,6 +18,7 @@ These records document previously approved architectural direction. Implementati
 | [0012](0012-minimal-single-host-topology.md) | Minimal single-host topology for the first version (Proposed, unreviewed; RM-02) |
 | [0013](0013-deployment-portability-contract.md) | Deployment portability contract and staged provider support (Proposed, unreviewed; RM-02) |
 | [0014](0014-identity-scope-ownership-isolation.md) | Identity, scope ownership and tenant data isolation for the first version (Proposed, unreviewed; RM-03) |
+| [0015](0015-governed-agent-execution-tool-model-access.md) | Governed agent execution, tool mediation and model access for the first version (Proposed, unreviewed; RM-04) |
 
 Records 0012 onward are proposed decisions awaiting owner decision and independent review; they are not approved direction.
 

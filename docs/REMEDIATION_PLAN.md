@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.87 |
+| Revision | 0.88 |
 | Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -25,7 +25,7 @@ Owner approved all twelve treatment packages on 2026-12-20. Work in dependency-a
 | RM-08 | 19 | Active; 464 provisional mappings (280 PCI, 61 SOC 2, 123 ISO); structural cross-framework checks complete for this checkpoint; all 19 findings remain open; source/condition, scope, SoA, ownership, decomposition and acceptance outstanding |
 | RM-02 | 12 | Design package proposed, unreviewed: [ADR 0012](adr/0012-minimal-single-host-topology.md), [ADR 0013](adr/0013-deployment-portability-contract.md), [PM-REV-021](reviews/2026-12-25-rm02-design-package.md); owner decisions OD-01 to OD-04 open; all 12 findings open |
 | RM-03 | 6 | Design package proposed, unreviewed: [ADR 0014](adr/0014-identity-scope-ownership-isolation.md), [PM-REV-022](reviews/2026-12-25-rm03-design-package.md); owner decisions OD-05 and OD-06 open; all 6 findings and SR-01, SR-02 open |
-| RM-04 | 13 | Planned |
+| RM-04 | 13 | Design package proposed, unreviewed: [ADR 0015](adr/0015-governed-agent-execution-tool-model-access.md), [PM-REV-023](reviews/2026-12-25-rm04-design-package.md); owner decision OD-07 open, OD-02 note added; all 13 findings and SR-03, SR-04, SR-05, SR-07, SR-15 open |
 | RM-05 | 10 | Planned |
 | RM-06 | 16 | Planned |
 | RM-07 | 19 | Planned |
@@ -364,6 +364,8 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 
 2026-12-25, proposed and unreviewed: the [RM-03 design package](reviews/2026-12-25-rm03-design-package.md) (PM-REV-022) recommends, in [ADR 0014](adr/0014-identity-scope-ownership-isolation.md), operating system accounts verified by Unix socket peer credentials and mapped to a principal registry; distinct human and agent principals, with agent access only through a recorded delegation; one database for all tenants with two independent enforcement layers, one authorization module called by every interface and forced row-level security with tenant-qualified composite keys and transaction-local context; ownership and custody recorded per scope, separately from grants; ordered checked SQL migrations with an expand-then-contract rule and a schema version gate; and Solo-to-Team expansion rehearsed in tests as a recorded, reversible grant operation. No identity server, authorization service or policy engine is added. The package lists the applicable PM-C05, PM-C01, PM-C06, PM-C09, PM-C10 and PM-C13 subcontrol portions and PM-V IDs, the controls that wait and their gates, thirteen build tasks I01 to I13 interleaved with RM-02 tasks B01 to B15, recorded changes to B03, B04, B12 and B13, and a disposition for each of the six findings and SR-01, SR-02. Owner decisions OD-05 and OD-06 are added to [PM-49](OWNER_DECISIONS.md). ADR 0014 is Proposed; approval still requires ADR 0012 or an equivalent topology decision, the RM-08 gates (BL-004 to BL-008), owner answers and independent review. No product code, test execution or measurement. PM-45 unchanged. All 6 RM-03 findings remain open. Next: requested corrections, then RM-04.
 
+2026-12-25, proposed and unreviewed: the [RM-04 design package](reviews/2026-12-25-rm04-design-package.md) (PM-REV-023) recommends, in [ADR 0015](adr/0015-governed-agent-execution-tool-model-access.md), treating the model as fully untrusted and bounding its effects: one rootless Podman container per task with a fixed hardened specification (no network, no host mounts, no credentials, non-root user, dropped capabilities, limits, cleanup after completion and crash); a typed tool catalogue checked by schema and by the RM-03 authorization module at every step, with no tool for network, approval, publication or policy; the in-process model gateway enforcing a versioned catalogue (model, version, location, classification, task kind, explicit fallback) with the host firewall as a second layer; every third-party coding host classified external and limited to task submission and status while the first version is local only; per-action short-lived broker credentials; patch validation and a fresh verification run before any candidate is accepted, and publication only with a human-created approval; deterministic advisory signals and a containment command; and a real-boundary test suite with a scripted hostile model. gVisor or a microVM runtime, classifiers, runtime monitoring, an egress proxy, MCP servers in the runner, an agent framework, LiteLLM, OPA as a service and OpenBao are not in the first version, each with a recorded trigger. The package lists the applicable PM-C03, PM-C15, PM-C07, PM-C02, PM-C05, PM-C06, PM-C10, PM-C12 and PM-C17 subcontrol portions and PM-V IDs, the controls that wait and their gates, ten build tasks G01 to G10 interleaved with RM-02 and RM-03 tasks, recorded changes to B01, B06, B08, B11, B12, B14, B15 and I06, and a disposition for each of the thirteen findings and SR-03, SR-04, SR-05, SR-07, SR-15. Owner decision OD-07 is added to [PM-49](OWNER_DECISIONS.md), and OD-02 gains a note that its answer also governs what an outside coding assistant may receive. The findings register now links the RM-03 and RM-04 packages. ADR 0015 is Proposed; approval still requires ADR 0012 and ADR 0014 or equivalent decisions, the RM-08 gates (BL-004 to BL-008), owner answers and independent review. No product code, test execution or measurement. PM-45 unchanged. All 13 RM-04 findings remain open. Next: requested corrections, then RM-05.
+
 ## Revision history
 
 | Revision | Date | Change |
@@ -455,3 +457,4 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 | 0.85 | 2026-12-25 | Recorded the proposed RM-02 design package under the owner direction in comment 8068053706 |
 | 0.86 | 2026-12-25 | Recorded the proposed RM-08 evidence-guide and register follow-ups from comment 8068411789 |
 | 0.87 | 2026-12-25 | Recorded the proposed RM-03 design package under the owner direction in comment 8068053706 |
+| 0.88 | 2026-12-25 | Recorded the proposed RM-04 design package under the owner direction in comment 8068053706 |
