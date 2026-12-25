@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.99 |
+| Revision | 0.100 |
 | Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -384,6 +384,8 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 
 2026-12-25, proposed and unreviewed: applied the follow-up in bounded review comment 8076363592 of commit `1b20c90`, which asked for no repeat of the earlier corrections. [ADR 0024](adr/0024-optional-enterprise-model-provider-bedrock.md) and [PM-REV-031](reviews/2026-12-25-model-roles-bedrock-design-package.md), both revision 0.3, now require a preventive retention guardrail for every entry that needs zero retention: AWS itself must refuse a looser mode in both endpoint namespaces, for account writes and for project creation and update, including writes that state no mode. The guardrail is administered separately from the workload, and planned real account fixtures RG-P1 and RG-N1 to RG-N7 must pass before any activation. No protection is claimed from an administrator who can remove it, and zero retention is not presented as absolute while the service terms are unreconciled. New planned tests: M03-N6, M04-N10, M07-N14 to N18, M10-N8 to N10. Provider facts: PF-02 and PF-06 checked; PF-03 and PF-04 documented with a qualification remainder; PF-07 partly documented; PF-01, PF-05 and PF-08 to PF-11 open. Bedrock stays deferred, and its open facts do not hold back review of ADR 0023 or the first version. No AWS call, spending, product code or test execution. PM-45 unchanged; zero structural errors and 500 gaps; all findings, nine blockers and every gate remain open. Next: review of these additions when convenient, and first-version package review without waiting for them.
 
+2026-12-25, proposed and unreviewed: recorded the owner direction in comments 8077149950 and 8077230620 as the [review and fix rule](REMEDIATION_PROCESS.md#review-and-fix-rule) in PM-35. Each item is reviewed once, every point is fixed in one pass whether or not it is blocking, and a point stays unfixed only if it is factually wrong or needs the owner, outside source access or a running product. Later build tasks must include the applicable rows of the PM-35 table of requirements that earlier plans missed. The [list of known unfixed points](reviews/2026-12-25-known-unfixed-points.md) (PM-REV-032) records five points fixed in this pass, in PM-45 and seven baseline pages, and eight not fixed with their reasons. No link added or removed. Zero structural errors; 103 subcontrols, 1092 links, 1009/1509 covered parent pairs; 500 remain. All findings, nine blockers and every gate remain open; the rule approves no ADR and authorizes no merge. Next: any other known unfixed point from the reviewer in one comment, then the next authorized step.
+
 ## Revision history
 
 | Revision | Date | Change |
@@ -487,3 +489,4 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 | 0.97 | 2026-12-25 | Recorded the proposed model role and optional enterprise provider designs requested in comment 8074962682 |
 | 0.98 | 2026-12-25 | Recorded the proposed corrections to ADR 0023, ADR 0024 and PM-REV-031 from review comment 8075244674 |
 | 0.99 | 2026-12-25 | Recorded the proposed retention guardrail additions to ADR 0024 and PM-REV-031 from review comment 8076363592 |
+| 0.100 | 2026-12-25 | Recorded the proposed review and fix rule and the list of known unfixed points for comment 8077230620 |

@@ -3,8 +3,8 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-17 |
-| Revision | 0.5 |
-| Updated | 2026-12-20 |
+| Revision | 0.6 |
+| Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
 
@@ -15,6 +15,8 @@ Define privacy-aware metrics, traces, logs, AI evaluation and expenditure attrib
 ## Telemetry
 
 OpenTelemetry, Prometheus and Grafana form the candidate baseline; Loki, Tempo and Langfuse are optional. Correlate task, agent, model, organization/project, policy revision and outcome. Distinguish operational logs from protected audit records. Advanced telemetry infrastructure is optional for the minimal deployment; essential health, security alerts, audit records and applicable evidence are mandatory. See [platform standards](PLATFORM_ENGINEERING.md).
+
+Proposed for the first version, unreviewed: [ADR 0012](adr/0012-minimal-single-host-topology.md) and [ADR 0019](adr/0019-operational-security-backup-recovery.md) use the host journal, timed health checks and alert records in PostgreSQL, without OpenTelemetry, Prometheus or Grafana. The candidate baseline above is unchanged until those decisions are approved.
 
 ## Cost and evaluation
 
@@ -54,3 +56,4 @@ The owner-approved [PM-REV-014](reviews/2026-12-20-performance-reliability-scala
 | 0.3 | 2026-12-20 | Distinguished optional telemetry infrastructure from mandatory operational evidence |
 | 0.4 | 2026-12-20 | Linked proposed performance qualification |
 | 0.5 | 2026-12-20 | Recorded approved performance qualification |
+| 0.6 | 2026-12-25 | Linked proposed ADR 0012 and ADR 0019; existing text unchanged |

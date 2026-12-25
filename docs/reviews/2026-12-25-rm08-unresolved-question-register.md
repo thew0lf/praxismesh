@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-REV-020 |
-| Revision | 0.2 |
+| Revision | 0.3 |
 | Date | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Baseline | `38ee617014b361fc505fc4cae1be141801e32bca` |
@@ -73,7 +73,7 @@ Coordination reports often repeat the same question. To keep every source withou
 | RQ-X-16 | Read on the branch the rows that coordination reports received cut off (C14 rows 9 and 10, C04 rows after 7, C07 rows 12 to 18, C08 from the PCI A1.2.3 row, C12 handoff rows, C17 after PM-V17-04, later C12-03 rows and the C04 supersession note) | 8034360272 (45c2e8162a76); set E; 8034548983 (e2a98978c353); 8037436046 (d3fb9c7fbc9e); 8037577694 (ac84e21f4700); 8045115955 (688ac7687086); 8045240705 (0c976d7782be); 8045265865 (70c55ec7c4b1) | PCI A1.2.3, 9.4.5, 9.4.5.1, 12.10.7, A3.2.5.2 | Reviewer | Partly answered: 8048958359 verified the PM-C12-03 rows and the C04 supersession note. The full reports are now in the issue history; no comment confirms the other rows |
 | RQ-X-17 | Confirm that PM-C05 remarks inside the C14, C04 and C07 reviews belong to those families' corrections, and whether that line holds given the C02 pass applied a request from the C14 review | Set D except 8033202882 | PM-C05 interfaces; PM-C02-05 | Reviewer | Open |
 | RQ-X-18 | Confirm whether any correction was aimed at C05, C03, C15 or C06 | 8032881915 (13b9b579cd53) | C05, C03, C15, C06 | Reviewer | Answered by the record: comments 7960758475, 7961222607 and 7963818400 contain C05 and C03 requests, and 7963818400 sets the C15 base |
-| RQ-X-19 | Check that BL-008 and continuity counts match actual checker output; earlier BL-008 text cited stale counts | 7963471116 (53c13f4e64cd); 7963698892 (841363359f07); 7964186565 (68c1cc51580d) Q6 | BL-008 | Reviewer | Partly answered: 7963818400 requires counts derived from actual checker output, and 7971090767 found plan, continuity and blocker counts consistent at the C13 checkpoint. No later comment rechecks BL-008 |
+| RQ-X-19 | Check that BL-008 and continuity counts match actual checker output; earlier BL-008 text cited stale counts | 7963471116 (53c13f4e64cd); 7963698892 (841363359f07); 7964186565 (68c1cc51580d) Q6 | BL-008 | Reviewer | Partly answered: 7963818400 requires counts derived from actual checker output, and 7971090767 found plan, continuity and blocker counts consistent at the C13 checkpoint. No later comment rechecks BL-008. An author check at `6932f3d` found its totals and per-family counts equal to the checker output |
 | RQ-X-20 | Reject the queued C17 task if C12 should be reviewed before C17 is stacked on it | 8032458026 (8bbfb89e453e) | Correction order | Reviewer | Overtaken: C17 ran; 8037185203 reviewed both |
 
 ## Identity (PM-C05)
@@ -97,7 +97,7 @@ Coordination reports often repeat the same question. To keep every source withou
 | RQ-C03-01 | About 20 unresolved rows with no network rationale: record a parent-attribution review rather than force a subcontrol | 7961811298 (de3f181d0f65) Q1 | PCI 6.2.4, 6.5.5, 7.2.1, 7.3.3, 8.2.3, 10.3, A1.2.1, 2.2.4; SOC 2 CC1.3, CC3.2, CC9.2; ISO 6.1.2, A.8.26 | Reviewer, owner | Partly answered: 7966377223 directs tracking for explicit reconciliation, not deletion; no decision on the rows |
 | RQ-C03-02 | For six-monthly and quarterly cadence rows, add conditional periodic triggers to PM-C03-02 and PM-C03-05, or give the cadence to a PM-C01 scope subcontrol | 7961811298 (de3f181d0f65) Q2 | PCI 12.5.2.1, A3.2.1 | Reviewer | Open |
 | RQ-C03-03 | Avoid duplicating controls with draft PM-C03-10 to PM-C03-12 by comparing with the C08, C10, C12 and C05 reviews | 7961811298 (de3f181d0f65) Q3 | Draft PM-C03-10 to PM-C03-12 | Reviewer | Not carried forward |
-| RQ-C03-04 | Does linking PCI 10.6.2 time sources to PM-C03-03 as an egress allowlist fit, and do the PCI 10.6.2 and ISO A.7.12 rationales cite an open question that does not exist | 7961811298 (de3f181d0f65) Q4; 7963536152 (9e3c71965f5f) Q2; 7963600061 (bd173c9320ed) Q2; 7963730177 (5ba12200a1df) Q2; 8033095564 (cbd261e87b62) Q4 | PCI 10.6.2; ISO 4.3, A.5.15, A.7.12, A.8.12; PCI 2.2.4 | Reviewer | Partly answered: 7963818400 rejects linking time-source settings without a matching assertion, and 7995458715 keeps time with PM-C10-07. The missing open-question pointer is unresolved |
+| RQ-C03-04 | Does linking PCI 10.6.2 time sources to PM-C03-03 as an egress allowlist fit, and do the PCI 10.6.2 and ISO A.7.12 rationales cite an open question that does not exist | 7961811298 (de3f181d0f65) Q4; 7963536152 (9e3c71965f5f) Q2; 7963600061 (bd173c9320ed) Q2; 7963730177 (5ba12200a1df) Q2; 8033095564 (cbd261e87b62) Q4 | PCI 10.6.2; ISO 4.3, A.5.15, A.7.12, A.8.12; PCI 2.2.4 | Reviewer | Partly answered: 7963818400 rejects linking time-source settings without a matching assertion, and 7995458715 keeps time with PM-C10-07. The two pointers to a missing open question name their register rows since PM-45 revision 0.53, unconfirmed; the other link questions stay open |
 | RQ-C03-05 | Is network or physical device admission a missing PM-C03 subcontrol, or only PM-C14 | 7961811298 (de3f181d0f65) Q5; 7963536152 (9e3c71965f5f) Q5; 7963600061 (bd173c9320ed) Q3; 7963730177 (5ba12200a1df) Q3 | ISO A.7.12; PCI 9.2.3, 1.5.1 | Reviewer | Partly answered: 7993584556 gives the admission posture decision to PM-C14-07 with a PM-C03 network enforcement interface. The PM-C03 ISO A.7.12 pair stays unresolved |
 | RQ-C03-06 | Merge PM-C03-06 and PM-C03-07, separate PM-C03-06 from PM-C05-07 approver accountability, and decide whether PM-C03-07 duplicates PM-C10-06 and PM-C12-02 | 7963536152 (9e3c71965f5f) Q1; 7963600061 (bd173c9320ed) Q5; 7963730177 (5ba12200a1df) Q1 | PM-C03-06, PM-C03-07, PM-C05-07; PCI 1.1.1, 1.1.2, 11.5.1 | Reviewer | Partly answered: 7963818400 selected the base containing the current PM-C03-06 and PM-C03-07 and found its contract stronger; no merge or duplication ruling |
 | RQ-C03-07 | Are partial PM-C03-04 links for PCI 7.2.1, 6.2.4 and SOC 2 CC6.1 acceptable, or should the rows stay unresolved | 7963536152 (9e3c71965f5f) Q3 | PCI 7.2.1, 6.2.4; SOC 2 CC6.1 | Reviewer | Partly answered: 7963818400 rejects linking role matrices and application defect classes without matching assertions; the rows stay unresolved in the selected base |
@@ -137,7 +137,7 @@ Coordination reports often repeat the same question. To keep every source withou
 | RQ-C06-08 | Is PM-C06-07 scanning of backups and Git history right-sized for the basic package, or should it be narrowed or deferred | 7964087836 (cb80d8d0f8a7) Q1 | PM-C06-07; delivery scope | Reviewer, owner | Open |
 | RQ-C06-09 | First-pass questions: is route reconciliation for PCI 4.1.1 in PM-C06-06 scope, should classification feed SOC 2 CC7.3 triage, and should a PM-C06 assertion keep production data out of non-production stores | 7964087836 (cb80d8d0f8a7) Q3 to Q5; 8033256680 (7f0bd8c51abd) Q2; set D from 8033283466; set E | PCI 4.1.1; SOC 2 CC7.3; ISO A.8.31 | Reviewer | Open |
 | RQ-C06-10 | Confirm that labelling mixed existing and new links as New subcontrol matches earlier counting | 7964087836 (cb80d8d0f8a7) Q6 | PM-45 counting convention | Reviewer | Open |
-| RQ-C06-11 | The PM-C12 SOC 2 P4.3 rationale names PM-C06-08 for deletion instead of PM-C06-04; fix it in the C12 correction | 8033256680 (7f0bd8c51abd) Q3; 8033283466 (1535d4b42116) | SOC 2 P4.3; PM-C06-04, PM-C06-08 | Reviewer | Open |
+| RQ-C06-11 | The PM-C12 SOC 2 P4.3 rationale names PM-C06-08 for deletion instead of PM-C06-04; fix it in the C12 correction | 8033256680 (7f0bd8c51abd) Q3; 8033283466 (1535d4b42116) | SOC 2 P4.3; PM-C06-04, PM-C06-08 | Reviewer | Addressed, unconfirmed: the rationale names PM-C06-04 since PM-45 revision 0.53 |
 
 ## Software change and release (PM-C09)
 
@@ -220,7 +220,7 @@ Coordination reports often repeat the same question. To keep every source withou
 | RQ-C01-06 | Are PM-C01-01 parent references on rows without a scope or governance element erroneous (open question 5) | 7967776711 (bb6a14069c48) Q5; 8033813565 (33d50904c65a) Q5; 7964153463 (8d9630bf0c3b) Q1; 7964186565 (68c1cc51580d) Q4 | PM-C01-01; PCI 3.6.1.1, 5.2.1, A3.1.2; SOC 2 PI1.1, P1.1, P8.1, CC1.4; ISO A.5.20, A.6.6, A.8.25, A.8.27, A.8.32, 7.4, A.5.37 | Reviewer, owner | Partly answered: 7966377223 directs tracking for explicit reconciliation; no decision |
 | RQ-C01-07 | Is owner approval of an alternative evaluation enough, or must it also be a PM-C01-05 review input | 8033813565 (33d50904c65a) Q4 | PM-C01-07, PM-C01-05 | Reviewer | Open |
 | RQ-C01-08 | Confirm the stale PM-C12 ISO A.5.36 rationale is fixed in the C12 correction | 8033813565 (33d50904c65a) Q3 | ISO A.5.36 | Reviewer | Addressed, unconfirmed: reconciled by the first PM-C12 correction pass |
-| RQ-C01-09 | Does the PCI 12.2.1 matrix row lack a column so that it escapes the structural check | 7964153463 (8d9630bf0c3b) Q4 | PCI 12.2.1 | Reviewer | Open |
+| RQ-C01-09 | Does the PCI 12.2.1 matrix row lack a column so that it escapes the structural check | 7964153463 (8d9630bf0c3b) Q4 | PCI 12.2.1 | Reviewer | Open: an author check at `6932f3d` found the same six columns as the neighboring rows, so there is nothing to fix; a reviewer may close it |
 | RQ-C01-10 | Candidate questions: separate PM-C01-07 from PM-C04-02, a per-change impact decision apart from PM-C09-02, and partial fits | 7964186565 (68c1cc51580d) Q1, Q3, Q5 | PCI 3.6.1.1, 5.2.1, 12.2.1; ISO 6.1.1, 7.1; draft PM-C01-09 | Reviewer | Not carried forward |
 
 ## Backup and recovery (PM-C13)
@@ -336,8 +336,8 @@ Coordination reports often repeat the same question. To keep every source withou
 | RQ-C17-02 | Should the PM-C17-04 capacity decision become a PM-C01-05 management review input (open question 2) | 8032513127 (fa095c6b7e7c) Q2; 8032540468 (01043d27a7c4); 8032594957 (6cb9f6ce604d) | PM-C17-04, PM-C01-05 | Reviewer | Answered: 8037185203 |
 | RQ-C17-03 | Confirm the PM-C17-04 links to ISO 6.2, 7.1 and 9.1 are limited to technical capacity (open question 3) | 8032513127 (fa095c6b7e7c) Q3; 8032540468 (01043d27a7c4); 8032594957 (6cb9f6ce604d); 7964254695 (a0e8e77599e8) Q2 | ISO 6.2, 7.1, 9.1 | Reviewer | Answered: 8037185203. The link row annotation follows 8044852443 |
 | RQ-C17-04 | Accept the direct PM-C01-05 edit by the C17 pass, or move it to a PM-C01 follow-up | 8037548756 (7c3237b8ff5f) Q1; 8037577694 (ac84e21f4700); 8037744192 (6608524ff87c); 8043482012 (2505857ee74e); 8043556278 (e11e5ebafe9a); 8043580908 (8fd0c7d62756); 8043970818 (5ec40149d20f) | PM-C01-05, PM-V01-05 | Reviewer | Answered: 8044852443 |
-| RQ-C17-05 | Narrow earlier PM-C02 and PM-C11 rationales that give PM-C17-04 broader duties than technical capacity | 8037548756 (7c3237b8ff5f) Q2 | ISO 6.2, 7.1, 9.1; SOC 2 CC3.1, CC9.1 | Reviewer | Open |
-| RQ-C17-06 | Mark the PM-C17-04 links to SOC 2 CC3.1 and CC9.1 partial | 8037548756 (7c3237b8ff5f) Q3 | SOC 2 CC3.1, CC9.1 | Reviewer | Open |
+| RQ-C17-05 | Narrow earlier PM-C02 and PM-C11 rationales that give PM-C17-04 broader duties than technical capacity | 8037548756 (7c3237b8ff5f) Q2 | ISO 6.2, 7.1, 9.1; SOC 2 CC3.1, CC9.1 | Reviewer | Addressed, unconfirmed: narrowed in PM-45 revision 0.53, with the same fix in PM-C12 |
+| RQ-C17-06 | Mark the PM-C17-04 links to SOC 2 CC3.1 and CC9.1 partial | 8037548756 (7c3237b8ff5f) Q3 | SOC 2 CC3.1, CC9.1 | Reviewer | Addressed, unconfirmed: marked partial, technical capacity only, in PM-45 revision 0.53 |
 | RQ-C17-07 | Confirm the intended ref: the pass ran on stack head `5e8908b`, not the first-pass branch | 8037548756 (7c3237b8ff5f) Q4 | PM-C17 | Reviewer | Overtaken: 8044852443 reviewed the stack built on that head |
 
 ## Trace of the three named coordination reports
@@ -355,10 +355,10 @@ Coordination reports often repeat the same question. To keep every source withou
 | Reports searched | 204 |
 | Reports containing questions | 148 |
 | Distinct questions (rows) | 204 |
-| Open | 98 |
+| Open | 95 |
 | Partly answered | 46 |
 | Answered | 45 |
-| Addressed, unconfirmed | 3 |
+| Addressed, unconfirmed | 6 |
 | Overtaken | 3 |
 | Not carried forward | 9 |
 
@@ -382,3 +382,4 @@ PM-45 control implementation design, PM-46 blocker register, PM-37 remediation p
 | --- | --- | --- |
 | 0.1 | 2026-12-25 | Proposed register for comment 8044852443 from all 204 execution-side reports and 27 owner and reviewer comments |
 | 0.2 | 2026-12-25 | RQ-X-11 changed from partly answered to answered, citing comment 8068411789; totals now 46 partly answered and 45 answered. Comments 8068053706 and 8068411789 checked for answers; reports after 8056853230 not searched again. No other row changed |
+| 0.3 | 2026-12-25 | Fixes under comment 8077230620: RQ-C06-11, RQ-C17-05 and RQ-C17-06 changed from open to addressed, unconfirmed; notes added to RQ-C03-04, RQ-C01-09 and RQ-X-19 without a status change. Totals now 95 open and 6 addressed, unconfirmed. No question is marked answered by this revision, and later reports were not searched. The points are listed in PM-REV-032 |

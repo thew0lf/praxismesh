@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-31 |
-| Revision | 0.23 |
+| Revision | 0.24 |
 | Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Active tracking register |
@@ -219,6 +219,10 @@ Revision 0.2 of all three records applies the corrections in bounded review comm
 
 Revision 0.3 of ADR 0024 and PM-REV-031 adds the preventive retention guardrail and related limits requested in bounded review comment 8076363592. It relates to DP-03, DP-08, PCI-03 and SR-07. The additions are unreviewed and all dispositions stay unchanged.
 
+## Known unfixed points in finished work
+
+[PM-REV-032](reviews/2026-12-25-known-unfixed-points.md) lists, for comment 8077230620, five documentation points fixed at author level and eight not fixed, each with its reason. They are not numbered findings. All 140 findings keep their dispositions, and the [review and fix rule](REMEDIATION_PROCESS.md#review-and-fix-rule) closes none of them.
+
 ## Follow-up
 
 - Assign accountable owners and affected milestones before implementation.
@@ -253,3 +257,4 @@ Revision 0.3 of ADR 0024 and PM-REV-031 adds the preventive retention guardrail 
 | 0.21 | 2026-12-25 | Linked the proposed model role and enterprise provider designs without changing dispositions |
 | 0.22 | 2026-12-25 | Recorded the proposed corrections from review comment 8075244674 without changing dispositions |
 | 0.23 | 2026-12-25 | Recorded the proposed additions from review comment 8076363592 without changing dispositions |
+| 0.24 | 2026-12-25 | Linked the list of known unfixed points for comment 8077230620 without changing dispositions |

@@ -3,8 +3,8 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-05 |
-| Revision | 0.4 |
-| Updated | 2026-12-20 |
+| Revision | 0.5 |
+| Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
 
@@ -21,6 +21,8 @@ One platform hosts independently authorized personal, client, project, team, dep
 PostgreSQL and pgvector are the baseline for structured records, full-text search and semantic retrieval. Git holds versioned authoritative documents. Object storage holds artifacts. BGE-M3 is an embedding candidate; record the selected version and support reindexing. FastAPI and MCP expose scoped services.
 
 Authorize the retrieval set before hybrid ranking. Index updates must be idempotent, track source revisions, invalidate affected caches and propagate deletions. Include scope and policy version in cache keys.
+
+Proposed for the first version, unreviewed: [ADR 0017](adr/0017-knowledge-integrity-data-lifecycle.md) uses PostgreSQL full-text search with authorization before ranking and no result cache. It leaves out pgvector and embeddings until test questions show that full-text search misses required results. The baseline above is unchanged until that decision is approved.
 
 ## Knowledge lifecycle
 
@@ -62,3 +64,4 @@ Use PostgreSQL row-level security (RLS), non-bypass runtime roles and explicit s
 | 0.2 | 2026-12-20 | Technical writing review; clarified requirements, boundaries and verification criteria |
 | 0.3 | 2026-12-20 | Linked proposed privacy lifecycle requirements |
 | 0.4 | 2026-12-20 | Adopted approved knowledge privacy lifecycle requirements |
+| 0.5 | 2026-12-25 | Linked proposed ADR 0017; existing text unchanged |

@@ -3,8 +3,8 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-04 |
-| Revision | 0.3 |
-| Updated | 2026-12-20 |
+| Revision | 0.4 |
+| Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
 
@@ -32,6 +32,8 @@ Each task must record its identifier, actor, organization/client/project scope, 
 
 Pydantic AI and Temporal are preferred candidates, subject to proof of compatibility and a minimal Solo footprint. MCP provides scoped tool and resource access; A2A supports cross-agent exchanges. NATS JetStream may distribute events without becoming a competing workflow authority.
 
+Proposed for the first version, unreviewed: [ADR 0016](adr/0016-task-state-approval-effect-reconciliation.md) keeps task state in PostgreSQL and leaves out Temporal, NATS and Pydantic, and [ADR 0015](adr/0015-governed-agent-execution-tool-model-access.md) leaves out an agent framework and MCP servers in the runner. Each has a recorded trigger for reconsideration. The candidates above are unchanged until those decisions are approved.
+
 ## Security and compliance considerations
 
 Check permissions and approval state before tool execution and again after policy changes. Retrying a workflow must not repeat non-idempotent side effects without reconciliation.
@@ -56,3 +58,4 @@ Check permissions and approval state before tool execution and again after polic
 | 0.1 | 2026-12-20 | Initial architecture baseline |
 | 0.2 | 2026-12-20 | Technical writing review; clarified requirements, boundaries and verification criteria |
 | 0.3 | 2026-12-20 | Linked shared deterministic decision contract for routing and approvals |
+| 0.4 | 2026-12-25 | Linked proposed ADR 0015 and ADR 0016; existing text unchanged |

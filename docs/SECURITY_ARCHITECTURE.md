@@ -3,8 +3,8 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-10 |
-| Revision | 0.4 |
-| Updated | 2026-12-20 |
+| Revision | 0.5 |
+| Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
 
@@ -25,6 +25,8 @@ Define trust boundaries, required controls and secure human/agent communication 
 | Communications | Explicit channel membership, message validation, replay protection |
 | External services | Scoped tokens, verified webhooks, authorized egress and classification |
 | Audit | Attributable, protected records with retention and access policies |
+
+Proposed for the first version, unreviewed: [ADR 0012](adr/0012-minimal-single-host-topology.md) and [ADR 0014](adr/0014-identity-scope-ownership-isolation.md) use operating system accounts, one authorization module and encrypted host service credentials on a single host, without Keycloak, OPA as a service or OpenBao. Keycloak with OIDC and multi-factor authentication returns with Team mode or the first network listener. No required control is waived, and the candidates above are unchanged until those decisions are approved.
 
 ## Threat model
 
@@ -62,3 +64,4 @@ Core security controls are not restricted to enterprise deployments. Align with 
 | 0.2 | 2026-12-20 | Technical writing review; clarified requirements, boundaries and verification criteria |
 | 0.3 | 2026-12-20 | Added threat-model, risk-register and AI defense proposal references |
 | 0.4 | 2026-12-20 | Incorporated approved AI threat prevention principle |
+| 0.5 | 2026-12-25 | Linked proposed ADR 0012 and ADR 0014; existing text unchanged |

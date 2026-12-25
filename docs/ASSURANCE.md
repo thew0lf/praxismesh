@@ -3,8 +3,8 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-15 |
-| Revision | 0.19 |
-| Updated | 2026-12-20 |
+| Revision | 0.20 |
+| Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
 
@@ -34,6 +34,8 @@ Record reviewer identity and role, revision, date, scope, findings, supporting e
 ## Review lifecycle
 
 Submit evidence; independently review; record findings; resolve blocking issues; re-test; obtain approval. Maintain separate review records for each lens. A technical writing pass by the documentation author is not independent architecture, security or compliance validation.
+
+Reviews and fix passes follow the [review and fix rule](REMEDIATION_PROCESS.md#review-and-fix-rule) (owner direction of 2026-12-25; wording proposed and unreviewed). Every point is fixed, not only the blocking ones.
 
 ## Pre-implementation remediation and reconciliation
 
@@ -105,3 +107,4 @@ Reviewers receive only authorized evidence and scoped access. Do not expose secr
 | 0.17 | 2026-12-20 | Linked owner decision packet and author-level reconciliation check |
 | 0.18 | 2026-12-20 | Added pre-ADR compliance gate |
 | 0.19 | 2026-12-20 | Recorded remediation plan approval |
+| 0.20 | 2026-12-25 | Linked the proposed review and fix rule from comments 8077149950 and 8077230620; phase gates unchanged |

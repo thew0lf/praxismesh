@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-45 |
-| Revision | 0.52 |
+| Revision | 0.53 |
 | Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Proposed project control designs under approved RM-08; normative mapping, owners, qualification and verification pending |
@@ -157,7 +157,7 @@ Owner approved the preceding RM-08 design direction on 2026-12-21 and authorized
 | PM-C15-06 | PM-VPCI-6-2-4, PM-VPCI-6-5-1, PM-VSOC-CC8-1, PM-VSOC-PI1-3, PM-VSOC-PI1-5, PM-VISO-A-8-28 |
 | PM-C17-02 | PM-VPCI-A1-1-3, PM-VSOC-A1-1, PM-VISO-A-8-6 |
 | PM-C17-03 | PM-VSOC-A1-1, PM-VISO-A-8-6, PM-VISO-A-8-14 |
-| PM-C17-04 | PM-VSOC-CC3-1, PM-VSOC-CC9-1, PM-VSOC-A1-1, PM-VISO-6-2 (partial, technical capacity only), PM-VISO-7-1 (partial, technical capacity only), PM-VISO-9-1 (partial, technical capacity only), PM-VISO-A-8-6 |
+| PM-C17-04 | PM-VSOC-CC3-1 (partial, technical capacity only), PM-VSOC-CC9-1 (partial, technical capacity only), PM-VSOC-A1-1, PM-VISO-6-2 (partial, technical capacity only), PM-VISO-7-1 (partial, technical capacity only), PM-VISO-9-1 (partial, technical capacity only), PM-VISO-A-8-6 |
 | PM-C17-05 | PM-VSOC-CC7-2, PM-VSOC-A1-1, PM-VISO-A-5-30, PM-VISO-A-7-11, PM-VISO-A-8-16 |
 
 All 132 representative crosswalk links were checked against the existing framework design rows and their parent control references; this is structural traceability, not normative equivalence or complete requirement-level decomposition. All tests remain planned. Separate immutable task/approval intent, rule evaluation and domain enforcement; a successful evaluator decision or AI output never substitutes for actual authorization and verification. Reuse PM-48 rules, PM-47 scanner and PM-36 topology qualification; measure minimum implementation and avoid an additional mandatory service unless justified. Local and optional cloud profiles retain equal mandatory safeguards. No change to the RM-08 source, scope, ownership and independent acceptance gates.
@@ -327,7 +327,7 @@ Each row records the disposition of one previously uncovered PM-C05 parent pair.
 | PM-VSOC-CC2-2 | Unresolved | — | General internal communication; identity procedure communication is within PM-C05-07 only for identity scope |
 | PM-VSOC-CC3-3 | Linked | PM-C05-05 | Privilege abuse and self-approval scenarios match |
 | PM-VSOC-CC5-2 | Unresolved | — | Broad technology control selection; one narrower link would overstate identity coverage |
-| PM-VSOC-CC6-4 | Unresolved | — | Physical access and asset return; PM-C05-06 test does not cover physical credentials (see open question) |
+| PM-VSOC-CC6-4 | Unresolved | — | Physical access and asset return; PM-C05-06 test does not cover physical credentials (register question RQ-C05-02) |
 | PM-VSOC-CC6-6 | Linked | PM-C05-04 | Remote authentication at each external entry point; bypass test fits |
 | PM-VSOC-CC6-7 | Linked | PM-C05-03 | Unauthorized export denial by scope; destination enforcement remains PM-C03-03 and PM-C06-03 |
 | PM-VSOC-CC6-8 | Linked | PM-C05-05 | Restricted installation permissions separated from ordinary permissions |
@@ -353,7 +353,7 @@ Each row records the disposition of one previously uncovered PM-C05 parent pair.
 | PM-VISO-A-6-2 | New subcontrol | PM-C05-08 | Protected access withheld until acknowledgement recorded |
 | PM-VISO-A-6-4 | Linked | PM-C05-06 | Access-risk response is authorized revocation; no automated disciplinary decision |
 | PM-VISO-A-6-7 | Linked | PM-C05-04 | Remote access authentication and expired identity denial |
-| PM-VISO-A-7-2 | Unresolved | — | Physical entry credentials; PM-C05 tests are logical (see open question) |
+| PM-VISO-A-7-2 | Unresolved | — | Physical entry credentials; PM-C05 tests are logical (register question RQ-C05-02) |
 | PM-VISO-A-7-7 | Linked | PM-C05-04 | Session lock and reauthentication, consistent with PCI 9.2.4 |
 | PM-VISO-A-7-9 | Linked | PM-C05-06 | Credential revocation after suspected device loss |
 | PM-VISO-A-8-1 | Unresolved | — | Device-posture conditioned authentication not asserted in PM-C05-04 |
@@ -439,7 +439,7 @@ Each row records the disposition of one previously uncovered PM-C03 parent pair.
 | PM-VPCI-9-2-3 | Unresolved | — | Physical protection of network equipment; PM-C03 tests are logical |
 | PM-VPCI-10-3-2 | Unresolved | — | Audit store writer separation is identity and evidence integrity; no network assertion |
 | PM-VPCI-10-3-3 | Unresolved | — | Log delivery resilience is evidence availability under PM-C10-07; no route assertion |
-| PM-VPCI-10-6-2 | Unresolved | — | Time-source configuration control; PM-C03-03 destination test does not cover configuration change (see open question; confirmed 2026-12-24) |
+| PM-VPCI-10-6-2 | Unresolved | — | Time-source configuration control; PM-C03-03 destination test does not cover configuration change (register question RQ-C03-04; confirmed 2026-12-24) |
 | PM-VPCI-10-7-2 | New subcontrol | PM-C03-07 | Network protection and segmentation liveness with fail-closed response; no existing PM-C03 test |
 | PM-VPCI-11-4-1 | Linked | PM-C03-05 | Segmentation scope and expected path matrix portion of methodology; tester and retention remain PM-C11 |
 | PM-VPCI-11-4-2 | Unresolved | — | Internal penetration testing is broader than the PM-C03-05 route matrix |
@@ -464,7 +464,7 @@ Each row records the disposition of one previously uncovered PM-C03 parent pair.
 | PM-VISO-A-5-29 | New subcontrol | PM-C03-07 | Degraded network enforcement fails closed; broader recovery remains PM-C13 |
 | PM-VISO-A-6-7 | Unresolved | — | Remote working endpoint and identity controls; no PM-C03 assertion |
 | PM-VISO-A-7-1 | Unresolved | — | Physical facility boundaries; PM-C03 tests are logical |
-| PM-VISO-A-7-12 | Unresolved | — | Physical cabling and network admission of connected devices; no PM-C03 admission test (see open question) |
+| PM-VISO-A-7-12 | Unresolved | — | Physical cabling and network admission of connected devices; no PM-C03 admission test (register question RQ-C03-05) |
 | PM-VISO-A-8-12 | Linked | PM-C03-03 | Network egress destination enforcement; content inspection remains PM-C06-03 |
 | PM-VISO-A-8-14 | Unresolved | — | Redundancy and failure domains are continuity under PM-C13 and PM-C17 |
 | PM-VISO-A-8-21 | Unresolved | — | Network service provider agreements and failure behavior; supplier and continuity scope |
@@ -515,7 +515,7 @@ Each row records the disposition of one previously uncovered PM-C15 parent pair.
 | PM-VPCI-7-2-1 | Unresolved | — | Role and resource matrix comparison is PM-C05-03; PM-C15-03 enforces invocation capability but tests no matrix |
 | PM-VPCI-7-2-3 | Linked | PM-C15-04 | Access grant as protected effect: approval bound to target and validity; expired and self-approval rejected |
 | PM-VPCI-7-3-2 | Unresolved | — | Role-to-permission and workload identity enforcement is PM-C05-03; no PM-C15 test of role assignments |
-| PM-VPCI-7-3-3 | Unresolved | — | Grant-level default deny and policy outage; no PM-C15 test exercises authorization policy unavailability (see open question) |
+| PM-VPCI-7-3-3 | Unresolved | — | Grant-level default deny and policy outage; no PM-C15 test exercises authorization policy unavailability (register question RQ-C15-05) |
 | PM-VPCI-8-2-4 | Linked | PM-C15-04 | Identity lifecycle change as protected effect; approval binding to exact target and parameters rejects mismatched change |
 | PM-VPCI-8-2-8 | Unresolved | — | Interactive session timeout is PM-C05-04; workload identity separation is PM-C05-02 |
 | PM-VPCI-8-6-1 | Unresolved | — | Interactive service login and emergency access are PM-C05-02 and PM-C05-05; no PM-C15 assertion |
@@ -527,7 +527,7 @@ Each row records the disposition of one previously uncovered PM-C15 parent pair.
 | PM-VSOC-CC2-1 | New subcontrol | PM-C15-08 | Model-derived summaries distinguished from original observations and marked stale on superseded input; population reconciliation remains PM-C10-03 |
 | PM-VSOC-CC3-2 | Unresolved | — | Risk assessment process is PM-C02-02; model and tool trust boundaries inform but do not test it |
 | PM-VSOC-CC3-3 | Linked | PM-C15-04, PM-C15-06 | Agent self-approval rejected and model success claim with failing test refused; fraud risk assessment remains PM-C02 |
-| PM-VSOC-CC3-4 | Unresolved | — | Change risk assessment is PM-C02-02; PM-C15-03 denies an unqualified endpoint but does not test assessment linkage (see open question) |
+| PM-VSOC-CC3-4 | Unresolved | — | Change risk assessment is PM-C02-02; PM-C15-03 denies an unqualified endpoint but does not test assessment linkage (register question RQ-C15-05) |
 | PM-VSOC-CC6-1 | Linked | PM-C15-03 | Model and tool invocation boundary portion: disallowed destination and restricted data denied; identity portions remain PM-C05 |
 | PM-VSOC-CC6-3 | Linked | PM-C15-04 | Executing agent cannot approve its own protected action; grant review remains PM-C05 |
 | PM-VSOC-CC7-2 | New subcontrol | PM-C15-07 | Agent and tool anomalies correlated with task scope; signal producer outage detected |
@@ -591,7 +591,7 @@ Each row records the disposition of one previously uncovered PM-C06 parent pair.
 | PM-VPCI-3-3-3 | Linked | PM-C06-02 | Synthetic issuer-data ingestion rejected before indexing; issuer-only condition and pending formal applicability retained |
 | PM-VPCI-3-5-1 | New subcontrol | PM-C06-02, PM-C06-07 | Synthetic PAN rejected at intake; absence of recoverable fixtures across database, Git, index, backups and logs needs an at-rest discovery test; encryption remains PM-C07-04 |
 | PM-VPCI-3-5-1-2 | Unresolved | — | Disk and backup encryption with key separation is PM-C07-04; no PM-C06 test exercises storage-layer protection |
-| PM-VPCI-4-1-1 | Unresolved | — | Transport policy and governed route inventory; network route reconciliation is not a PM-C06-06 data-flow test (see open question) |
+| PM-VPCI-4-1-1 | Unresolved | — | Transport policy and governed route inventory; network route reconciliation is not a PM-C06-06 data-flow test (register question RQ-C06-09) |
 | PM-VPCI-4-2-1 | Linked | PM-C06-03 | Classified canary blocked before outbound transfer matches prohibited export denial; transport validation remains PM-C07-02 |
 | PM-VPCI-6-4-3 | Unresolved | — | Browser script inventory and integrity; no PM-C06 assertion; payment-page condition not enabled |
 | PM-VPCI-6-5-5 | Linked | PM-C06-02 | Inert markers denied at ingress and synthetic dataset lineage match intake classification; incident evidence remains PM-C12 |
@@ -625,7 +625,7 @@ Each row records the disposition of one previously uncovered PM-C06 parent pair.
 | PM-VSOC-CC3-2 | Unresolved | — | Risk assessment process is PM-C02-02; no PM-C06 enforcement assertion |
 | PM-VSOC-CC6-1 | New subcontrol | PM-C06-03, PM-C06-06 | Classified asset inventory and retrieval and storage boundary portions; identity portions remain PM-C05 |
 | PM-VSOC-CC6-5 | Linked | PM-C06-04 | Hold protection, authorized disposal and provider disposal evidence; media sanitization remains PM-C14-04 |
-| PM-VSOC-CC7-3 | Unresolved | — | Event triage is PM-C12-02; no PM-C06 test supplies affected classification to triage (see open question) |
+| PM-VSOC-CC7-3 | Unresolved | — | Event triage is PM-C12-02; no PM-C06 test supplies affected classification to triage (register question RQ-C06-09) |
 | PM-VSOC-CC9-2 | Unresolved | — | Supplier assessment; no PM-C06 assertion |
 | PM-VSOC-PI1-2 | Unresolved | — | Schema, replay and completeness validation are PM-C15-02; PM-C06-02 tests classification, not input validity |
 | PM-VSOC-PI1-4 | Unresolved | — | Output validation is PM-C15-06 and recipient scope PM-C05-03; row test does not vary classification |
@@ -663,7 +663,7 @@ Each row records the disposition of one previously uncovered PM-C06 parent pair.
 | PM-VISO-A-8-24 | Unresolved | — | Cryptographic policy and key lifecycle are PM-C07 |
 | PM-VISO-A-8-26 | Unresolved | — | Requirements derivation; no enforcement assertion to test |
 | PM-VISO-A-8-30 | Unresolved | — | Contracted development governance is PM-C02-04 and PM-C09-02; no PM-C06 test of client material handling |
-| PM-VISO-A-8-31 | Unresolved | — | No PM-C06 assertion excludes production data classes from non-production stores (see open question) |
+| PM-VISO-A-8-31 | Unresolved | — | No PM-C06 assertion excludes production data classes from non-production stores (register question RQ-C06-09) |
 
 ### Data protection correction pass
 
@@ -711,7 +711,7 @@ Each row records the disposition of one previously uncovered PM-C09 parent pair.
 | PM-VPCI-6-2-3-1 | Linked | PM-C09-02 | Self-review and approval of a different revision fail protected acceptance; reviewer qualification remains PM-C11-03; manual-review condition retained |
 | PM-VPCI-6-3-3 | New subcontrol (partial) | PM-C09-06 | Blocked acceptance portion only: a candidate retaining a component whose critical patch is overdue on the PM-C08-04 deadline record is blocked (pass condition tightened in the correction pass); deadline computation, upstream release clock, no reset, escalation and deployed-version reconciliation remain PM-C08-04 |
 | PM-VPCI-6-4-1 | Unresolved | — | Historical superseded row; current web protection is 6.4.2 and retest is PM-C11-05; no link to a retired alternative |
-| PM-VPCI-6-5-4 | Linked | PM-C09-02 | Self-approved promotion fails protected acceptance; wrong-environment promotion is asserted by PM-C09-04 but not exercised by its test (see open question) |
+| PM-VPCI-6-5-4 | Linked | PM-C09-02 | Self-approved promotion fails protected acceptance; wrong-environment promotion is asserted by PM-C09-04 but not exercised by its test (register question RQ-C09-06) |
 | PM-VPCI-7-1-1 | Unresolved | — | Access procedures are PM-C05-07; no PM-C09 assertion |
 | PM-VPCI-8-6-2 | Linked | PM-C09-04 | Synthetic credential in source and intermediate history rejected; runtime secret retrieval remains PM-C07; workload password condition retained |
 | PM-VPCI-10-2-1-7 | Unresolved | — | System object event capture is PM-C10 and object inventory PM-C04; no PM-C09 test |
@@ -747,7 +747,7 @@ Each row records the disposition of one previously uncovered PM-C09 parent pair.
 | PM-VISO-A-8-9 | Unresolved | — | Row test exercises drift detection under PM-C04-04; approved-change portion is not tested by the row |
 | PM-VISO-A-8-18 | Unresolved | — | Privileged utility authorization is PM-C05-05; no PM-C09 test of utility execution |
 | PM-VISO-A-8-19 | Linked | PM-C09-03, PM-C09-05 | Unapproved package rejected by pinned qualified inputs and provenance; verified rollback through approved recovery path |
-| PM-VISO-A-8-26 | Linked | PM-C09-02 | Change bound to requirements fails acceptance when a linked test is missing; criteria and threat derivation remain PM-C02 and PM-C11-02 (see open question) |
+| PM-VISO-A-8-26 | Linked | PM-C09-02 | Change bound to requirements fails acceptance when a linked test is missing; criteria and threat derivation remain PM-C02 and PM-C11-02 (register question RQ-C09-07) |
 | PM-VISO-A-8-27 | Unresolved | — | Architecture and failure semantics are PM-C01, PM-C03 and PM-C15-04; PM-C09-02 does not test ADR or threat model inspection |
 | PM-VISO-A-8-28 | Linked | PM-C09-02 | Identical review and test gate for human and AI changes; scanner detection of vulnerable fixtures remains PM-C08-02 |
 | PM-VISO-A-8-29 | New subcontrol | PM-C09-06 | Acceptance blocked until the triggered security test set passes for the exact revision; test planning remains PM-C11-02 |
@@ -823,9 +823,9 @@ Each row records the disposition of one previously uncovered PM-C02 parent pair.
 | PM-VSOC-CC1-1 | Unresolved | — | Conduct acknowledgement and concern handling; PM-C02-06 tests training prerequisites only |
 | PM-VSOC-CC1-5 | Unresolved | — | Accountability and pressure-to-bypass denial are PM-C01-04 and PM-C10-08; no PM-C02 assertion |
 | PM-VSOC-CC2-3 | Unresolved | — | External communication of commitments is PM-C12-04; PM-C02-04 does not test customer-facing exchanges |
-| PM-VSOC-CC3-1 | Unresolved | — | Objectives and risk tolerance are PM-C01-03 and PM-C17-04; PM-C02-02 test does not trace objectives |
+| PM-VSOC-CC3-1 | Unresolved | — | Objectives are PM-C01-07 and obligation decisions PM-C01-03; PM-C17-04 supplies technical capacity evidence only; PM-C02-02 records risk acceptance criteria, but its test does not trace objectives |
 | PM-VSOC-CC6-4 | Linked | PM-C02-04 | Missing hosting-provider physical responsibility allocation rejected; local custody remains PM-C14-02 (see open question) |
-| PM-VSOC-CC9-1 | Unresolved | — | Disruption scenario and fallback are PM-C13-04 and PM-C17-04; PM-C02-02 tests ranking consistency, not continuity treatment |
+| PM-VSOC-CC9-1 | Unresolved | — | Disruption scenario and fallback are PM-C13-04; PM-C17-04 supplies technical capacity evidence only; PM-C02-02 tests ranking consistency, not continuity treatment |
 | PM-VSOC-A1-2 | Unresolved | — | Environmental and backup dependencies are PM-C13 and PM-C14; no PM-C02 test |
 | PM-VSOC-P3-1 | Unresolved | — | Collection minimization and source reliability are PM-C06-02 and PM-C16-02; no PM-C02 test |
 | PM-VSOC-P6-1 | Unresolved | — | Per-disclosure purpose and consent gate is PM-C16-03; PM-C02-04 qualifies suppliers but does not test individual disclosures |
@@ -836,9 +836,9 @@ Each row records the disposition of one previously uncovered PM-C02 parent pair.
 | PM-VISO-4-4 | Unresolved | — | Process interface mapping; no PM-C02 assertion |
 | PM-VISO-5-1 | Unresolved | — | Leadership and resource decisions are PM-C01-05; no PM-C02 assertion |
 | PM-VISO-5-2 | Unresolved | — | Policy approval and communication are PM-C01-05; no PM-C02 assertion |
-| PM-VISO-6-2 | Unresolved | — | Objectives register is PM-C17-04 and PM-C10-06; no PM-C02 test |
+| PM-VISO-6-2 | Unresolved | — | Objectives register is PM-C01-07 and performance monitoring PM-C10-06; PM-C17-04 supplies technical capacity evidence only; no PM-C02 test |
 | PM-VISO-6-3 | Unresolved | — | Planned ISMS change is PM-C09-02; PM-C02-02 does not test change planning |
-| PM-VISO-7-1 | Unresolved | — | Resource allocation is PM-C17-04; no PM-C02 test |
+| PM-VISO-7-1 | Unresolved | — | Resource allocation is PM-C01-07 and resource decisions PM-C01-05; PM-C17-04 supplies technical capacity evidence only; no PM-C02 test |
 | PM-VISO-7-4 | Unresolved | — | Communication planning is PM-C12-04 and PM-C10-08; no PM-C02 assertion |
 | PM-VISO-8-1 | Linked | PM-C02-05 | Unexpected change to an externally provided service reopens qualification; internal change control remains PM-C09-02 |
 | PM-VISO-9-2-2 | Unresolved | — | Audit programme is PM-C01-06 and PM-C11-02; no PM-C02 test |
@@ -857,7 +857,7 @@ Each row records the disposition of one previously uncovered PM-C02 parent pair.
 | PM-VISO-A-7-5 | Unresolved | — | Site hazard assessment is PM-C14-05; PM-C02-02 does not test site risk |
 | PM-VISO-A-7-11 | Unresolved | — | Utility dependency is PM-C14-05 and PM-C17-05; no PM-C02 test |
 | PM-VISO-A-8-25 | Unresolved | — | Secure delivery lifecycle is PM-C09-02; PM-C02-02 does not test change-level threat assessment |
-| PM-VISO-A-8-26 | Unresolved | — | No PM-C02 test of security requirement derivation; existing open question on PM-C09-02 remains |
+| PM-VISO-A-8-26 | Unresolved | — | No PM-C02 test of security requirement derivation; the question on the PM-C09-02 link is register question RQ-C09-07 |
 | PM-VISO-A-8-27 | Unresolved | — | Architecture and failure semantics are PM-C01, PM-C03 and PM-C15-04; no PM-C02 test |
 
 Open questions for independent review: (1) PM-C02-06 is already linked to ISO A.6.1 screening and PM-C05-08 states that eligibility decisions remain with PM-C02-06, yet the PM-V02-06 test exercises only training prerequisites; decide whether to extend that test or revise those references before linking PCI 12.7.1. (2) SOC 2 CC6.4 is linked to PM-C02-04 for hosting-provider responsibility allocation while ISO A.7.5 and A.7.11 remain unresolved as site and utility risk; confirm this distinction. (3) Many unresolved pairs carry a PM-C02-01 parent reference on rows whose assertions are policy, leadership or accountability; decide whether those parent references are erroneous rather than design gaps. Any parent correction requires a recorded matrix change with history.
@@ -940,7 +940,7 @@ Each row records the disposition of one previously uncovered PM-C11 parent pair.
 | PM-VISO-7-2 | Unresolved | — | Role competence is PM-C02-06; PM-C11-03 test covers reviewer conflicts, not competence gaps |
 | PM-VISO-8-1 | Unresolved | — | Operational change and supplier action are PM-C09-02 and PM-C02-05; no PM-C11 test |
 | PM-VISO-8-3 | Linked | PM-C11-04 | Treatment verification recorded as executed pass, fail or not run; design publication alone is not a passing result; residual-risk disposition remains PM-C02-02 |
-| PM-VISO-9-1 | Unresolved | — | Performance measures are PM-C17-04 and PM-C10-06; PM-C11-06 covers assessment occurrences, not ISMS measurement |
+| PM-VISO-9-1 | Unresolved | — | Performance measures are PM-C10-03 and PM-C10-06; PM-C17-04 supplies technical capacity evidence only; PM-C11-06 covers assessment occurrences, not ISMS measurement |
 | PM-VISO-9-3-2 | Unresolved | — | Management review inputs are PM-C01-05; no PM-C11 test of review packet completeness |
 | PM-VISO-10-1 | Unresolved | — | Improvement backlog and outcome review are PM-C01-05; PM-C11-05 tests finding closure, not improvement assessment |
 | PM-VISO-A-5-3 | Linked | PM-C11-03 | Conflicted reviewer cannot accept or close own work; change self-approval remains PM-C09-02 and escalation PM-C01-04 |
@@ -1798,9 +1798,9 @@ Each row records the disposition of one previously uncovered PM-C12 parent pair.
 | PM-VSOC-CC4-2 | Unresolved | — | Deficiency tracking to independent acceptance is PM-C01-06 and PM-C11-05 |
 | PM-VSOC-CC5-3 | Unresolved | — | Procedure execution population is PM-C01-05 and PM-C10-03; no incident-specific procedure in the row test |
 | PM-VSOC-CC6-8 | Linked | PM-C12-02 | Response portion: a detected suspicious artifact alert reaches triage; detection, quarantine and install restriction remain PM-C08-03 and PM-C09-03 |
-| PM-VSOC-CC9-1 | Unresolved | — | Disruption scenarios and measured recovery are PM-C13-04 and PM-C17-04; no PM-C12 test of key operator loss |
+| PM-VSOC-CC9-1 | Unresolved | — | Disruption scenarios and recovery are PM-C13-04; PM-C17-04 supplies technical capacity evidence only, including measured recovery of the tested workload; no PM-C12 test of key operator loss |
 | PM-VSOC-C1-2 | Unresolved | — | Confidential disposal is PM-C06-04 and PM-C14-04; no PM-C12 element |
-| PM-VSOC-P4-3 | Unresolved | — | Deletion across derivatives and restore is PM-C06-08 and PM-C06-05; no PM-C12 element |
+| PM-VSOC-P4-3 | Unresolved | — | Deletion across derivatives and restore is PM-C06-04 and PM-C06-05; no PM-C12 element |
 | PM-VSOC-P6-3 | New subcontrol | PM-C12-07 | Disclosure case portion: case creation, affected scope, appended updates and restricted access; privacy impact assessment remains PM-C16-05 |
 | PM-VSOC-P6-5 | New subcontrol | PM-C12-06 | Supplier incident notice receipt and escalation; contractual notification obligation remains PM-C02-04 and privacy assessment PM-C16-05 |
 | PM-VSOC-P8-1 | Unresolved | — | Complaint intake, resolution and privacy monitoring are PM-C16-05 |
@@ -1943,6 +1943,24 @@ Scope of the links marked partial in this pass:
 | 8044852443 | PM-C01-05 cross-family edit is appropriate; capacity is an input and the resource decision stays with governance; no automatic paid scale-out | Already satisfied | Made by the PM-C17 correction pass; contracts and tests unchanged |
 | 8044852443 | Keep the ISO 5.1 parent history and the unresolved PM-C17 disposition pending source qualification | Already satisfied | ISO 5.1 stays unresolved; PM-C17-01 parent reference unchanged |
 | 8044852443 | Reconcile canonical partial-link annotations against these dispositions | Applied for PM-C17 | PM-C17-04 link row annotates ISO 6.2, 7.1 and 9.1 as (partial, technical capacity only) |
+
+### Known unfixed points correction
+
+2026-12-25, proposed and unreviewed, baseline `6932f3d`. Comment 8077230620 replaces the backlog treatment of review points: every known point is fixed unless it is factually wrong or needs the owner, outside source access or a running product. This correction fixes the known points in this document that meet that rule, listed in the [known unfixed points record](reviews/2026-12-25-known-unfixed-points.md). It is not a new family pass. No link, subcontrol, verification identifier, contract, pass condition, pair disposition or matrix parent reference changed. All tests remain unexecuted.
+
+| Point | Correction |
+| --- | --- |
+| KP-01 | The PM-C12 rationale for SOC 2 P4.3 named PM-C06-08 as the deletion control. The PM-C06-08 contract leaves deletion with PM-C06-04, so the rationale now names PM-C06-04 and PM-C06-05 |
+| KP-02 | Six rationales gave PM-C17-04 duties beyond technical capacity: the PM-C02 pairs for SOC 2 CC3.1 and CC9.1 and ISO 6.2 and 7.1, the PM-C11 pair for ISO 9.1 and the PM-C12 pair for SOC 2 CC9.1. Each now names the control that owns the duty and limits PM-C17-04 to technical capacity evidence |
+| KP-03 | The PM-C17-04 link row marks SOC 2 CC3.1 and CC9.1 as (partial, technical capacity only), with the scope below |
+| KP-04 | Eleven rationales in the PM-C05, PM-C03, PM-C15, PM-C06 and PM-C09 sections said "see open question", and one PM-C02 rationale cited an existing open question on PM-C09-02, but those five sections hold no open question list. Each now names its row in the [unresolved-question register](reviews/2026-12-25-rm08-unresolved-question-register.md) |
+
+Scope of the links marked partial in this correction:
+
+| Framework intent | Narrower control | Scope |
+| --- | --- | --- |
+| PM-VSOC-CC3-1 | PM-C17-04 (partial, existing) | Measured capacity and thresholds as input to resource-related objectives only. Objectives remain PM-C01-07, obligation decisions PM-C01-03 and risk acceptance criteria PM-C02-02 |
+| PM-VSOC-CC9-1 | PM-C17-04 (partial, existing) | Measured capacity limits, failure limits and recovery of the tested workload only. Disruption scenarios and fallback remain PM-C13-04; loss of a key operator, communications and financial risk treatment are not tested by PM-V17-04 |
 
 ## Evidence record and lifecycle
 
@@ -2110,3 +2128,4 @@ The [2026-12-21 static audit](reviews/2026-12-21-static-control-audit.md) verifi
 | 0.50 | 2026-12-24 | Proposed PM-C12 second review corrections from comment 8044852443: PM-C12-03 links to PCI 12.10.7 and A3.2.5.2 annotated partial, access restriction only, with scope rows; PM-C12 link rows annotate partial links; no link change |
 | 0.51 | 2026-12-25 | Proposed PM-C12 third review corrections from comment 8048958359: PM-C12-03 contract and PM-V12-03 add data access restriction for affected originals and derived copies during a restricted case, with a planned negative fixture, assigned responder access and isolated case evidence; no link change |
 | 0.52 | 2026-12-25 | Proposed annotation from comment 8044852443: PM-C17-04 link row marks ISO 6.2, 7.1 and 9.1 as partial, technical capacity only; no link change |
+| 0.53 | 2026-12-25 | Proposed fixes of known unfixed points under comment 8077230620: SOC 2 P4.3 rationale names PM-C06-04; six rationales limit PM-C17-04 to technical capacity evidence; PM-C17-04 link row marks SOC 2 CC3.1 and CC9.1 partial; twelve open question references name their register row; no link change |

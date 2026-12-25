@@ -3,8 +3,8 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-14 |
-| Revision | 0.4 |
-| Updated | 2026-12-20 |
+| Revision | 0.5 |
+| Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
 
@@ -49,6 +49,8 @@ Reject components that make a proprietary service or paid subscription mandatory
 
 See [PM-48 preliminary technology evaluation](RULES_ENGINE.md#rul-01-preliminary-technology-evaluation) for candidate scope, source evidence, restricted evaluation contracts and common synthetic corpus. No candidate selected or benchmarked.
 
+Proposed for the first version, unreviewed: [ADR 0012](adr/0012-minimal-single-host-topology.md) lists the candidates in this table that the first version does not use, including Temporal, NATS, Keycloak, OpenBao, SeaweedFS, LiteLLM, OPA as a service, the telemetry stack and pgvector embeddings. ADR 0013 to ADR 0022 in the [decision index](adr/README.md) record the choices for each area. The table stays the candidate list until those decisions are approved.
+
 ## License governance
 
 Apply [PM-33](LICENSE_GOVERNANCE.md) to exact direct/transitive versions, copied component code, fonts, icons, themes, templates, model checkpoints and bundled assets. Enforce SPDX inventory, SBOM, notices and release policy. No candidate is approved by listing it here.
@@ -82,3 +84,4 @@ Check known vulnerabilities, release provenance, dependency updates, permission 
 | 0.2 | 2026-12-20 | Technical writing review; clarified requirements, boundaries and verification criteria |
 | 0.3 | 2026-12-20 | Incorporated directive licensing and candidate policy |
 | 0.4 | 2026-12-20 | Linked rules-engine candidate research without selecting dependencies |
+| 0.5 | 2026-12-25 | Linked proposed ADR 0012 and the decision index; candidate table unchanged |

@@ -3,8 +3,8 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-08 |
-| Revision | 0.3 |
-| Updated | 2026-12-20 |
+| Revision | 0.4 |
+| Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
 
@@ -15,6 +15,8 @@ Define the versioned configuration and instruction contracts used across models 
 ## Configuration sources
 
 Use Git-versioned YAML, Pydantic schema validation, Markdown instructions and constrained Jinja2 templates as the baseline. AGENTS.md holds shared engineering instructions. CLAUDE.md references them for compatible hosts. Provider-specific adapters must explicitly load instructions where automatic discovery is unavailable.
+
+Proposed for the first version, unreviewed: [ADR 0016](adr/0016-task-state-approval-effect-reconciliation.md) validates the configuration file with JSON Schema and leaves out Pydantic. The baseline above is unchanged until that decision is approved.
 
 ## Precedence
 
@@ -50,3 +52,4 @@ Never store credentials in YAML or prompt templates. Restrict template capabilit
 | 0.1 | 2026-12-20 | Initial architecture baseline |
 | 0.2 | 2026-12-20 | Technical writing review; clarified requirements, boundaries and verification criteria |
 | 0.3 | 2026-12-20 | Linked proposed software contract validation |
+| 0.4 | 2026-12-25 | Linked proposed ADR 0016; existing text unchanged |

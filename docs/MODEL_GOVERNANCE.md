@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-07 |
-| Revision | 0.9 |
+| Revision | 0.10 |
 | Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -21,6 +21,8 @@ Versioned entries must include provider, endpoint, model/checkpoint, license, ex
 Resolve user, role, team and project preferences within mandatory organization, client and classification constraints. Effective authorization is the intersection of applicable restrictions; explicit deny prevails. An unknown model or endpoint must fail closed. No unauthorized fallback, hidden escalation or direct-provider bypass.
 
 Keycloak, Open Policy Agent (OPA) and a LiteLLM-compatible gateway are preferred candidates. The local execution boundary must enforce equivalent rules. Check provider, endpoint, version, region, data classification, capabilities and budget at dispatch and invocation.
+
+Proposed for the first version, unreviewed: [ADR 0014](adr/0014-identity-scope-ownership-isolation.md) and [ADR 0015](adr/0015-governed-agent-execution-tool-model-access.md) enforce these rules in the core's own authorization module and model gateway, without Keycloak, OPA as a service or LiteLLM. The candidates above are unchanged until those decisions are approved.
 
 ## Advisory council and evaluation
 
@@ -101,3 +103,4 @@ Proposed with ADR 0023 and ADR 0024:
 | 0.7 | 2026-12-25 | Added proposed model role, version adoption and optional enterprise provider rules from comment 8074962682 (ADR 0023, ADR 0024); approved text unchanged |
 | 0.8 | 2026-12-25 | Corrected the proposed withdrawal, review role, retention, destination and activation rules from review comment 8075244674; approved text unchanged |
 | 0.9 | 2026-12-25 | Added the proposed preventive retention restriction from review comment 8076363592; approved text unchanged |
+| 0.10 | 2026-12-25 | Linked proposed ADR 0014 and ADR 0015 for policy enforcement; approved text unchanged |
