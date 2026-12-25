@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-31 |
-| Revision | 0.22 |
+| Revision | 0.23 |
 | Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Active tracking register |
@@ -217,6 +217,8 @@ Apply [PM-35](REMEDIATION_PROCESS.md) after the specialist design reviews. Recon
 
 Revision 0.2 of all three records applies the corrections in bounded review comment 8075244674 (withdrawal, retention and destinations, evidence stages). The review accepted no design; the corrections are unreviewed and all dispositions stay unchanged. The review role correction also touches AI-05, which stays open.
 
+Revision 0.3 of ADR 0024 and PM-REV-031 adds the preventive retention guardrail and related limits requested in bounded review comment 8076363592. It relates to DP-03, DP-08, PCI-03 and SR-07. The additions are unreviewed and all dispositions stay unchanged.
+
 ## Follow-up
 
 - Assign accountable owners and affected milestones before implementation.
@@ -250,3 +252,4 @@ Revision 0.2 of all three records applies the corrections in bounded review comm
 | 0.20 | 2026-12-25 | Linked proposed RM-12 design package without changing dispositions |
 | 0.21 | 2026-12-25 | Linked the proposed model role and enterprise provider designs without changing dispositions |
 | 0.22 | 2026-12-25 | Recorded the proposed corrections from review comment 8075244674 without changing dispositions |
+| 0.23 | 2026-12-25 | Recorded the proposed additions from review comment 8076363592 without changing dispositions |

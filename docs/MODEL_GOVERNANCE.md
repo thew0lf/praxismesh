@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-07 |
-| Revision | 0.8 |
+| Revision | 0.9 |
 | Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
@@ -52,6 +52,7 @@ Proposed 2026-12-25 in [ADR 0024](adr/0024-optional-enterprise-model-provider-be
 - Only the gateway's adapter may hold provider credentials. They must be short-lived and least-privilege. The runner never holds them.
 - Processing location must be explicit. Geographic or global routing needs a transfer record that approves the complete set of destination regions. An unknown or changed set must be refused, and the actual region must not be inferred from the endpoint that was called.
 - The provider's retention policy in force must be verified explicitly for each endpoint, region, project and model. Where zero retention is required, an inherited or default value must be refused, and so must a model that cannot meet it. Stateful API storage and invocation logging are checked separately.
+- Where zero retention is required, the provider account must also refuse changes that would loosen it, under administration separate from the workload. Periodic checks alone are not enough. This does not protect against an administrator who can remove the restriction, and "zero retention" must not be presented as a promise that nothing is kept.
 - If the provider fails, work must stop with a clear reason. It must never move to another provider, location, routing mode or endpoint.
 - The core must not depend on optional provider features.
 
@@ -76,6 +77,7 @@ Proposed with ADR 0023 and ADR 0024:
 - [ ] Show a followed role using the newest approved entry, never a candidate.
 - [ ] Show that withdrawing the active entry suspends its roles, during a task and before the next one, without selecting an older entry.
 - [ ] Show that retention drift, a retaining override, stateful storage and a changed destination set each block an external entry.
+- [ ] Show that the real provider account refuses attempts to loosen zero retention, before an entry that requires it is activated.
 - [ ] Show evidence that names the exact model and settings for every call.
 - [ ] Verify all switch-on controls before enabling an enterprise provider.
 
@@ -98,3 +100,4 @@ Proposed with ADR 0023 and ADR 0024:
 | 0.6 | 2026-12-20 | Recorded approved AI lifecycle design |
 | 0.7 | 2026-12-25 | Added proposed model role, version adoption and optional enterprise provider rules from comment 8074962682 (ADR 0023, ADR 0024); approved text unchanged |
 | 0.8 | 2026-12-25 | Corrected the proposed withdrawal, review role, retention, destination and activation rules from review comment 8075244674; approved text unchanged |
+| 0.9 | 2026-12-25 | Added the proposed preventive retention restriction from review comment 8076363592; approved text unchanged |

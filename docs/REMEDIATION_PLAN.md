@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.98 |
+| Revision | 0.99 |
 | Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -382,6 +382,8 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 
 2026-12-25, proposed and unreviewed: applied the three corrections in bounded review comment 8075244674 of commit `b9e373e`. [ADR 0023](adr/0023-model-roles-single-catalogue.md) revision 0.2 gives each role an explicit current entry, so withdrawing the active entry suspends the role until a reviewed transition and never selects an older entry; past resolutions stay as recorded, and the review role is not an independent reviewer. [ADR 0024](adr/0024-optional-enterprise-model-provider-bedrock.md) revision 0.2 requires explicit verification of the retention policy in force, refuses inherited or default values where zero is required, separates stateful storage from logging, requires the complete approved destination set, and lists provider facts PF-01 to PF-11 needed before acceptance: two checked by the reviewer, nine open. [PM-REV-031](reviews/2026-12-25-model-roles-bedrock-design-package.md) revision 0.2 separates mock, real account and live evidence and requires independent boundary acceptance before any real work. New planned tests: B08-N11 and N12, G03-N14 to N16, Q01-N11 to N13, Q05-N8, M04-N8 and N9, M07-N6 to N13, M10-N6 and N7. No AWS call, spending, product code or test execution. PM-45 unchanged; zero structural errors and 500 gaps; all findings, nine blockers and every gate remain open. Next: review of these corrections and answers to the nine open provider facts, then requested corrections naming RM-02 to RM-12.
 
+2026-12-25, proposed and unreviewed: applied the follow-up in bounded review comment 8076363592 of commit `1b20c90`, which asked for no repeat of the earlier corrections. [ADR 0024](adr/0024-optional-enterprise-model-provider-bedrock.md) and [PM-REV-031](reviews/2026-12-25-model-roles-bedrock-design-package.md), both revision 0.3, now require a preventive retention guardrail for every entry that needs zero retention: AWS itself must refuse a looser mode in both endpoint namespaces, for account writes and for project creation and update, including writes that state no mode. The guardrail is administered separately from the workload, and planned real account fixtures RG-P1 and RG-N1 to RG-N7 must pass before any activation. No protection is claimed from an administrator who can remove it, and zero retention is not presented as absolute while the service terms are unreconciled. New planned tests: M03-N6, M04-N10, M07-N14 to N18, M10-N8 to N10. Provider facts: PF-02 and PF-06 checked; PF-03 and PF-04 documented with a qualification remainder; PF-07 partly documented; PF-01, PF-05 and PF-08 to PF-11 open. Bedrock stays deferred, and its open facts do not hold back review of ADR 0023 or the first version. No AWS call, spending, product code or test execution. PM-45 unchanged; zero structural errors and 500 gaps; all findings, nine blockers and every gate remain open. Next: review of these additions when convenient, and first-version package review without waiting for them.
+
 ## Revision history
 
 | Revision | Date | Change |
@@ -484,3 +486,4 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 | 0.96 | 2026-12-25 | Recorded the proposed RM-12 design package under the owner direction in comment 8068053706 |
 | 0.97 | 2026-12-25 | Recorded the proposed model role and optional enterprise provider designs requested in comment 8074962682 |
 | 0.98 | 2026-12-25 | Recorded the proposed corrections to ADR 0023, ADR 0024 and PM-REV-031 from review comment 8075244674 |
+| 0.99 | 2026-12-25 | Recorded the proposed retention guardrail additions to ADR 0024 and PM-REV-031 from review comment 8076363592 |

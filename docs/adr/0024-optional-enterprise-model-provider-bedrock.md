@@ -3,10 +3,10 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-ADR-0024 |
-| Revision | 0.2 |
+| Revision | 0.3 |
 | Date | 2026-12-25 |
 | Owner | GGCLTMGT |
-| Status | Proposed; bounded review of revision 0.1 in comment 8075244674; corrections in 0.2 unreviewed; not approved; not part of the first version |
+| Status | Proposed; deferred until after the first version; bounded reviews of revision 0.1 in comment 8075244674 and of 0.2 in comment 8076363592; additions in 0.3 unreviewed; not approved |
 | Packages | [RM-04](../REMEDIATION_PLAN.md#rm-04--governed-ai-execution-tool-and-model-access), with RM-05, RM-06, RM-08, RM-09 and RM-10 portions |
 | Design package | [PM-REV-031](../reviews/2026-12-25-model-roles-bedrock-design-package.md) (switch-on controls, build tasks M01 to M12) |
 | Source | Owner requirement relayed in comment 8074962682, part 2 |
@@ -18,18 +18,26 @@ Status: Proposed
 
 The owner asked that an organization be able to run Claude and other approved models in its own Amazon Web Services (AWS) account through Amazon Bedrock. ADR 0015 already defines external catalogue entries that cannot load while [OD-02](../OWNER_DECISIONS.md) is local only. This record decides how such a provider is attached, where its credentials live and what must be true before it is used.
 
-**Provider facts in this record are mostly not verified.** The [Bedrock page named in the request](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock) was not opened while writing. The exception is a small set of retention and routing facts that the reviewer checked on 2026-12-25 and reported in comment 8075244674, from the [AWS data retention page](https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html) and the [AWS article on enforcing zero data retention](https://aws.amazon.com/blogs/security/enforce-zero-data-retention-on-amazon-bedrock-with-bedrock-projects-and-service-control-policies/):
+**Provider facts in this record are mostly not verified.** The [Bedrock page named in the request](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock) was not opened while writing. The exception is a small set of retention and routing facts that the reviewer checked on 2026-12-25 and reported in comments 8075244674 and 8076363592, from the [AWS data retention page](https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html) and the [AWS article on enforcing zero data retention](https://aws.amazon.com/blogs/security/enforce-zero-data-retention-on-amazon-bedrock-with-bedrock-projects-and-service-control-policies/):
 
 - Retention settings are specific to an endpoint and a region. Projects can override them, and models have their own defaults.
 - With cross-region processing, retained data can be placed in the destination regions.
+- IAM (AWS Identity and Access Management) policies and AWS organization service control policies (SCPs) can restrict which retention mode may be set. To be complete, the restriction must cover both endpoint namespaces, and project creation and update as well as account-level writes.
+- `GetAccountDataRetention` and `GetProject` read the settings in both namespaces, and a project can be configured explicitly.
+- A model lists its allowed retention modes (`allowed_modes`). Eligibility for zero data retention depends on the account and the model.
+- Source-region retention is documented for cross-region inference, in the AWS article.
+- State kept by API features is separate from the retention setting. `store=false` on the Responses API is not enough for zero data retention.
+- Some versions of the AWS documentation state a service-terms exception to zero retention.
 
-These two facts are recorded on the reviewer's report; the pages were not opened again for this revision. Facts the architecture depends on are listed under [provider facts needed before acceptance](#provider-facts-needed-before-acceptance). Prices, model and region lists and exact permission names change often and stay build-time checks in M04, M07 and M10. The design treats an unknown answer as "not allowed".
+These facts are recorded on the reviewer's report; the pages were not opened for this revision. Facts the architecture depends on are listed under [provider facts needed before acceptance](#provider-facts-needed-before-acceptance). Prices, model and region lists and exact permission names change often and stay build-time checks in M04, M07 and M10. The design treats an unknown answer as "not allowed".
+
+**This record is deferred and holds nothing else back.** Its open provider facts and its qualification block only this record and tasks M01 to M12. Review of the first version, of ADR 0023 and of the RM-02 to RM-12 packages does not wait for them.
 
 **Requirements this decision must meet:**
 
 1. Off by default and absent from the first version. Local inference stays the default. OD-02 still decides whether anything may leave the computer.
 2. All calls go through the existing gateway, catalogue, classification, budget and qualification checks.
-3. Credentials are short-lived, come from an IAM (AWS Identity and Access Management) role with least permission, and never reach the runner, the model, a prompt, the database, a log or an export.
+3. Credentials are short-lived, come from an IAM role with least permission, and never reach the runner, the model, a prompt, the database, a log or an export.
 4. The organization chooses where its data is processed, and a broader location is never chosen silently.
 5. If the provider is unavailable, work stops with a clear reason. It never moves to another provider, region, routing mode or endpoint.
 6. AWS names and types stay inside the adapter; the same contract admits other enterprise providers.
@@ -52,7 +60,9 @@ The controls that must pass before switch-on are in [PM-REV-031 section 4](../re
 
 - Once text is sent, the provider's terms and the organization's AWS settings govern it. Local deletion cannot recall it.
 - A provider snapshot identifier cannot be checked like a file digest. Reply checks and repeated fixture runs detect some changes, not all.
-- AWS administrators of the organization can change logging, permissions or network settings outside PraxisMesh. Checks detect this at the next check, not instantly. If someone loosens a retention setting between two checks, content sent in that time may be kept by the provider and cannot be recalled.
+- AWS administrators of the organization can change logging, permissions or network settings outside PraxisMesh. Checks detect this at the next check, not instantly.
+- The [preventive retention guardrail](#preventive-retention-guardrail) stops ordinary and workload administrators from loosening retention. It gives **no protection from an administrator who can change or remove the guardrail itself**. If that happens between two checks, content sent in that time may be kept by the provider and cannot be recalled.
+- "Zero retention" here means the configured setting. The provider's service terms may allow exceptions, so PraxisMesh must not state or show that nothing is ever kept.
 - The region that actually processed a request may not be reported. PraxisMesh can then show only the approved set of regions, not the actual one.
 - A credential for obtaining short-lived sessions still has to exist on a host outside AWS. It is limited to that one use.
 
@@ -120,7 +130,7 @@ flowchart LR
 ### Credentials and permissions
 
 - Only the adapter account can use the credential source. The SDK's search for other credential locations is disabled, so an owner's personal AWS sign-in is never picked up.
-- The role may only invoke the listed models at the chosen endpoint and location, plus the read-only calls M07 needs. It cannot enable or subscribe to models, change logging, manage keys or permissions, or create API keys. Exact permission names are *to verify*.
+- The role may only invoke the listed models at the chosen endpoint and location, plus the read-only calls M07 needs. It cannot enable or subscribe to models, write any retention or project setting in either endpoint namespace, change logging, manage keys or permissions, or create API keys. The retention reads are `GetAccountDataRetention` and `GetProject`; how far they can be limited to one project is part of qualification. Other exact permission names are *to verify*.
 - Sessions use the shortest practical lifetime (placeholder: one hour) and exist in memory only. An expired session that cannot be renewed stops work.
 
 ### Location, retention and logging
@@ -139,22 +149,41 @@ flowchart LR
 **Effective retention policy.** The entry states the retention it requires. The starting value is `zero`; a longer period needs a supplier record that accepts that exact period. Before use, M07 resolves and records the policy that is in force for the exact account, endpoint, region, project and model:
 
 1. Read each level separately: the endpoint and region setting, the project override and the model default. A result for one endpoint or region is never applied to another.
-2. When zero retention is required, zero must be set explicitly for the project the adapter uses. An inherited, default, unset or unreadable value is refused, even if it would currently resolve to zero, because a later change elsewhere could alter it unnoticed.
-3. A model that needs or defaults to retention that cannot be set to the required value is incompatible. The entry is denied; the requirement is not lowered and no other model is chosen.
-4. For cross-region routing, the check covers every region in the approved set. Which region's setting governs a routed request is to verify; until that is known, every region must comply.
+2. When zero retention is required, zero must be set explicitly for the project the adapter uses. An inherited, default, unset or unreadable value is refused, even if it would currently resolve to zero, because a later change elsewhere could alter it unnoticed. Every request names the approved project; a request without a project, or with another one, is not sent.
+3. A model that needs or defaults to retention that cannot be set to the required value is incompatible. The model's allowed modes and its zero-retention eligibility are checked for the selected model and account. They are never inferred from the model family, another version or another account. If the answer is no or unknown, the entry is denied; the requirement is not lowered and no other model is chosen.
+4. For cross-region routing, the check covers the source region and every region in the approved set. The AWS article documents source-region retention, but every region must still comply until its exact effect on the chosen endpoint and routing mode is confirmed in qualification.
 5. The check is repeated at its interval and after any known change. A difference from the recorded policy is drift: new tasks are refused, running tasks are suspended at their next call and the owner is alerted. Returning to the earlier value needs a new passing check.
-6. The organization should also block the change at its source with an AWS organization policy that prevents loosening retention. The title of the cited AWS article names service control policies for this; what they can enforce for the chosen endpoint is to verify. It adds to the check and does not replace it.
+6. Where zero is required, the preventive guardrail below is mandatory as well. A check only finds a change after it has happened, so a passing check never replaces the guardrail, and the guardrail never replaces the check.
+
+#### Preventive retention guardrail
+
+An entry that requires zero retention cannot be activated, even for synthetic qualification, unless AWS itself refuses a change that would loosen retention. The organization sets this up in its own account; PraxisMesh supplies a policy template, checks it and never holds permission to change it.
+
+| Part | Requirement |
+| --- | --- |
+| Mechanism | A deny rule on the retention mode. An SCP applied from outside the workload account is preferred, because the workload account's administrators cannot remove it. An IAM-only restriction is acceptable only if the people it restricts cannot change it. |
+| Namespaces | Both endpoint namespaces, for E1 and for E2, including the one PraxisMesh does not use |
+| Account writes | Any account-level write of a mode other than zero is denied, in every region |
+| Project writes | Creating or updating a project with a mode other than zero is denied, so a project override cannot loosen the account setting |
+| Missing mode | A retention or project write that does not state a mode is denied, not treated as harmless. A return to an inherited or default mode is denied in the same way. If this also blocks an unrelated project change, that change must state zero again |
+| Separate administration | The people and roles that can change or detach the guardrail are named. They are not the workload administrators, the adapter role or the requester, and they sign in with multiple factors. A guardrail change is approved and recorded before it is made |
+| Evidence | A dated record of the exact policy text, where it is attached and who administers it, plus [refused attempts in the real account](../reviews/2026-12-25-model-roles-bedrock-design-package.md#guardrail-fixtures) |
+| Change or removal | A guardrail that is changed, detached, unreadable or past its review date counts as drift under rule 5. The fixtures must pass again before the entry is used |
+
+*To verify in qualification:* the exact namespace, action and condition names, how a missing mode is evaluated, and which accounts an SCP does not bind. In particular, the workload account must be one that the SCP does bind. If the guardrail cannot cover every part above, zero cannot be required reliably and the entry is not activated.
+
+**Limit of the claim.** The guardrail protects against mistakes and against administrators it binds. It does not protect against anyone able to remove it, and it does not change what the provider's service terms allow. Before activation, the supplier record must reconcile those terms, including any exception to zero retention, for the exact account, endpoint and model. Documents, status output and evidence say "zero retention configured", never "nothing is retained".
 
 **Four separate questions.** Passing one says nothing about the others:
 
 | Question | Rule |
 | --- | --- |
-| Does the provider retain request and reply content? | Effective retention policy above |
-| Does an API feature keep state, such as stored replies, conversations, files, batches or caches? | Not used. The adapter sends the explicit "do not store" setting where one exists. An endpoint that stores by default without a way to switch it off is refused. Prompt caching stays off unless the supplier record shows that it meets the same retention and location rules |
+| Does the provider retain request and reply content? | Effective retention policy and preventive guardrail above |
+| Does an API feature keep state, such as stored replies, conversations, files, batches or caches? | Not used. The adapter sends the explicit "do not store" setting where one exists, but that setting alone (for example `store=false` on the Responses API) is never evidence of zero retention. An endpoint that stores by default without a way to switch it off is refused. Prompt caching stays off unless the supplier record shows that it meets the same retention and location rules |
 | Does invocation logging copy content to the organization's own storage? | Off, or approved and bounded, as described below |
 | Do abuse monitoring or human review keep or expose content? | Stated in the supplier record; unknown means blocked |
 
-- Before use, the supplier record states for the exact account, endpoint and model: retention period, use for training, human review and abuse monitoring, subprocessors and deletion. Unknown means blocked ([PM-23](../PRIVACY_DATA_PROTECTION.md)).
+- Before use, the supplier record states for the exact account, endpoint and model: retention period, use for training, human review and abuse monitoring, subprocessors, deletion and any service-terms exception to zero retention. Unknown means blocked ([PM-23](../PRIVACY_DATA_PROTECTION.md)).
 - Provider-side logging of prompts and replies stays off. If the organization must have it, it goes to storage in its own account and region, encrypted, access-limited, with a retention period and a deletion path, and is treated as the same classification as the content.
 - AWS activity logs (who called what, without content) are enabled in the organization's account. PraxisMesh stores its usual decision record and no raw prompts.
 - Highest classification per entry starts at Internal. Confidential needs its own approval. Restricted data, credentials and payment data are never sent.
@@ -194,7 +223,7 @@ One organization has its own AWS account, role, adapter instance, service accoun
 | Timeout or connection lost after sending | No automatic retry; reservation stays charged; suspend with `provider_outcome_unknown` |
 | Credential expired or access denied | Suspend with `provider_credentials_unavailable` or `provider_access_denied`; owner alert |
 | Model removed or retired by the provider, or model or region mismatched | Suspend with `provider_model_unavailable` or `provider_response_mismatch`; entry disabled; no other entry is selected |
-| Account, retention, storage or destination check failed, stale or unknown | Refuse new tasks; suspend running tasks at the next call with `provider_policy_unverified`; owner alert |
+| Account, retention, guardrail, storage or destination check failed, stale or unknown | Refuse new tasks; suspend running tasks at the next call with `provider_policy_unverified`; owner alert |
 | Provider refuses the content | Step fails and is recorded; it is not sent elsewhere |
 
 A person may choose another qualified entry through a reviewed catalogue change, including the local one, after the usual checks. A fallback list that crosses provider, location, routing mode or endpoint does not load.
@@ -220,15 +249,17 @@ The core uses only: messages, client-side tool definitions, a stop reason and us
 
 The recommendation holds only if these facts are true. Each needs an answer from public provider documentation, with source, date and reader, before this record is accepted. Reading documentation needs no AWS account, call or spending. None is a test result.
 
+"Documented" means the reviewer found the documentation answer; the named remainder is still to be shown in qualification. Two facts are checked, two are documented with a remainder, one is partly documented and six are open.
+
 | ID | Fact | Status on 2026-12-25 | If the answer is no or stays unknown |
 | --- | --- | --- | --- |
 | PF-01 | E1 accepts short-lived IAM role sessions, and permission can be limited to chosen models, endpoint and locations | Open; exact IAM capability not verified in the review | K1 with E1 is not feasible; compare E2 again |
 | PF-02 | Retention settings are endpoint- and region-specific, with project overrides and model defaults | Checked by the reviewer; sources above | Not applicable |
-| PF-03 | The value in force at each level can be read with read-only permission, and zero can be set explicitly per project | Open | Zero cannot be shown; no activation where zero is required |
-| PF-04 | It can be determined which models are incompatible with zero retention | Open | Treat the model as incompatible |
-| PF-05 | Every feature of the endpoint that keeps state is documented and can be left unused or switched off | Open | The endpoint is refused |
+| PF-03 | The value in force at each level can be read with read-only permission, and zero can be set explicitly per project | Documented (comment 8076363592): `GetAccountDataRetention` and `GetProject` in both namespaces, and explicit project configuration. Remainder for M03, M07 and M10: exact resource scoping | Zero cannot be shown; no activation where zero is required |
+| PF-04 | It can be determined which models are incompatible with zero retention | Documented (comment 8076363592): each model's `allowed_modes`, with eligibility specific to account and model. Remainder for M07 and M10: the selected model and account, never inferred from the family | Treat the model as incompatible |
+| PF-05 | Every feature of the endpoint that keeps state is documented and can be left unused or switched off | Open; full feature inventory missing. Known so far (comment 8076363592): `store=false` on the Responses API alone is not enough for zero retention | The endpoint is refused |
 | PF-06 | Cross-region processing can place retained data in destination regions | Checked by the reviewer; sources above | Not applicable |
-| PF-07 | The complete destination set is published for each routing mode, and it is documented which region's retention setting applies | Open | Only single-region routing is possible |
+| PF-07 | The complete destination set is published for each routing mode, and it is documented which region's retention setting applies | Partly documented (comment 8076363592): the AWS article documents source-region retention. Still open: the complete destination list | Only single-region routing is possible |
 | PF-08 | Whether the reply or an activity record reports the actual processing region | Open | The record stays `not_reported`; the design still holds |
 | PF-09 | What invocation logging covers for E1, and that its state can be read | Open | Logging cannot be shown to be off; the endpoint is refused |
 | PF-10 | The host can reach E1 through a private endpoint, or through a public name that can be allowlisted | Open; private networking not verified in the review | M02 has no enforceable route; the adapter is not feasible |
@@ -260,13 +291,14 @@ These take effect only if this record is approved. Earlier texts are unchanged a
 | --- | --- |
 | E1 lacks an approved model, private networking or a mandatory log control (M04, M07) | Use E2 for the affected entries |
 | No acceptable short-lived credential source exists for the organization's host | Do not activate; host PraxisMesh where a workload role is available |
+| The organization cannot apply a complete, separately administered retention guardrail | Do not activate any entry that requires zero retention |
 | Three or more external providers are in use | Compare the adapters with LiteLLM again |
 
 ## Implementation and verification
 
 Build tasks M01 to M12 are in [PM-REV-031 section 5](../reviews/2026-12-25-model-roles-bedrock-design-package.md#5-build-plan-after-the-first-working-version), after the first working version. Nothing here authorizes an AWS account, spending, credentials, product code or external model use.
 
-Before approval: an answer to every open [provider fact](#provider-facts-needed-before-acceptance), independent review, approval of ADR 0023 and the ADRs it builds on, individual control reconciliation for this route, and the RM-08 gates in [PM-46](../REMEDIATION_BLOCKERS.md) (BL-004 to BL-008). Switch-on additionally needs an owner answer to OD-02 that permits it, and activation for any real work needs independent acceptance of the boundary evidence.
+Before approval: an answer to every open or partly documented [provider fact](#provider-facts-needed-before-acceptance), independent review, approval of ADR 0023 and the ADRs it builds on, individual control reconciliation for this route, and the RM-08 gates in [PM-46](../REMEDIATION_BLOCKERS.md) (BL-004 to BL-008). Switch-on additionally needs an owner answer to OD-02 that permits it, and activation for any real work needs independent acceptance of the boundary evidence.
 
 ## Related documentation
 
@@ -281,3 +313,4 @@ Before approval: an answer to every open [provider fact](#provider-facts-needed-
 | --- | --- | --- |
 | 0.1 | 2026-12-25 | Proposed optional enterprise provider decision requested in comment 8074962682; unreviewed |
 | 0.2 | 2026-12-25 | Corrections from review comment 8075244674: explicit effective retention policy, stateful storage separated from logging, complete destination set, no inferred region, provider facts needed before acceptance; corrections unreviewed |
+| 0.3 | 2026-12-25 | Additions from review comment 8076363592: mandatory preventive retention guardrail with separate administration, explicit project on every request, model- and account-specific eligibility, service-terms limit on zero retention claims, updated PF-03, PF-04, PF-05 and PF-07, deferral does not block other reviews; unreviewed |
