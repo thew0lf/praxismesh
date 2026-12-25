@@ -3,8 +3,8 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-30 |
-| Revision | 0.2 |
-| Updated | 2026-12-20 |
+| Revision | 0.3 |
+| Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved design; qualification and verification pending |
 
@@ -71,6 +71,7 @@ These are design references, not additional mandatory certification frameworks.
 - [AI threat defense](AI_THREAT_DEFENSE.md)
 - [Delivery scope](DELIVERY_SCOPE.md)
 - [Senior AI engineering review](reviews/2026-12-20-senior-ai-engineering.md)
+- [Proposed RM-10 qualification design: ADR 0020 and PM-REV-028](adr/0020-ai-qualification-independent-review.md) (Proposed, unreviewed; acceptance criteria above unchanged)
 
 ## Revision history
 
@@ -78,3 +79,4 @@ These are design references, not additional mandatory certification frameworks.
 | --- | --- | --- |
 | 0.1 | 2026-12-20 | Proposed qualification, execution and model lifecycle refinements |
 | 0.2 | 2026-12-20 | Recorded owner approval |
+| 0.3 | 2026-12-25 | Linked the proposed, unreviewed RM-10 design; approved design and acceptance criteria unchanged |

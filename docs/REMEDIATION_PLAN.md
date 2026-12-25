@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-37 |
-| Revision | 0.93 |
+| Revision | 0.94 |
 | Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved treatment plan; execution and independent acceptance pending |
@@ -30,7 +30,7 @@ Owner approved all twelve treatment packages on 2026-12-20. Work in dependency-a
 | RM-06 | 16 | Design package proposed, unreviewed: [ADR 0017](adr/0017-knowledge-integrity-data-lifecycle.md), [PM-REV-025](reviews/2026-12-25-rm06-design-package.md); owner decisions OD-09 and OD-10 open; all 16 findings and SR-09, SR-11 open |
 | RM-07 | 19 | Design package proposed, unreviewed: [ADR 0018](adr/0018-secure-delivery-supply-chain.md), [PM-REV-026](reviews/2026-12-25-rm07-design-package.md); owner decisions OD-11 to OD-13 open; all 19 findings, SR-08 and BL-009 open |
 | RM-09 | 16 | Design package proposed, unreviewed: [ADR 0019](adr/0019-operational-security-backup-recovery.md), [PM-REV-027](reviews/2026-12-25-rm09-design-package.md); owner decisions OD-14 and OD-15 open, OD-10 note added; all 16 findings and SR-14, SR-16, SR-17, SR-18 open |
-| RM-10 | 7 | Planned |
+| RM-10 | 7 | Design package proposed, unreviewed: [ADR 0020](adr/0020-ai-qualification-independent-review.md), [PM-REV-028](reviews/2026-12-25-rm10-design-package.md); owner decisions OD-16 and OD-17 open; all 7 findings open |
 | RM-11 | 7 | Planned |
 | RM-12 | 1 | Planned |
 | **Total** | **140** | Individual dispositions in PM-31 |
@@ -471,3 +471,4 @@ RM-08 decomposition follow-up: [PM-45](CONTROL_IMPLEMENTATION_DESIGN.md#rm-08-in
 | 0.91 | 2026-12-25 | Recorded the proposed RM-05 design corrections from review comment 8069388467 |
 | 0.92 | 2026-12-25 | Recorded the proposed RM-07 design package under the owner direction in comment 8068053706 |
 | 0.93 | 2026-12-25 | Recorded the proposed RM-09 design package under the owner direction in comment 8068053706 |
+| 0.94 | 2026-12-25 | Recorded the proposed RM-10 design package under the owner direction in comment 8068053706 |

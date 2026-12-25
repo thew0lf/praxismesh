@@ -23,6 +23,7 @@ These records document previously approved architectural direction. Implementati
 | [0017](0017-knowledge-integrity-data-lifecycle.md) | Knowledge integrity, data classification and lifecycle for the first version (Proposed, unreviewed; RM-06) |
 | [0018](0018-secure-delivery-supply-chain.md) | Secure delivery, licensing and supply-chain integrity for the first version (Proposed, unreviewed; RM-07) |
 | [0019](0019-operational-security-backup-recovery.md) | Operational security, backup and recovery for the first version (Proposed, unreviewed; RM-09) |
+| [0020](0020-ai-qualification-independent-review.md) | AI qualification, requalification and independent review for the first version (Proposed, unreviewed; RM-10) |
 
 Records 0012 onward are proposed decisions awaiting owner decision and independent review; they are not approved direction.
 

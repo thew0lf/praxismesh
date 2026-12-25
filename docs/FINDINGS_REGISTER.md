@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-31 |
-| Revision | 0.17 |
+| Revision | 0.18 |
 | Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Active tracking register |
@@ -199,6 +199,10 @@ Apply [PM-35](REMEDIATION_PROCESS.md) after the specialist design reviews. Recon
 
 [PM-REV-027](reviews/2026-12-25-rm09-design-package.md) records a proposed, unreviewed design treatment and closing-evidence plan for all sixteen RM-09 findings and SR-14, SR-16, SR-17, SR-18, with proposed [ADR 0019](adr/0019-operational-security-backup-recovery.md). No disposition changes; all sixteen remain open.
 
+## RM-10 treatment evidence
+
+[PM-REV-028](reviews/2026-12-25-rm10-design-package.md) records a proposed, unreviewed design treatment and closing-evidence plan for all seven RM-10 findings (AI-01, AI-05, AI-07, AI-08, AI-11, PR-08, TA-05), with proposed [ADR 0020](adr/0020-ai-qualification-independent-review.md). No disposition changes; all seven remain open.
+
 ## Follow-up
 
 - Assign accountable owners and affected milestones before implementation.
@@ -227,3 +231,4 @@ Apply [PM-35](REMEDIATION_PROCESS.md) after the specialist design reviews. Recon
 | 0.15 | 2026-12-25 | Recorded the proposed RM-05 design corrections from review comment 8069388467 without changing dispositions |
 | 0.16 | 2026-12-25 | Linked proposed RM-07 design package without changing dispositions |
 | 0.17 | 2026-12-25 | Linked proposed RM-09 design package without changing dispositions |
+| 0.18 | 2026-12-25 | Linked proposed RM-10 design package without changing dispositions |
