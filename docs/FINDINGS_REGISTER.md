@@ -3,7 +3,7 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-31 |
-| Revision | 0.12 |
+| Revision | 0.13 |
 | Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Active tracking register |
@@ -183,6 +183,10 @@ Apply [PM-35](REMEDIATION_PROCESS.md) after the specialist design reviews. Recon
 
 [PM-REV-023](reviews/2026-12-25-rm04-design-package.md) records a proposed, unreviewed design treatment and closing-evidence plan for all thirteen RM-04 findings and SR-03, SR-04, SR-05, SR-07, SR-15, with proposed [ADR 0015](adr/0015-governed-agent-execution-tool-model-access.md). No disposition changes; all thirteen remain open.
 
+## RM-05 treatment evidence
+
+[PM-REV-024](reviews/2026-12-25-rm05-design-package.md) records a proposed, unreviewed design treatment and closing-evidence plan for all ten RM-05 findings and SR-06, SR-10, SR-12, with proposed [ADR 0016](adr/0016-task-state-approval-effect-reconciliation.md). No disposition changes; all ten remain open.
+
 ## Follow-up
 
 - Assign accountable owners and affected milestones before implementation.
@@ -206,3 +210,4 @@ Apply [PM-35](REMEDIATION_PROCESS.md) after the specialist design reviews. Recon
 | 0.10 | 2026-12-20 | Linked RM-08 control design evidence without closing findings |
 | 0.11 | 2026-12-25 | Linked proposed RM-02 design package without changing dispositions |
 | 0.12 | 2026-12-25 | Linked proposed RM-03 and RM-04 design packages without changing dispositions |
+| 0.13 | 2026-12-25 | Linked proposed RM-05 design package without changing dispositions |
