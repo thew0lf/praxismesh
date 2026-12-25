@@ -3,8 +3,8 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-09 |
-| Revision | 0.6 |
-| Updated | 2026-12-20 |
+| Revision | 0.7 |
+| Updated | 2026-12-25 |
 | Owner | GGCLTMGT |
 | Status | Design baseline; implementation and independent acceptance pending |
 
@@ -54,6 +54,8 @@ Apply the owner-approved [PM-REV-014](reviews/2026-12-20-performance-reliability
 
 Use pgBackRest, PostgreSQL write-ahead log archiving, encrypted Restic backups, Git remotes and independent local/off-site copies. Actual recovery capability must be tested. Retention may be adjusted to satisfy applicable legal and client requirements.
 
+Proposed for the first version, unreviewed: [ADR 0019](adr/0019-operational-security-backup-recovery.md) keeps these targets as design targets and proposes 15-minute encrypted restic snapshots of one consistent manifest, an owner-held external copy (OD-14) and automated monthly restore verification, without pgBackRest until measurement requires it. It states that the 15-minute recovery point holds only while the host disk survives, and replaces the 12-month monthly recovery points for the first version with the retention period chosen under OD-10, so that deleted content does not persist for a year. The targets above are unchanged until that decision is approved.
+
 ## Cost model
 
 Estimate compute, storage, data transfer, backups, IP/networking, identity and inference separately. Solo should minimize operational overhead; Team and Enterprise enable additional capacity and services when necessary.
@@ -85,3 +87,4 @@ Use private services, scoped identities, encrypted storage and backups, separate
 | 0.4 | 2026-12-20 | Added OCI Solo reference profile and free-tier qualification |
 | 0.5 | 2026-12-20 | Scoped operational objectives to PraxisMesh resources |
 | 0.6 | 2026-12-20 | Recorded approved project-scoped reliability and capacity treatments |
+| 0.7 | 2026-12-25 | Linked the proposed RM-09 recovery design (ADR 0019); targets unchanged |
