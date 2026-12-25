@@ -150,10 +150,12 @@ def child_environment() -> dict[str, str]:
     return environment
 
 
-def git(source: Path, *args: str) -> str:
+def git(source: Path, *args: str, stdin: str = "", **variables: str) -> str:
+    """Run Git in source, with these environment variables added, and return its output."""
     result = subprocess.run(
-        ["git", "-C", str(source), *args], capture_output=True, env=child_environment()
-    )
+        ["git", "-C", str(source), *args], input=os.fsencode(stdin), capture_output=True,
+        env=child_environment() | variables,
+    )  # fmt: skip
     if result.returncode != 0:
         raise ScanError(f"git {args[0]} failed: {os.fsdecode(result.stderr).strip()}")
     return os.fsdecode(result.stdout)
@@ -347,25 +349,35 @@ def commit_messages(source: Path, revisions: list[str]) -> dict[str, str]:
     return {commit: message for commit, _, message in entries}
 
 
+def read_tags(source: Path, kind: str, name: str) -> tuple[dict[str, str], str]:
+    """Follow annotated tags from an object of this kind.
+
+    Return the content of each tag on the way and the name of the object at the end.
+    """
+    contents = {}
+    while kind == "tag":  # a tag can point at another tag
+        contents[name] = git(source, "cat-file", "tag", name)
+        header = contents[name].partition("\n\n")[0].strip()
+        fields = dict(line.split(" ", 1) for line in header.split("\n"))
+        kind, name = fields["type"], fields["object"]
+    return contents, name
+
+
 def tag_messages(source: Path, commits: Iterable[str]) -> dict[str, str]:
     """Return the content of every annotated tag that points at one of the commits."""
     messages = {}
     refs = git(source, "for-each-ref", "--format=%(objecttype) %(objectname)", "refs/tags")
     for ref in refs.splitlines():
-        kind, name = ref.split()
-        found = {}
-        while kind == "tag":  # a tag can point at another tag
-            found[name] = git(source, "cat-file", "tag", name)
-            header = found[name].partition("\n\n")[0].strip()
-            fields = dict(line.split(" ", 1) for line in header.split("\n"))
-            kind, name = fields["type"], fields["object"]
-        if name in commits:
-            messages |= found
+        contents, target = read_tags(source, *ref.split())
+        if target in commits:
+            messages |= contents
     return messages
 
 
-def scan_messages(scanner: Path, source: Path, commits: dict[str, str]) -> list[Finding]:
-    tags = tag_messages(source, commits)
+def scan_messages(
+    scanner: Path, commits: dict[str, str], tags: dict[str, str]
+) -> list[Finding]:
+    """Scan the messages of commits and the contents of tags, both by object name."""
     contents = ((name, os.fsencode(text)) for name, text in (commits | tags).items())
     return [
         make_finding(
@@ -400,7 +412,7 @@ def scan_commits(
     commits_with_files = len({commit for commit, _ in paths})
     check_coverage(log, commits_with_files)
     findings += scan_inline_allow(source, revisions)
-    findings += scan_messages(scanner, source, commits)
+    findings += scan_messages(scanner, commits, tag_messages(source, commits))
     findings += scan_paths(rules, paths)
     return CommitScan(len(commits), commits_with_files, findings)
 

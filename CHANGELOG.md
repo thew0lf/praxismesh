@@ -15,4 +15,6 @@
 
 - Added a scan of the complete history of a repository that writes a redacted record (build task D02). The public repository has not been scanned with it yet.
 
+- Added local hooks that scan staged files before a commit and every outgoing commit and tag before a push, and a bootstrap script that enables them (build task D03). The bootstrap waits for the scanner checksum.
+
 No runtime release has been published.

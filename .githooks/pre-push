@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: Apache-2.0
+# Scan every commit and tag that is sent. Enable with: bash tools/delivery/bootstrap.sh
+set -euo pipefail
+
+exec python3 "$(dirname -- "${BASH_SOURCE[0]}")/../tools/delivery/hooks.py" pre-push "$@"

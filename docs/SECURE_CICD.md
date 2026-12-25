@@ -3,8 +3,8 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-25 |
-| Revision | 0.6 |
-| Date | 2026-12-25 |
+| Revision | 0.7 |
+| Date | 2026-12-26 |
 | Owner | GGCLTMGT |
 | Status | Owner-approved design; implementation and independent verification pending |
 
@@ -53,6 +53,8 @@ Immediately revoke/rotate exposed credentials, contain disclosure, notify respon
 
 2026-12-25: proposed [ADR 0018](adr/0018-secure-delivery-supply-chain.md) and design package [PM-REV-026](reviews/2026-12-25-rm07-design-package.md) apply these layers to the PraxisMesh repository and the product's publication check for the first version. Both are unreviewed and unapproved; no control above is configured or verified.
 
+2026-12-26: the [local pre-commit and pre-push hooks](../tools/delivery/README.md#local-hooks) for this repository are built. They are not independently verified, and each contributor must enable them.
+
 ## Acceptance criteria
 
 - [ ] Test staged and outgoing-history detection using synthetic secrets and sensitive data.
@@ -79,3 +81,4 @@ Immediately revoke/rotate exposed credentials, contain disclosure, notify respon
 | 0.4 | 2026-12-20 | Linked proposed platform release qualification |
 | 0.5 | 2026-12-20 | Linked technology-aware scanner requirements and fail-closed gates |
 | 0.6 | 2026-12-25 | Linked proposed RM-07 ADR 0018 and design package; no requirement changed |
+| 0.7 | 2026-12-26 | Linked the local hooks built in task D03; no requirement changed |

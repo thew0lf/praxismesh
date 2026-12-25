@@ -30,8 +30,37 @@ Limits:
 
 - The Gitleaks default rules ignore the content of some paths, such as `vendor`, images and PDF files; path rules still apply there.
 - Compressed or encoded content, such as an archive, is not unpacked.
-- `range` does not see the message of a new tag on a commit outside the range.
+- `range` does not see the message of a new tag on a commit outside the range. The `pre-push` hook does.
 - `dir` leaves out `.git` and the `.tools` directory of this repository.
+
+## Local hooks
+
+```bash
+bash tools/delivery/bootstrap.sh
+```
+
+This installs the [pinned scanner](#install-the-pinned-scanner), writes two small launchers to `praxis-hooks` in the `.git` directory and sets `core.hooksPath` to that directory for this clone. The launchers run the hooks in `.githooks` of the current worktree, whatever their file mode. If any step fails, or if `core.hooksPath` already has another value in your local, global or system Git settings, that setting is not changed. Hooks in `.git/hooks` no longer run afterwards.
+
+| Hook | What it scans |
+| --- | --- |
+| `pre-commit` | The complete staged content and the path of every file that is added or changed compared with the current `HEAD` |
+| `pre-push` | Every commit that is sent, as in a `range` scan, and the content of each annotated tag that is sent. For a new branch or tag these are all commits that the remote does not have; the hook asks the remote with `git ls-remote`, which can need a second login. Deleting a remote branch or tag needs no scan |
+
+A hook accepts only the scanner in `.tools/bin` in the version from `tools.lock`. It stops the commit or push if there is a finding, if the scanner is missing or has another version, or if the scan cannot be completed. Each finding is shown as its fingerprint, never with the matched value:
+
+- **Real credential in a staged file:** remove it from the file and stage the file again.
+- **Real credential in a commit:** a later commit that removes it is not enough. Rewrite the commits that were not pushed. If any of them has left your computer, follow the [exposure response](../../docs/SECURE_CICD.md#exposure-response).
+- **Synthetic fixture:** generate the value at run time instead. If that is not possible, add the fingerprint to `.gitleaksignore`. The commit and the push need one line each, because only the second fingerprint names the commit.
+
+The hooks are early feedback, not enforcement. They do not run with `--no-verify` or in a clone without the bootstrap. If you move the clone, Git no longer finds the launchers and skips them without a message: run `git config --unset core.hooksPath` and then the bootstrap again.
+
+Each linked worktree uses its own `.githooks` and needs its own scanner. Until you run the bootstrap there, the hooks stop every commit and push. They also stop on a branch that has no `.githooks` directory.
+
+`pre-commit` has these gaps, which `pre-push` covers:
+
+- It does not see the commit message.
+- Git does not run it for a merge without conflicts.
+- With `git commit --amend` it does not scan again what the amended commit already contains, because it compares with the current `HEAD`.
 
 ## Scan the complete history of a repository
 

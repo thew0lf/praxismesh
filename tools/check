@@ -13,7 +13,7 @@ run() {
   "$@" || failed+=("$name")
 }
 
-run "Shell scripts" shellcheck tools/check tools/delivery/*.sh
+run "Shell scripts" shellcheck tools/check tools/delivery/*.sh .githooks/*
 
 # The full crosswalk report is long, so it is shown only when the check fails.
 printf '== Control crosswalk\n'

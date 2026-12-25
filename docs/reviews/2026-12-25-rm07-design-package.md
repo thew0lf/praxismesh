@@ -3,8 +3,8 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-REV-026 |
-| Revision | 0.3 |
-| Updated | 2026-12-25 |
+| Revision | 0.4 |
+| Updated | 2026-12-26 |
 | Owner | GGCLTMGT |
 | Status | Proposed; author-level; unreviewed; no acceptance, approval or test result claimed |
 | Package | [RM-07](../REMEDIATION_PLAN.md#rm-07--secure-delivery-licensing-and-supply-chain-integrity) |
@@ -65,7 +65,7 @@ Waiting never means waived; each blocks the named gate until verified.
 
 ## 3. Build plan
 
-Same repository layout and test conventions as PM-REV-021 section 3, plus `tools/delivery/` (delivery scripts using only the Python standard library until B01 exists), `supply-chain/` (policy, review records, exceptions), `config/scanner/`, `.githooks/` and `.github/`. Test IDs are `D<task>-P<n>` (positive) and `D<task>-N<n>` (negative). Gates are tested by running the real scripts and scanners against synthetic fixture repositories created in temporary directories; repository rule tests run against the real repository with synthetic content and are recorded with pull request and commit identifiers. D01 and D02 have been started; their state is under each task.
+Same repository layout and test conventions as PM-REV-021 section 3, plus `tools/delivery/` (delivery scripts using only the Python standard library until B01 exists), `supply-chain/` (policy, review records, exceptions), `config/scanner/`, `.githooks/` and `.github/`. Test IDs are `D<task>-P<n>` (positive) and `D<task>-N<n>` (negative). Gates are tested by running the real scripts and scanners against synthetic fixture repositories created in temporary directories; repository rule tests run against the real repository with synthetic content and are recorded with pull request and commit identifiers. D01, D02 and D03 have been started; their state is under each task.
 
 ### Combined order with RM-02 to RM-06
 
@@ -115,6 +115,7 @@ D01 to D05 are the "RM-07 repository bootstrap safeguards" that PM-REV-021 makes
 - **Depends on:** D01.
 - **Tests:** D03-P1 a clean commit and push succeed. D03-N1 a staged synthetic secret blocks the commit. D03-N2 a secret added in one commit and removed in the next blocks the push (intermediate commit). D03-N3 a new branch containing an older secret commit not on the remote is blocked. D03-N4 a tag pointing at a commit with a secret is blocked. D03-N5 a missing scanner makes the hook fail, not pass. D03-N6 a state file blocks the commit.
 - **Done when:** all tests pass in a scratch repository with a local bare remote.
+- **As built (2026-12-26, unreviewed):** both hooks call `tools/delivery/hooks.py`, which reuses the D01 scan. They accept only the scanner in `.tools/bin` in the locked version. For a new ref, or a remote value that was never fetched, the push hook asks the remote for its refs instead of trusting remote-tracking refs, which can be from an earlier address. It also scans the content of each annotated tag that is sent, which closes the gap noted under D01. Git skips a hook that is missing or not executable, so `core.hooksPath` names launchers that the bootstrap writes in the `.git` directory. They run `.githooks` of the current worktree and stop if it is missing, so a checkout, a reset or a new worktree cannot switch the hooks off. `bootstrap.sh` sets `core.hooksPath` last, so a failed installation does not enable the hooks, and it does not replace another value from local, global or system settings. Limits are in the [delivery tools page](../../tools/delivery/README.md#local-hooks). Not done yet: a bootstrap in a real clone, which waits for the Gitleaks checksum (D01).
 
 ### D04 — CI workflow and workflow policy
 
@@ -256,3 +257,4 @@ Not in the first version, and why: a separate CI server or a self-hosted runner 
 | 0.1 | 2026-12-25 | Proposed RM-07 design package; author-level, unreviewed |
 | 0.2 | 2026-12-25 | Recorded how D01 was built and what is outstanding, and the owner approval of ADR 0012 under Builds on; plan unchanged |
 | 0.3 | 2026-12-25 | Recorded how D02 was built and that the scan of the public repository is outstanding; plan unchanged |
+| 0.4 | 2026-12-26 | Recorded how D03 was built and what is outstanding; plan unchanged |

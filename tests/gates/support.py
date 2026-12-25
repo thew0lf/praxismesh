@@ -67,12 +67,17 @@ class RepositoryTest(TemporaryDirectoryTest):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content, encoding="utf-8")
 
-    def git(self, *args: str) -> str:
+    def try_git(self, *args: str) -> subprocess.CompletedProcess[str]:
         identity = ("-c", "user.name=Synthetic", "-c", "user.email=synthetic@example.invalid")
         return subprocess.run(
             ["git", *identity, *args], cwd=self.source, env=scan.child_environment(),
-            check=True, capture_output=True, text=True,
-        ).stdout.strip()  # fmt: skip
+            capture_output=True, text=True,
+        )  # fmt: skip
+
+    def git(self, *args: str) -> str:
+        result = self.try_git(*args)
+        result.check_returncode()
+        return result.stdout.strip()
 
     def start_repository(self) -> str:
         self.git("init", "--quiet", "--initial-branch=main")

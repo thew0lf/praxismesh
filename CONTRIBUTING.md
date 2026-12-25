@@ -6,4 +6,10 @@ All contributions must satisfy [secure CI/CD and repository data loss prevention
 
 Run `bash tools/check` before proposing a change; it runs every automated check and test and needs Python 3.12, Node, Git, Gitleaks and ShellCheck. See [delivery tools](tools/delivery/README.md) for secret scanning.
 
+## Local commit and push hooks
+
+Run `bash tools/delivery/bootstrap.sh` once in each clone and linked worktree. It installs the pinned scanner and enables two hooks: one scans staged files before a commit, the other scans every outgoing commit and tag before a push. They are early feedback and can be skipped, so they do not replace the checks on a pull request. See [local hooks](tools/delivery/README.md#local-hooks) for what they cover and what to do when one stops you. Until the scanner checksum is recorded in `tools.lock`, the bootstrap stops without enabling the hooks.
+
+## Engineering standards
+
 Review the [software engineering standards](docs/SOFTWARE_ENGINEERING.md) alongside the approved architecture, testing and license requirements. The software engineering direction is approved; topology and implementation require qualification and independent verification.
