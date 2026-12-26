@@ -35,6 +35,7 @@ RULES = ROOT / "config" / "scanner" / "base.toml"
 sys.path.insert(0, str(DELIVERY))
 import install_tools  # noqa: E402
 import scan  # noqa: E402
+from check_workflows import Parser  # noqa: E402
 
 # A scanner that finds nothing: it writes an empty report to the requested path.
 STUB_SCANNER = """#!/bin/sh
@@ -99,8 +100,7 @@ class InstallToolsTest(TemporaryDirectoryTest):
 
     @unittest.skipUnless(
         os.environ.get("PRAXIS_NETWORK_TESTS") == "1",
-        "needs network access and a recorded SHA-256 to install the real tools; "
-        "set PRAXIS_NETWORK_TESTS=1",
+        "needs network access to install the real tools; set PRAXIS_NETWORK_TESTS=1",
     )
     def test_D01_P1_real_tools_install_from_the_repository_lock(self) -> None:
         result = self.run_installer()
@@ -108,17 +108,52 @@ class InstallToolsTest(TemporaryDirectoryTest):
         for tool in tomllib.loads(LOCK.read_text(encoding="utf-8"))["tool"]:
             self.assertIn(f"installed {tool['name']} {tool['version']}", result.stdout)
 
-    def test_D01_P1_review_record_matches_the_lock(self) -> None:
-        reviews = (ROOT / "supply-chain" / "reviews.yaml").read_text(encoding="utf-8")
-        records = {
-            record.split("\n", 1)[0].strip(): record
-            for record in reviews.split("- name:")[1:]
-        }
-        for tool in tomllib.loads(LOCK.read_text(encoding="utf-8"))["tool"]:
-            record = records[tool["name"]]
-            self.assertIn(f'version: "{tool["version"]}"\n', record)
-            self.assertIn(f'sha256: "{tool["sha256"]}"\n', record)
-            self.assertIn(f"source: {tool['url']}\n", record)
+    def test_D01_P1_review_records_match_the_lock(self) -> None:
+        text = (ROOT / "supply-chain" / "reviews.yaml").read_text(encoding="utf-8")
+        fields = ("name", "platform", "version", "sha256", "source")
+        records = [
+            tuple(record[field] for field in fields)
+            for record in Parser(text).document()["reviews"]
+            if record["use"] == "tool"
+        ]
+        entries = [
+            (tool["name"], tool["platform"], tool["version"], tool["sha256"], tool["url"])
+            for tool in tomllib.loads(LOCK.read_text(encoding="utf-8"))["tool"]
+        ]
+        self.assertEqual(sorted(records), sorted(entries))
+
+    def test_D01_P1_repository_lock_is_complete_for_each_supported_machine(self) -> None:
+        versions = set()
+        for machine, archive in (("x86_64", "x64"), ("aarch64", "arm64")):
+            with (
+                self.subTest(machine),
+                mock.patch("platform.system", return_value="Linux"),
+                mock.patch("platform.machine", return_value=machine),
+            ):
+                [tool] = install_tools.load_lock(LOCK)  # refuses an entry without a checksum
+                self.assertEqual(tool.name, "gitleaks")
+                self.assertTrue(tool.url.endswith(f"_{tool.version}_linux_{archive}.tar.gz"))
+                versions.add(tool.version)
+        self.assertEqual(len(versions), 1)
+
+    def test_D01_P1_entry_for_this_machine_is_installed(self) -> None:
+        # The other entry has the wrong checksum, so using it would fail.
+        other = self.lock_entry("alpha", platform="other-machine", sha256="0" * 64)
+        own = self.lock_entry("alpha")  # built last, because both use the same archive
+        for name, entries in {"last": (other, own), "first": (own, other)}.items():
+            with self.subTest(name):
+                result = self.install(*entries)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(result.stdout.count("installed alpha 1.2.3"), 1)
+
+    def test_D01_N1_two_entries_for_one_machine_install_nothing(self) -> None:
+        result = self.install(self.lock_entry("alpha"), self.lock_entry("alpha"))
+        self.assert_nothing_installed(result, "alpha: more than one entry for")
+
+    def test_D01_N1_missing_checksum_for_another_machine_installs_nothing(self) -> None:
+        other = self.lock_entry("alpha", platform="other-machine", sha256="")
+        result = self.install(self.lock_entry("alpha"), other)
+        self.assert_nothing_installed(result, "alpha: no SHA-256 is recorded")
 
     def test_D01_N1_altered_checksum_installs_nothing(self) -> None:
         altered = self.lock_entry("beta", sha256="0" * 64)

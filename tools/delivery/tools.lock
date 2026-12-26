@@ -1,15 +1,25 @@
 # SPDX-License-Identifier: Apache-2.0
 # Delivery tools, in TOML. install-tools.sh installs exactly these.
-# The review record for each tool is in supply-chain/reviews.yaml; change both together.
-#
-# An empty sha256 means that nobody has recorded the checksum yet. The installer
-# then refuses to install anything. See tools/delivery/README.md for how to record it.
+# A tool has one entry for each platform, all with the same version. The platform is
+# the system and machine name that Python reports.
+# Each entry has a review record in supply-chain/reviews.yaml; change both together.
+# See tools/delivery/README.md for how to move to another version. The installer
+# refuses to install anything while a sha256 is empty.
 
 [[tool]]
 name = "gitleaks"
 version = "8.16.0"
 platform = "linux-x86_64"
 url = "https://github.com/gitleaks/gitleaks/releases/download/v8.16.0/gitleaks_8.16.0_linux_x64.tar.gz"
-sha256 = ""
+sha256 = "f8d4fabedaeaabd2a3e7e7b96394b8ddeff0be32941a1719aedee08fc8678601"
+member = "gitleaks"
+version_args = ["version"]
+
+[[tool]]
+name = "gitleaks"
+version = "8.16.0"
+platform = "linux-aarch64"
+url = "https://github.com/gitleaks/gitleaks/releases/download/v8.16.0/gitleaks_8.16.0_linux_arm64.tar.gz"
+sha256 = "19c6ec580630a96bc2fd7116c845cb0a3c643492df8293e4e2c185b1e877c0b2"
 member = "gitleaks"
 version_args = ["version"]

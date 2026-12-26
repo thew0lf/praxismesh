@@ -1,27 +1,46 @@
 # SPDX-License-Identifier: Apache-2.0
 # Review records for third-party components (PM-33, ADR 0018).
-# A null reviewer means that no person has reviewed the record yet. A licence is verified
-# only if licence_status is "verified", version is the exact version and reviewer names the
-# person; every other licence here is the expected one.
+# A null reviewer means that no person has reviewed the record yet. The licence review of a
+# component is complete only if licence_status is exactly "verified", version is the exact
+# version and reviewer names the person. Every other licence here is the expected one, unless
+# its status names the file it was compared with.
 # tools/delivery/supply_chain.py reads this file. It accepts only simple YAML: one-line
 # values and no folded blocks.
 reviews:
+  # Delivery tools, one record for each entry in tools/delivery/tools.lock.
   - name: gitleaks
     ecosystem: github-release
     version: "8.16.0"
     platform: linux-x86_64
     source: https://github.com/gitleaks/gitleaks/releases/download/v8.16.0/gitleaks_8.16.0_linux_x64.tar.gz
-    sha256: ""
-    sha256_status: to record; the release could not be downloaded when this record was written
+    sha256: "f8d4fabedaeaabd2a3e7e7b96394b8ddeff0be32941a1719aedee08fc8678601"
+    sha256_status: verified on 2026-12-25 against the downloaded archive and gitleaks_8.16.0_checksums.txt of the same release
     licence: MIT
-    licence_status: to verify against the licence file in the release archive; the Ubuntu package of Gitleaks declares the Expat (MIT) licence, but the release itself was not opened
+    licence_status: verified on 2026-12-25 against the LICENSE file in the release archive, copyright 2019 Zachary Rice; no named person has reviewed it yet
     licence_text: https://github.com/gitleaks/gitleaks/blob/v8.16.0/LICENSE
+    licence_file_sha256: "e3884b252b3bfc045e55be43a34d1e80da070bc6f804ac95bf4660e97d62ebc6"
     use: tool
     distribution: not_distributed
     integration: separate_program
     reviewer: null
     recorded: 2026-12-25
     next_review: before the first installation from tools.lock
+  - name: gitleaks
+    ecosystem: github-release
+    version: "8.16.0"
+    platform: linux-aarch64
+    source: https://github.com/gitleaks/gitleaks/releases/download/v8.16.0/gitleaks_8.16.0_linux_arm64.tar.gz
+    sha256: "19c6ec580630a96bc2fd7116c845cb0a3c643492df8293e4e2c185b1e877c0b2"
+    sha256_status: verified on 2026-12-25 against the downloaded archive and gitleaks_8.16.0_checksums.txt of the same release
+    licence: MIT
+    licence_status: to verify against the licence file in this archive; the x86_64 archive of the same release holds the MIT License
+    licence_text: https://github.com/gitleaks/gitleaks/blob/v8.16.0/LICENSE
+    use: tool
+    distribution: not_distributed
+    integration: separate_program
+    reviewer: null
+    recorded: 2026-12-26
+    next_review: before the first installation from tools.lock on this platform
 
   # Python packages in uv.lock. The lock holds the version and the digests; a review
   # writes the version it covers here.

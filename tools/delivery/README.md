@@ -52,6 +52,7 @@ Gitleaks drops every finding on a line that has its inline allow comment. The sc
 
 Limits:
 
+- The pinned Gitleaks is [much older than the newest release](#move-to-a-newer-gitleaks-version), so its default rules can miss newer credential formats.
 - The Gitleaks default rules ignore the content of some paths, such as `vendor`, images and PDF files; path rules still apply there.
 - Compressed or encoded content, such as an archive, is not unpacked.
 - `range` does not see the message of a new tag on a commit outside the range. The `pre-push` hook does. The CI job `secrets` fetches no tags; the weekly scan covers them.
@@ -63,7 +64,7 @@ Limits:
 bash tools/delivery/bootstrap.sh
 ```
 
-This installs the [pinned scanner](#install-the-pinned-scanner), writes two small launchers to `praxis-hooks` in the `.git` directory and sets `core.hooksPath` to that directory for this clone. The launchers run the hooks in `.githooks` of the current worktree, whatever their file mode. If any step fails, or if `core.hooksPath` already has another value in your local, global or system Git settings, that setting is not changed. Hooks in `.git/hooks` no longer run afterwards.
+Before the first run on a platform, the scanner needs a [review by a named person](#install-the-pinned-scanner), which the script does not check. The script installs the [pinned scanner](#install-the-pinned-scanner), writes two small launchers to `praxis-hooks` in the `.git` directory and sets `core.hooksPath` to that directory for this clone. The launchers run the hooks in `.githooks` of the current worktree, whatever their file mode. If any step fails, or if `core.hooksPath` already has another value in your local, global or system Git settings, that setting is not changed. Hooks in `.git/hooks` no longer run afterwards.
 
 | Hook | What it scans |
 | --- | --- |
@@ -98,7 +99,7 @@ Each linked worktree uses its own `.githooks` and needs its own scanner. Until y
 
 The jobs do not run the import contracts, the dependency inventory or any test yet; build tasks D06 and D08 add them. Until then, run `bash tools/check`.
 
-A finding, a failed scanner download or a scan that cannot be completed fails the job. That includes a change of main after a force-push, because the previous head is then missing. **Until the [scanner checksum](#install-the-pinned-scanner) is recorded, `secrets` and the weekly scan always fail.**
+A finding, a failed scanner download or a scan that cannot be completed fails the job. That includes a change of main after a force-push, because the previous head is then missing.
 
 [`weekly.yml`](../../.github/workflows/weekly.yml) makes the [complete history scan](#scan-the-complete-history-of-a-repository) every Monday, or when someone starts it, and shows the redacted record in the run summary. It has no memory of earlier triage: a finding that is not in the allowlist fails every run.
 
@@ -134,7 +135,7 @@ python3 tools/delivery/history_scan.py https://<host>/<owner>/<repository>.git \
   --record docs/reviews/<date>-history-scan.md --identifier PM-REV-<next free number>
 ```
 
-This makes a fresh mirror clone in a temporary directory, scans every commit reachable from any branch, tag or other ref, and writes a Markdown record: scanner version and digest, rule digest, number of commits, findings and dispositions. It needs network access for a remote address. Install the pinned scanner first; otherwise the record says that it is not qualified evidence.
+This makes a fresh mirror clone in a temporary directory, scans every commit reachable from any branch, tag or other ref, and writes a Markdown record: scanner version and digest, rule digest, number of commits, findings and dispositions. It needs network access for a remote address. [Install the pinned scanner](#install-the-pinned-scanner) first; otherwise the record says that it is not qualified evidence.
 
 Exit code 0 means every finding is allowlisted, 1 means findings need triage and 2 means the scan could not be completed and no record was written. The scan is incomplete, for example, if the commit count of Git or Gitleaks does not match, or if a ref points to a tree or a single file instead of a commit. A record that would still contain a secret, such as one in the repository address, is not written, and an existing record is never overwritten.
 
@@ -169,11 +170,27 @@ The `git log -p` fallback named in ADR 0018 is not needed.
 bash tools/delivery/install-tools.sh [--dest DIR]
 ```
 
-The default directory is `.tools/bin`. `scan.py` uses the scanner there when it exists, otherwise the `gitleaks` on `PATH`; `--scanner FILE` selects another one. A wrong or missing checksum, a missing entry for this machine or an unexpected version stops the installation before anything is installed. If a program cannot be replaced, the previous ones are restored.
+The default directory is `.tools/bin`. `scan.py` uses the scanner there when it exists, otherwise the `gitleaks` on `PATH`; `--scanner FILE` selects another one. `tools.lock` has entries for Linux on x86_64 and on 64-bit ARM (`aarch64`), and the installer takes the one for this machine. A wrong or missing checksum, a missing entry for this machine or an unexpected version stops the installation before anything is installed. If a program cannot be replaced, the previous ones are restored.
 
-**Before the first installation:** the SHA-256 of the Gitleaks release is not recorded yet, so the installer refuses to run. To record it:
+**Before the first installation on a platform:** a named person must review the record for that platform in [`reviews.yaml`](../../supply-chain/reviews.yaml), including the licence file in its archive, and then set `licence_status` to `verified` and `reviewer` to their name. No one has done this yet for either platform. **The installer does not check it.** The same review is due before anything that runs the installer: the [bootstrap](#local-hooks), the network test below, and the CI job `secrets` and the weekly scan, which install on x86_64. Opening a pull request starts that CI job.
 
-1. Download the archive named in `tools.lock` and the checksum file published with the same release.
-2. Run `sha256sum` on the archive and compare the result with the published value.
-3. Write the value in `tools.lock` and in `supply-chain/reviews.yaml`, and check the licence file in the archive.
-4. Run `PRAXIS_NETWORK_TESTS=1 bash tools/check`, which then also installs the real tools into a temporary directory.
+The checksums of both Gitleaks archives and the licence file in the x86_64 archive were compared with the official release on 2026-12-25. Still open, in this order:
+
+1. The review by a named person. For the ARM archive, its licence file has not been compared yet either.
+2. The installation from the real address, which has not been run. `PRAXIS_NETWORK_TESTS=1 bash tools/check` runs it into a temporary directory, for the platform of that machine only.
+
+### Move to a newer Gitleaks version
+
+The pinned version, 8.16.0, was published on 2023-02-26. The newest release on 2026-12-25 was 8.30.1. The default rules of the pinned version are as old as the release, so they can miss credential formats that are newer. Moving to another version is a separate reviewed change. Before it, check:
+
+1. **Release:** it is neither a draft nor a prerelease. Read the release notes of every version in between.
+2. **Archives:** download the archive for each platform and the checksum file of the same release, run `sha256sum` and compare. Check the name of the program in each archive.
+3. **Licence:** read the licence file in each archive.
+4. **Known vulnerabilities:** look for published advisories for the new version, and for the pinned one to see how urgent the change is.
+5. **Commands:** `detect` with every option [listed above](#gitleaks-commands-behind-each-mode) still exists and means the same, and `gitleaks version` prints only the version.
+6. **Output:** the exit codes, the report fields `RuleID`, `File`, `StartLine` and `Commit`, and the log text `<number> commits scanned` are unchanged. Commits without added or changed files are still not counted.
+7. **Rules:** the new version reads `base.toml` and `.gitleaks.toml` with the same meaning, including `useDefault`, path-only rules and `[rules.allowlist]`. Look for changed default rules and for new paths, file types or sizes that it skips.
+8. **Ways to hide a finding:** look for new ignore comments, ignore files, environment variables and configuration files. The inline allow comment and the fingerprints in `.gitleaksignore` still have the same form.
+9. **Binary files:** the empty lines that `scan.py` puts in front of each file still make the new version read it as text.
+
+Then change every entry in `tools.lock` and its record in `reviews.yaml` together, with an empty reviewer. After a named person has reviewed the new records, install the new version and run `PRAXIS_NETWORK_TESTS=1 bash tools/check`. The tests use the scanner in `.tools/bin`, so they cover much of points 5 to 9, but not new ways to skip or hide content. Finally, [scan the complete history](#scan-the-complete-history-of-a-repository) again and triage what the new rules find.
