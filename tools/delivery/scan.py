@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[2]
 RULES = ROOT / "config" / "scanner" / "base.toml"
 LOCK = ROOT / "tools" / "delivery" / "tools.lock"
 TOOLS = ROOT / ".tools"
+PACKAGES = ROOT / ".venv"  # uv installs the locked packages here
 PINNED_SCANNER = TOOLS / "bin" / "gitleaks"
 ALLOWLIST = ".gitleaksignore"
 
@@ -418,14 +419,16 @@ def scan_commits(
 
 
 def directory_files(source: Path) -> list[str]:
-    """List all files, except Git's own data and the installed delivery tools."""
+    """List all files, except Git's own data and what this repository installs in itself."""
 
     def stop(error: OSError) -> None:
         raise error
 
     names = []
     for folder, directories, files in os.walk(source, onerror=stop):
-        directories[:] = [d for d in directories if d != ".git" and Path(folder, d) != TOOLS]
+        directories[:] = [
+            d for d in directories if d != ".git" and Path(folder, d) not in (TOOLS, PACKAGES)
+        ]
         names += [Path(folder, name).relative_to(source).as_posix() for name in files]
     return names
 

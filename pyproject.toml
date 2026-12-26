@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: Apache-2.0
+[project]
+name = "praxismesh"
+version = "0.0.0"
+description = "Governed engineering agents, knowledge and approvals for one owner on one host"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+dependencies = []
+
+# uv.lock holds the exact versions. Every direct dependency needs a record in
+# supply-chain/reviews.yaml.
+[dependency-groups]
+dev = [
+    "coverage",
+    "license-expression",
+    "mypy",
+    "ruff",
+]
+
+[tool.uv]
+# The code runs from src/. Without a build step there is no build tool outside uv.lock.
+package = false
+# Install prebuilt wheels only, so that no package runs its own build code.
+no-build = true
+# The first version supports Linux only (ADR 0012).
+environments = ["sys_platform == 'linux'"]

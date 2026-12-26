@@ -1,6 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
 # Review records for third-party components (PM-33, ADR 0018).
-# A null reviewer means that no person has reviewed the record yet.
+# A null reviewer means that no person has reviewed the record yet. A licence is verified
+# only if licence_status is "verified", version is the exact version and reviewer names the
+# person; every other licence here is the expected one.
+# tools/delivery/supply_chain.py reads this file. It accepts only simple YAML: one-line
+# values and no folded blocks.
 reviews:
   - name: gitleaks
     ecosystem: github-release
@@ -10,9 +14,7 @@ reviews:
     sha256: ""
     sha256_status: to record; the release could not be downloaded when this record was written
     licence: MIT
-    licence_status: >-
-      to verify against the licence file in the release archive; the Ubuntu package
-      of Gitleaks declares the Expat (MIT) licence, but the release itself was not opened
+    licence_status: to verify against the licence file in the release archive; the Ubuntu package of Gitleaks declares the Expat (MIT) licence, but the release itself was not opened
     licence_text: https://github.com/gitleaks/gitleaks/blob/v8.16.0/LICENSE
     use: tool
     distribution: not_distributed
@@ -20,3 +22,130 @@ reviews:
     reviewer: null
     recorded: 2026-12-25
     next_review: before the first installation from tools.lock
+
+  # Python packages in uv.lock. The lock holds the version and the digests; a review
+  # writes the version it covers here.
+  - name: coverage
+    ecosystem: pypi
+    version: ""
+    source: https://pypi.org/project/coverage/
+    licence: Apache-2.0
+    licence_status: to verify
+    use: development
+    distribution: not_distributed
+    integration: separate_program
+    reviewer: null
+    recorded: 2026-12-26
+    next_review: with the licence policy of build task D06
+  - name: license-expression
+    ecosystem: pypi
+    version: ""
+    source: https://pypi.org/project/license-expression/
+    licence: Apache-2.0
+    licence_status: to verify
+    use: development
+    distribution: not_distributed
+    integration: imported
+    reviewer: null
+    recorded: 2026-12-26
+    next_review: with the licence policy of build task D06
+  - name: mypy
+    ecosystem: pypi
+    version: ""
+    source: https://pypi.org/project/mypy/
+    licence: MIT
+    licence_status: to verify
+    use: development
+    distribution: not_distributed
+    integration: separate_program
+    reviewer: null
+    recorded: 2026-12-26
+    next_review: with the licence policy of build task D06
+  - name: ruff
+    ecosystem: pypi
+    version: ""
+    source: https://pypi.org/project/ruff/
+    licence: MIT
+    licence_status: to verify
+    use: development
+    distribution: not_distributed
+    integration: separate_program
+    reviewer: null
+    recorded: 2026-12-26
+    next_review: with the licence policy of build task D06
+
+  # Packages that mypy needs and whose licence is not in the PM-33 list.
+  - name: pathspec
+    ecosystem: pypi
+    version: ""
+    source: https://pypi.org/project/pathspec/
+    licence: MPL-2.0
+    licence_status: to verify; reciprocal licence, needs the PM-33 compatibility review
+    use: development
+    distribution: not_distributed
+    integration: separate_program
+    reviewer: null
+    recorded: 2026-12-26
+    next_review: with the licence policy of build task D06
+  - name: typing-extensions
+    ecosystem: pypi
+    version: ""
+    source: https://pypi.org/project/typing-extensions/
+    licence: PSF-2.0
+    licence_status: to verify; permissive licence that is not in the PM-33 list
+    use: development
+    distribution: not_distributed
+    integration: separate_program
+    reviewer: null
+    recorded: 2026-12-26
+    next_review: with the licence policy of build task D06
+
+  # Planned components that are not installed yet.
+  - name: git-filter-repo
+    ecosystem: undecided
+    version: ""
+    source: https://github.com/newren/git-filter-repo
+    licence: MIT
+    licence_status: to verify
+    use: runtime
+    distribution: not_distributed
+    integration: separate_program
+    reviewer: null
+    recorded: 2026-12-26
+    next_review: before build task K08 adds it
+  - name: jsonschema
+    ecosystem: pypi
+    version: ""
+    source: https://pypi.org/project/jsonschema/
+    licence: MIT
+    licence_status: to verify
+    use: runtime
+    distribution: not_distributed
+    integration: imported
+    reviewer: null
+    recorded: 2026-12-26
+    next_review: before the first build task that needs it, planned as G02
+  - name: postgresql
+    ecosystem: ubuntu
+    version: ""
+    source: https://www.postgresql.org/
+    licence: PostgreSQL
+    licence_status: to verify; permissive licence that is not in the PM-33 list
+    use: runtime
+    distribution: not_distributed
+    integration: network_service
+    reviewer: null
+    recorded: 2026-12-26
+    next_review: before build task B02 installs it
+  - name: psycopg
+    ecosystem: pypi
+    version: ""
+    source: https://pypi.org/project/psycopg/
+    licence: LGPL-3.0-only
+    licence_status: to verify; reciprocal licence, needs the PM-33 compatibility review
+    use: runtime
+    distribution: not_distributed
+    integration: imported
+    reviewer: null
+    recorded: 2026-12-26
+    next_review: before build task B03 adds it as the database driver

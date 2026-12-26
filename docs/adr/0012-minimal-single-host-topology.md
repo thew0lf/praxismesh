@@ -3,8 +3,8 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-ADR-0012 |
-| Revision | 0.3 |
-| Date | 2026-12-25 |
+| Revision | 0.4 |
+| Date | 2026-12-26 |
 | Owner | GGCLTMGT |
 | Status | Approved by the owner on 2026-12-25; implementation and independent review pending |
 | Package | [RM-02](../REMEDIATION_PLAN.md#rm-02--minimal-governed-topology-and-portability) |
@@ -147,7 +147,7 @@ flowchart LR
 
 ## Implementation and verification
 
-Build tasks B01 to B15, their interfaces, dependencies, positive and negative tests and done conditions are in [PM-REV-021 section 3](../reviews/2026-12-25-rm02-design-package.md#3-build-plan). Acceptance evidence maps to PM-VTOP-01 to PM-VTOP-08, PM-VTOP-10 and PM-VTOP-12 and the PM-V IDs in section 2. PM-VTOP-09 and PM-VTOP-11 wait for the reference hosting gate (ADR 0013). No task has run; no measurement exists.
+Build tasks B01 to B15, their interfaces, dependencies, positive and negative tests and done conditions are in [PM-REV-021 section 3](../reviews/2026-12-25-rm02-design-package.md#3-build-plan). Acceptance evidence maps to PM-VTOP-01 to PM-VTOP-08, PM-VTOP-10 and PM-VTOP-12 and the PM-V IDs in section 2. PM-VTOP-09 and PM-VTOP-11 wait for the reference hosting gate (ADR 0013). B01 has been started; its state is in PM-REV-021. No measurement exists.
 
 2026-12-25: the owner approved this decision and the start of product code. The items below were listed as conditions for approval; they were not completed by it and stay open, with OD-01 to OD-03 continuing on their working assumptions.
 
@@ -173,3 +173,4 @@ Proposed 2026-12-25, unreviewed and not in force; the text above is unchanged. [
 | 0.1 | 2026-12-25 | Proposed RM-02 topology decision; unreviewed |
 | 0.2 | 2026-12-25 | Added a pointer to amendments proposed in ADR 0023 and ADR 0024 (comment 8074962682); decision text unchanged |
 | 0.3 | 2026-12-25 | Recorded owner approval (comment 8077708560); decision text unchanged |
+| 0.4 | 2026-12-26 | Noted that build task B01 has started; decision text unchanged |

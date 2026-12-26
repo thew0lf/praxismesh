@@ -1,0 +1,91 @@
+# SPDX-License-Identifier: Apache-2.0
+# Which packages of src/praxismesh may depend on which others (PM-REV-021, task B01).
+# tools/check_import_contracts.py refuses everything that is not listed here, so a change
+# that needs a new dependency adds it here and a reviewer sees it.
+#
+# imports        packages it may import. "runner" allows the whole package, "runner.port"
+#                only that module. A module named port holds the interface of its package.
+#                It may import only other ports, so an adapter depends on the port and
+#                never the reverse.
+# libraries      third-party modules it may import
+# pure           true: no input or output, and only standard library modules without any
+# output_module  the only module that may write to standard output or standard error. The
+#                check refuses the usual standard library functions for that elsewhere in
+#                the package. A reviewer must look for what it cannot see: text given to
+#                sys.exit or SystemExit, uncaught exceptions, messages of argparse, the
+#                print method of traceback.TracebackException, child processes, a device
+#                such as /dev/stdout, a file descriptor in a variable, and output of other
+#                packages.
+#
+# Rules that a change must keep: no package imports api or cli, only state imports the
+# database driver, and gateway does not import runner.
+
+[agent]
+imports = ["audit.port", "authz.port", "gateway.port", "runner.port", "tools.port"]
+pure = true
+
+[api]
+imports = ["knowledge", "tasks"]
+
+[artifacts]
+imports = []
+
+[audit]
+imports = []
+
+[broker]
+imports = []
+
+[cli]
+imports = ["knowledge", "tasks"]
+output_module = "render"
+
+[config]
+imports = []
+
+[datapolicy]
+imports = []
+
+[doctor]
+imports = []
+
+[export]
+imports = []
+
+[gateway]
+imports = []
+
+[intake]
+imports = []
+
+[jobs]
+imports = []
+
+[knowledge]
+imports = []
+
+[lineage]
+imports = []
+
+[mcp_bridge]
+imports = ["knowledge", "tasks"]
+
+[retention]
+imports = []
+
+[runner]
+imports = []
+
+[signals]
+imports = []
+
+[state]
+imports = []
+libraries = ["psycopg"]
+
+[tasks]
+imports = ["audit.port", "broker.port", "gateway.port", "jobs.port", "runner.port"]
+
+[tools]
+imports = []
+pure = true

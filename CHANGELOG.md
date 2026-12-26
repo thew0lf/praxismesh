@@ -19,4 +19,6 @@
 
 - Added CI workflows that scan every commit of a pull request, check the workflows against a policy and check the control crosswalk, and a weekly scan of the complete history (build task D04). The scans fail until the scanner checksum is recorded, and no repository rule requires the checks yet.
 
+- Added the empty product packages, import contracts that limit which package may depend on which, locked development dependencies, and an inventory that checks their licences (build task B01). No licence has been verified by a person yet.
+
 No runtime release has been published.

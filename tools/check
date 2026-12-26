@@ -13,6 +13,13 @@ run() {
   "$@" || failed+=("$name")
 }
 
+# Use python3 if it has the locked packages already. Otherwise uv installs them in .venv.
+# The dependency inventory fails if the versions are not those of uv.lock.
+python=(python3)
+if ! python3 -c 'import coverage, license_expression, mypy, ruff' 2>/dev/null; then
+  python=(uv run --frozen python3)
+fi
+
 run "Shell scripts" shellcheck tools/check tools/delivery/*.sh .githooks/*
 
 run "Workflow policy" python3 tools/delivery/check_workflows.py .github/workflows
@@ -23,6 +30,13 @@ if ! report=$(node tools/check-control-crosswalk.mjs); then
   printf '%s\n' "$report"
   failed+=("Control crosswalk")
 fi
+
+run "Import contracts" "${python[@]}" tools/check_import_contracts.py
+
+run "Dependency inventory" "${python[@]}" tools/delivery/supply_chain.py inventory
+
+run "Unit tests" env PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}" \
+  "${python[@]}" -m unittest discover --start-directory tests/unit --verbose
 
 run "Delivery gate tests" python3 -m unittest discover --start-directory tests/gates --verbose
 

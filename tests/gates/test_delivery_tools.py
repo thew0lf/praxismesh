@@ -466,6 +466,18 @@ class ScanTest(RepositoryTest):
         self.assertEqual(self.files(self.scan("dir", str(self.source))), expected)
         self.assertEqual(self.files(self.scan_range("HEAD")), expected)
 
+    def test_D01_N3_only_the_installed_files_of_this_repository_are_left_out(self) -> None:
+        script = self.copy_checkout()
+        checkout = self.tmp / "checkout"
+        for name in (".tools", ".venv", "other/.tools", "other/.venv"):
+            (checkout / name).mkdir(parents=True)
+            (checkout / name / ".env").touch()
+        self.write_stub(self.tmp / "gitleaks")  # only the path can give the files away
+        result = self.scan(
+            "dir", str(checkout), "--scanner", str(self.tmp / "gitleaks"), script=script
+        )
+        self.assertEqual(self.files(result), {"other/.tools/.env", "other/.venv/.env"})
+
     def test_D01_N3_renaming_a_file_to_a_sensitive_path_is_found(self) -> None:
         base = self.start_repository()
         self.git("mv", "README.md", ".env")

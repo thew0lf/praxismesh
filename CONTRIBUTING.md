@@ -4,7 +4,9 @@ Apache-2.0. Trunk-based development, short-lived branches, reviewed PRs, Convent
 
 All contributions must satisfy [secure CI/CD and repository data loss prevention](docs/SECURE_CICD.md), including local scanning, outgoing-history checks and protected branch review. Use synthetic test data and never commit credentials or restricted content.
 
-Run `bash tools/check` before proposing a change; it runs every automated check and test and needs Python 3.12, Node, Git, Gitleaks and ShellCheck. See [delivery tools](tools/delivery/README.md) for secret scanning.
+Run `bash tools/check` before proposing a change; it runs every automated check and test and needs Python 3.12, uv, Node, Git, Gitleaks and ShellCheck. See [delivery tools](tools/delivery/README.md) for secret scanning and for adding a dependency.
+
+The product code is in `src/praxismesh`. Each package may import only what [`tools/import-contracts.toml`](tools/import-contracts.toml) lists for it. If your change needs another import, add it there and in `tests/unit/test_import_contracts.py`, and give the reason in the pull request. To check only this, run `python3 tools/check_import_contracts.py`.
 
 ## Local commit and push hooks
 

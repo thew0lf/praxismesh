@@ -144,7 +144,7 @@ See [ROADMAP.md](ROADMAP.md) for individually tracked phase deliverables and man
 
 ## Project status
 
-**Architecture and design.** Specialist design reviews and the remediation plan are owner-approved; architecture remediation and qualification are in progress. Progress is tracked in the [roadmap](ROADMAP.md).
+**Architecture and design.** Specialist design reviews and the remediation plan are owner-approved; architecture remediation and qualification are in progress. The repository holds delivery checks and an empty package skeleton; there is no usable product yet. Progress is tracked in the [roadmap](ROADMAP.md).
 
 ## Review gates
 

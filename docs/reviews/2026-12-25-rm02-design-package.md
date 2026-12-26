@@ -3,8 +3,8 @@
 | Document control | Value |
 | --- | --- |
 | Identifier | PM-REV-021 |
-| Revision | 0.4 |
-| Updated | 2026-12-25 |
+| Revision | 0.5 |
+| Updated | 2026-12-26 |
 | Owner | GGCLTMGT |
 | Status | Approved by the owner on 2026-12-25; author-level; independent review pending; no test result claimed |
 | Package | [RM-02](../REMEDIATION_PLAN.md#rm-02--minimal-governed-topology-and-portability) |
@@ -72,7 +72,7 @@ Waiting never means waived; each blocks the named gate until verified.
 
 ## 3. Build plan
 
-Repository layout used below: `src/praxismesh/<module>/`, `migrations/`, `deploy/`, `tests/unit/`, `tests/integration/` (real PostgreSQL and Podman), `tests/host/` (fresh virtual machine). Test IDs are `B<task>-P<n>` (positive) and `B<task>-N<n>` (negative); each links to the PM-V ID shown. No task has been started.
+Repository layout used below: `src/praxismesh/<module>/`, `migrations/`, `deploy/`, `tests/unit/`, `tests/integration/` (real PostgreSQL and Podman), `tests/host/` (fresh virtual machine). Test IDs are `B<task>-P<n>` (positive) and `B<task>-N<n>` (negative); each links to the PM-V ID shown. B01 has been started; its state is under the task. No other task here has been started.
 
 **Pre-condition for all tasks:** the RM-07 repository bootstrap safeguards for executable code (secret scanning before commit and push, dependency licence check) are in place, and the assumptions for OD-01 to OD-03 hold.
 
@@ -85,6 +85,7 @@ Repository layout used below: `src/praxismesh/<module>/`, `migrations/`, `deploy
 - **Depends on:** RM-07 bootstrap safeguards.
 - **Tests:** B01-P1 contracts pass. B01-N1 a fixture importing the driver outside `state` fails. B01-N2 `gateway` importing `runner` fails. B01-N3 a fixture dependency with a disallowed licence fails the licence check (PM-V09-03).
 - **Done when:** a clean clone runs `uv sync --frozen` and the unit tests pass; the inventory lists direct and transitive packages with version, digest and licence, each licence marked verified or to verify (PM-V04-02).
+- **As built (2026-12-26, unreviewed):** `tools/check_import_contracts.py` checks `src/praxismesh` against `tools/import-contracts.toml`. It is project code, because the contracts also cover rules that are not about imports between packages (no input or output in `tools`, one output module in `cli`), and it adds no dependency. Everything that is not listed is refused, so a later task that needs a new dependency between packages adds it to the contracts and to the table in the test. `agent` is held to the same rule as `tools`: no input or output. The interface of a package is its module `port`. The contracts name `psycopg` as the database driver; it is not installed, and its reciprocal licence needs a review before B03 adds it. `tools/delivery/supply_chain.py inventory` lists the packages of `uv.lock` with version, digests and licence, and fails on a licence outside the PM-33 list. The one exception is a development tool that has a review record and is not given to others: it is listed as to verify. D06 extends this script with the policy file, the SBOM and the stricter rules. From the later packages: the packages of PM-REV-023 and PM-REV-025 exist, coverage.py, `license-expression`, mypy and ruff are locked but not used yet, and `jsonschema` and `git filter-repo` have records but are not installed. The tests use `unittest`; pytest comes with T01. Not done yet: no licence is verified, and the versions in the review records are empty until a person reviews them. The records cover the Python packages, PostgreSQL, the driver and the two planned components; those for Podman, llama.cpp, Git and restic are still to be written, each before the task that installs it.
 
 ### B02 — Host profile, service accounts and preflight
 
@@ -245,3 +246,4 @@ Not in the first version, and why: the workflow engine (the database already pro
 | 0.2 | 2026-12-25 | B08 gains model roles, pinned entries and a stray identifier check, proposed in ADR 0023 (comment 8074962682); unreviewed |
 | 0.3 | 2026-12-25 | B08 gains an explicit current entry and withdrawal tests N11 and N12 from review comment 8075244674; unreviewed |
 | 0.4 | 2026-12-25 | Recorded owner approval of RM-02 (comment 8077708560); plan unchanged |
+| 0.5 | 2026-12-26 | Recorded how B01 was built and what is outstanding; plan unchanged |

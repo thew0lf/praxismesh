@@ -1,12 +1,36 @@
 # Delivery tools
 
-Scripts that check changes before they are published ([ADR 0018](../../docs/adr/0018-secure-delivery-supply-chain.md)). They need Python 3.11 or later, Git 2.32 or later and no Python packages.
+Scripts that check changes before they are published ([ADR 0018](../../docs/adr/0018-secure-delivery-supply-chain.md)). They need Python 3.12 or later and Git 2.32 or later. They need no Python packages, except the [dependency inventory](#list-the-dependencies-and-check-their-licences), which needs the packages in `uv.lock` to be installed.
 
 ## Run all checks
 
 ```bash
 bash tools/check
 ```
+
+This also checks the product code. It needs the packages in `uv.lock`: if `python3` does not have them, uv installs them in `.venv`, which needs network access the first time.
+
+## List the dependencies and check their licences
+
+```bash
+uv run --frozen python3 tools/delivery/supply_chain.py inventory
+```
+
+This lists every package in `uv.lock`, direct or not, with version, use and licence. `--json` adds the SHA-256 digests. Exit code 0 means every licence is acceptable, 1 means problems and 2 means the inventory could not be completed, for example because a package is not installed in the locked version.
+
+A package fails if:
+
+- a file in `uv.lock` has no SHA-256 digest
+- it is a direct dependency without a record in [`reviews.yaml`](../../supply-chain/reviews.yaml)
+- its record names another licence than the package itself
+- its licence is not in the [PM-33 list](../../docs/LICENSE_GOVERNANCE.md#policy); in an expression with `AND` or `OR`, every licence must be in the list
+- its metadata names no clear licence, for example because the `License` field and the classifiers contradict each other, and no verified record names one
+
+A development tool that is not given to others may wait for its review if it has a record. Its record may then name the licence that the metadata leaves unclear, and besides the PM-33 list the licence may be MPL-2.0 or PSF-2.0. Any other licence fails even with a record. A tool that waits passes, but is listed as "to verify".
+
+A licence is listed as "verified" only if the record has `licence_status: verified`, the exact version and the name of the reviewer. The licence comes from the package metadata, which can be wrong, so the reviewer must read the licence file.
+
+To add a package, add it to `pyproject.toml`, run `uv lock` and write its record.
 
 ## Scan for secrets and sensitive files
 
@@ -31,7 +55,7 @@ Limits:
 - The Gitleaks default rules ignore the content of some paths, such as `vendor`, images and PDF files; path rules still apply there.
 - Compressed or encoded content, such as an archive, is not unpacked.
 - `range` does not see the message of a new tag on a commit outside the range. The `pre-push` hook does. The CI job `secrets` fetches no tags; the weekly scan covers them.
-- `dir` leaves out `.git` and the `.tools` directory of this repository.
+- `dir` leaves out every `.git`, and the `.tools` and `.venv` directories in the root of this repository, which hold installed programs and packages.
 
 ## Local hooks
 
@@ -71,6 +95,8 @@ Each linked worktree uses its own `.githooks` and needs its own scanner. Until y
 | `secrets` | A redacted `range` scan of every commit of the pull request, or of every commit since the previous head of main |
 | `workflow-policy` | The [workflow policy](#workflow-policy) |
 | `docs` | The structure of the control crosswalk |
+
+The jobs do not run the import contracts, the dependency inventory or any test yet; build tasks D06 and D08 add them. Until then, run `bash tools/check`.
 
 A finding, a failed scanner download or a scan that cannot be completed fails the job. That includes a change of main after a force-push, because the previous head is then missing. **Until the [scanner checksum](#install-the-pinned-scanner) is recorded, `secrets` and the weekly scan always fail.**
 
