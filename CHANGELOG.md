@@ -23,4 +23,6 @@
 
 - Recorded the release checksums of the pinned Gitleaks 8.16.0 for Linux on x86_64 and 64-bit ARM, so the installer no longer refuses to run, and listed what to check before moving to a newer version (build task D01). A named person must review the record for a platform before the first installation there; that review and the installation from the real address are still open.
 
+- Added a licence policy with dated exceptions, an SBOM of the locked packages, checks of licence changes and of the licence and origin of every file, the CI job `supply-chain`, and a pull request template (build task D06). The job fails until a release of Trivy and uv is chosen and recorded.
+
 No runtime release has been published.

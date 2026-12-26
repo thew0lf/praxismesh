@@ -1,6 +1,6 @@
 # Delivery tools
 
-Scripts that check changes before they are published ([ADR 0018](../../docs/adr/0018-secure-delivery-supply-chain.md)). They need Python 3.12 or later and Git 2.32 or later. They need no Python packages, except the [dependency inventory](#list-the-dependencies-and-check-their-licences), which needs the packages in `uv.lock` to be installed.
+Scripts that check changes before they are published ([ADR 0018](../../docs/adr/0018-secure-delivery-supply-chain.md)). They need Python 3.12 or later and Git 2.32 or later. They need no Python packages, except [`supply_chain.py`](#list-the-dependencies-and-check-their-licences), which needs the packages in `uv.lock` to be installed.
 
 ## Run all checks
 
@@ -16,21 +16,67 @@ This also checks the product code. It needs the packages in `uv.lock`: if `pytho
 uv run --frozen python3 tools/delivery/supply_chain.py inventory
 ```
 
-This lists every package in `uv.lock`, direct or not, with version, use and licence. `--json` adds the SHA-256 digests. Exit code 0 means every licence is acceptable, 1 means problems and 2 means the inventory could not be completed, for example because a package is not installed in the locked version.
+This lists every package in `uv.lock`, direct or not, with version, use and licence. `--json` adds the SHA-256 digests. It needs no other tool, so `tools/check` runs it. CI checks the same rules on an SBOM (software bill of materials), which lists what Trivy finds in the installed environment:
+
+```bash
+python=.venv/bin/python3
+$python tools/delivery/supply_chain.py sbom --env .venv --out sbom.spdx.json
+$python tools/delivery/supply_chain.py licences sbom.spdx.json
+$python tools/delivery/supply_chain.py diff old.spdx.json sbom.spdx.json
+$python tools/delivery/supply_chain.py files
+```
+
+| Command | What it does |
+| --- | --- |
+| `sbom` | Writes an SPDX 2.3 document with name, version, digests, package URL and licence of every installed package, and which package needs which. The digests are all those that `uv.lock` accepts for the version. A version that Trivy cannot tell is written as `unresolved`. It stops if Trivy misses a locked package. `--trivy FILE` uses another program than the [pinned Trivy](#install-the-tools-of-the-supply-chain-job); the result is then not qualified evidence |
+| `licences` | Checks every package in an SBOM against the rules below |
+| `diff` | Lists new and removed direct dependencies and every changed licence. A changed licence fails until the record names the new version with the new licence |
+| `files` | Checks the [licence and origin of every file](#licence-and-origin-of-files) |
+
+For every command, exit code 0 means pass, 1 means problems and 2 means the check could not be completed, for example because a package is not installed in the locked version or its version is `unresolved`. Treat 2 as a failure.
 
 A package fails if:
 
 - a file in `uv.lock` has no SHA-256 digest
-- it is a direct dependency without a record in [`reviews.yaml`](../../supply-chain/reviews.yaml)
+- it is installed but not in `uv.lock`; only `licences` reports this, because `inventory` starts from `uv.lock`
+- it is a direct dependency without a record for its exact version in [`reviews.yaml`](../../supply-chain/reviews.yaml)
 - its record names another licence than the package itself
-- its licence is not in the [PM-33 list](../../docs/LICENSE_GOVERNANCE.md#policy); in an expression with `AND` or `OR`, every licence must be in the list
+- [`policy.yaml`](../../supply-chain/policy.yaml) does not accept its licence
 - its metadata names no clear licence, for example because the `License` field and the classifiers contradict each other, and no verified record names one
 
-A development tool that is not given to others may wait for its review if it has a record. Its record may then name the licence that the metadata leaves unclear, and besides the PM-33 list the licence may be MPL-2.0 or PSF-2.0. Any other licence fails even with a record. A tool that waits passes, but is listed as "to verify".
+The policy has three lists. A licence in none of them is denied.
 
-A licence is listed as "verified" only if the record has `licence_status: verified`, the exact version and the name of the reviewer. The licence comes from the package metadata, which can be wrong, so the reviewer must read the licence file.
+| List | When a licence in it is accepted |
+| --- | --- |
+| `allowed` | Always |
+| `reciprocal` | Only with a verified record for the exact version and the same use. The record holds the integration and distribution decision |
+| `may_wait` | Without a finished review, only for a development tool that has a record for the exact version and is not given to others |
 
-To add a package, add it to `pyproject.toml`, run `uv lock` and write its record.
+With `AND`, every licence must be accepted. With `OR`, the record must name the chosen alternative in `licence_choice`, and that alternative must be accepted.
+
+The record of a development tool that is not given to others may also name the licence that the metadata leaves unclear. A tool that waits passes, but is listed as "to verify". A licence is listed as "verified" only if the record has `licence_status: verified`, the exact version and the name of the reviewer. The licence comes from the package metadata, which can be wrong, so the reviewer must read the licence file.
+
+[`exceptions.yaml`](../../supply-chain/exceptions.yaml) holds exceptions that the owner approved, each for one version of one package with one licence. An exception replaces neither the record nor the digest. After its expiry date `inventory` and `licences` fail until it is renewed or removed.
+
+To add or upgrade a package, change `pyproject.toml`, run `uv lock` and write its record with the locked version. A record of a Python package needs `name`, `ecosystem`, `version`, `licence`, `licence_status`, `use`, `distribution` and `integration`. The use is `runtime`, `development` or `test_tool`; a test tool counts as a development tool.
+
+### Licence and origin of files
+
+`files` reads every file in the working copy, except `.git` and the local files that [`.gitignore`](../../.gitignore) lists, such as `.tools`, `.venv`, caches and `.env`. A file fails if:
+
+- it has no `SPDX-License-Identifier` line in its first ten lines; Markdown, JSON, `uv.lock`, `LICENSE`, `NOTICE` and empty files need none
+- it needs a record and has none: a file with an identifier other than Apache-2.0, a file under `third_party/`, a binary file, or an asset such as an image, font, icon, stylesheet or script bundle
+- the licence in its record is not accepted, or does not cover every licence that the file names; the record may add licences with `AND`, but it must write an `OR` exactly as the file does
+- it is a manifest or lock file of another package ecosystem, such as `package.json`, while `ui_gate` in the policy is `closed`
+- it is a symbolic link, to a file or to a directory
+
+Such a record has the use `asset` or `copied_source` and needs `name`, `path`, `origin`, `revision`, `licence`, `licence_status`, `use` and `distribution`. A record whose file is gone fails too.
+
+Limits:
+
+- A record covers a path, not the content. If a recorded file is replaced, the check does not notice, so a reviewer must compare it with its record.
+- Copied code without its own identifier looks like own code. The pull request template asks for its origin.
+- `files` does not see local files that were committed anyway, or a submodule that is not checked out. The CI job refuses both. If you add a name to `.gitignore`, add it to `LOCAL_NAMES` in `source_files.py` and to that job too.
 
 ## Scan for secrets and sensitive files
 
@@ -89,21 +135,24 @@ Each linked worktree uses its own `.githooks` and needs its own scanner. Until y
 
 ## CI checks
 
-[`ci.yml`](../../.github/workflows/ci.yml) runs three jobs for every pull request and every change of main:
+[`ci.yml`](../../.github/workflows/ci.yml) runs four jobs for every pull request and every change of main:
 
 | Job | What it checks |
 | --- | --- |
 | `secrets` | A redacted `range` scan of every commit of the pull request, or of every commit since the previous head of main |
 | `workflow-policy` | The [workflow policy](#workflow-policy) |
 | `docs` | The structure of the control crosswalk |
+| `supply-chain` | No committed local files, symbolic links or submodules, the [licence and origin of every file](#licence-and-origin-of-files), the licences in the SBOM of the locked packages, and licence changes since the base of the pull request or the previous head of main |
 
-The jobs do not run the import contracts, the dependency inventory or any test yet; build tasks D06 and D08 add them. Until then, run `bash tools/check`.
+`supply-chain` fails until the [releases of its tools](#install-the-tools-of-the-supply-chain-job) are recorded.
+
+The jobs do not run the import contracts or any test yet; build task D08 adds them. Until then, run `bash tools/check`.
 
 A finding, a failed scanner download or a scan that cannot be completed fails the job. That includes a change of main after a force-push, because the previous head is then missing.
 
 [`weekly.yml`](../../.github/workflows/weekly.yml) makes the [complete history scan](#scan-the-complete-history-of-a-repository) every Monday, or when someone starts it, and shows the redacted record in the run summary. It has no memory of earlier triage: a finding that is not in the allowlist fails every run.
 
-A pull request runs with its own version of the checks, rules and allowlist, so it can weaken them. A reviewer must look at every change in `.github`, `tools`, `config/scanner` and `.gitleaksignore`. A job blocks a merge only once the repository rules require it (build task D05).
+A pull request runs with its own version of the checks, rules and allowlist, so it can weaken them. A reviewer must look at every change in `.github`, `tools`, `config/scanner`, `supply-chain` and `.gitleaksignore`. A job blocks a merge only once the repository rules require it (build task D05).
 
 ### Workflow policy
 
@@ -178,6 +227,20 @@ The checksums of both Gitleaks archives and the licence file in the x86_64 archi
 
 1. The review by a named person. For the ARM archive, its licence file has not been compared yet either.
 2. The installation from the real address, which has not been run. `PRAXIS_NETWORK_TESTS=1 bash tools/check` runs it into a temporary directory, for the platform of that machine only.
+
+### Install the tools of the supply-chain job
+
+```bash
+bash tools/delivery/install-tools.sh --lock tools/delivery/supply-chain-tools.lock
+```
+
+This installs Trivy and uv in `.tools/bin`, for Linux on x86_64 only. **It refuses to run at the moment**, because no release has been chosen: `version`, `url` and `sha256` in [`supply-chain-tools.lock`](supply-chain-tools.lock) are empty. For each tool:
+
+1. **Choose a release** that is neither a draft nor a prerelease, from the releases page of [Trivy](https://github.com/aquasecurity/trivy/releases) or [uv](https://github.com/astral-sh/uv/releases). Read the project's security advisories first, also for releases that were themselves tampered with.
+2. **Take the archive** for Linux on x86_64 (Trivy: `Linux-64bit.tar.gz`; uv: `x86_64-unknown-linux-gnu.tar.gz`). Compare its SHA-256 with the checksum file of the same release. Check that the program has the path given as `member`.
+3. **Read the licence file** in the archive or at the tag of the release.
+4. **Fill in** the lock entry and its record in [`reviews.yaml`](../../supply-chain/reviews.yaml) together. A named person must review the record before the first installation; the installer does not check that.
+5. **Run `bash tools/check`** after the installation and `uv sync --frozen`. One test is skipped until then: it compares what the real Trivy finds in `.venv` with `uv.lock`. If Trivy misses packages or licences, ADR 0018 names Syft and Grype as the replacement.
 
 ### Move to a newer Gitleaks version
 

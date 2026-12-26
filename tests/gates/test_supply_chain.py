@@ -5,93 +5,20 @@ Each test writes a lock file, review records and the metadata of installed packa
 """
 
 import json
+import os
 import subprocess
-import sys
 import unittest
+from unittest import mock
 
-from support import DELIVERY, TemporaryDirectoryTest
-
-DIGEST = "sha256:" + "0" * 64
+from packages import DIGEST, ProjectTest
 
 
-class InventoryTest(TemporaryDirectoryTest):
-    def setUp(self) -> None:
-        super().setUp()
-        self.site = self.tmp / "site-packages"
-        self.site.mkdir()
-        self.clear()
-
-    def clear(self) -> None:
-        self.groups: dict[str, list[str]] = {"runtime": [], "development": []}
-        self.locked: list[str] = []
-        self.records: list[str] = []
-
-    def add(
-        self, name: str, *metadata: str, use: str = "development", direct: bool = False,
-        version: str = "1.0", installed: str = "1.0", files: str | None = None,
-        needs: str = "",
-    ) -> None:  # fmt: skip
-        """Lock a package and install its metadata."""
-        if direct:
-            self.groups[use].append(name)
-        if files is None:
-            files = f'wheels = [{{ url = "https://example.invalid/x.whl", hash = "{DIGEST}" }}]'
-        dependencies = f'dependencies = [{{ name = "{needs}" }}]' if needs else ""
-        self.locked.append(
-            f'[[package]]\nname = "{name}"\nversion = "{version}"\n'
-            'source = { registry = "https://example.invalid/simple" }\n'
-            f"{dependencies}\n{files}\n"
-        )
-        directory = self.site / f"{name.replace('-', '_')}-{installed}.dist-info"
-        directory.mkdir(exist_ok=True)
-        lines = ["Metadata-Version: 2.4", f"Name: {name}", f"Version: {installed}", *metadata]
-        (directory / "METADATA").write_text("\n".join([*lines, "", ""]), encoding="utf-8")
-
-    def review(self, name: str, licence: str, **changes: str) -> None:
-        fields = {
-            "name": name,
-            "ecosystem": "pypi",
-            "version": '""',
-            "licence": licence,
-            "licence_status": "to verify",
-            "use": "development",
-            "distribution": "not_distributed",
-        } | changes
-        lines = [f"{field}: {value}" for field, value in fields.items()]
-        self.records.append("  - " + "\n    ".join(lines) + "\n")
-
-    def write_project(self) -> None:
-        runtime, development = (
-            ", ".join(f'{{ name = "{name}" }}' for name in names)
-            for names in self.groups.values()
-        )
-        project = (
-            'version = 1\n[[package]]\nname = "praxismesh"\nversion = "0.0.0"\n'
-            f'source = {{ virtual = "." }}\ndependencies = [{runtime}]\n'
-            f"[package.dev-dependencies]\ndev = [{development}]\n"
-        )
-        self.write_files("\n".join([project, *self.locked]), "reviews:\n" + "".join(self.records))
-
-    def write_files(self, lock: str, reviews: str) -> None:
-        (self.tmp / "uv.lock").write_text(lock, encoding="utf-8")
-        (self.tmp / "supply-chain").mkdir(exist_ok=True)
-        (self.tmp / "supply-chain" / "reviews.yaml").write_text(reviews, encoding="utf-8")
-
+class InventoryTest(ProjectTest):
     def run_inventory(self, *args: str) -> subprocess.CompletedProcess[str]:
-        result = subprocess.run(
-            [
-                sys.executable, str(DELIVERY / "supply_chain.py"), "inventory",
-                "--project", str(self.tmp), "--packages", str(self.site), *args,
-            ],
-            capture_output=True, text=True,
-        )  # fmt: skip
-        self.assertNotIn("Traceback", result.stderr)
-        return result
+        return self.run_command("inventory", "--packages", str(self.site), *args)
 
     def check(self, *expected: str) -> None:
         """Write the project, compare all problems, and start again with an empty project."""
-        if not self.records:
-            self.review("unrelated", "MIT")
         self.write_project()
         result = self.run_inventory()
         *problems, summary = result.stderr.splitlines()
@@ -128,17 +55,16 @@ class InventoryTest(TemporaryDirectoryTest):
     def test_B01_N3_expression_passes_only_if_every_licence_is_allowed(self) -> None:
         for licence in (
             "MIT AND GPL-3.0-only",
-            "MIT OR GPL-3.0-only",
-            "(MIT AND BSD-3-Clause) OR MPL-2.0",
+            "MIT AND (ISC AND MPL-2.0)",
             "Apache-2.0 WITH LLVM-exception",
-            "MIT and ISC",
+            "MIT ISC",
+            "MIT AND",
             "AND",
-            "mit",
         ):
             with self.subTest(licence):
                 self.add("fixture", f"License-Expression: {licence}")
-                self.check(f"licence '{licence}' is not allowed")
-        for licence in ("Apache-2.0 OR BSD-2-Clause", "(MIT AND BSD-3-Clause) OR ISC"):
+                self.check("is not allowed for this use")
+        for licence in ("Apache-2.0 AND BSD-2-Clause", "(MIT AND BSD-3-Clause) AND ISC"):
             with self.subTest(licence):
                 self.add("fixture", f"License-Expression: {licence}")
                 self.check()
@@ -208,13 +134,17 @@ class InventoryTest(TemporaryDirectoryTest):
                 self.check()
 
     def test_B01_N3_record_replaces_a_missing_licence_only_if_it_is_verified(self) -> None:
-        verified = {
-            "version": '"1.0"', "licence_status": "verified", "reviewer": "Synthetic Reviewer",
-        }  # fmt: skip
-        unverified: dict[str, dict[str, str]] = {
-            "not verified": {"licence_status": "to verify"},
-            "other version": {"version": '"0.9"'},
-            "no reviewer": {"reviewer": "null"},
+        verified = {"licence_status": "verified", "reviewer": "Synthetic Reviewer"}
+        no_person = ("declares no clear licence, and no person has verified 'MIT'",)
+        no_record = (
+            "a direct dependency without a review record for this version",
+            "licence 'unknown' is not allowed for this use",
+        )
+        unverified: dict[str, tuple[dict[str, str], tuple[str, ...]]] = {
+            "not verified": ({"licence_status": "to verify"}, no_person),
+            "no reviewer": ({"reviewer": "null"}, no_person),
+            "other version": ({"version": '"0.9"'}, no_record),
+            "no version": ({"version": '""'}, no_record),
         }
         uses = {
             "runtime": {"use": "runtime"},
@@ -226,11 +156,11 @@ class InventoryTest(TemporaryDirectoryTest):
                     self.add("fixture", *metadata, use=use, direct=True)
                     self.review("fixture", "MIT", **verified | fields)
                     self.check()
-            for name, changes in unverified.items():
+            for name, (changes, expected) in unverified.items():
                 with self.subTest(use=use, case=name):
                     self.add("fixture", use=use, direct=True)
                     self.review("fixture", "MIT", **verified | fields | changes)
-                    self.check("declares no clear licence, and no person has verified 'MIT'")
+                    self.check(*expected)
 
     def test_B01_N3_only_named_licences_may_wait_for_their_review(self) -> None:
         for licence in ("unknown", "BUSL-1.1", "AGPL-3.0-only", "Proprietary"):
@@ -312,7 +242,7 @@ class InventoryTest(TemporaryDirectoryTest):
         result = self.run_inventory("--json")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("packages: 3, licences to verify: 2, problems: 0", result.stderr)
-        common = {"version": "1.0", "digests": [DIGEST]}
+        common = {"ecosystem": "pypi", "version": "1.0", "digests": [DIGEST]}
         self.assertEqual(
             json.loads(result.stdout),
             [
@@ -359,6 +289,20 @@ class InventoryTest(TemporaryDirectoryTest):
         self.site = self.tmp / "missing"
         self.assert_incomplete("not installed in the locked version: fixture 1.0")
 
+    def test_B01_N3_the_version_that_python_imports_must_be_the_locked_one(self) -> None:
+        self.add("fixture", "License-Expression: MIT")
+        self.write_project()
+        locked, self.site = self.site, self.tmp / "other"
+        self.site.mkdir()
+        self.install("fixture", "Version: 1.1", "License-Expression: MIT")
+        inherited = [path for path in [os.environ.get("PYTHONPATH")] if path]
+        for first, second, code in ((locked, self.site, 0), (self.site, locked, 2)):
+            path = os.pathsep.join([str(first), str(second), *inherited])
+            with self.subTest(first=first.name), mock.patch.dict(os.environ, PYTHONPATH=path):
+                result = self.run_command("inventory")
+                self.assertEqual(result.returncode, code, result.stderr)
+        self.assertIn("not installed in the locked version: fixture 1.0", result.stderr)
+
     def test_B01_N3_files_that_cannot_be_read_are_an_error(self) -> None:
         self.add("fixture", "License-Expression: MIT")
         self.review("fixture", "MIT")
@@ -372,6 +316,10 @@ class InventoryTest(TemporaryDirectoryTest):
             "uv.lock has unexpected content: ": lock.replace('virtual = "."', 'virtual = "x"'),
             "name and version must be text": lock.replace('version = "1.0"', "version = 1"),
             "TOMLDecodeError": "[[package]\n",
+            "missing is needed but not locked": lock.replace(
+                "dependencies = []", 'dependencies = [{ name = "missing" }]'
+            ),
+            "a package is listed twice": lock + self.locked[0],
         }.items():
             with self.subTest(reason):
                 self.write_files(content, reviews)
@@ -379,9 +327,15 @@ class InventoryTest(TemporaryDirectoryTest):
         for reason, content in {
             "expected a list of reviews": "other: x\n",
             "record 1 has no fields": "reviews:\n  - x\n",
-            "record 1 needs a licence": reviews.replace("    use: development\n", ""),
-            "record 1 needs a licence and": reviews.replace("licence: MIT", "licence: null"),
-            "record 1 needs a licence and a": reviews.replace("licence: MIT", 'licence: ""'),
+            "record 1: missing or empty: use": reviews.replace("    use: development\n", ""),
+            "record 1: missing or empty: version": reviews.replace('    version: "1.0"\n', ""),
+            "missing or empty: licence": reviews.replace("licence: MIT", "licence: null"),
+            "missing or empty: licence\n": reviews.replace("licence: MIT", 'licence: ""'),
+            "missing or empty: ecosystem": reviews.replace("ecosystem: pypi", "ecosystem:"),
+            "missing or empty: integration": reviews.replace("integration: imported", "x: y"),
+            "use 'other' is not one": reviews.replace("use: development", "use: other"),
+            "distribution 'other' is not": reviews.replace("not_distributed", "other"),
+            "integration 'other' is not": reviews.replace("imported", "other"),
             "two records for fixture": reviews + reviews.removeprefix("reviews:\n"),
             "reviews.yaml: line 2": reviews.replace("- name: fixture", "- name: &x fixture"),
         }.items():

@@ -59,11 +59,13 @@ def parse_tool(entry: dict[str, object]) -> Tool:
     tool = Tool(**entry)  # type: ignore[arg-type]
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", tool.name):
         raise InstallError(f"{label}: invalid tool name")
+    if not tool.sha256:
+        raise InstallError(f"{label}: no SHA-256 is recorded; see tools/delivery/README.md")
+    if not tool.version:  # every program output would match an empty version
+        raise InstallError(f"{label}: no version is recorded; see tools/delivery/README.md")
     # file: serves an offline mirror; the checksum decides what is accepted either way.
     if not tool.url.startswith(("https://", "file://")):
         raise InstallError(f"{label}: the address must start with https:// or file://")
-    if not tool.sha256:
-        raise InstallError(f"{label}: no SHA-256 is recorded; see tools/delivery/README.md")
     if not re.fullmatch(r"[0-9a-f]{64}", tool.sha256):
         raise InstallError(f"{label}: sha256 must be 64 lowercase hexadecimal digits")
     return tool

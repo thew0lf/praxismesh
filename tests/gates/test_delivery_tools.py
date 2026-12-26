@@ -118,7 +118,8 @@ class InstallToolsTest(TemporaryDirectoryTest):
         ]
         entries = [
             (tool["name"], tool["platform"], tool["version"], tool["sha256"], tool["url"])
-            for tool in tomllib.loads(LOCK.read_text(encoding="utf-8"))["tool"]
+            for lock in (LOCK, DELIVERY / "supply-chain-tools.lock")
+            for tool in tomllib.loads(lock.read_text(encoding="utf-8"))["tool"]
         ]
         self.assertEqual(sorted(records), sorted(entries))
 
@@ -164,6 +165,18 @@ class InstallToolsTest(TemporaryDirectoryTest):
         unrecorded = self.lock_entry("beta", sha256="")
         result = self.install(self.lock_entry("alpha"), unrecorded)
         self.assert_nothing_installed(result, "beta: no SHA-256 is recorded")
+
+    def test_D06_N10_tool_without_a_recorded_release_installs_nothing(self) -> None:
+        for reason, changes in {
+            "beta: no SHA-256 is recorded": {"version": "", "url": "", "sha256": ""},
+            "beta: no version is recorded": {"version": ""},
+            "beta: the address must start with": {"url": ""},
+        }.items():
+            with self.subTest(reason):
+                result = self.install(
+                    self.lock_entry("alpha"), self.lock_entry("beta", **changes)
+                )
+                self.assert_nothing_installed(result, reason)
 
     def test_D01_N1_missing_platform_entry_installs_nothing(self) -> None:
         other = self.lock_entry("beta", platform="other-machine")
@@ -285,6 +298,12 @@ class ScanTest(RepositoryTest):
         self.write("notes.txt", content)
         self.assertEqual(self.files(self.scan("dir", str(self.source))), {"notes.txt"})
         self.assertTrue(self.findings(self.scan("stdin", stdin=content)))
+
+    def test_D01_N2_credential_in_the_target_of_a_directory_link_is_found(self) -> None:
+        value = synthetic.credential()
+        (self.source / value).mkdir()
+        (self.source / "linked").symlink_to(value)
+        self.assertEqual(self.files(self.scan("dir", str(self.source))), {"linked"})
 
     def test_D01_N2_credential_is_found_anywhere_in_long_stdin(self) -> None:
         # Offsets around 10,000 bytes, the block size Gitleaks uses for a pipe.

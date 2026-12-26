@@ -35,10 +35,12 @@ run "Import contracts" "${python[@]}" tools/check_import_contracts.py
 
 run "Dependency inventory" "${python[@]}" tools/delivery/supply_chain.py inventory
 
+run "Licence and origin of files" "${python[@]}" tools/delivery/supply_chain.py files
+
 run "Unit tests" env PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}" \
   "${python[@]}" -m unittest discover --start-directory tests/unit --verbose
 
-run "Delivery gate tests" python3 -m unittest discover --start-directory tests/gates --verbose
+run "Delivery gate tests" "${python[@]}" -m unittest discover --start-directory tests/gates --verbose
 
 if ((${#failed[@]})); then
   printf 'FAILED: %s\n' "${failed[@]}" >&2

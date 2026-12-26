@@ -41,24 +41,34 @@ def report_version(version: str) -> str:
     return f'if args == ["version"]: sys.exit(print("{version}"))'
 
 
-def lock_local_scanner(directory: Path, lock: Path, version: str) -> None:
-    """Lock a scanner that reports this version and otherwise is the real one."""
-    program = directory / "package" / "gitleaks"
-    write_changed_scanner(program, report_version(version))
-    archive = directory / "gitleaks.tar.gz"
+def lock_entry(program: Path, version: str, *version_args: str) -> str:
+    """Pack a program for the installer and return its entry in a lock file."""
+    archive = program.with_name(f"{program.name}.tar.gz")
     with tarfile.open(archive, "w:gz") as tar:
-        tar.add(program, "gitleaks")
+        tar.add(program, program.name)
     entry = {
-        "name": "gitleaks",
+        "name": program.name,
         "version": version,
         "platform": f"{platform.system().lower()}-{platform.machine()}",
         "url": archive.as_uri(),
         "sha256": hashlib.sha256(archive.read_bytes()).hexdigest(),
-        "member": "gitleaks",
-        "version_args": ["version"],
+        "member": program.name,
+        "version_args": version_args,
     }
     lines = [f"{field} = {json.dumps(value)}" for field, value in entry.items()]
-    lock.write_text("\n".join(["[[tool]]", *lines, ""]), encoding="utf-8")
+    return "\n".join(["[[tool]]", *lines, ""])
+
+
+def write_lock(lock: Path, *entries: str) -> None:
+    header = "# SPDX-License-Identifier: Apache-2.0"
+    lock.write_text("\n".join([header, *entries]), encoding="utf-8")
+
+
+def lock_local_scanner(directory: Path, lock: Path, version: str) -> None:
+    """Lock a scanner that reports this version and otherwise is the real one."""
+    program = directory / "package" / "gitleaks"
+    write_changed_scanner(program, report_version(version))
+    write_lock(lock, lock_entry(program, version, "version"))
 
 
 def failing_writes() -> AbstractContextManager[object]:

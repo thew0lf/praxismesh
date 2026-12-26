@@ -1,11 +1,14 @@
 # SPDX-License-Identifier: Apache-2.0
 # Review records for third-party components (PM-33, ADR 0018).
 # A null reviewer means that no person has reviewed the record yet. The licence review of a
-# component is complete only if licence_status is exactly "verified", version is the exact
-# version and reviewer names the person. Every other licence here is the expected one, unless
-# its status names the file it was compared with.
+# component is complete only if licence_status is exactly "verified" and reviewer names the
+# person. Every other licence here is the expected one, unless its status names the file it
+# was compared with.
+# A record covers only the version that it names. An empty version means that none has been
+# chosen, so the record covers nothing yet. After an upgrade, change the version, compare the
+# licence, and set licence_status and reviewer back until a person has reviewed it.
 # tools/delivery/supply_chain.py reads this file. It accepts only simple YAML: one-line
-# values and no folded blocks.
+# values and no folded blocks. See tools/delivery/README.md for the fields.
 reviews:
   # Delivery tools, one record for each entry in tools/delivery/tools.lock.
   - name: gitleaks
@@ -42,23 +45,56 @@ reviews:
     recorded: 2026-12-26
     next_review: before the first installation from tools.lock on this platform
 
-  # Python packages in uv.lock. The lock holds the version and the digests; a review
-  # writes the version it covers here.
-  - name: coverage
-    ecosystem: pypi
+  # Tools of the CI job supply-chain, one record for each entry in
+  # tools/delivery/supply-chain-tools.lock. No release has been chosen yet.
+  - name: trivy
+    ecosystem: github-release
     version: ""
-    source: https://pypi.org/project/coverage/
+    platform: linux-x86_64
+    source: ""
+    sha256: ""
     licence: Apache-2.0
-    licence_status: to verify
-    use: development
+    licence_status: to verify against the licence file in the release archive
+    licence_text: https://github.com/aquasecurity/trivy/blob/main/LICENSE
+    use: tool
     distribution: not_distributed
     integration: separate_program
     reviewer: null
     recorded: 2026-12-26
-    next_review: with the licence policy of build task D06
+    next_review: before the first installation from supply-chain-tools.lock
+  - name: uv
+    ecosystem: github-release
+    version: ""
+    platform: linux-x86_64
+    source: ""
+    sha256: ""
+    licence: MIT OR Apache-2.0
+    licence_choice: Apache-2.0
+    licence_status: to verify against the licence files of the release
+    licence_text: https://github.com/astral-sh/uv/blob/main/README.md
+    use: tool
+    distribution: not_distributed
+    integration: separate_program
+    reviewer: null
+    recorded: 2026-12-26
+    next_review: before the first installation from supply-chain-tools.lock
+
+  # Python packages in uv.lock, which holds the digests.
+  - name: coverage
+    ecosystem: pypi
+    version: "7.18.0"
+    source: https://pypi.org/project/coverage/
+    licence: Apache-2.0
+    licence_status: to verify
+    use: test_tool
+    distribution: not_distributed
+    integration: separate_program
+    reviewer: null
+    recorded: 2026-12-26
+    next_review: before the first release, and at every upgrade
   - name: license-expression
     ecosystem: pypi
-    version: ""
+    version: "30.4.4"
     source: https://pypi.org/project/license-expression/
     licence: Apache-2.0
     licence_status: to verify
@@ -67,10 +103,10 @@ reviews:
     integration: imported
     reviewer: null
     recorded: 2026-12-26
-    next_review: with the licence policy of build task D06
+    next_review: before the first release, and at every upgrade
   - name: mypy
     ecosystem: pypi
-    version: ""
+    version: "2.5.0"
     source: https://pypi.org/project/mypy/
     licence: MIT
     licence_status: to verify
@@ -79,10 +115,10 @@ reviews:
     integration: separate_program
     reviewer: null
     recorded: 2026-12-26
-    next_review: with the licence policy of build task D06
+    next_review: before the first release, and at every upgrade
   - name: ruff
     ecosystem: pypi
-    version: ""
+    version: "0.17.8"
     source: https://pypi.org/project/ruff/
     licence: MIT
     licence_status: to verify
@@ -91,12 +127,12 @@ reviews:
     integration: separate_program
     reviewer: null
     recorded: 2026-12-26
-    next_review: with the licence policy of build task D06
+    next_review: before the first release, and at every upgrade
 
   # Packages that mypy needs and whose licence is not in the PM-33 list.
   - name: pathspec
     ecosystem: pypi
-    version: ""
+    version: "1.1.1"
     source: https://pypi.org/project/pathspec/
     licence: MPL-2.0
     licence_status: to verify; reciprocal licence, needs the PM-33 compatibility review
@@ -105,10 +141,10 @@ reviews:
     integration: separate_program
     reviewer: null
     recorded: 2026-12-26
-    next_review: with the licence policy of build task D06
+    next_review: before the first release, and at every upgrade
   - name: typing-extensions
     ecosystem: pypi
-    version: ""
+    version: "4.16.0"
     source: https://pypi.org/project/typing-extensions/
     licence: PSF-2.0
     licence_status: to verify; permissive licence that is not in the PM-33 list
@@ -117,9 +153,81 @@ reviews:
     integration: separate_program
     reviewer: null
     recorded: 2026-12-26
-    next_review: with the licence policy of build task D06
+    next_review: before the first release, and at every upgrade
+
+  # Images in this repository.
+  - name: PraxisMesh logo
+    path: docs/assets/logo.svg
+    origin: the history of this repository; to verify who drew it and from what
+    revision: as committed in this repository
+    licence: Apache-2.0
+    licence_status: to verify; the file names no licence, so that of the repository is assumed
+    use: asset
+    distribution: bundled
+    reviewer: null
+    recorded: 2026-12-26
+    next_review: before the first release
+  - name: PraxisMesh logo for dark backgrounds
+    path: docs/assets/logo-dark.svg
+    origin: the history of this repository; to verify who drew it and from what
+    revision: as committed in this repository
+    licence: Apache-2.0
+    licence_status: to verify; the file names no licence, so that of the repository is assumed
+    use: asset
+    distribution: bundled
+    reviewer: null
+    recorded: 2026-12-26
+    next_review: before the first release
 
   # Planned components that are not installed yet.
+  - name: cloud-image-utils
+    ecosystem: ubuntu
+    version: ""
+    source: https://launchpad.net/cloud-utils
+    licence: GPL-3.0-only
+    licence_status: to verify; reciprocal licence, needs the PM-33 compatibility review
+    use: test_tool
+    distribution: not_distributed
+    integration: separate_program
+    reviewer: null
+    recorded: 2026-12-26
+    next_review: before the first build task that uses it for a fresh virtual machine
+  - name: pytest
+    ecosystem: pypi
+    version: ""
+    source: https://pypi.org/project/pytest/
+    licence: MIT
+    licence_status: to verify
+    use: test_tool
+    distribution: not_distributed
+    integration: imported
+    reviewer: null
+    recorded: 2026-12-26
+    next_review: before build task T01 adds it
+  - name: qemu
+    ecosystem: ubuntu
+    version: ""
+    source: https://www.qemu.org/
+    licence: GPL-2.0-only
+    licence_status: to verify; reciprocal licence, needs the PM-33 compatibility review
+    use: test_tool
+    distribution: not_distributed
+    integration: separate_program
+    reviewer: null
+    recorded: 2026-12-26
+    next_review: before the first build task that uses it for a fresh virtual machine
+  - name: ubuntu-cloud-image
+    ecosystem: ubuntu-cloud-image
+    version: ""
+    source: https://cloud-images.ubuntu.com/
+    licence: unknown
+    licence_status: to verify; the image holds many packages with their own licences
+    use: test_tool
+    distribution: not_distributed
+    integration: separate_program
+    reviewer: null
+    recorded: 2026-12-26
+    next_review: before the first build task that uses it for a fresh virtual machine
   - name: git-filter-repo
     ecosystem: undecided
     version: ""

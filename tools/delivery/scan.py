@@ -419,7 +419,10 @@ def scan_commits(
 
 
 def directory_files(source: Path) -> list[str]:
-    """List all files, except Git's own data and what this repository installs in itself."""
+    """List all files, except Git's own data and what this repository installs in itself.
+
+    A symbolic link to a directory counts as a file, because it is not followed.
+    """
 
     def stop(error: OSError) -> None:
         raise error
@@ -429,7 +432,8 @@ def directory_files(source: Path) -> list[str]:
         directories[:] = [
             d for d in directories if d != ".git" and Path(folder, d) not in (TOOLS, PACKAGES)
         ]
-        names += [Path(folder, name).relative_to(source).as_posix() for name in files]
+        links = [d for d in directories if Path(folder, d).is_symlink()]
+        names += [Path(folder, name).relative_to(source).as_posix() for name in files + links]
     return names
 
 

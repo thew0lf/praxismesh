@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: Apache-2.0
+# Tools of the CI job supply-chain, in TOML, in the form of tools.lock. They are apart from
+# tools.lock so that the secret scan does not depend on them:
+#   bash tools/delivery/install-tools.sh --lock tools/delivery/supply-chain-tools.lock
+#
+# No release has been chosen yet: version, url and sha256 are empty, and the installer
+# refuses to install anything until they are filled in. See tools/delivery/README.md for
+# where each value comes from. Each entry has a review record in supply-chain/reviews.yaml;
+# change both together.
+
+[[tool]]
+name = "trivy"
+version = ""
+platform = "linux-x86_64"
+url = ""
+sha256 = ""
+member = "trivy"
+version_args = ["--version"]
+
+[[tool]]
+name = "uv"
+version = ""
+platform = "linux-x86_64"
+url = ""
+sha256 = ""
+member = "uv-x86_64-unknown-linux-gnu/uv"
+version_args = ["--version"]

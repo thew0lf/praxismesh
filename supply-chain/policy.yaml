@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: Apache-2.0
+# Licence policy of PM-33 for tools/delivery/supply_chain.py. A licence that is in no list
+# is denied: unknown, unlicensed, source-available and proprietary licences, and every
+# other one. Only an exception in exceptions.yaml can accept it for a package.
+# Change this file only through a reviewed change. It accepts only simple YAML.
+
+# Accepted without a separate compatibility review.
+allowed:
+  - Apache-2.0
+  - BSD-2-Clause
+  - BSD-3-Clause
+  - ISC
+  - MIT
+
+# Accepted only if a named person has verified the review record of the exact version. The
+# record holds the integration and distribution decision.
+reciprocal:
+  - AGPL-3.0-only
+  - AGPL-3.0-or-later
+  - GPL-2.0-only
+  - GPL-2.0-or-later
+  - GPL-3.0-only
+  - GPL-3.0-or-later
+  - LGPL-2.1-only
+  - LGPL-2.1-or-later
+  - LGPL-3.0-only
+  - LGPL-3.0-or-later
+  - MPL-2.0
+
+# Accepted while the review is open, only for a development tool that has a record for the
+# exact version and is not given to others.
+may_wait:
+  - MPL-2.0
+  - PSF-2.0
+
+# While this is closed, manifests of a second package ecosystem are refused (ADR 0022).
+ui_gate: closed

@@ -154,7 +154,8 @@ class JobTest(RepositoryTest):
 
 
 class PullRequestTest(JobTest):
-    def test_D04_P1_documentation_pull_request_passes_all_three_jobs(self) -> None:
+    def test_D04_P1_documentation_pull_request_passes_its_jobs(self) -> None:
+        # test_supply_chain_job.py covers the job supply-chain.
         self.start_topic()
         self.write("docs/NOTE.md", "# Note\n")
         self.commit("add a note")
@@ -292,12 +293,14 @@ class WeeklyTest(JobTest):
 
 
 class WorkflowFilesTest(unittest.TestCase):
-    def test_D04_P1_ci_runs_the_three_jobs_for_every_pull_request_and_for_main(self) -> None:
+    def test_D04_P1_ci_runs_every_job_for_every_pull_request_and_for_main(self) -> None:
         workflow = load("ci.yml")
         self.assertEqual(
             workflow["on"], {"pull_request": None, "push": {"branches": ["main"]}}
         )
-        self.assertEqual(set(workflow["jobs"]), {"secrets", "workflow-policy", "docs"})
+        self.assertEqual(
+            set(workflow["jobs"]), {"secrets", "workflow-policy", "docs", "supply-chain"}
+        )
 
     def test_D04_P1_weekly_runs_on_a_schedule(self) -> None:
         self.assertEqual(load("weekly.yml")["on"]["schedule"], [{"cron": "23 4 * * 1"}])

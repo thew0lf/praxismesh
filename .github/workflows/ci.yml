@@ -57,3 +57,59 @@ jobs:
           git checkout --quiet --detach FETCH_HEAD
       - name: Check the control crosswalk
         run: node tools/check-control-crosswalk.mjs
+
+  supply-chain:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out the change and the version before it
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          git init --quiet .
+          git fetch --quiet --depth=1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "${BASE:?}"
+          git worktree add --quiet --detach "$RUNNER_TEMP/base" FETCH_HEAD
+          git fetch --quiet --depth=1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$GITHUB_SHA"
+          git checkout --quiet --detach FETCH_HEAD
+      # The names are those of LOCAL_NAMES in source_files.py, and what this job installs.
+      # Regular files have a mode that starts with 100.
+      - name: Refuse local files, symbolic links and submodules
+        run: |
+          local=$(git ls-files --cached --ignored \
+            --exclude=.tools --exclude=.venv --exclude='*.pyc' \
+            --exclude=.coverage --exclude='.coverage.*' \
+            --exclude=.mypy_cache --exclude=.ruff_cache \
+            --exclude=.env --exclude='.env.*' --exclude='!.env.example' \
+            --exclude=.terraform --exclude='*.tfstate' --exclude='*.tfstate.*' \
+            --exclude=node_modules --exclude='*.key' --exclude='*.pem')
+          entries=$(git ls-files --stage)
+          special=$(printf '%s\n' "$entries" | sed '/^100/d')
+          if [ -n "$local$special" ]; then
+            printf 'not allowed in the repository:\n%s\n%s\n' "$local" "$special" >&2
+            exit 1
+          fi
+      - name: Install the pinned tools
+        run: bash tools/delivery/install-tools.sh --lock tools/delivery/supply-chain-tools.lock
+      - name: Install the locked packages
+        run: .tools/bin/uv sync --frozen
+      - name: Check the licence and origin of every file
+        run: .venv/bin/python3 tools/delivery/supply_chain.py files
+      - name: Build the SBOM
+        run: |
+          .venv/bin/python3 tools/delivery/supply_chain.py sbom \
+            --env .venv --out "$RUNNER_TEMP/new.spdx.json"
+      - name: Check the licences
+        run: |
+          .venv/bin/python3 tools/delivery/supply_chain.py licences "$RUNNER_TEMP/new.spdx.json"
+      - name: Compare the licences with the version before
+        run: |
+          base=$RUNNER_TEMP/base
+          if [ ! -e "$base/uv.lock" ]; then
+            echo "The version before has no locked packages, so there is nothing to compare."
+            exit 0
+          fi
+          .tools/bin/uv sync --frozen --project "$base"
+          .venv/bin/python3 tools/delivery/supply_chain.py sbom \
+            --project "$base" --env "$base/.venv" --out "$RUNNER_TEMP/old.spdx.json"
+          .venv/bin/python3 tools/delivery/supply_chain.py diff \
+            "$RUNNER_TEMP/old.spdx.json" "$RUNNER_TEMP/new.spdx.json"

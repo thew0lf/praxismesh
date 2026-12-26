@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: Apache-2.0
+# Approved exceptions to the licence policy (PM-33). Each needs the owner's approval. It
+# covers one version of one package with one licence, until the day it expires. After that
+# day the licence check fails until the entry is renewed or removed. All fields are required:
+#
+#   - ecosystem: pypi
+#     name: the package
+#     version: "the exact version"
+#     licence: the SPDX expression, or unknown
+#     scope: what the package may be used for
+#     rationale: why no allowed package serves
+#     obligations: what the licence demands
+#     approver: the person who approved it
+#     expires: 2027-01-31
+exceptions:
